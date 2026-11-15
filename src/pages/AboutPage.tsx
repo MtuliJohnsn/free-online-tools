@@ -47,6 +47,40 @@ export function AboutPage() {
           </p>
         </div>
 
+        <div className="mt-12 max-w-4xl space-y-5 text-base leading-7 text-slate-700">
+          <h2 className="text-2xl font-bold text-navy-900">What you can find on HABARI</h2>
+          <p>
+            HABARI brings together browser-based utilities for specific tasks: calculating percentages and loan estimates, checking dates and time zones, counting and formatting text, generating identifiers, and working with common data formats. Each utility is intended to make one task easier to complete without installing desktop software.
+          </p>
+          <p>
+            HABARI also publishes independent guides to selected AI and online services. These guides explain what a service is designed to do, the tasks it may suit, a basic way to get started, and practical questions to consider before using it. Third-party services are operated by their own providers; they are not built or controlled by HABARI.
+          </p>
+
+          <h2 className="pt-3 text-2xl font-bold text-navy-900">How to choose and use a tool</h2>
+          <p>
+            Start with the task you need to complete rather than choosing a tool because it is popular. Read the description and instructions, check which inputs are required, and compare the result with the original information you entered. For estimates involving money, dates or eligibility, confirm the result with the relevant official provider or authority.
+          </p>
+          <p>
+            For AI services, consider whether the service is suitable for your task, whether an account is required, and what the provider's current free-plan limits and data terms say. AI-generated content can contain errors, so verify important facts and review generated code before using it.
+          </p>
+
+          <h2 className="pt-3 text-2xl font-bold text-navy-900">Privacy, accuracy and limitations</h2>
+          <p>
+            HABARI's own browser-based utilities are designed to process the values you enter in your browser rather than send them to a HABARI account. Do not enter passwords, payment details or sensitive personal information into any online service unless you understand how that service handles it. When you follow a link to an external provider, that provider's privacy policy and terms apply.
+          </p>
+          <p>
+            Results depend on the information and settings supplied. Calculators provide estimates, converters transform data according to their supported formats, and AI services can produce inaccurate or incomplete responses. HABARI's tools and guides are for general informational and practical use; they do not replace professional, legal, medical, financial or other authoritative advice.
+          </p>
+
+          <h2 className="pt-3 text-2xl font-bold text-navy-900">Keeping the information useful</h2>
+          <p>
+            Online services can change their features, prices, availability and account requirements. We aim to keep descriptions and instructions clear and useful, but details on third-party services may change after a guide is published. Check the provider's official website for current terms and pricing, and contact HABARI if you find a broken tool, outdated detail or an explanation that needs correction.
+          </p>
+          <p>
+            HABARI is an independent website. Listing a third-party product or service does not mean that its provider endorses HABARI, and tool names and trademarks remain the property of their respective owners.
+          </p>
+        </div>
+
         <div className="mt-16 grid gap-6 md:grid-cols-3">
           {VALUES.map((value) => {
             const Icon = value.icon;
