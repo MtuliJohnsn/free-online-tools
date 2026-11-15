@@ -70,8 +70,8 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     faqs: [
       { question: 'Why is the clock showing the wrong time?', answer: 'The browser generally relies on your device time and time-zone configuration. Check the operating system’s date, time and automatic time-zone settings.' },
       { question: 'What is the difference between 12-hour and 24-hour time?', answer: 'The 12-hour clock uses AM and PM, while the 24-hour clock runs from 00:00 to 23:59 and does not need an AM/PM label.' },
-      { question: "Does the clock use my computer’s local time?", answer: "It normally follows the device or browser time-zone settings. If it is wrong, check the date, time and automatic time-zone settings on your device." },
-      { question: "What is the difference between 12-hour and 24-hour time?", answer: "The 12-hour format uses AM and PM; the 24-hour format runs from 00:00 to 23:59. Use the display option if the clock provides one." },
+      { question: "Can this clock show the time in another city?", answer: "This clock follows your device’s local time settings. To compare the current time in another city or time zone, use HABARI’s World Time Converter." },
+      { question: "Why might the clock change after I travel?", answer: "If your device updates its time zone automatically, the clock may show the new local time after you arrive. Check your device’s time-zone setting if it does not update." },
     ],
   },
   'world-time-converter': {
