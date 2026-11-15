@@ -85,9 +85,6 @@ export function AllToolsPage() {
             onChange={(event) => setQuery(event.target.value)}
             placeholder={tab === 'ai' ? "Try 'writing', 'images', 'research' or 'coding'" : "Try 'percentage' or 'time zone'"}
           />
-          <button type="button" onClick={() => { setTab('ai'); setCategory(null); }} aria-pressed={tab === 'ai'} className={`mt-2 inline-flex items-center gap-2 rounded-xl border px-5 py-3 text-sm font-bold transition-colors ${tab === 'ai' ? 'border-primary-600 bg-primary-600 text-white' : 'border-primary-200 bg-primary-50 text-primary-700 hover:border-primary-400'}`}>
-            <Sparkles className="h-4 w-4" aria-hidden="true" /> AI Tools
-          </button>
           {tab === 'habari' ? (
             <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by category">
               <CategoryChip label="All" active={category === null} onClick={() => setCategory(null)} />
