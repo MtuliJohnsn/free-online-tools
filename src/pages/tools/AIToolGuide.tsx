@@ -1,5 +1,5 @@
 import { ArrowUpRight, CheckCircle2, ExternalLink, HelpCircle, Lightbulb, ListChecks, ShieldAlert } from 'lucide-react';
-import { useLocation } from '@/lib/router';
+import { Link, useLocation } from '@/lib/router';
 import { useDocumentMeta } from '@/lib/useDocumentMeta';
 
 type Guide = {
@@ -288,6 +288,12 @@ export function AIToolGuide() {
         <div><h2 className="font-bold text-slate-900">Ready to try {name}?</h2><p className="mt-1 text-sm text-slate-600">Open the provider’s official website in a new tab.</p></div>
         <a href={guide.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-xl bg-violet-600 px-5 py-3 font-bold text-white transition hover:bg-violet-700">Visit {name} <ExternalLink className="h-4 w-4" /><ArrowUpRight className="h-4 w-4" /></a>
       </div>
+
+      <nav aria-label="More HABARI tools" className="flex flex-wrap gap-x-6 gap-y-2 border-t border-slate-200 pt-5 text-sm font-semibold text-violet-700">
+        <Link to="/ai-tools" className="hover:underline">Browse all AI tools</Link>
+        <Link to="/tool-finder" className="hover:underline">Find the right tool</Link>
+        <Link to="/tools" className="hover:underline">Explore all online tools</Link>
+      </nav>
     </div>
   );
 }
