@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, Bot, Code2, Image, MessageSquareText, Search, Sparkles, Video, AudioLines, Languages } from 'lucide-react';
+import { ArrowRight, Bot, Code2, Image, MessageSquareText, Search, Sparkles, Video, AudioLines } from 'lucide-react';
 import { findCategory, searchTools, CATEGORIES, type CategoryId } from '@/data/tools';
 import { Link, useLocation } from '@/lib/router';
 import { useDocumentMeta } from '@/lib/useDocumentMeta';
