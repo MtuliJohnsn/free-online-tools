@@ -3,6 +3,7 @@ import { Layout } from '@/components/layout/Layout';
 import { findTool } from '@/data/tools';
 import { useLocation } from '@/lib/router';
 import { HomePage } from '@/pages/HomePage';
+import { AdSenseAutoAds } from '@/components/AdSenseAutoAds';
 
 const AboutPage = lazy(() => import('@/pages/AboutPage').then((m) => ({ default: m.AboutPage })));
 const AIToolsPage = lazy(() => import('@/pages/AIToolsPage').then((m) => ({ default: m.AIToolsPage })));
@@ -49,6 +50,7 @@ export default function App() {
   const { pathname } = useLocation();
   return (
     <Layout>
+      <AdSenseAutoAds />
       <Suspense fallback={<div role="status" className="min-h-[60vh]" aria-label="Loading page" />}>{renderRoute(pathname)}</Suspense>
     </Layout>
   );
