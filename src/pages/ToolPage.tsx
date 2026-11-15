@@ -18,6 +18,131 @@ const CATEGORY_HERO: Record<ToolDefinition['category'], { background: string; ic
   ai: { background: 'from-violet-50 via-white to-fuchsia-50', icon: 'from-violet-500 to-fuchsia-600', eyebrow: 'text-violet-700' },
 };
 
+type ToolGuide = { intro: string; steps: string[]; example: string; note: string };
+
+const TOOL_GUIDES: Record<string, ToolGuide> = {
+  'word-counter': {
+    intro: 'Use this tool to review the length and structure of a draft before submitting, publishing or sharing it.',
+    steps: ['Paste or type your text in the editor.', 'Review the live word, character, sentence and paragraph totals.', 'Use the reading and speaking estimates as planning guides, then copy or clear the text.'],
+    example: 'A 500-word article is approximately 2.5 minutes at the reading estimate of 200 words per minute.',
+    note: 'Sentence and paragraph totals are estimates based on punctuation and blank lines. Reading and speaking times are estimates, not measured performance.'
+  },
+  'case-converter': {
+    intro: 'Convert text capitalization without retyping a heading, title, sentence or block of text.',
+    steps: ['Paste the text you want to change.', 'Compare the available capitalization styles.', 'Copy the version you need and paste it into your document.'],
+    example: '“welcome to habari” becomes “Welcome To Habari” in title case or “WELCOME TO HABARI” in uppercase.',
+    note: 'Case conversion changes letter casing; it does not proofread spelling, grammar or style. Check proper nouns and acronyms after conversion.'
+  },
+  'age-calculator': {
+    intro: 'Calculate a calendar age between a date of birth and a comparison date, including the remaining days until the next birthday.',
+    steps: ['Choose the date of birth.', 'Keep today as the comparison date or select another date.', 'Read the years, months, days and additional totals.'],
+    example: 'If someone was born on 15 May 2000, choose that date and the date you want to calculate their age on.',
+    note: 'The result uses calendar dates, not an estimate based on 365 days per year. It is for general information and is not an identity or legal age-verification service.'
+  },
+  'percentage-calculator': {
+    intro: 'Solve three common percentage questions: finding a percentage of a number, finding what percentage one number is of another, and calculating percentage change.',
+    steps: ['Choose the calculation tab that matches your question.', 'Enter the two values in the labelled fields.', 'Read the result and check whether the inputs represent the part, whole, start or end value.'],
+    example: 'To find 15% of 80, choose “X% of Y”, enter 15 and 80; the result is 12.',
+    note: 'The “what percent” calculation requires a non-zero whole. Percentage change requires a non-zero starting value; a negative result indicates a decrease.'
+  },
+  'loan-calculator': {
+    intro: 'Estimate a fixed-rate, fully amortizing loan payment and see how principal and interest change over the repayment term.',
+    steps: ['Enter the amount borrowed and annual interest rate.', 'Choose a term in years or months and select a currency.', 'Review the estimated monthly payment, total paid, total interest and yearly balance breakdown.'],
+    example: 'For a principal-and-interest estimate, enter the amount financed, the quoted annual rate and the repayment term. Compare scenarios by changing one input at a time.',
+    note: 'This estimate excludes taxes, insurance, fees, variable-rate changes and lender-specific rules. Actual payment schedules and rounding may differ; it is not a loan offer.'
+  },
+  'discount-calculator': {
+    intro: 'Work out the price reduction and estimated amount payable after a percentage discount.',
+    steps: ['Enter the original price.', 'Enter the discount percentage.', 'Review the amount saved and the discounted price before tax or other charges.'],
+    example: 'A 20% discount on $50 saves $10, leaving a discounted price of $40.',
+    note: 'The result does not automatically include sales tax, shipping, coupons with conditions or store-specific pricing rules.'
+  },
+  'random-number-generator': {
+    intro: 'Generate a random number within a range you define for simple games, classroom activities, simulations and everyday choices.',
+    steps: ['Enter the minimum and maximum values.', 'Choose the quantity or other available generation settings.', 'Generate a new set and copy the values if needed.'],
+    example: 'Set the minimum to 1 and maximum to 6 to simulate a single six-sided die roll.',
+    note: 'Random results are not predictions. Do not use this general-purpose tool for security keys, lotteries or regulated drawings that require certified randomness.'
+  },
+  'live-digital-clock': {
+    intro: 'Keep a live view of the current time on your device while working, studying or coordinating an activity.',
+    steps: ['Open the clock page.', 'Check the displayed time and date.', 'Confirm your device time-zone settings if the displayed local time is unexpected.'],
+    example: 'Use the live clock as a quick reference during a timed study session or online meeting.',
+    note: 'The displayed local time depends on your device clock and time-zone configuration. It is not an authoritative timekeeping service.'
+  },
+  'world-time-converter': {
+    intro: 'Compare local times across locations to find a practical meeting or call time across time zones.',
+    steps: ['Choose the source location and destination location.', 'Enter or select the time to convert.', 'Check the converted date as well as the clock time, especially when locations are on different calendar days.'],
+    example: 'A morning meeting in New York may fall in the afternoon or evening in London; compare both locations before sending an invitation.',
+    note: 'Daylight-saving rules can change the offset during the year. Confirm important appointments in your calendar using the location-specific date.'
+  },
+  'password-generator': {
+    intro: 'Create a random password with a chosen length and mix of character types. The generator runs in your browser.',
+    steps: ['Choose a length appropriate for the account.', 'Select uppercase, lowercase, numbers and symbols as needed.', 'Generate a new password and copy it directly into a trusted password manager.'],
+    example: 'For an account that permits symbols, a longer password using several character types generally provides more possible combinations than a short password.',
+    note: 'Do not reuse passwords across accounts or share them in messages. A strength label is an estimate; use a password manager and enable multi-factor authentication where available.'
+  },
+  'json-formatter': {
+    intro: 'Make JSON easier to inspect by formatting it with indentation or compacting it into a single line, while checking whether the input is valid JSON.',
+    steps: ['Paste JSON into the input area.', 'Choose Format for readable indentation or Minify for compact output.', 'If validation reports an error, inspect the indicated syntax issue and try again.'],
+    example: 'The compact object {"name":"HABARI","tools":10} can be formatted with line breaks and indentation for easier review.',
+    note: 'JSON requires double-quoted property names and strings, valid commas and no trailing comma. Formatting does not validate your application schema or the meaning of the data.'
+  },
+  'base64-encoder-decoder': {
+    intro: 'Encode text as Base64 or decode a Base64 string back into text when working with data interchange and debugging.',
+    steps: ['Choose whether to encode or decode.', 'Paste the source text or Base64 value.', 'Run the conversion and review the output before using it elsewhere.'],
+    example: 'The plain text “Hello” encodes to “SGVsbG8=” in standard Base64.',
+    note: 'Base64 is an encoding format, not encryption. It does not protect confidential information; avoid pasting secrets into tools unless you understand the data handling.'
+  },
+  'uuid-generator': {
+    intro: 'Generate UUID identifiers for test records, development tasks and systems that need unique-looking IDs.',
+    steps: ['Generate one or more identifiers.', 'Copy the identifier you need.', 'Use it in your test data or application where the required UUID version and format are supported.'],
+    example: 'A UUID is commonly written as 32 hexadecimal characters in five groups separated by hyphens.',
+    note: 'Confirm the UUID version and uniqueness requirements of your application. An identifier is not an authentication token or access-control mechanism.'
+  },
+  'url-encoder-decoder': {
+    intro: 'Encode text for safe use in a URL component or decode percent-encoded text so it is easier to read.',
+    steps: ['Choose Encode or Decode.', 'Paste the URL text or encoded component.', 'Review the result and place it in the correct part of the URL.'],
+    example: 'A space in a URL component is commonly represented as %20 after percent-encoding.',
+    note: 'URL component encoding and full-URL handling are not interchangeable. Do not encode an entire URL blindly; encode individual query values or path components as appropriate.'
+  },
+  'regex-tester': {
+    intro: 'Test a regular expression against sample text and inspect which parts of the text match your pattern.',
+    steps: ['Enter a regular expression.', 'Paste sample text to test.', 'Adjust the pattern and supported flags until the matches reflect the cases you intend to find.'],
+    example: 'The pattern \\d+ matches one or more consecutive digits in a sample string.',
+    note: 'Regular-expression syntax and flags vary between engines. Test both expected matches and edge cases before using a pattern in production.'
+  },
+  'yaml-to-json-converter': {
+    intro: 'Convert YAML data into JSON when moving configuration or structured data between tools that use different formats.',
+    steps: ['Paste valid YAML into the input.', 'Run the conversion.', 'Review the JSON output and check that strings, lists, nesting and values retain their intended meaning.'],
+    example: 'A YAML list of names can be converted into a JSON array with the same item order.',
+    note: 'YAML supports features and data types that do not map one-to-one to JSON. Review dates, special values, anchors and complex keys after conversion.'
+  },
+  'text-diff-checker': {
+    intro: 'Compare two text versions to identify additions, removals and changed sections during editing or review.',
+    steps: ['Paste the original text into the first field.', 'Paste the revised text into the second field.', 'Review the highlighted differences and confirm that each change is intentional.'],
+    example: 'Comparing a paragraph before and after editing can reveal a deleted sentence or a changed figure.',
+    note: 'Whitespace and line breaks may affect the comparison. For code or legal text, review the full surrounding context rather than relying only on highlights.'
+  },
+  'unix-timestamp-converter': {
+    intro: 'Convert between Unix timestamps and human-readable dates to inspect event times in logs, APIs and datasets.',
+    steps: ['Enter the timestamp or date value in the relevant field.', 'Select the expected unit if the tool offers seconds or milliseconds.', 'Compare the converted date and time with the intended time zone.'],
+    example: 'A 10-digit Unix timestamp is commonly expressed in seconds, while a 13-digit value is often milliseconds.',
+    note: 'Seconds and milliseconds are easy to confuse. Unix timestamps represent an instant relative to 1 January 1970 UTC; local display can differ by time zone.'
+  },
+  'color-converter': {
+    intro: 'Convert a color between common web formats so the same color can be used in CSS, design tools and documentation.',
+    steps: ['Enter or select a color in a supported format.', 'Review its equivalent values in the other formats.', 'Copy the format required by your design or code.'],
+    example: 'The hexadecimal color #ffffff represents white and corresponds to RGB values 255, 255, 255.',
+    note: 'Color appearance depends on the display, color profile and surrounding design. Check contrast separately when choosing accessible text and background combinations.'
+  },
+  'html-entity-encoder-decoder': {
+    intro: 'Encode special characters as HTML entities or decode entities back into readable characters when preparing or inspecting HTML text.',
+    steps: ['Choose whether to encode or decode.', 'Paste the text or entity string.', 'Copy the converted result into the appropriate HTML or text context.'],
+    example: 'The less-than character can be represented as &lt; in HTML text so it is not interpreted as the start of a tag.',
+    note: 'Entity encoding is context-dependent and is not a substitute for safe output handling. Use the correct escaping method for HTML text, attributes, URLs and JavaScript.'
+  },
+};
+
 export function ToolPage({ tool }: ToolPageProps) {
   useDocumentMeta({ title: tool.name, description: tool.description });
 
@@ -60,6 +185,24 @@ export function ToolPage({ tool }: ToolPageProps) {
         <div className="rounded-3xl border border-white bg-white p-6 shadow-xl shadow-slate-200/60 ring-1 ring-slate-200/70 sm:p-8 animate-fade-in-up">
           <Tool />
         </div>
+
+        {TOOL_GUIDES[tool.slug] ? (
+          <section className="mt-12 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8" aria-labelledby="tool-guide-title">
+            <div className="max-w-3xl">
+              <p className="text-sm font-bold uppercase tracking-wider text-primary-700">Practical guide</p>
+              <h2 id="tool-guide-title" className="mt-2 text-2xl font-bold text-navy-900">Using {tool.name}</h2>
+              <p className="mt-3 leading-relaxed text-slate-600">{TOOL_GUIDES[tool.slug].intro}</p>
+              <h3 className="mt-7 text-lg font-bold text-navy-900">How to use it</h3>
+              <ol className="mt-3 list-decimal space-y-2 pl-5 leading-relaxed text-slate-700">
+                {TOOL_GUIDES[tool.slug].steps.map((step) => <li key={step}>{step}</li>)}
+              </ol>
+              <h3 className="mt-7 text-lg font-bold text-navy-900">Example</h3>
+              <p className="mt-2 leading-relaxed text-slate-700">{TOOL_GUIDES[tool.slug].example}</p>
+              <h3 className="mt-7 text-lg font-bold text-navy-900">Things to know</h3>
+              <p className="mt-2 leading-relaxed text-slate-700">{TOOL_GUIDES[tool.slug].note}</p>
+            </div>
+          </section>
+        ) : null}
 
         <AdSlot className="mt-12" />
 
