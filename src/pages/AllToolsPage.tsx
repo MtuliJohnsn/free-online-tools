@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { ArrowRight, Bot, Code2, Image, MessageSquareText, Search, Sparkles, Video, AudioLines, Languages } from 'lucide-react';
 import { findCategory, searchTools, CATEGORIES, type CategoryId } from '@/data/tools';
-import { useLocation } from '@/lib/router';
+import { Link, useLocation } from '@/lib/router';
 import { useDocumentMeta } from '@/lib/useDocumentMeta';
 import { PageHeader } from '@/components/PageHeader';
 import { ToolCard } from '@/components/ToolCard';
