@@ -39,46 +39,50 @@ export function HomePage() {
   const visibleTools = searchTools(searchQuery, selectedCategory === 'all' ? undefined : selectedCategory);
 
   return (
-    <div className="relative isolate min-h-screen overflow-hidden bg-[#080b12] text-slate-100">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[680px] bg-[radial-gradient(ellipse_at_50%_-12%,rgba(99,102,241,0.22),transparent_58%)]" />
-      <div aria-hidden="true" className="pointer-events-none absolute -left-48 top-72 -z-10 h-96 w-96 rounded-full bg-cyan-500/[0.07] blur-[120px]" />
+    <div className="relative isolate min-h-screen overflow-hidden bg-[#070910] text-slate-100">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[850px] bg-[radial-gradient(ellipse_at_50%_-18%,rgba(99,102,241,0.28),transparent_58%),radial-gradient(ellipse_at_88%_22%,rgba(34,211,238,0.12),transparent_34%),radial-gradient(ellipse_at_8%_46%,rgba(168,85,247,0.13),transparent_36%)]" />
+      <div aria-hidden="true" className="pointer-events-none absolute -left-56 top-[26rem] -z-10 h-[32rem] w-[32rem] rounded-full bg-cyan-500/[0.08] blur-[140px]" />
+      <div aria-hidden="true" className="pointer-events-none absolute -right-56 top-[56rem] -z-10 h-[34rem] w-[34rem] rounded-full bg-violet-500/[0.09] blur-[150px]" />
 
-      <section className="relative px-4 pb-24 pt-16 sm:px-6 sm:pb-32 sm:pt-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-          <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-indigo-300/15 bg-indigo-300/[0.07] px-3.5 py-2 text-xs font-semibold tracking-wide text-indigo-200 shadow-[0_0_30px_rgba(99,102,241,0.08)]">
-              <Sparkles className="h-4 w-4 text-cyan-300" aria-hidden="true" />
-              Your everyday digital toolbox
+      <section className="relative px-4 pb-28 pt-20 sm:px-6 sm:pb-36 sm:pt-28 lg:pt-32">
+        <div className="mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
+          <div className="relative">
+            <div aria-hidden="true" className="pointer-events-none absolute -left-16 -top-20 h-56 w-56 rounded-full bg-indigo-500/15 blur-[90px]" />
+            <div className="relative inline-flex items-center gap-2.5 rounded-full border border-white/[0.12] bg-white/[0.055] px-4 py-2.5 text-xs font-semibold tracking-[0.12em] text-indigo-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_8px_32px_rgba(0,0,0,0.18)] backdrop-blur-xl">
+              <Sparkles className="h-4 w-4 text-cyan-200" aria-hidden="true" />
+              YOUR EVERYDAY DIGITAL TOOLBOX
             </div>
-            <h1 className="mt-7 max-w-3xl text-5xl font-semibold leading-[1.05] tracking-[-0.055em] text-white sm:text-6xl lg:text-7xl">
+            <h1 className="mt-8 max-w-3xl text-[3.4rem] font-semibold leading-[0.99] tracking-[-0.065em] text-white sm:text-7xl lg:text-[5.5rem]">
               Less busywork.
-              <span className="mt-2 block bg-gradient-to-r from-cyan-200 via-indigo-200 to-violet-300 bg-clip-text text-transparent">
+              <span className="mt-3 block bg-gradient-to-r from-cyan-100 via-indigo-200 to-fuchsia-200 bg-clip-text pb-2 text-transparent">
                 More done.
               </span>
             </h1>
-            <p className="mt-6 max-w-xl text-base leading-7 text-slate-400 sm:text-lg sm:leading-8">
+            <p className="mt-7 max-w-xl text-base leading-8 text-slate-300/80 sm:text-lg sm:leading-8">
               Thoughtful, free tools for the little tasks that fill your day. Calculate, convert, write and plan — all in one beautifully simple place.
             </p>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <a
                 href="#tools"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-950/40 transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-300"
+                className="group inline-flex min-h-13 items-center justify-center gap-2 rounded-xl border border-white/20 bg-gradient-to-br from-indigo-400 via-indigo-500 to-violet-600 px-6 py-3.5 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(99,102,241,0.3),inset_0_1px_0_rgba(255,255,255,0.3)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_42px_rgba(99,102,241,0.42),inset_0_1px_0_rgba(255,255,255,0.35)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-300"
               >
-                Explore the tools <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                Explore the tools <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" aria-hidden="true" />
               </a>
               <Link
                 to="/tool-finder"
-                className="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/10 bg-white/[0.035] px-5 py-3 text-sm font-semibold text-slate-200 transition hover:border-white/20 hover:bg-white/[0.07]"
+                className="inline-flex min-h-13 items-center justify-center rounded-xl border border-white/[0.13] bg-white/[0.045] px-6 py-3.5 text-sm font-semibold text-slate-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl transition duration-300 hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.08]"
               >
                 Help me find a tool
               </Link>
             </div>
 
-            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3" aria-label="HABARI benefits">
+            <ul className="mt-9 flex flex-wrap gap-x-7 gap-y-3" aria-label="HABARI benefits">
               {TRUST_POINTS.map(({ icon: Icon, label }) => (
-                <li key={label} className="flex items-center gap-2 text-sm text-slate-400">
-                  <Icon className="h-4 w-4 text-cyan-300" aria-hidden="true" />
+                <li key={label} className="flex items-center gap-2.5 text-sm text-slate-400">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full border border-cyan-200/15 bg-cyan-200/[0.07]">
+                    <Icon className="h-3.5 w-3.5 text-cyan-200" aria-hidden="true" />
+                  </span>
                   {label}
                 </li>
               ))}
@@ -86,48 +90,50 @@ export function HomePage() {
           </div>
 
           <div className="relative mx-auto w-full max-w-xl">
-            <div aria-hidden="true" className="absolute -inset-5 rounded-[2rem] bg-gradient-to-br from-indigo-500/15 via-transparent to-cyan-400/10 blur-2xl" />
-            <div className="relative overflow-hidden rounded-3xl border border-white/[0.11] bg-[#101521]/90 p-5 shadow-[0_32px_100px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:p-7">
-              <div className="flex items-center justify-between border-b border-white/[0.08] pb-5">
+            <div aria-hidden="true" className="absolute -inset-8 rounded-[3rem] bg-gradient-to-br from-indigo-500/25 via-violet-500/10 to-cyan-400/20 opacity-80 blur-3xl" />
+            <div aria-hidden="true" className="absolute -inset-px rounded-[2rem] bg-gradient-to-br from-white/20 via-indigo-300/10 to-cyan-200/20 blur-sm" />
+            <div className="relative overflow-hidden rounded-[1.9rem] border border-white/[0.14] bg-gradient-to-br from-white/[0.09] via-[#111522]/90 to-[#0b1019]/95 p-5 shadow-[0_40px_120px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.13)] backdrop-blur-2xl sm:p-7">
+              <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-cyan-400/[0.12] blur-[80px]" />
+              <div className="relative flex items-center justify-between border-b border-white/[0.1] pb-5">
                 <div>
-                  <p className="text-xs font-medium uppercase tracking-[0.18em] text-slate-500">HABARI toolkit</p>
-                  <p className="mt-1 text-lg font-semibold text-white">A little help, right on time.</p>
+                  <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-slate-400">HABARI TOOLKIT</p>
+                  <p className="mt-2 text-lg font-medium tracking-tight text-white">A little help, right on time.</p>
                 </div>
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-300/15 bg-cyan-300/[0.07] text-cyan-200">
+                <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-cyan-200/20 bg-gradient-to-br from-cyan-200/15 to-indigo-400/10 text-cyan-100 shadow-[0_0_26px_rgba(103,232,249,0.12)]">
                   <Sparkles className="h-5 w-5" aria-hidden="true" />
                 </span>
               </div>
-              <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              <div className="relative mt-5 grid gap-3 sm:grid-cols-2">
                 {QUICK_TOOLS.slice(0, 4).map((tool, index) => {
                   const Icon = tool.icon;
                   const accents = [
-                    'from-cyan-400/15 to-blue-500/5 text-cyan-200',
-                    'from-violet-400/15 to-fuchsia-500/5 text-violet-200',
-                    'from-amber-300/15 to-orange-500/5 text-amber-200',
-                    'from-emerald-300/15 to-teal-500/5 text-emerald-200',
+                    'from-cyan-300/20 to-blue-500/5 text-cyan-100 ring-cyan-200/10',
+                    'from-violet-300/20 to-fuchsia-500/5 text-violet-100 ring-violet-200/10',
+                    'from-amber-200/20 to-orange-500/5 text-amber-100 ring-amber-200/10',
+                    'from-emerald-200/20 to-teal-500/5 text-emerald-100 ring-emerald-200/10',
                   ];
                   return (
                     <Link
                       key={tool.slug}
                       to={`/tools/${tool.slug}`}
-                      className="group rounded-2xl border border-white/[0.07] bg-white/[0.025] p-4 transition duration-200 hover:-translate-y-0.5 hover:border-white/[0.15] hover:bg-white/[0.05]"
+                      className="group rounded-2xl border border-white/[0.09] bg-white/[0.035] p-4.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.055)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-white/[0.18] hover:bg-white/[0.07] hover:shadow-[0_14px_38px_rgba(0,0,0,0.25)]"
                     >
-                      <span className={`flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br ${accents[index % accents.length]}`}>
+                      <span className={`flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br ${accents[index % accents.length]} ring-1`}>
                         <Icon className="h-5 w-5" aria-hidden="true" />
                       </span>
                       <span className="mt-4 flex items-center justify-between gap-2">
                         <span className="text-sm font-semibold text-slate-100">{tool.name}</span>
                         <ArrowRight className="h-4 w-4 text-slate-600 transition group-hover:translate-x-0.5 group-hover:text-cyan-200" aria-hidden="true" />
                       </span>
-                      <span className="mt-1 block line-clamp-2 text-xs leading-5 text-slate-500">{tool.summary}</span>
+                      <span className="mt-1.5 block line-clamp-2 text-xs leading-5 text-slate-400">{tool.summary}</span>
                     </Link>
                   );
                 })}
               </div>
-              <div className="mt-4 flex items-center justify-between rounded-xl border border-white/[0.06] bg-black/20 px-4 py-3">
-                <span className="text-xs text-slate-500">Made for everyday moments</span>
-                <span className="flex items-center gap-1.5 text-xs font-medium text-emerald-300">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-300 shadow-[0_0_8px_rgba(110,231,183,0.7)]" />
+              <div className="relative mt-4 flex items-center justify-between rounded-xl border border-white/[0.08] bg-black/20 px-4 py-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
+                <span className="text-xs text-slate-400">Made for everyday moments</span>
+                <span className="flex items-center gap-2 text-xs font-medium text-emerald-200">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-300 shadow-[0_0_10px_rgba(110,231,183,0.9)]" />
                   Ready when you are
                 </span>
               </div>
@@ -136,20 +142,20 @@ export function HomePage() {
         </div>
       </section>
 
-      <section id="tools" className="scroll-mt-24 px-4 pb-20 sm:px-6 sm:pb-24" aria-labelledby="tools-heading">
+      <section id="tools" className="scroll-mt-24 px-4 pb-24 sm:px-6 sm:pb-28" aria-labelledby="tools-heading">
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">Find your next shortcut</p>
-              <h2 id="tools-heading" className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">Tools that make things easier.</h2>
-              <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-400 sm:text-base">Search the collection or browse by category. Open a tool and get straight to it.</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-cyan-200">Find your next shortcut</p>
+              <h2 id="tools-heading" className="mt-4 text-3xl font-semibold tracking-[-0.04em] text-white sm:text-[2.6rem]">Tools that make things easier.</h2>
+              <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-400 sm:text-base">Search the collection or browse by category. Open a tool and get straight to it.</p>
             </div>
             <Link to="/tools" className="inline-flex items-center gap-2 text-sm font-semibold text-indigo-200 transition hover:text-cyan-200">
               View all tools <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="mt-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="mt-9 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="relative w-full lg:max-w-sm">
               <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden="true" />
               <input
@@ -161,7 +167,7 @@ export function HomePage() {
                 }}
                 placeholder="Search tools..."
                 aria-label="Search tools"
-                className="min-h-12 w-full rounded-xl border border-white/10 bg-[#101521] py-3 pl-11 pr-4 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-indigo-400/50 focus:ring-2 focus:ring-indigo-400/15"
+                className="min-h-12 w-full rounded-xl border border-white/[0.1] bg-white/[0.035] py-3 pl-11 pr-4 text-sm text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] outline-none backdrop-blur-xl transition placeholder:text-slate-500 focus:border-indigo-300/40 focus:ring-2 focus:ring-indigo-300/15"
               />
             </div>
             <div className="flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Filter tools by category">
@@ -169,7 +175,7 @@ export function HomePage() {
                 type="button"
                 onClick={() => setSelectedCategory('all')}
                 aria-pressed={selectedCategory === 'all'}
-                className={`shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition ${selectedCategory === 'all' ? 'border-indigo-400/30 bg-indigo-400/15 text-indigo-100' : 'border-white/[0.08] bg-white/[0.025] text-slate-400 hover:border-white/20 hover:text-white'}`}
+                className={`shrink-0 rounded-full border px-4 py-2.5 text-sm font-medium transition ${selectedCategory === 'all' ? 'border-indigo-200/25 bg-gradient-to-r from-indigo-400/20 to-violet-400/15 text-indigo-100 shadow-[0_0_22px_rgba(129,140,248,0.1)]' : 'border-white/[0.08] bg-white/[0.025] text-slate-400 hover:border-white/20 hover:text-white'}`}
               >
                 All tools
               </button>
@@ -179,7 +185,7 @@ export function HomePage() {
                   type="button"
                   onClick={() => setSelectedCategory(category.id)}
                   aria-pressed={selectedCategory === category.id}
-                  className={`shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition ${selectedCategory === category.id ? 'border-indigo-400/30 bg-indigo-400/15 text-indigo-100' : 'border-white/[0.08] bg-white/[0.025] text-slate-400 hover:border-white/20 hover:text-white'}`}
+                  className={`shrink-0 rounded-full border px-4 py-2.5 text-sm font-medium transition ${selectedCategory === category.id ? 'border-indigo-200/25 bg-gradient-to-r from-indigo-400/20 to-violet-400/15 text-indigo-100 shadow-[0_0_22px_rgba(129,140,248,0.1)]' : 'border-white/[0.08] bg-white/[0.025] text-slate-400 hover:border-white/20 hover:text-white'}`}
                 >
                   {category.name}
                 </button>
@@ -187,25 +193,26 @@ export function HomePage() {
             </div>
           </div>
 
-          <div className="mt-6">
+          <div className="mt-7">
             {visibleTools.length > 0 ? (
-              <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {visibleTools.map((tool) => {
                   const Icon = tool.icon;
                   return (
                     <li key={tool.slug}>
                       <Link
                         to={`/tools/${tool.slug}`}
-                        className="group flex h-full min-h-44 flex-col rounded-2xl border border-white/[0.08] bg-gradient-to-br from-[#111722] to-[#0d111a] p-5 transition duration-200 hover:-translate-y-0.5 hover:border-indigo-300/25 hover:shadow-[0_16px_40px_rgba(0,0,0,0.25)]"
+                        className="group relative flex h-full min-h-48 flex-col overflow-hidden rounded-2xl border border-white/[0.085] bg-gradient-to-br from-white/[0.055] via-[#111520]/90 to-[#0c1018]/95 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.055)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-indigo-200/25 hover:shadow-[0_20px_50px_rgba(0,0,0,0.34),0_0_28px_rgba(99,102,241,0.08)]"
                       >
-                        <span className="flex items-center gap-3">
-                          <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-indigo-300/10 bg-indigo-300/[0.08] text-indigo-200 transition group-hover:border-cyan-300/20 group-hover:bg-cyan-300/[0.08] group-hover:text-cyan-200">
+                        <span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-16 h-36 w-36 rounded-full bg-indigo-400/0 blur-3xl transition duration-500 group-hover:bg-indigo-400/15" />
+                        <span className="relative flex items-center gap-3">
+                          <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-indigo-200/10 bg-gradient-to-br from-indigo-300/15 to-cyan-300/[0.06] text-indigo-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] transition group-hover:border-cyan-200/20 group-hover:text-cyan-100">
                             <Icon className="h-5 w-5" aria-hidden="true" />
                           </span>
                           <span className="text-sm font-semibold text-slate-100">{tool.name}</span>
                         </span>
-                        <span className="mt-4 flex-1 text-sm leading-6 text-slate-400">{tool.summary}</span>
-                        <span className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-indigo-200 transition group-hover:text-cyan-200">
+                        <span className="relative mt-4 flex-1 text-sm leading-6 text-slate-400">{tool.summary}</span>
+                        <span className="relative mt-4 inline-flex items-center gap-2 text-xs font-semibold text-indigo-200 transition group-hover:text-cyan-100">
                           Open tool <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" aria-hidden="true" />
                         </span>
                       </Link>
@@ -223,24 +230,25 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="border-y border-white/[0.06] bg-white/[0.018] px-4 py-16 sm:px-6 sm:py-20" aria-labelledby="why-heading">
-        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
+      <section className="relative border-y border-white/[0.07] bg-gradient-to-r from-indigo-400/[0.035] via-white/[0.018] to-cyan-300/[0.035] px-4 py-20 sm:px-6 sm:py-24" aria-labelledby="why-heading">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-1/4 top-0 h-px bg-gradient-to-r from-transparent via-indigo-200/25 to-transparent" />
+        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-16">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-violet-300">A better kind of utility</p>
-            <h2 id="why-heading" className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">Useful by design.<br />Simple by nature.</h2>
-            <p className="mt-4 max-w-lg text-sm leading-7 text-slate-400 sm:text-base">HABARI brings practical tools together, so you can spend less time looking and more time getting things done.</p>
-            <Link to="/about" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-indigo-200 transition hover:text-cyan-200">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-violet-200">A better kind of utility</p>
+            <h2 id="why-heading" className="mt-4 text-3xl font-semibold leading-tight tracking-[-0.045em] text-white sm:text-4xl">Useful by design.<br />Simple by nature.</h2>
+            <p className="mt-5 max-w-lg text-sm leading-7 text-slate-400 sm:text-base">HABARI brings practical tools together, so you can spend less time looking and more time getting things done.</p>
+            <Link to="/about" className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-indigo-200 transition hover:text-cyan-200">
               More about HABARI <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-3">
             {[
               { icon: Zap, title: 'Quick to use', text: 'Purpose-built tools get you to an answer without extra steps.' },
               { icon: LockKeyhole, title: 'No account needed', text: 'Open a tool and use it right away, without signing up.' },
               { icon: ShieldCheck, title: 'Made for everyday', text: 'A growing collection for the small tasks that matter.' },
             ].map(({ icon: Icon, title, text }) => (
-              <article key={title} className="rounded-2xl border border-white/[0.08] bg-[#101521] p-5">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-400/15 to-cyan-400/10 text-cyan-200">
+              <article key={title} className="rounded-2xl border border-white/[0.1] bg-white/[0.035] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-200/10 bg-gradient-to-br from-indigo-300/15 to-cyan-300/[0.08] text-cyan-100">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <h3 className="mt-5 text-sm font-semibold text-white">{title}</h3>
@@ -251,18 +259,20 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="px-4 py-16 sm:px-6 sm:py-20" aria-label="More from HABARI">
-        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 rounded-3xl border border-violet-300/10 bg-[radial-gradient(ellipse_at_top_right,rgba(139,92,246,0.16),transparent_55%),linear-gradient(135deg,#111522,#0d1119)] p-6 sm:p-9 md:flex-row md:items-center">
-          <div className="flex items-start gap-4">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-violet-200/10 bg-violet-300/[0.08] text-violet-200">
+      <section className="px-4 py-20 sm:px-6 sm:py-24" aria-label="More from HABARI">
+        <div className="relative mx-auto flex max-w-7xl flex-col justify-between gap-7 overflow-hidden rounded-[1.75rem] border border-white/[0.12] bg-gradient-to-br from-white/[0.07] via-[#111522]/90 to-[#0c1018] p-7 shadow-[0_30px_90px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.09)] backdrop-blur-2xl sm:p-10 md:flex-row md:items-center">
+          <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-24 h-72 w-72 rounded-full bg-violet-500/[0.17] blur-[90px]" />
+          <div aria-hidden="true" className="pointer-events-none absolute -bottom-36 left-1/3 h-64 w-64 rounded-full bg-cyan-400/[0.08] blur-[90px]" />
+          <div className="relative flex items-start gap-4">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-violet-200/15 bg-gradient-to-br from-violet-300/15 to-indigo-400/[0.06] text-violet-100 shadow-[0_0_25px_rgba(167,139,250,0.1)]">
               <Clapperboard className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
-              <h2 className="text-lg font-semibold text-white">Looking for something to watch?</h2>
+              <h2 className="text-lg font-semibold tracking-tight text-white">Looking for something to watch?</h2>
               <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">Browse our curated list of legal free movie websites and streaming services.</p>
             </div>
           </div>
-          <Link to="/free-movies" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm font-semibold text-white transition hover:border-violet-300/25 hover:bg-violet-300/[0.08]">
+          <Link to="/free-movies" className="relative inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-white/[0.12] bg-white/[0.05] px-4 py-2.5 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition hover:border-violet-200/25 hover:bg-white/[0.09]">
             Explore free movies <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
