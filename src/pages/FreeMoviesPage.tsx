@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowUpRight, Clapperboard, ExternalLink, Film, Search, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Clapperboard, Film, Search, ShieldCheck, Sparkles } from 'lucide-react';
 import { MOVIE_SITES, type MovieSiteAccess } from '@/data/movieSites';
 import { useDocumentMeta } from '@/lib/useDocumentMeta';
 import { PageHeader } from '@/components/PageHeader';
