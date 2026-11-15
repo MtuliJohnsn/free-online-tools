@@ -95,7 +95,7 @@ export function AIToolsPage() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#browse-ai-tools" className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-fuchsia-500 via-violet-500 to-indigo-500 px-5 py-3 font-bold text-white shadow-xl shadow-violet-950/40 transition hover:-translate-y-0.5 hover:brightness-110">
-                Explore AI tools <ArrowUpRight className="h-4 w-4" />
+                Explore AI tools <ArrowRight className="h-4 w-4" />
               </a>
               <span className="inline-flex items-center rounded-xl border border-white/20 bg-white/5 px-4 py-3 text-sm font-semibold text-slate-200 backdrop-blur">
                 {TOOLS.length} hand-picked tools
