@@ -132,9 +132,9 @@ export function AllToolsPage() {
                       </div>
                       <p className="mt-4 flex-1 text-sm leading-6 text-slate-600">{tool.description}</p>
                       <p className="mt-3 text-xs font-semibold text-slate-500">Useful for: {tool.purpose}</p>
-                      <a href={tool.url} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center justify-center gap-2 rounded-xl bg-primary-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-primary-700">
-                        Visit {tool.name} <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                      </a>
+                      <Link to={tool.url} className="mt-5 inline-flex items-center justify-center gap-2 rounded-xl bg-primary-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-primary-700">
+                        Read {tool.name} guide <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </Link>
                     </li>
                   );
                 })}
