@@ -42,7 +42,29 @@ function matchesSearch(tool: ToolDefinition, query: string) {
 }
 
 function howToUse(tool: ToolDefinition) {
-  if (tool.category === 'ai') return ['Open the AI provider’s official website and check the available account or plan options.', 'Describe your task clearly, include relevant context and choose any available settings.', 'Review the output, verify important information and check the provider’s privacy and usage terms.'];
+  if (tool.category === 'ai') {
+    const aiSteps: Record<string, string[]> = {
+      'chatgpt': ['Choose the task you want help with, such as explaining a topic, drafting text or analyzing information.', 'Write a clear prompt with the relevant context, constraints and the format you want.', 'Review the response, ask follow-up questions where useful and verify important claims before using the result.'],
+      'google-gemini': ['Decide whether you need help with a question, writing, planning or another supported task.', 'Describe the goal and include the context Gemini needs to give a useful response.', 'Check the answer and any connected-app or account permissions before relying on suggested information or actions.'],
+      'claude': ['Prepare the question, draft or document you want help working through.', 'Give Claude the context and explain the outcome, length or style you need.', 'Review the response carefully, especially summaries, calculations, citations and code.'],
+      'perplexity': ['Enter a focused research question and specify the topic or time period.', 'Review the answer alongside the source links provided.', 'Open important sources yourself and distinguish sourced facts from interpretation or missing context.'],
+      'notebooklm': ['Create or open a notebook and add only sources you are allowed to use.', 'Ask a focused question about the material in that notebook.', 'Check the cited passages against the original sources and remember that uploaded material may be incomplete.'],
+      'canva': ['Choose the design type and dimensions for your project.', 'Start with a template or use the available design and AI features to develop a first draft.', 'Check text, image rights, layout and export settings before sharing or publishing.'],
+      'adobe-firefly': ['Choose the image or creative task and review the available generation or editing options.', 'Describe the subject, composition and visual style you want.', 'Inspect the result and check the current usage terms and content credentials before using it commercially.'],
+      'leonardo-ai': ['Choose the image-generation workflow and review its available model and settings.', 'Write a prompt describing the subject, composition and desired visual details.', 'Compare the generated results, refine the prompt and check usage rights for your intended purpose.'],
+      'capcut': ['Start a project and add the video or audio files you want to edit.', 'Use the timeline and any relevant editing features, such as captions or templates.', 'Preview the full video, correct captions and audio levels, and check export and music-use terms.'],
+      'runway': ['Choose the video generation or editing task that matches your project.', 'Provide the prompt or source media and review the controls available for that workflow.', 'Inspect the output for visual errors, consistency and rights before publishing.'],
+      'grammarly': ['Open the writing you want to review in a supported Grammarly experience.', 'Check suggestions for grammar, clarity, tone or wording based on your goal.', 'Accept only changes that preserve your meaning, names, facts and intended voice.'],
+      'deepl-write': ['Enter or paste the text you want to improve and confirm the language.', 'Review the suggested wording or tone options.', 'Compare the revision with your original and keep changes that preserve your meaning.'],
+      'elevenlabs': ['Choose the speech or voice workflow that fits your project.', 'Enter the text and select a voice and settings available to your account.', 'Preview pronunciation and pacing, then confirm you have the necessary rights and consent for the voice and content.'],
+      'suno': ['Describe the kind of song you want, including its subject, mood and musical direction.', 'Use the available creation settings and review the generated versions.', 'Listen for unwanted content and check the current plan terms and music-use rights before distributing a track.'],
+      'github-copilot': ['Open a supported code editor and the project or file you are working on.', 'Describe the code task or ask for an explanation with enough project context.', 'Inspect suggested changes, run relevant tests and check security and licensing before accepting code.'],
+      'cursor': ['Open your project and identify the files or behavior you want to change.', 'Describe the requested change and provide relevant constraints or error details.', 'Review the proposed edits and diffs, run tests and keep a backup or version-control checkpoint.'],
+      'notion-ai': ['Open the relevant Notion page or workspace content.', 'Choose an AI task such as summarizing, rewriting or organizing the material.', 'Check the result for accuracy and confirm that workspace sharing and data settings suit the content.'],
+      'zapier': ['Identify the apps and repetitive task you want to connect or automate.', 'Choose a trigger and the actions that should follow, then map the required fields.', 'Test the workflow with sample data and review permissions, task limits and failure handling before enabling it.'],
+    };
+    return aiSteps[tool.slug] ?? ['Open the provider’s official website and check the available account or plan options.', 'Describe your task clearly and include relevant context.', 'Review the output, verify important information and check the provider’s privacy and usage terms.'];
+  }
   switch (tool.slug) {
     case 'word-counter':
       return ['Paste or type your text into the writing area.', 'Review the word, character, sentence and paragraph counts.', 'Use the reading-time estimate as a guide, not a guaranteed speaking time.'];
