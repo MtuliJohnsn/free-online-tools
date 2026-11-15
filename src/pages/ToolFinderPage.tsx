@@ -210,6 +210,8 @@ export function ToolFinderPage() {
                           <p className="mt-1 text-slate-300">{faq.answer}</p>
                         </div>
                       ))}
+                      {tool.slug !== 'age-calculator' ? (
+                        <>
                       <div>
                         <h5 className="font-bold text-white">Do I need to install anything?</h5>
                         <p className="mt-1 text-slate-300">{tool.category === 'ai' ? 'This guide links to an external provider. Account requirements, browser support, apps and plan access vary; check the provider’s official website.' : 'No installation is needed to open this HABARI web tool. Use a current browser and follow the instructions on the tool page.'}</p>
@@ -218,7 +220,9 @@ export function ToolFinderPage() {
                         <h5 className="font-bold text-white">Where can I use the result?</h5>
                         <p className="mt-1 text-slate-300">{tool.category === 'ai' ? 'Use generated material only after reviewing accuracy, rights, privacy and the provider’s terms for your intended purpose.' : 'That depends on the task and the destination’s requirements. Review the result and verify important information before sharing, publishing or making a decision.'}</p>
                       </div>
-                      <p className="text-xs text-slate-400">Provider features and terms can change. Check the official service for current details.</p>
+                        </>
+                      ) : null}
+
                     </div>
                   </details>
                   <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
