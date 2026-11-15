@@ -9,8 +9,8 @@ export function AdSlot({ className = '' }: { className?: string }) {
   useEffect(() => {
     if (!enabled) return;
 
-    // The AdSense publisher script is loaded once in index.html.
-    // Queue this ad request; do not inject a second copy of the script.
+    // The guarded Auto ads component owns the single publisher-script load.
+    // Queue this manual ad request only when a slot ID is configured.
     const adsWindow = window as AdsWindow;
     adsWindow.adsbygoogle = adsWindow.adsbygoogle || [];
     adsWindow.adsbygoogle.push({});
