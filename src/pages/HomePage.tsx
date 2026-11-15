@@ -113,6 +113,34 @@ export function HomePage() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-5xl px-4 pb-14 sm:px-6" aria-labelledby="ai-tools-heading">
+        <div className="rounded-3xl border border-violet-300/15 bg-gradient-to-br from-[#292039] to-[#1b1924] p-7 sm:p-10">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-fuchsia-200">Explore AI</p>
+          <h2 id="ai-tools-heading" className="mt-2 text-2xl font-extrabold text-white sm:text-3xl">Discover AI tools for creative and everyday work</h2>
+          <p className="mt-4 max-w-3xl leading-7 text-slate-300">
+            AI tools can help with tasks such as writing, research, image creation, coding, learning and audio production. Different services are designed for different jobs, so the best choice depends on what you want to accomplish, the features you need and whether the service fits your budget.
+          </p>
+          <div className="mt-6 grid gap-4 sm:grid-cols-3">
+            <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+              <h3 className="font-bold text-white">Writing and research</h3>
+              <p className="mt-2 text-sm leading-6 text-slate-300">Explore assistants that can help organize ideas, explain topics, draft text and summarize information. Check important facts against reliable sources.</p>
+            </div>
+            <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+              <h3 className="font-bold text-white">Images, audio and video</h3>
+              <p className="mt-2 text-sm leading-6 text-slate-300">Compare creative tools by output quality, editing controls, usage limits and the rights that apply to generated work.</p>
+            </div>
+            <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+              <h3 className="font-bold text-white">Coding and productivity</h3>
+              <p className="mt-2 text-sm leading-6 text-slate-300">Find tools that can support software development, planning and repetitive tasks. Review suggestions before using them in important work.</p>
+            </div>
+          </div>
+          <p className="mt-5 max-w-3xl text-sm leading-6 text-slate-400">
+            Before signing up, review each provider's current free-plan limits, privacy policy and terms. Avoid entering passwords, payment details or confidential information into an AI service unless you understand how it handles that data. AI output can be incomplete or inaccurate.
+          </p>
+          <Link to="/ai-tools" className="mt-6 inline-flex items-center gap-2 font-semibold text-violet-300 hover:text-white">Browse AI tools and guides <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+        </div>
+      </section>
+
       <section className="mx-auto max-w-5xl px-4 py-14 sm:px-6" aria-labelledby="about-habari-heading">
         <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-[#211f2b] to-[#191720] p-7 sm:p-10">
           <h2 id="about-habari-heading" className="text-2xl font-extrabold text-white sm:text-3xl">A useful toolbox, ready when you need it</h2>
