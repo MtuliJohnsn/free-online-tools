@@ -7,7 +7,7 @@ const NAV_ITEMS = [
   { to: '/', label: 'Home' },
   { to: '/tools', label: 'All Tools' },
   { to: '/tool-finder', label: 'Tool Finder' },
-  { to: '/tool-finder?category=ai', label: 'AI Tools' },
+  { to: '/ai-tools', label: 'AI Tools' },
   { to: '/free-movies', label: 'Free Movies' },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
@@ -19,13 +19,8 @@ function isActive(pathname: string, to: string): boolean {
 }
 
 export function Header() {
-  const { pathname, search } = useLocation();
-  const isAiCategory = pathname === '/tool-finder' && new URLSearchParams(search).get('category') === 'ai';
-  const isNavActive = (to: string) => {
-    if (to === '/tool-finder?category=ai') return isAiCategory;
-    if (to === '/tool-finder') return pathname === '/tool-finder' && !isAiCategory;
-    return isActive(pathname, to);
-  };
+  const { pathname } = useLocation();
+  const isNavActive = (to: string) => isActive(pathname, to);
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -90,7 +85,7 @@ export function Header() {
         <nav id="mobile-nav" aria-label="Mobile" className="border-t border-white/10 bg-[#190e2b] px-4 py-3 xl:hidden">
           <ul className="mx-auto flex max-w-7xl flex-col gap-1">
             {NAV_ITEMS.map((item) => {
-              const active = item.to.startsWith('/tool-finder?') ? pathname === '/tool-finder' : isActive(pathname, item.to);
+              const active = isActive(pathname, item.to);
               return (
                 <li key={item.to}>
                   <a
