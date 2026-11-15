@@ -1,7 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, BookOpen, Search, Compass, HelpCircle, ShieldCheck, Sparkles } from 'lucide-react';
 import { CATEGORIES, searchTools, type ToolDefinition } from '@/data/tools';
-import { Link } from '@/lib/router';
+import { Link, useLocation } from '@/lib/router';
 import { useDocumentMeta } from '@/lib/useDocumentMeta';
 
 const STOP_WORDS = new Set(['a', 'an', 'and', 'are', 'can', 'do', 'for', 'how', 'i', 'in', 'is', 'it', 'me', 'my', 'of', 'on', 'or', 'the', 'to', 'use', 'want', 'what', 'with']);
@@ -101,6 +101,7 @@ function whenToUse(tool: ToolDefinition) {
 }
 
 export function ToolFinderPage() {
+  const { search } = useLocation();
   useDocumentMeta({
     title: 'Tool Finder & Guides — Find the Right Free Tool | HABARI',
     description: 'Search HABARI by task, explore every tool, learn what each tool does and how to use it, and find answers to common questions.',
@@ -108,6 +109,10 @@ export function ToolFinderPage() {
 
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('all');
+  useEffect(() => {
+    const requestedCategory = new URLSearchParams(search).get('category');
+    setCategory(requestedCategory === 'ai' ? 'ai' : 'all');
+  }, [search]);
   const allTools = searchTools('');
   const results = useMemo(() => allTools.filter((tool) => {
     const categoryMatch = category === 'all' || tool.category === category;
