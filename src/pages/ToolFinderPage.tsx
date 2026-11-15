@@ -1,0 +1,254 @@
+import { useMemo, useState } from 'react';
+import { ArrowRight, BookOpen, Search, Compass, HelpCircle, ShieldCheck, Sparkles } from 'lucide-react';
+import { CATEGORIES, searchTools, type ToolDefinition } from '@/data/tools';
+import { Link } from '@/lib/router';
+import { useDocumentMeta } from '@/lib/useDocumentMeta';
+
+const STOP_WORDS = new Set(['a', 'an', 'and', 'are', 'can', 'do', 'for', 'how', 'i', 'in', 'is', 'it', 'me', 'my', 'of', 'on', 'or', 'the', 'to', 'use', 'want', 'what', 'with']);
+
+const EXTRA_SEARCH_TERMS: Record<string, string> = {
+  'word-counter': 'essay assignment article blog writing document length character sentence paragraph reading speaking time',
+  'case-converter': 'uppercase lowercase capitalize title format text programming variable naming',
+  'age-calculator': 'birthday date of birth how old years months days anniversary',
+  'percentage-calculator': 'percent discount increase decrease ratio portion share',
+  'random-number-generator': 'pick choose raffle drawing random selection game number range',
+  'live-digital-clock': 'current local time today now seconds 12 hour 24 hour',
+  'world-time-converter': 'timezone international city meeting schedule compare clocks',
+  'loan-calculator': 'borrow money monthly payment repayment interest finance loan estimate',
+  'discount-calculator': 'sale price savings shopping percent off tax final cost',
+  'password-generator': 'create secure strong random login password characters',
+  'json-formatter': 'developer code data validate beautify pretty print minify syntax',
+  'base64-encoder-decoder': 'encode decode text data developer',
+  'uuid-generator': 'unique identifier guid random id software development',
+  'url-encoder-decoder': 'web address link query string special characters encode decode',
+  'regex-tester': 'regular expression pattern matching developer test text',
+  'yaml-to-json-converter': 'configuration file convert yml json developer',
+  'text-diff-checker': 'compare two documents text files find changes added removed',
+  'unix-timestamp-converter': 'epoch seconds milliseconds date time developer',
+  'color-converter': 'hex rgb hsl css design web colors',
+  'html-entity-encoder-decoder': 'html special characters escape decode entities web development',
+};
+
+function toolSearchText(tool: ToolDefinition) {
+  return [tool.name, tool.summary, tool.description, tool.category, ...tool.keywords, EXTRA_SEARCH_TERMS[tool.slug] ?? ''].join(' ').toLowerCase();
+}
+
+function matchesSearch(tool: ToolDefinition, query: string) {
+  const words = query.toLowerCase().trim().split(/\s+/).filter((word) => word && !STOP_WORDS.has(word));
+  if (words.length === 0) return true;
+  const text = toolSearchText(tool);
+  return words.every((word) => text.includes(word));
+}
+
+function howToUse(tool: ToolDefinition) {
+  switch (tool.slug) {
+    case 'word-counter':
+      return ['Paste or type your text into the writing area.', 'Review the word, character, sentence and paragraph counts.', 'Use the reading-time estimate as a guide, not a guaranteed speaking time.'];
+    case 'case-converter':
+      return ['Enter or paste the text you want to change.', 'Choose the case style that matches your needs.', 'Review the result and copy the converted text.'];
+    case 'age-calculator':
+      return ['Enter the date of birth.', 'Choose a comparison date if the tool offers that option.', 'Read the age breakdown and check that the dates are correct.'];
+    case 'percentage-calculator':
+      return ['Choose the percentage calculation you need.', 'Enter the numbers in the requested fields.', 'Review the result and check whether you need a percentage amount or percentage change.'];
+    case 'random-number-generator':
+      return ['Set the minimum and maximum values.', 'Choose how many numbers to generate and whether repeats are allowed.', 'Generate and review the results. Random results are not predictions or guarantees.'];
+    case 'live-digital-clock':
+      return ['Open the clock page.', 'Choose 12-hour or 24-hour display if available.', 'The clock follows your device time and time-zone settings.'];
+    case 'world-time-converter':
+      return ['Select the starting city or time zone.', 'Choose the destination city or time zone.', 'Enter the date and time, then check the converted local times and day changes.'];
+    case 'loan-calculator':
+      return ['Enter the amount borrowed, annual interest rate and repayment term.', 'Choose the repayment frequency or options shown by the calculator.', 'Review the estimated payment and total interest; compare with the lender’s official quote.'];
+    case 'discount-calculator':
+      return ['Enter the original price.', 'Enter the discount percentage and any tax or extra discount options.', 'Review the estimated savings and final price before purchasing.'];
+    case 'password-generator':
+      return ['Choose a password length.', 'Select the character types allowed by the websites where you will use it.', 'Generate a password and save it in a trusted password manager. Do not share it.'];
+    case 'json-formatter':
+      return ['Paste JSON into the input area.', 'Choose format or minify.', 'Read any validation message and correct syntax errors before using the data.'];
+    case 'base64-encoder-decoder':
+      return ['Choose whether you want to encode or decode.', 'Enter the text or Base64 value.', 'Run the conversion and check the output before using it. Base64 is encoding, not encryption.'];
+    case 'uuid-generator':
+      return ['Choose how many identifiers to generate if that option is available.', 'Generate the UUID values.', 'Copy the identifier you need and avoid assuming it grants access or proves identity.'];
+    case 'url-encoder-decoder':
+      return ['Paste the URL component or encoded text.', 'Choose encode or decode.', 'Review the result before placing it in a link or query string.'];
+    case 'regex-tester':
+      return ['Enter a regular expression pattern.', 'Paste sample text to test.', 'Review matches, groups and errors; test edge cases before using the pattern in an application.'];
+    case 'yaml-to-json-converter':
+      return ['Paste valid YAML into the input field.', 'Run the conversion.', 'Review the generated JSON and check that the data structure is what your application expects.'];
+    case 'text-diff-checker':
+      return ['Paste the original text into the first field.', 'Paste the revised text into the second field.', 'Compare highlighted additions and removals, then verify important changes in context.'];
+    case 'unix-timestamp-converter':
+      return ['Enter a Unix timestamp or choose a date and time.', 'Select seconds or milliseconds when asked.', 'Review the converted value and confirm the intended time zone.'];
+    case 'color-converter':
+      return ['Enter a color in HEX, RGB or HSL format.', 'Review the converted values and preview.', 'Copy the format required by your design or code.'];
+    case 'html-entity-encoder-decoder':
+      return ['Paste the text containing special characters or HTML entities.', 'Choose encode or decode.', 'Review the result before inserting it into a webpage. Encoding does not replace safe HTML handling.'];
+    default:
+      return ['Open the tool and read the on-page instructions.', 'Enter the information requested by the tool.', 'Review the result and check it before relying on it.'];
+  }
+}
+
+function whenToUse(tool: ToolDefinition) {
+  switch (tool.category) {
+    case 'calculators': return 'Use this when you need a quick estimate or calculation based on the numbers and options you enter. Check important financial or personal decisions against an authoritative source.';
+    case 'text': return 'Use this when you need to inspect, transform or prepare text for writing, publishing, study or another digital task.';
+    case 'datetime': return 'Use this when you need to check a date, compare times or understand a time-zone difference. Confirm the selected city, date and time zone.';
+    case 'productivity': return 'Use this when you want help generating a value or completing a repeatable everyday task. Review the settings before using the result.';
+    case 'developer': return 'Use this when working with code, structured data, web addresses or development workflows. Test outputs in your own project before deploying them.';
+    default: return 'Use this when it matches the task you are trying to complete.';
+  }
+}
+
+export function ToolFinderPage() {
+  useDocumentMeta({
+    title: 'Tool Finder & Guides — Find the Right Free Tool | HABARI',
+    description: 'Search HABARI by task, explore every tool, learn what each tool does and how to use it, and find answers to common questions.',
+  });
+
+  const [query, setQuery] = useState('');
+  const [category, setCategory] = useState('all');
+  const allTools = searchTools('');
+  const results = useMemo(() => allTools.filter((tool) => {
+    const categoryMatch = category === 'all' || tool.category === category;
+    return categoryMatch && matchesSearch(tool, query);
+  }), [allTools, category, query]);
+
+  return (
+    <div className="min-h-screen bg-[#100f15] text-white">
+      <section className="bg-gradient-to-br from-[#f5dafa] via-[#e7d8fb] to-[#c6c8ff] px-4 py-16 text-center text-[#17132d] sm:px-6">
+        <div className="mx-auto max-w-4xl">
+          <span className="inline-flex items-center gap-2 rounded-full bg-white/60 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-violet-800">
+            <Compass className="h-4 w-4" aria-hidden="true" /> HABARI Tool Finder & Help Center
+          </span>
+          <h1 className="mt-6 text-4xl font-black tracking-tight sm:text-5xl">Find the right tool for your task</h1>
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#49415f] sm:text-lg">
+            Search by what you want to do, not just by a tool’s name. Explore practical guides, learn how each tool works and find answers to common questions.
+          </p>
+          <label htmlFor="tool-finder-search" className="sr-only">Describe what you want to do or search for a tool</label>
+          <div className="relative mx-auto mt-8 max-w-2xl">
+            <Search className="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-violet-500" aria-hidden="true" />
+            <input id="tool-finder-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="For example: calculate a loan, compare text, convert time..." className="w-full rounded-2xl border border-white bg-white py-4 pl-14 pr-5 text-base text-slate-900 shadow-xl outline-none placeholder:text-slate-400 focus:ring-4 focus:ring-violet-300/50" />
+          </div>
+          <p className="mt-3 text-sm text-violet-900/75">Try: “make a strong password”, “count words”, “convert a time zone” or “format JSON”.</p>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6" aria-labelledby="finder-results-title">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-violet-300">Explore the collection</p>
+            <h2 id="finder-results-title" className="mt-2 text-2xl font-extrabold sm:text-3xl">Tools and practical guides</h2>
+            <p className="mt-2 text-sm text-slate-400" aria-live="polite">Showing {results.length} of {allTools.length} tools</p>
+          </div>
+          <Link to="/tools" className="inline-flex items-center gap-2 font-semibold text-violet-300 hover:text-white">Open the simple tool list <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+        </div>
+
+        <div className="mt-6 flex flex-wrap gap-2" aria-label="Filter tools by category">
+          <button type="button" onClick={() => setCategory('all')} aria-pressed={category === 'all'} className={'rounded-full border px-4 py-2 text-sm font-semibold ' + (category === 'all' ? 'border-violet-400 bg-violet-500 text-white' : 'border-white/15 bg-white/5 text-slate-300 hover:bg-white/10')}>All categories</button>
+          {CATEGORIES.map((item) => (
+            <button key={item.id} type="button" onClick={() => setCategory(item.id)} aria-pressed={category === item.id} className={'rounded-full border px-4 py-2 text-sm font-semibold ' + (category === item.id ? 'border-violet-400 bg-violet-500 text-white' : 'border-white/15 bg-white/5 text-slate-300 hover:bg-white/10')}>
+              {item.name}
+            </button>
+          ))}
+        </div>
+
+        {results.length > 0 ? (
+          <div className="mt-8 grid gap-5 lg:grid-cols-2">
+            {results.map((tool) => {
+              const Icon = tool.icon;
+              const steps = howToUse(tool);
+              return (
+                <article key={tool.slug} id={tool.slug} className="scroll-mt-24 rounded-3xl border border-white/10 bg-[#211f28] p-6 sm:p-7">
+                  <div className="flex items-start gap-4">
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-fuchsia-500"><Icon className="h-6 w-6" aria-hidden="true" /></span>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-xs font-bold uppercase tracking-[0.14em] text-violet-300">{tool.category.replace('-', ' ')}</p>
+                      <h3 className="mt-1 text-xl font-extrabold">{tool.name}</h3>
+                      <p className="mt-2 text-sm leading-6 text-slate-300">{tool.description}</p>
+                    </div>
+                  </div>
+                  <div className="mt-5 rounded-2xl bg-white/[0.04] p-4">
+                    <h4 className="font-bold text-white">When should I use it?</h4>
+                    <p className="mt-2 text-sm leading-6 text-slate-300">{whenToUse(tool)}</p>
+                  </div>
+                  <div className="mt-5">
+                    <h4 className="font-bold text-white">How to use {tool.name}</h4>
+                    <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-6 text-slate-300">
+                      {steps.map((step, index) => <li key={index}>{step}</li>)}
+                    </ol>
+                  </div>
+                  <details className="mt-5 rounded-2xl border border-white/10 p-4">
+                    <summary className="cursor-pointer font-semibold text-violet-200">Questions and answers about {tool.name}</summary>
+                    <div className="mt-4 space-y-4 text-sm leading-6">
+                      <div><h5 className="font-bold text-white">What does {tool.name} do?</h5><p className="mt-1 text-slate-300">{tool.description}</p></div>
+                      <div><h5 className="font-bold text-white">Do I need to install anything?</h5><p className="mt-1 text-slate-300">No installation is needed to open this HABARI web tool. Use a modern browser and follow the instructions on the tool page.</p></div>
+                      <div><h5 className="font-bold text-white">Can I rely on every result?</h5><p className="mt-1 text-slate-300">Check the inputs and review the output. For financial, legal, security or other important decisions, verify the result with an appropriate trusted source or professional.</p></div>
+                      <div><h5 className="font-bold text-white">Where do I open it?</h5><p className="mt-1"><Link to={'/tools/' + tool.slug} className="font-semibold text-violet-300 hover:text-white">Open {tool.name} <ArrowRight className="ml-1 inline h-4 w-4" aria-hidden="true" /></Link></p></div>
+                    </div>
+                  </details>
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+                    <p className="text-xs text-slate-500">Also searched as: {tool.keywords.join(', ')}</p>
+                    <Link to={'/tools/' + tool.slug} className="inline-flex items-center gap-2 rounded-xl bg-violet-500 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-violet-400">Try this tool <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="mt-8 rounded-3xl border border-dashed border-white/20 px-6 py-14 text-center">
+            <HelpCircle className="mx-auto h-9 w-9 text-violet-300" aria-hidden="true" />
+            <h3 className="mt-4 text-lg font-bold">No matching tools found</h3>
+            <p className="mt-2 text-sm text-slate-400">Try a shorter search or choose another category. You can also browse all tools.</p>
+            <button type="button" onClick={() => { setQuery(''); setCategory('all'); }} className="mt-5 rounded-xl bg-violet-500 px-4 py-2.5 text-sm font-bold text-white hover:bg-violet-400">Clear search</button>
+          </div>
+        )}
+      </section>
+
+      <section className="border-y border-white/10 bg-[#191720]">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.1fr_0.9fr]">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-violet-300">About the website</p>
+            <h2 className="mt-3 text-3xl font-extrabold">What is HABARI?</h2>
+            <p className="mt-5 leading-7 text-slate-300">HABARI is an online collection of practical digital tools designed to help people complete everyday tasks in one convenient place. The collection includes calculators, text utilities, date and time tools, productivity helpers and developer utilities.</p>
+            <p className="mt-4 leading-7 text-slate-300">The aim is to make useful online tasks easier to find and understand. Visitors can search by task, read a guide, open a tool and review the result. Tool availability and features may change as the website is maintained.</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link to="/about" className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/10">Read About HABARI <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+              <Link to="/contact" className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/10">Contact us <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+            </div>
+          </div>
+          <div className="rounded-3xl border border-white/10 bg-[#211f28] p-7">
+            <div className="flex items-center gap-3"><Sparkles className="h-6 w-6 text-fuchsia-300" aria-hidden="true" /><h3 className="text-xl font-bold">How HABARI works</h3></div>
+            <ol className="mt-6 space-y-5">
+              <li className="flex gap-3"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-violet-500 font-bold">1</span><div><h4 className="font-bold">Describe your task</h4><p className="mt-1 text-sm leading-6 text-slate-300">Search using everyday words, such as “work out a discount” or “compare two text files”.</p></div></li>
+              <li className="flex gap-3"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-violet-500 font-bold">2</span><div><h4 className="font-bold">Read the guide</h4><p className="mt-1 text-sm leading-6 text-slate-300">See what the tool does, when it may help and the basic steps to use it.</p></div></li>
+              <li className="flex gap-3"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-violet-500 font-bold">3</span><div><h4 className="font-bold">Open and check the result</h4><p className="mt-1 text-sm leading-6 text-slate-300">Use the tool, review the output and verify important results before relying on them.</p></div></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
+        <div className="flex items-center gap-3"><HelpCircle className="h-6 w-6 text-violet-300" aria-hidden="true" /><h2 className="text-2xl font-extrabold sm:text-3xl">HABARI questions and answers</h2></div>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          <article className="rounded-2xl border border-white/10 bg-[#211f28] p-5"><h3 className="font-bold">Are the tools free to use?</h3><p className="mt-2 text-sm leading-6 text-slate-300">HABARI currently presents its listed tools as free to use. Check the individual page for the available features and any limitations.</p></article>
+          <article className="rounded-2xl border border-white/10 bg-[#211f28] p-5"><h3 className="font-bold">Do I need an account?</h3><p className="mt-2 text-sm leading-6 text-slate-300">You can browse the website and open its tools without creating a HABARI account.</p></article>
+          <article className="rounded-2xl border border-white/10 bg-[#211f28] p-5"><h3 className="font-bold">How do I choose the right tool?</h3><p className="mt-2 text-sm leading-6 text-slate-300">Search for the task you want to complete, read the guide and choose the tool that matches your needs.</p></article>
+          <article className="rounded-2xl border border-white/10 bg-[#211f28] p-5"><h3 className="font-bold">What if a tool does not work?</h3><p className="mt-2 text-sm leading-6 text-slate-300">Refresh the page, check your entries and try a current browser. If the issue continues, use the Contact page and describe what happened.</p></article>
+          <article className="rounded-2xl border border-white/10 bg-[#211f28] p-5"><h3 className="font-bold">Does a calculator give an official quote?</h3><p className="mt-2 text-sm leading-6 text-slate-300">No. Calculator results are estimates based on the values entered. Check official terms, fees and conditions with the relevant provider.</p></article>
+          <article className="rounded-2xl border border-white/10 bg-[#211f28] p-5"><h3 className="font-bold">How can I send feedback?</h3><p className="mt-2 text-sm leading-6 text-slate-300">Visit the Contact page to send a question, report a problem or suggest an improvement.</p></article>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-5xl px-4 pb-16 sm:px-6">
+        <div className="rounded-3xl border border-violet-300/20 bg-gradient-to-br from-[#302044] to-[#201b2b] p-7 sm:p-9">
+          <div className="flex items-center gap-3"><BookOpen className="h-6 w-6 text-fuchsia-200" aria-hidden="true" /><h2 className="text-2xl font-extrabold">Need more help?</h2></div>
+          <p className="mt-3 max-w-2xl leading-7 text-violet-100/80">Browse the full collection, read more about the project or contact HABARI if you have a question or notice an issue.</p>
+          <div className="mt-5 flex flex-wrap gap-4">
+            <Link to="/tools" className="font-semibold text-fuchsia-200 hover:text-white">All tools <ArrowRight className="ml-1 inline h-4 w-4" aria-hidden="true" /></Link>
+            <Link to="/about" className="font-semibold text-fuchsia-200 hover:text-white">About HABARI <ArrowRight className="ml-1 inline h-4 w-4" aria-hidden="true" /></Link>
+            <Link to="/contact" className="font-semibold text-fuchsia-200 hover:text-white">Contact <ArrowRight className="ml-1 inline h-4 w-4" aria-hidden="true" /></Link>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
