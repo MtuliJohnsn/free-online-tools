@@ -25,41 +25,35 @@ export function PrivacyPage() {
         <section className="space-y-4">
           <h2 className="text-2xl font-bold text-navy-900">Information you give us</h2>
           <p>
-            If you contact us using the Contact Us form, we collect the name, email address, subject and message you enter. We use this information only
-            to read and reply to your message. We do not add you to a marketing list without your consent.
+            If you contact us using the Contact Us form, we collect the name, email address, subject and message you enter. The form is delivered through Web3Forms so that we can receive and respond to your enquiry. We do not add you to a marketing list without your consent.
           </p>
         </section>
 
         <section className="space-y-4">
           <h2 className="text-2xl font-bold text-navy-900">Tool data stays with you</h2>
           <p>
-            Passwords, calculations, text and dates you enter into our tools are processed in your browser. We do not store them, and we cannot see them.
-            Closing the page or refreshing it clears what you typed.
+            Passwords, calculations, text and dates entered into HABARI’s own browser-based utilities are processed in your browser. HABARI does not receive or store that tool input. Closing or refreshing the page generally clears the current input. If you follow a link to an external AI provider, any information you submit there is handled by that provider.
           </p>
         </section>
 
         <section className="space-y-4">
           <h2 className="text-2xl font-bold text-navy-900">Cookies and advertising</h2>
           <p>
-            HABARI is free, and we plan to show advertisements to keep it that way. Advertising partners may use cookies or similar technologies to show
-            relevant ads and measure how they perform. Where required by law, we will ask for your consent before using non-essential cookies, and you
-            will be able to change your choices at any time. We will update this policy before advertising begins.
+            HABARI may display advertisements to support the website. If ads are served, Google AdSense and other advertising partners may use cookies or similar technologies to select ads, measure performance and prevent fraud. Where required by law, we will provide the appropriate consent choices before using non-essential advertising cookies. You can also manage advertising and cookie preferences through the controls offered by your browser and the relevant advertising providers.
           </p>
         </section>
 
         <section className="space-y-4">
           <h2 className="text-2xl font-bold text-navy-900">Third-party services</h2>
           <p>
-            We use reputable third-party services to host HABARI, store contact form messages and load fonts. These providers process data only as needed
-            to deliver their service. Their own privacy policies apply to their handling of data.
+            We use third-party services to host HABARI, deliver contact form messages through Web3Forms, load fonts and, if enabled, provide advertising through Google AdSense. These providers may process technical information such as browser or device data and information needed to deliver their services. Their own privacy policies explain their handling of that information.
           </p>
         </section>
 
         <section className="space-y-4">
           <h2 className="text-2xl font-bold text-navy-900">Your choices</h2>
           <p>
-            You can use every tool without giving us any personal information. You may ask us to delete a message you sent through the contact form by
-            contacting us through the same form. You can also control cookies through your browser settings.
+            You can browse HABARI and use its own browser-based utilities without creating a HABARI account. External AI services may require separate accounts and have their own privacy settings. You may ask us to delete a message you sent through the contact form by contacting us through the same form. You can also control cookies through your browser settings and any consent controls provided on the site.
           </p>
         </section>
 
