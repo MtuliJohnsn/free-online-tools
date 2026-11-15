@@ -39,7 +39,7 @@ export function PrivacyPage() {
         <section className="space-y-4">
           <h2 className="text-2xl font-bold text-navy-900">Cookies and advertising</h2>
           <p>
-            HABARI may display advertisements to support the website. If ads are served, Google AdSense and other advertising partners may use cookies or similar technologies to select ads, measure performance and prevent fraud. Where required by law, we will provide the appropriate consent choices before using non-essential advertising cookies. You can also manage advertising and cookie preferences through the controls offered by your browser and the relevant advertising providers.
+            HABARI may display advertisements through Google AdSense. Google and its advertising partners may use cookies or similar technologies to serve, measure and personalise ads, subject to the choices available to visitors and applicable requirements. Before serving personalised ads to visitors in the European Economic Area, the United Kingdom or Switzerland, HABARI will use a Google-certified consent management platform (CMP) that integrates with the IAB Transparency and Consent Framework. Visitors can review the available consent choices when the message is shown and, where provided, reopen those choices using the site's privacy settings.
           </p>
         </section>
 
