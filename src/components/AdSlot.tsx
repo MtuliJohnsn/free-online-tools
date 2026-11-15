@@ -1,8 +1,6 @@
 import { useEffect } from 'react';
 import { ADSENSE_AD_SLOT, ADSENSE_CLIENT_ID } from '@/lib/ads';
 
-const SCRIPT_ID = 'adsense-script';
-
 type AdsWindow = Window & { adsbygoogle?: unknown[] };
 
 export function AdSlot({ className = '' }: { className?: string }) {
@@ -11,15 +9,8 @@ export function AdSlot({ className = '' }: { className?: string }) {
   useEffect(() => {
     if (!enabled) return;
 
-    if (!document.getElementById(SCRIPT_ID)) {
-      const script = document.createElement('script');
-      script.id = SCRIPT_ID;
-      script.async = true;
-      script.crossOrigin = 'anonymous';
-      script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`;
-      document.head.appendChild(script);
-    }
-
+    // The AdSense publisher script is loaded once in index.html.
+    // Queue this ad request; do not inject a second copy of the script.
     const adsWindow = window as AdsWindow;
     adsWindow.adsbygoogle = adsWindow.adsbygoogle || [];
     adsWindow.adsbygoogle.push({});
