@@ -7,12 +7,12 @@ const VALUES = [
   {
     icon: Heart,
     title: 'Free for everyone',
-    text: 'Every tool on HABARI is free to use. No subscriptions, no paywalls and no hidden limits.',
+    text: 'HABARI’s own browser-based utilities are free to use. External AI services in our directory may have their own account requirements, usage limits and paid plans.',
   },
   {
     icon: Lock,
     title: 'Private by design',
-    text: 'Your text and numbers are processed in your browser. Nothing you type into a tool is uploaded to us.',
+    text: 'Text and numbers entered into HABARI’s own browser-based tools are processed on your device. External AI providers handle information you submit to them under their own terms and privacy policies.',
   },
   {
     icon: Zap,
