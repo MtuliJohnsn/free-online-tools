@@ -1,6 +1,7 @@
 import { ArrowUpRight, CheckCircle2, ExternalLink, HelpCircle, Lightbulb, ListChecks, ShieldAlert } from 'lucide-react';
 import { Link, useLocation } from '@/lib/router';
 import { useDocumentMeta } from '@/lib/useDocumentMeta';
+import { TOOL_GUIDE_DETAILS } from '@/data/toolGuideDetails';
 
 type Guide = {
   url: string;
@@ -270,6 +271,13 @@ export function AIToolGuide() {
           {guide.strengths.map((strength) => <li key={strength} className="flex items-start gap-2 rounded-xl bg-slate-50 p-4 text-slate-700"><CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />{strength}</li>)}
         </ul>
       </section>
+
+      {TOOL_GUIDE_DETAILS[slug]?.example && (
+        <section className="rounded-2xl border border-violet-200 bg-violet-50 p-5">
+          <div className="flex items-center gap-2"><Lightbulb className="h-5 w-5 text-violet-700" /><h2 className="text-xl font-bold text-slate-900">Practical example: using {name}</h2></div>
+          <p className="mt-3 leading-7 text-slate-700">{TOOL_GUIDE_DETAILS[slug].example}</p>
+        </section>
+      )}
 
       <section>
         <div className="flex items-center gap-2"><HelpCircle className="h-5 w-5 text-violet-700" /><h2 className="text-xl font-bold text-slate-900">Questions and answers about {name}</h2></div>
