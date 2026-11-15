@@ -15,6 +15,7 @@ const CATEGORY_HERO: Record<ToolDefinition['category'], { background: string; ic
   datetime: { background: 'from-sky-50 via-white to-cyan-50', icon: 'from-sky-500 to-cyan-500', eyebrow: 'text-sky-700' },
   productivity: { background: 'from-emerald-50 via-white to-teal-50', icon: 'from-emerald-500 to-teal-500', eyebrow: 'text-emerald-700' },
   developer: { background: 'from-indigo-50 via-white to-blue-50', icon: 'from-indigo-500 to-blue-600', eyebrow: 'text-indigo-700' },
+  ai: { background: 'from-violet-50 via-white to-fuchsia-50', icon: 'from-violet-500 to-fuchsia-600', eyebrow: 'text-violet-700' },
 };
 
 export function ToolPage({ tool }: ToolPageProps) {
