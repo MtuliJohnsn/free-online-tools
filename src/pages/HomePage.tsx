@@ -77,7 +77,10 @@ export function HomePage() {
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-violet-300">Explore HABARI</p>
               <h2 id="tools-heading" className="mt-2 text-2xl font-extrabold text-white sm:text-3xl">Find the right tool</h2>
             </div>
-            <Link to="/tools" className="inline-flex items-center gap-2 text-sm font-semibold text-violet-300 transition hover:text-white">All tools <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link to="/ai-tools" className="inline-flex items-center gap-2 rounded-full border border-fuchsia-300/30 bg-fuchsia-400/10 px-4 py-2 text-sm font-bold text-fuchsia-200 transition hover:border-fuchsia-200 hover:bg-fuchsia-400/20 hover:text-white"><Sparkles className="h-4 w-4" aria-hidden="true" /> AI Tools</Link>
+              <Link to="/tools" className="inline-flex items-center gap-2 text-sm font-semibold text-violet-300 transition hover:text-white">All tools <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+            </div>
           </div>
           <div className="mt-6 flex gap-2 overflow-x-auto border-b border-white/10 pb-1" role="group" aria-label="Filter tools by category">
             <button type="button" onClick={() => setSelectedCategory('all')} aria-pressed={selectedCategory === 'all'} className={`shrink-0 border-b-2 px-4 py-3 text-sm font-semibold transition ${selectedCategory === 'all' ? 'border-violet-400 text-violet-300' : 'border-transparent text-slate-300 hover:text-white'}`}>All</button>
