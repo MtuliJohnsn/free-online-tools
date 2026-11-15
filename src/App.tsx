@@ -13,6 +13,7 @@ const NotFoundPage = lazy(() => import('@/pages/NotFoundPage').then((m) => ({ de
 const PrivacyPage = lazy(() => import('@/pages/PrivacyPage').then((m) => ({ default: m.PrivacyPage })));
 const TermsPage = lazy(() => import('@/pages/TermsPage').then((m) => ({ default: m.TermsPage })));
 const ToolPage = lazy(() => import('@/pages/ToolPage').then((m) => ({ default: m.ToolPage })));
+const ToolFinderPage = lazy(() => import('@/pages/ToolFinderPage').then((m) => ({ default: m.ToolFinderPage })));
 
 function renderRoute(pathname: string) {
   const segments = pathname.split('/').filter(Boolean);
@@ -37,6 +38,8 @@ function renderRoute(pathname: string) {
         return <PrivacyPage />;
       case 'terms':
         return <TermsPage />;
+      case 'tool-finder':
+        return <ToolFinderPage />;
     }
   }
   return <NotFoundPage />;
