@@ -41,6 +41,7 @@ function matchesSearch(tool: ToolDefinition, query: string) {
 }
 
 function howToUse(tool: ToolDefinition) {
+  if (tool.category === 'ai') return ['Open the AI provider’s official website and check the available account or plan options.', 'Describe your task clearly, include relevant context and choose any available settings.', 'Review the output, verify important information and check the provider’s privacy and usage terms.'];
   switch (tool.slug) {
     case 'word-counter':
       return ['Paste or type your text into the writing area.', 'Review the word, character, sentence and paragraph counts.', 'Use the reading-time estimate as a guide, not a guaranteed speaking time.'];
@@ -94,6 +95,7 @@ function whenToUse(tool: ToolDefinition) {
     case 'datetime': return 'Use this when you need to check a date, compare times or understand a time-zone difference. Confirm the selected city, date and time zone.';
     case 'productivity': return 'Use this when you want help generating a value or completing a repeatable everyday task. Review the settings before using the result.';
     case 'developer': return 'Use this when working with code, structured data, web addresses or development workflows. Test outputs in your own project before deploying them.';
+    case 'ai': return 'Use this when you want AI assistance with research, writing, design, video, audio, coding or productivity. Review generated results and check the provider’s terms and privacy settings.';
     default: return 'Use this when it matches the task you are trying to complete.';
   }
 }
@@ -149,9 +151,6 @@ export function ToolFinderPage() {
               {item.name}
             </button>
           ))}
-          <Link to="/ai-tools" className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-slate-300 transition hover:border-violet-400 hover:bg-violet-500 hover:text-white focus:outline-none focus:ring-2 focus:ring-violet-400">
-            AI Tools
-          </Link>
         </div>
 
         {results.length > 0 ? (
@@ -183,8 +182,8 @@ export function ToolFinderPage() {
                     <summary className="cursor-pointer font-semibold text-violet-200">Questions and answers about {tool.name}</summary>
                     <div className="mt-4 space-y-4 text-sm leading-6">
                       <div><h5 className="font-bold text-white">What does {tool.name} do?</h5><p className="mt-1 text-slate-300">{tool.description}</p></div>
-                      <div><h5 className="font-bold text-white">Do I need to install anything?</h5><p className="mt-1 text-slate-300">No installation is needed to open this HABARI web tool. Use a modern browser and follow the instructions on the tool page.</p></div>
-                      <div><h5 className="font-bold text-white">Can I rely on every result?</h5><p className="mt-1 text-slate-300">Check the inputs and review the output. For financial, legal, security or other important decisions, verify the result with an appropriate trusted source or professional.</p></div>
+                      <div><h5 className="font-bold text-white">Do I need to install anything?</h5><p className="mt-1 text-slate-300">{tool.category === 'ai' ? 'Most listed AI services can be opened in a browser. Some features may require an account, app or subscription; check the provider’s official requirements.' : 'No installation is needed to open this HABARI web tool. Use a modern browser and follow the instructions on the tool page.'}</p></div>
+                      <div><h5 className="font-bold text-white">Can I rely on every result?</h5><p className="mt-1 text-slate-300">{tool.category === 'ai' ? 'AI responses and generated media can contain errors or limitations. Verify important facts, review generated work and avoid sharing sensitive information unless you understand the provider’s data policies.' : 'Check the inputs and review the output. For financial, legal, security or other important decisions, verify the result with an appropriate trusted source or professional.'}</p></div>
                       <div><h5 className="font-bold text-white">Where do I open it?</h5><p className="mt-1"><Link to={'/tools/' + tool.slug} className="font-semibold text-violet-300 hover:text-white">Open {tool.name} <ArrowRight className="ml-1 inline h-4 w-4" aria-hidden="true" /></Link></p></div>
                     </div>
                   </details>
