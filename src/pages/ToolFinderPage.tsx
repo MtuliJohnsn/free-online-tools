@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, BookOpen, Search, Compass, HelpCircle, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowRight, BookOpen, Search, Compass, HelpCircle, Sparkles } from 'lucide-react';
 import { CATEGORIES, searchTools, type ToolDefinition } from '@/data/tools';
 import { Link, useLocation } from '@/lib/router';
 import { useDocumentMeta } from '@/lib/useDocumentMeta';
