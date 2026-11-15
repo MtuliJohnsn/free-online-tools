@@ -90,7 +90,7 @@ function howToUse(tool: ToolDefinition) {
 
 function whenToUse(tool: ToolDefinition) {
   switch (tool.category) {
-    case 'calculators': return 'Use this when you need a quick estimate or calculation based on the numbers and options you enter. Check important financial or personal decisions against an authoritative source.';
+    case 'calculators': return tool.slug === 'age-calculator' ? 'Use the Age Calculator when you want to work out someone’s calendar age between a date of birth and a chosen comparison date. It is useful for checking birthdays, planning age-related milestones and understanding the time between two dates. For legal eligibility or official records, follow the rules of the relevant organization or jurisdiction.' : 'Use this when you need a quick estimate or calculation based on the numbers and options you enter. Check important financial or personal decisions against an authoritative source.';
     case 'text': return 'Use this when you need to inspect, transform or prepare text for writing, publishing, study or another digital task.';
     case 'datetime': return 'Use this when you need to check a date, compare times or understand a time-zone difference. Confirm the selected city, date and time zone.';
     case 'productivity': return 'Use this when you want help generating a value or completing a repeatable everyday task. Review the settings before using the result.';
@@ -183,13 +183,51 @@ export function ToolFinderPage() {
                       {steps.map((step, index) => <li key={index}>{step}</li>)}
                     </ol>
                   </div>
+                  {tool.slug === 'age-calculator' ? (
+                    <section className="mt-5 space-y-5 rounded-2xl border border-violet-300/15 bg-violet-400/[0.06] p-4 sm:p-5" aria-label="Age Calculator explanation and example">
+                      <div>
+                        <h4 className="font-bold text-white">How the age is calculated</h4>
+                        <p className="mt-2 text-sm leading-6 text-slate-300">The calculator compares two calendar dates. It counts completed years and months first, then counts the remaining days from the most recent monthly anniversary. This is why the result can be more precise than dividing the total number of days by 365.</p>
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-white">Worked example</h4>
+                        <p className="mt-2 text-sm leading-6 text-slate-300">If a person was born on 15 January 2000 and the comparison date is 15 January 2026, the calendar age is 26 years, 0 months and 0 days. Change the comparison date to see how the months and remaining days change.</p>
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-white">Understanding the extra results</h4>
+                        <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-6 text-slate-300">
+                          <li><strong className="text-white">Total months:</strong> completed calendar months between the dates.</li>
+                          <li><strong className="text-white">Total weeks:</strong> complete seven-day periods in the elapsed calendar days.</li>
+                          <li><strong className="text-white">Total days:</strong> all calendar days between the dates.</li>
+                          <li><strong className="text-white">Total hours:</strong> elapsed calendar days multiplied by 24; it does not use a birth time.</li>
+                          <li><strong className="text-white">Next birthday:</strong> the number of calendar days until the next birthday based on the entered dates.</li>
+                        </ul>
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-white">Date accuracy and privacy</h4>
+                        <p className="mt-2 text-sm leading-6 text-slate-300">Check the day, month and year before calculating. The calculator accepts dates from 1 January 1900 onwards and does not accept a birth date after the comparison date. The age inputs are processed by the on-page calculator; do not treat the result as an official record or legal verification.</p>
+                      </div>
+                    </section>
+                  ) : null}
                   <details className="mt-5 rounded-2xl border border-white/10 p-4">
                     <summary className="cursor-pointer font-semibold text-violet-200">Questions and answers about {tool.name}</summary>
                     <div className="mt-4 space-y-4 text-sm leading-6">
-                      <div><h5 className="font-bold text-white">What does {tool.name} do?</h5><p className="mt-1 text-slate-300">{tool.description}</p></div>
-                      <div><h5 className="font-bold text-white">Do I need to install anything?</h5><p className="mt-1 text-slate-300">{tool.category === 'ai' ? 'Most listed AI services can be opened in a browser. Some features may require an account, app or subscription; check the provider’s official requirements.' : 'No installation is needed to open this HABARI web tool. Use a modern browser and follow the instructions on the tool page.'}</p></div>
-                      <div><h5 className="font-bold text-white">Can I rely on every result?</h5><p className="mt-1 text-slate-300">{tool.category === 'ai' ? 'AI responses and generated media can contain errors or limitations. Verify important facts, review generated work and avoid sharing sensitive information unless you understand the provider’s data policies.' : 'Check the inputs and review the output. For financial, legal, security or other important decisions, verify the result with an appropriate trusted source or professional.'}</p></div>
-                      <div><h5 className="font-bold text-white">Where do I open it?</h5><p className="mt-1"><Link to={'/tools/' + tool.slug} className="font-semibold text-violet-300 hover:text-white">Open {tool.name} <ArrowRight className="ml-1 inline h-4 w-4" aria-hidden="true" /></Link></p></div>
+                      {tool.slug === 'age-calculator' ? (
+                        <>
+                          <div><h5 className="font-bold text-white">How does the Age Calculator work?</h5><p className="mt-1 text-slate-300">It compares the date of birth with the selected “Calculate age on” date. It first works out completed calendar months, then the remaining days. This gives an age in years, months and days rather than treating every year as exactly 365 days.</p></div>
+                          <div><h5 className="font-bold text-white">Can I calculate my age on a past or future date?</h5><p className="mt-1 text-slate-300">Yes. Enter a date of birth and change the “Calculate age on” field to the date you want to check. The birth date must be earlier than or the same as the comparison date.</p></div>
+                          <div><h5 className="font-bold text-white">Does it account for leap years and different month lengths?</h5><p className="mt-1 text-slate-300">The calculation uses calendar dates and the actual number of days in each month, including February in leap years. For a February 29 birth date in a non-leap year, the next-birthday calculation uses the last valid day of February.</p></div>
+                          <div><h5 className="font-bold text-white">What do total days, weeks and hours mean?</h5><p className="mt-1 text-slate-300">Total days is the number of calendar days between the two dates. Total weeks is the number of complete seven-day periods. Total hours is calculated as total days multiplied by 24, so it is a date-based estimate and does not account for a specific birth time or daylight-saving clock changes.</p></div>
+                          <div><h5 className="font-bold text-white">Can I use the result for legal age checks?</h5><p className="mt-1 text-slate-300">Use this tool for general information and planning, not as proof of identity or an official age-verification service. For legal eligibility, travel, employment, financial services or official records, check the requirements of the relevant authority.</p></div>
+                        </>
+                      ) : (
+                        <>
+                          <div><h5 className="font-bold text-white">What does {tool.name} do?</h5><p className="mt-1 text-slate-300">{tool.description}</p></div>
+                          <div><h5 className="font-bold text-white">Do I need to install anything?</h5><p className="mt-1 text-slate-300">{tool.category === 'ai' ? 'Most listed AI services can be opened in a browser. Some features may require an account, app or subscription; check the provider’s official requirements.' : 'No installation is needed to open this HABARI web tool. Use a modern browser and follow the instructions on the tool page.'}</p></div>
+                          <div><h5 className="font-bold text-white">Can I rely on every result?</h5><p className="mt-1 text-slate-300">{tool.category === 'ai' ? 'AI responses and generated media can contain errors or limitations. Verify important facts, review generated work and avoid sharing sensitive information unless you understand the provider’s data policies.' : 'Check the inputs and review the output. For financial, legal, security or other important decisions, verify the result with an appropriate trusted source or professional.'}</p></div>
+                          <div><h5 className="font-bold text-white">Where do I open it?</h5><p className="mt-1"><Link to={'/tools/' + tool.slug} className="font-semibold text-violet-300 hover:text-white">Open {tool.name} <ArrowRight className="ml-1 inline h-4 w-4" aria-hidden="true" /></Link></p></div>
+                        </>
+                      )}
                     </div>
                   </details>
                   <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
