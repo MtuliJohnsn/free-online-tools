@@ -210,7 +210,7 @@ export function ToolFinderPage() {
                           <p className="mt-1 text-slate-300">{faq.answer}</p>
                         </div>
                       ))}
-                      {tool.slug !== 'age-calculator' ? (
+                      {!['age-calculator', 'word-counter'].includes(tool.slug) ? (
                         <>
                       <div>
                         <h5 className="font-bold text-white">Do I need to install anything?</h5>
