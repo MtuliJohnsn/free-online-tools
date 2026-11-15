@@ -19,7 +19,13 @@ function isActive(pathname: string, to: string): boolean {
 }
 
 export function Header() {
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
+  const isAiCategory = pathname === '/tool-finder' && new URLSearchParams(search).get('category') === 'ai';
+  const isNavActive = (to: string) => {
+    if (to === '/tool-finder?category=ai') return isAiCategory;
+    if (to === '/tool-finder') return pathname === '/tool-finder' && !isAiCategory;
+    return isActive(pathname, to);
+  };
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -48,7 +54,7 @@ export function Header() {
         <nav aria-label="Main" className="hidden xl:block">
           <ul className="flex items-center gap-1">
             {NAV_ITEMS.map((item) => {
-              const active = item.to.startsWith('/tool-finder?') ? pathname === '/tool-finder' : isActive(pathname, item.to);
+              const active = isNavActive(item.to);
               return (
                 <li key={item.to}>
                   <Link
