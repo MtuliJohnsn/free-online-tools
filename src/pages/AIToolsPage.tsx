@@ -40,6 +40,17 @@ const CATEGORIES: { name: Category; icon: typeof Bot }[] = [
   { name: 'Productivity', icon: BriefcaseBusiness },
 ];
 
+const CATEGORY_DESCRIPTIONS: Record<Exclude<Category, 'All tools'>, string> = {
+  'AI assistants': 'Choose an AI assistant for questions, brainstorming, explanations, planning and everyday problem-solving.',
+  'Research & learning': 'Find tools that help you explore topics, understand source material, organize notes and support learning.',
+  'Images & design': 'Explore tools for creating images, editing visuals, designing graphics and preparing creative assets.',
+  Video: 'Compare tools for editing clips, creating video from prompts, adding captions and producing social content.',
+  Writing: 'Find help with grammar, rewriting, tone, clarity, proofreading and improving written communication.',
+  'Voice & music': 'Explore text-to-speech, voice generation, narration and AI-assisted music creation.',
+  Coding: 'Discover coding assistants and AI editors that can explain code, suggest changes and support software development.',
+  Productivity: 'Find tools that help organize information, connect apps, automate tasks and streamline everyday workflows.',
+};
+
 const TOOLS: AITool[] = [
   { name: 'ChatGPT', guideUrl: '/tools/chatgpt', category: 'AI assistants', description: 'Ask questions, write, brainstorm, analyze files and create images with an all-purpose AI assistant.', bestFor: 'Everyday AI help', access: 'Free plan available', url: 'https://chatgpt.com', featured: true },
   { name: 'Google Gemini', guideUrl: '/tools/google-gemini', category: 'AI assistants', description: 'Get help with ideas, questions, writing and tasks across Google services.', bestFor: 'Google users', access: 'Free plan available', url: 'https://gemini.google.com', featured: true },
@@ -130,6 +141,21 @@ export function AIToolsPage() {
           </div>
         </div>
 
+        <div className="mt-7 grid gap-3 md:grid-cols-3">
+          <div className="rounded-2xl border border-violet-100 bg-white p-4 shadow-sm">
+            <p className="font-bold text-slate-900">1. Start with your task</p>
+            <p className="mt-1 text-sm leading-6 text-slate-600">Decide whether you need help with research, writing, images, video, coding or automation.</p>
+          </div>
+          <div className="rounded-2xl border border-violet-100 bg-white p-4 shadow-sm">
+            <p className="font-bold text-slate-900">2. Compare the practical details</p>
+            <p className="mt-1 text-sm leading-6 text-slate-600">Check the tool’s main purpose, free-plan limits, supported features and whether it fits your workflow.</p>
+          </div>
+          <div className="rounded-2xl border border-violet-100 bg-white p-4 shadow-sm">
+            <p className="font-bold text-slate-900">3. Review before relying on it</p>
+            <p className="mt-1 text-sm leading-6 text-slate-600">AI can make mistakes. Verify important facts and avoid sharing passwords or sensitive personal information.</p>
+          </div>
+        </div>
+
         <div className="mt-8 max-w-xl">
           <label htmlFor="ai-tool-search" className="sr-only">Search AI tools</label>
           <div className="relative">
@@ -144,6 +170,14 @@ export function AIToolsPage() {
               <Icon className="h-4 w-4" /> {name}
             </button>
           ))}
+        </div>
+
+        <div className="mt-3 rounded-2xl border border-violet-100 bg-white px-4 py-3">
+          {category === 'All tools' ? (
+            <p className="text-sm leading-6 text-slate-600">Browse every category to compare different kinds of AI tools. Select a category to see what it is useful for.</p>
+          ) : (
+            <p className="text-sm leading-6 text-slate-600">{CATEGORY_DESCRIPTIONS[category]}</p>
+          )}
         </div>
 
         <div className="mt-7 flex items-center justify-between gap-3">
