@@ -1,5 +1,6 @@
 import { ArrowUpRight, CheckCircle2, ExternalLink, HelpCircle, Lightbulb, ListChecks, ShieldAlert } from 'lucide-react';
 import { useLocation } from '@/lib/router';
+import { useDocumentMeta } from '@/lib/useDocumentMeta';
 
 type Guide = {
   url: string;
@@ -234,12 +235,16 @@ export function AIToolGuide() {
   const segments = pathname.split('/').filter(Boolean);
   const slug = segments[segments.length - 1] ?? '';
   const guide = GUIDES[slug];
+  const name = slug === 'chatgpt' ? 'ChatGPT' : slug === 'google-gemini' ? 'Google Gemini' : slug === 'adobe-firefly' ? 'Adobe Firefly' : slug === 'github-copilot' ? 'GitHub Copilot' : slug === 'deepl-write' ? 'DeepL Write' : slug === 'notion-ai' ? 'Notion AI' : slug === 'leonardo-ai' ? 'Leonardo AI' : slug === 'elevenlabs' ? 'ElevenLabs' : slug.split('-').map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(' ');
+
+  useDocumentMeta({
+    title: guide ? `${name} AI Tool Guide: Uses and How to Get Started` : 'AI Tool Guide',
+    description: guide?.overview ?? 'Explore HABARI AI tool guides to learn what each service does, how to get started and what to check before using it.',
+  });
 
   if (!guide) {
     return <div className="space-y-3"><h2 className="text-xl font-bold text-slate-900">AI tool guide</h2><p className="text-slate-600">This guide could not be found. Return to Tool Finder and choose an AI tool from the list.</p></div>;
   }
-
-  const name = slug === 'chatgpt' ? 'ChatGPT' : slug === 'google-gemini' ? 'Google Gemini' : slug === 'adobe-firefly' ? 'Adobe Firefly' : slug === 'github-copilot' ? 'GitHub Copilot' : slug === 'deepl-write' ? 'DeepL Write' : slug === 'notion-ai' ? 'Notion AI' : slug === 'leonardo-ai' ? 'Leonardo AI' : slug === 'elevenlabs' ? 'ElevenLabs' : slug === 'google-gemini' ? 'Google Gemini' : slug.split('-').map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(' ');
 
   return (
     <div className="space-y-10">
