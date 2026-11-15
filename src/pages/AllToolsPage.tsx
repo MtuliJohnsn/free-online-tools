@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Bot, Code2, ExternalLink, Image, MessageSquareText, Search, Sparkles, Video, AudioLines, Languages } from 'lucide-react';
+import { ArrowRight, Bot, Code2, Image, MessageSquareText, Search, Sparkles, Video, AudioLines, Languages } from 'lucide-react';
 import { findCategory, searchTools, CATEGORIES, type CategoryId } from '@/data/tools';
 import { useLocation } from '@/lib/router';
 import { useDocumentMeta } from '@/lib/useDocumentMeta';
@@ -20,24 +20,24 @@ type AiTool = {
 };
 
 const AI_TOOLS: AiTool[] = [
-  { name: 'ChatGPT', description: 'An AI assistant for questions, writing, learning, brainstorming, analysis and more.', purpose: 'General AI assistant', category: 'AI Assistants', url: 'https://chatgpt.com/', icon: Bot },
-  { name: 'Claude', description: 'An AI assistant useful for writing, working with documents, analysis and coding help.', purpose: 'Writing and analysis', category: 'AI Assistants', url: 'https://claude.ai/', icon: MessageSquareText },
-  { name: 'Google Gemini', description: 'Google’s AI assistant for asking questions, exploring ideas and working across supported Google experiences.', purpose: 'General AI assistant', category: 'AI Assistants', url: 'https://gemini.google.com/', icon: Bot },
-  { name: 'Microsoft Copilot', description: 'An AI assistant for questions, writing, research and supported Microsoft experiences.', purpose: 'General AI assistant', category: 'AI Assistants', url: 'https://copilot.microsoft.com/', icon: Bot },
-  { name: 'Perplexity', description: 'An AI-powered search and answer service designed to help explore topics and find cited sources.', purpose: 'Research and search', category: 'Research', url: 'https://www.perplexity.ai/', icon: Search },
-  { name: 'Grammarly', description: 'Writing assistance for checking grammar, clarity, tone and other writing improvements.', purpose: 'Writing improvement', category: 'Writing & Language', url: 'https://www.grammarly.com/', icon: MessageSquareText },
-  { name: 'DeepL Translator', description: 'Translate text and supported documents between languages.', purpose: 'Translation', category: 'Writing & Language', url: 'https://www.deepl.com/translator', icon: Languages },
-  { name: 'Canva', description: 'A visual design platform with AI-assisted features for creating graphics, presentations and other content.', purpose: 'Design and graphics', category: 'Images & Design', url: 'https://www.canva.com/', icon: Image },
-  { name: 'Adobe Firefly', description: 'Adobe’s generative AI tools for creating and editing images and other creative content.', purpose: 'Image generation', category: 'Images & Design', url: 'https://firefly.adobe.com/', icon: Image },
-  { name: 'Runway', description: 'AI-powered creative tools for generating and editing video and visual media.', purpose: 'Video creation', category: 'Video & Animation', url: 'https://runwayml.com/', icon: Video },
-  { name: 'ElevenLabs', description: 'AI voice tools for text-to-speech, speech generation and other audio workflows.', purpose: 'Voice and audio', category: 'Voice & Audio', url: 'https://elevenlabs.io/', icon: AudioLines },
-  { name: 'GitHub Copilot', description: 'An AI coding assistant that helps developers understand and write code.', purpose: 'Coding assistant', category: 'Coding & Development', url: 'https://github.com/features/copilot', icon: Code2 },
-  { name: 'Notion AI', description: 'AI features inside Notion that help summarize, draft, organize and work with notes and documents.', purpose: 'Notes and productivity', category: 'Productivity', url: 'https://www.notion.com/product/ai', icon: Sparkles },
-  { name: 'Hugging Face', description: 'A platform for exploring and trying a wide range of community-built AI models and demos.', purpose: 'Explore AI models', category: 'AI Models', url: 'https://huggingface.co/', icon: Bot },
-  { name: 'Ideogram', description: 'An AI image-generation service for creating visuals from text prompts.', purpose: 'Image generation', category: 'Images & Design', url: 'https://ideogram.ai/', icon: Image },
-  { name: 'Pika', description: 'An AI creative platform for generating and editing video from prompts and visual inputs.', purpose: 'Video creation', category: 'Video & Animation', url: 'https://pika.art/', icon: Video },
-  { name: 'Descript', description: 'An audio and video editor with AI features for transcription, editing and content production.', purpose: 'Audio and video editing', category: 'Voice & Audio', url: 'https://www.descript.com/', icon: AudioLines },
-  { name: 'Suno', description: 'An AI music creation service that generates songs from text descriptions.', purpose: 'Music creation', category: 'Voice & Audio', url: 'https://suno.com/', icon: AudioLines },
+  { name: 'ChatGPT', description: 'An AI assistant for questions, writing, brainstorming, coding, file analysis and image creation.', purpose: 'Everyday AI assistance', category: 'AI Assistants', url: '/tools/chatgpt', icon: Bot },
+  { name: 'Google Gemini', description: 'An AI assistant for questions, learning, writing, planning and creative work.', purpose: 'General AI assistance', category: 'AI Assistants', url: '/tools/google-gemini', icon: Bot },
+  { name: 'Claude', description: 'An AI assistant for long-form writing, document review, analysis and coding.', purpose: 'Writing and analysis', category: 'AI Assistants', url: '/tools/claude', icon: MessageSquareText },
+  { name: 'Perplexity', description: 'An AI-powered research service that provides answers with links to sources.', purpose: 'Research and source discovery', category: 'Research', url: '/tools/perplexity', icon: Search },
+  { name: 'NotebookLM', description: 'A research assistant for asking questions about documents and selected sources.', purpose: 'Document research and learning', category: 'Research', url: '/tools/notebooklm', icon: Bot },
+  { name: 'Canva', description: 'A visual-design platform with AI-assisted features for graphics and presentations.', purpose: 'Design and graphics', category: 'Images & Design', url: '/tools/canva', icon: Image },
+  { name: 'Adobe Firefly', description: 'Generative AI tools for creating and editing images and creative assets.', purpose: 'Image generation', category: 'Images & Design', url: '/tools/adobe-firefly', icon: Image },
+  { name: 'Leonardo AI', description: 'A generative visual platform for creating images and concepts from prompts.', purpose: 'AI artwork', category: 'Images & Design', url: '/tools/leonardo-ai', icon: Image },
+  { name: 'CapCut', description: 'A video-editing platform with templates, captions and AI-assisted features.', purpose: 'Video editing', category: 'Video & Animation', url: '/tools/capcut', icon: Video },
+  { name: 'Runway', description: 'AI tools for generating and editing video and visual media.', purpose: 'AI video creation', category: 'Video & Animation', url: '/tools/runway', icon: Video },
+  { name: 'Grammarly', description: 'A writing assistant for grammar, clarity, tone and style improvements.', purpose: 'Writing improvement', category: 'Writing & Language', url: '/tools/grammarly', icon: MessageSquareText },
+  { name: 'DeepL Write', description: 'A writing assistant for improving phrasing, fluency and tone.', purpose: 'Rewriting and editing', category: 'Writing & Language', url: '/tools/deepl-write', icon: MessageSquareText },
+  { name: 'ElevenLabs', description: 'AI audio tools for text-to-speech and voice-generation workflows.', purpose: 'Voice and narration', category: 'Voice & Audio', url: '/tools/elevenlabs', icon: AudioLines },
+  { name: 'Suno', description: 'An AI music-generation service for exploring song ideas and audio drafts.', purpose: 'Music creation', category: 'Voice & Audio', url: '/tools/suno', icon: AudioLines },
+  { name: 'GitHub Copilot', description: 'An AI coding assistant for code suggestions and development support.', purpose: 'Coding assistance', category: 'Coding & Development', url: '/tools/github-copilot', icon: Code2 },
+  { name: 'Cursor', description: 'An AI-powered code editor for understanding and updating software projects.', purpose: 'AI-assisted coding', category: 'Coding & Development', url: '/tools/cursor', icon: Code2 },
+  { name: 'Notion AI', description: 'AI features for summarizing, drafting and organizing work in Notion.', purpose: 'Notes and productivity', category: 'Productivity', url: '/tools/notion-ai', icon: Sparkles },
+  { name: 'Zapier', description: 'An automation platform that connects apps and supports AI-assisted workflows.', purpose: 'Workflow automation', category: 'Productivity', url: '/tools/zapier', icon: Sparkles },
 ];
 
 export function AllToolsPage() {
