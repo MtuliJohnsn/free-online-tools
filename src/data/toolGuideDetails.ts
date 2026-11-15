@@ -15,6 +15,8 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     faqs: [
       { question: 'Why might another app show a different word count?', answer: 'Text editors can treat hyphenated words, symbols, contractions, URLs and numbers differently. Use the counting rules required by the organization receiving your work.' },
       { question: 'What is the difference between characters with and without spaces?', answer: 'A count with spaces includes spaces between words and line breaks where supported. A count without spaces excludes whitespace, which is useful when a form sets a character limit.' },
+      { question: 'Does a word counter check spelling and grammar?', answer: 'A word counter measures text length; it does not necessarily detect spelling, grammar, clarity or factual errors. Proofread separately or use an appropriate editing tool.' },
+      { question: 'Can I use a word counter for social media limits?', answer: 'Yes, it can help estimate the length of a post or caption. Check the platform’s current character and formatting limits before publishing, because links, tags and special characters may be counted differently.' },
     ],
   },
   'case-converter': {
