@@ -221,40 +221,6 @@ export function AIToolsPage() {
         )}
       </section>
 
-      <section className="border-t border-violet-100 bg-[#fafaff]">
-        <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:py-16">
-          <p className="text-sm font-bold uppercase tracking-[0.16em] text-primary-700">AI tools explained</p>
-          <h2 className="mt-2 text-3xl font-black tracking-tight text-slate-950">Frequently asked questions</h2>
-          <p className="mt-3 text-slate-600">Use these answers to choose an AI service carefully and understand what to check before you start.</p>
-          <div className="mt-7 space-y-3">
-            <details className="group rounded-2xl border border-violet-100 bg-white p-5 shadow-sm">
-              <summary className="cursor-pointer list-none font-bold text-slate-900">How do I choose the right AI tool?</summary>
-              <p className="mt-3 text-sm leading-7 text-slate-600">Start with the task you need to complete. Choose a research assistant for finding and understanding information, a writing tool for editing text, an image tool for visual ideas, or a coding assistant for software work. Compare the guide, supported features, limits and privacy terms before creating an account.</p>
-            </details>
-            <details className="group rounded-2xl border border-violet-100 bg-white p-5 shadow-sm">
-              <summary className="cursor-pointer list-none font-bold text-slate-900">Are the AI tools listed on HABARI free?</summary>
-              <p className="mt-3 text-sm leading-7 text-slate-600">Some providers offer free plans, free trials or limited credits, while others reserve important features for paid subscriptions. Free access can have usage caps and may change. Check the provider’s current pricing and plan details before relying on a feature or entering payment information.</p>
-            </details>
-            <details className="group rounded-2xl border border-violet-100 bg-white p-5 shadow-sm">
-              <summary className="cursor-pointer list-none font-bold text-slate-900">Do I need to install software to use these AI tools?</summary>
-              <p className="mt-3 text-sm leading-7 text-slate-600">Many services work in a web browser, but some also provide desktop or mobile apps, browser extensions or integrations. Check the official provider page for supported devices and system requirements. Avoid downloading installers from unofficial websites.</p>
-            </details>
-            <details className="group rounded-2xl border border-violet-100 bg-white p-5 shadow-sm">
-              <summary className="cursor-pointer list-none font-bold text-slate-900">Can I trust everything an AI tool tells me?</summary>
-              <p className="mt-3 text-sm leading-7 text-slate-600">No. AI systems can produce incorrect, outdated or incomplete information and may misunderstand instructions. Verify important claims with reliable sources, review generated work before publishing it, and do not use an AI response as the only basis for medical, legal or financial decisions.</p>
-            </details>
-            <details className="group rounded-2xl border border-violet-100 bg-white p-5 shadow-sm">
-              <summary className="cursor-pointer list-none font-bold text-slate-900">Is it safe to upload personal or business documents?</summary>
-              <p className="mt-3 text-sm leading-7 text-slate-600">Read each provider’s privacy policy and data controls first. Do not upload passwords, payment details, confidential business records or sensitive personal information unless you understand how the service stores and uses that data and have permission to share it.</p>
-            </details>
-            <details className="group rounded-2xl border border-violet-100 bg-white p-5 shadow-sm">
-              <summary className="cursor-pointer list-none font-bold text-slate-900">What is the difference between an AI tool listing and a HABARI guide?</summary>
-              <p className="mt-3 text-sm leading-7 text-slate-600">The directory helps you discover and compare services by category and purpose. Each HABARI guide focuses on one service and explains what it does, common uses, how to get started, points to consider and answers to tool-specific questions. The provider’s official website remains the place to create an account or use the service.</p>
-            </details>
-          </div>
-        </div>
-      </section>
-
       <section className="border-t border-slate-200 bg-white">
         <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
           <div className="rounded-2xl bg-slate-950 px-6 py-7 text-white sm:px-8">
