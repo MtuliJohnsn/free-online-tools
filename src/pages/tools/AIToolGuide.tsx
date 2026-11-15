@@ -231,7 +231,8 @@ const GUIDES: Record<string, Guide> = {
 
 export function AIToolGuide() {
   const { pathname } = useLocation();
-  const slug = pathname.split('/').filter(Boolean).at(-1) ?? '';
+  const segments = pathname.split('/').filter(Boolean);
+  const slug = segments[segments.length - 1] ?? '';
   const guide = GUIDES[slug];
 
   if (!guide) {
