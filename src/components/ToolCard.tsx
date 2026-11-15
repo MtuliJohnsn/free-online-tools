@@ -9,6 +9,7 @@ const CATEGORY_STYLES: Record<ToolDefinition['category'], { icon: string; label:
   datetime: { icon: 'from-sky-500 to-cyan-500', label: 'bg-sky-50 text-sky-700', border: 'hover:border-sky-300' },
   productivity: { icon: 'from-emerald-500 to-teal-500', label: 'bg-emerald-50 text-emerald-700', border: 'hover:border-emerald-300' },
   developer: { icon: 'from-indigo-500 to-blue-600', label: 'bg-indigo-50 text-indigo-700', border: 'hover:border-indigo-300' },
+  ai: { icon: 'from-violet-500 to-fuchsia-600', label: 'bg-violet-50 text-violet-700', border: 'hover:border-violet-300' },
 };
 
 export function ToolCard({ tool }: { tool: ToolDefinition }) {
