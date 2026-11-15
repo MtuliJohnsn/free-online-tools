@@ -21,12 +21,6 @@ const CATEGORY_HERO: Record<ToolDefinition['category'], { background: string; ic
 type ToolGuide = { intro: string; steps: string[]; example: string; note: string };
 
 const TOOL_GUIDES: Record<string, ToolGuide> = {
-  'word-counter': {
-    intro: 'Use this tool to review the length and structure of a draft before submitting, publishing or sharing it.',
-    steps: ['Paste or type your text in the editor.', 'Review the live word, character, sentence and paragraph totals.', 'Use the reading and speaking estimates as planning guides, then copy or clear the text.'],
-    example: 'A 500-word article is approximately 2.5 minutes at the reading estimate of 200 words per minute.',
-    note: 'Sentence and paragraph totals are estimates based on punctuation and blank lines. Reading and speaking times are estimates, not measured performance.'
-  },
   'case-converter': {
     intro: 'Convert text capitalization without retyping a heading, title, sentence or block of text.',
     steps: ['Paste the text you want to change.', 'Compare the available capitalization styles.', 'Copy the version you need and paste it into your document.'],
