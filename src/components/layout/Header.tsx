@@ -84,7 +84,7 @@ export function Header() {
         <nav id="mobile-nav" aria-label="Mobile" className="border-t border-white/10 bg-[#190e2b] px-4 py-3 xl:hidden">
           <ul className="mx-auto flex max-w-7xl flex-col gap-1">
             {NAV_ITEMS.map((item) => {
-              const active = isActive(pathname, item.to);
+              const active = item.to.startsWith('/tool-finder?') ? pathname === '/tool-finder' : isActive(pathname, item.to);
               return (
                 <li key={item.to}>
                   <a
