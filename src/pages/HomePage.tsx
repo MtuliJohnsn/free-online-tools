@@ -72,15 +72,9 @@ export function HomePage() {
 
       <section className="-mt-12 relative z-10 mx-auto max-w-6xl px-4 pb-16 sm:px-6" aria-labelledby="tools-heading">
         <div className="rounded-t-3xl border border-white/10 bg-[#211f28] px-5 pb-5 pt-7 shadow-2xl shadow-black/20 sm:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-violet-300">Explore HABARI</p>
-              <h2 id="tools-heading" className="mt-2 text-2xl font-extrabold text-white sm:text-3xl">Find the right tool</h2>
-            </div>
-            <div className="flex flex-wrap items-center gap-4">
-              <Link to="/ai-tools" className="inline-flex items-center gap-2 rounded-full border border-fuchsia-300/30 bg-fuchsia-400/10 px-4 py-2 text-sm font-bold text-fuchsia-200 transition hover:border-fuchsia-200 hover:bg-fuchsia-400/20 hover:text-white"><Sparkles className="h-4 w-4" aria-hidden="true" /> AI Tools</Link>
-              <Link to="/tools" className="inline-flex items-center gap-2 text-sm font-semibold text-violet-300 transition hover:text-white">All tools <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-            </div>
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-violet-300">Explore HABARI</p>
+            <h2 id="tools-heading" className="mt-2 text-2xl font-extrabold text-white sm:text-3xl">Find the right tool</h2>
           </div>
           <div className="mt-6 flex gap-2 overflow-x-auto border-b border-white/10 pb-1" role="group" aria-label="Filter tools by category">
             <button type="button" onClick={() => setSelectedCategory('all')} aria-pressed={selectedCategory === 'all'} className={`shrink-0 border-b-2 px-4 py-3 text-sm font-semibold transition ${selectedCategory === 'all' ? 'border-violet-400 text-violet-300' : 'border-transparent text-slate-300 hover:text-white'}`}>All</button>
@@ -133,13 +127,7 @@ export function HomePage() {
       </section>
 
       <section className="mx-auto max-w-5xl px-4 pb-20 sm:px-6" aria-label="More from HABARI">
-        <div className="grid gap-4 md:grid-cols-2">
-          <div className="rounded-3xl border border-violet-300/15 bg-gradient-to-br from-[#302044] to-[#201b2b] p-7 text-white sm:p-8">
-            <Sparkles className="h-7 w-7 text-fuchsia-300" aria-hidden="true" />
-            <h2 className="mt-4 text-xl font-bold">Explore AI tools</h2>
-            <p className="mt-2 text-sm leading-6 text-violet-100/75">Discover a curated collection of AI tools for writing, creativity, productivity and more.</p>
-            <Link to="/ai-tools" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-fuchsia-200 hover:text-white">Browse AI tools <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-          </div>
+        <div className="max-w-xl">
           <div className="rounded-3xl border border-violet-300/15 bg-gradient-to-br from-[#302044] to-[#201b2b] p-7 text-white sm:p-8">
             <Clapperboard className="h-7 w-7 text-violet-300" aria-hidden="true" />
             <h2 className="mt-4 text-xl font-bold">Looking for something to watch?</h2>
