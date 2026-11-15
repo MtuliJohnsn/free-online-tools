@@ -7,7 +7,7 @@ const NAV_ITEMS = [
   { to: '/', label: 'Home' },
   { to: '/tools', label: 'All Tools' },
   { to: '/tool-finder', label: 'Tool Finder' },
-  { to: '/ai-tools', label: 'AI Tools' },
+  { to: '/tool-finder?category=ai', label: 'AI Tools' },
   { to: '/free-movies', label: 'Free Movies' },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
@@ -48,7 +48,7 @@ export function Header() {
         <nav aria-label="Main" className="hidden xl:block">
           <ul className="flex items-center gap-1">
             {NAV_ITEMS.map((item) => {
-              const active = isActive(pathname, item.to);
+              const active = item.to.startsWith('/tool-finder?') ? pathname === '/tool-finder' : isActive(pathname, item.to);
               return (
                 <li key={item.to}>
                   <Link
