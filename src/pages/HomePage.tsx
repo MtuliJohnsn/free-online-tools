@@ -129,6 +129,120 @@ export function HomePage() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-5xl px-4 py-14 sm:px-6" aria-labelledby="guide-heading">
+        <h2 id="guide-heading" className="text-2xl font-extrabold text-white sm:text-3xl">
+          How to use HABARI tools
+        </h2>
+        <p className="mt-4 max-w-3xl leading-7 text-slate-300">
+          Each HABARI tool is designed for a particular everyday task. Choose the tool
+          that matches what you want to accomplish, follow its instructions, and review
+          the result before using it. The examples below explain when each tool may help.
+        </p>
+
+        <div className="mt-7 grid gap-5 md:grid-cols-2">
+          <article className="rounded-2xl border border-white/10 bg-[#211f28] p-6">
+            <h3 className="text-lg font-bold text-white">Working with text</h3>
+            <p className="mt-3 text-sm leading-7 text-slate-300">
+              When preparing an essay, article, application, or other written document,
+              a word counter can help you check the length of your draft. Paste or type
+              your text into the tool and review the count before submitting your work.
+            </p>
+            <Link to="/tools/word-counter" className="mt-4 inline-flex font-semibold text-violet-300 hover:text-white">
+              Try Word Counter <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+            </Link>
+          </article>
+
+          <article className="rounded-2xl border border-white/10 bg-[#211f28] p-6">
+            <h3 className="text-lg font-bold text-white">Estimating loan payments</h3>
+            <p className="mt-3 text-sm leading-7 text-slate-300">
+              A loan calculator can help you explore estimated payments using the
+              amount borrowed, interest rate, and repayment period. Compare different
+              inputs to understand how changing the figures affects an estimate.
+              Actual lender terms, fees, and payment schedules may differ.
+            </p>
+            <Link to="/tools/loan-calculator" className="mt-4 inline-flex font-semibold text-violet-300 hover:text-white">
+              Try Loan Calculator <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+            </Link>
+          </article>
+
+          <article className="rounded-2xl border border-white/10 bg-[#211f28] p-6">
+            <h3 className="text-lg font-bold text-white">Generating a password</h3>
+            <p className="mt-3 text-sm leading-7 text-slate-300">
+              A password generator can create a password using the options available
+              in the tool. Choose suitable settings, generate a result, and store it
+              in a trusted password manager. Never share your passwords with others.
+            </p>
+            <Link to="/tools/password-generator" className="mt-4 inline-flex font-semibold text-violet-300 hover:text-white">
+              Try Password Generator <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+            </Link>
+          </article>
+
+          <article className="rounded-2xl border border-white/10 bg-[#211f28] p-6">
+            <h3 className="text-lg font-bold text-white">Checking dates and time</h3>
+            <p className="mt-3 text-sm leading-7 text-slate-300">
+              An age calculator can work out the time between a date of birth and
+              a selected date. A digital clock is useful when you need to check the
+              current time while working, studying, or planning your day.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-4">
+              <Link to="/tools/age-calculator" className="font-semibold text-violet-300 hover:text-white">
+                Age Calculator <ArrowRight className="ml-1 inline h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link to="/tools/live-digital-clock" className="font-semibold text-violet-300 hover:text-white">
+                Digital Clock <ArrowRight className="ml-1 inline h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </article>
+        </div>
+
+        <div className="mt-12 rounded-3xl border border-white/10 bg-[#211f28] p-7 sm:p-9">
+          <h2 className="text-2xl font-extrabold text-white">Frequently asked questions</h2>
+          <div className="mt-6 space-y-6">
+            <article>
+              <h3 className="font-bold text-white">What is HABARI?</h3>
+              <p className="mt-2 text-sm leading-7 text-slate-300">
+                HABARI is an online collection of practical digital tools for
+                calculations, writing, dates, time, and other everyday tasks.
+              </p>
+            </article>
+            <article>
+              <h3 className="font-bold text-white">Are HABARI tools free?</h3>
+              <p className="mt-2 text-sm leading-7 text-slate-300">
+                The tools are offered for free to use. Check each tool page for
+                its instructions and any specific limitations.
+              </p>
+            </article>
+            <article>
+              <h3 className="font-bold text-white">Do I need an account?</h3>
+              <p className="mt-2 text-sm leading-7 text-slate-300">
+                You can browse and use the available tools without creating
+                an account.
+              </p>
+            </article>
+            <article>
+              <h3 className="font-bold text-white">How do I find a particular tool?</h3>
+              <p className="mt-2 text-sm leading-7 text-slate-300">
+                Search by name from the homepage, browse the category filters,
+                or open the All Tools page to explore the collection.
+              </p>
+              <Link to="/tools" className="mt-3 inline-flex font-semibold text-violet-300 hover:text-white">
+                Browse all tools <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" />
+              </Link>
+            </article>
+            <article>
+              <h3 className="font-bold text-white">How can I contact HABARI?</h3>
+              <p className="mt-2 text-sm leading-7 text-slate-300">
+                Use the Contact page to send a question, report a problem,
+                or share feedback about the website.
+              </p>
+              <Link to="/contact" className="mt-3 inline-flex font-semibold text-violet-300 hover:text-white">
+                Contact HABARI <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" />
+              </Link>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <section className="mx-auto max-w-5xl px-4 pb-20 sm:px-6" aria-label="More from HABARI">
         <div className="grid gap-4 md:grid-cols-2">
           <div className="rounded-3xl border border-violet-300/15 bg-gradient-to-br from-[#302044] to-[#201b2b] p-7 text-white sm:p-8">
