@@ -32,6 +32,12 @@ const AI_TOOLS: AiTool[] = [
   { name: 'Runway', description: 'AI-powered creative tools for generating and editing video and visual media.', purpose: 'Video creation', category: 'Video & Animation', url: 'https://runwayml.com/', icon: Video },
   { name: 'ElevenLabs', description: 'AI voice tools for text-to-speech, speech generation and other audio workflows.', purpose: 'Voice and audio', category: 'Voice & Audio', url: 'https://elevenlabs.io/', icon: AudioLines },
   { name: 'GitHub Copilot', description: 'An AI coding assistant that helps developers understand and write code.', purpose: 'Coding assistant', category: 'Coding & Development', url: 'https://github.com/features/copilot', icon: Code2 },
+  { name: 'Notion AI', description: 'AI features inside Notion that help summarize, draft, organize and work with notes and documents.', purpose: 'Notes and productivity', category: 'Productivity', url: 'https://www.notion.com/product/ai', icon: Sparkles },
+  { name: 'Hugging Face', description: 'A platform for exploring and trying a wide range of community-built AI models and demos.', purpose: 'Explore AI models', category: 'AI Models', url: 'https://huggingface.co/', icon: Bot },
+  { name: 'Ideogram', description: 'An AI image-generation service for creating visuals from text prompts.', purpose: 'Image generation', category: 'Images & Design', url: 'https://ideogram.ai/', icon: Image },
+  { name: 'Pika', description: 'An AI creative platform for generating and editing video from prompts and visual inputs.', purpose: 'Video creation', category: 'Video & Animation', url: 'https://pika.art/', icon: Video },
+  { name: 'Descript', description: 'An audio and video editor with AI features for transcription, editing and content production.', purpose: 'Audio and video editing', category: 'Voice & Audio', url: 'https://www.descript.com/', icon: AudioLines },
+  { name: 'Suno', description: 'An AI music creation service that generates songs from text descriptions.', purpose: 'Music creation', category: 'Voice & Audio', url: 'https://suno.com/', icon: AudioLines },
 ];
 
 export function AllToolsPage() {
@@ -73,12 +79,15 @@ export function AllToolsPage() {
         <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
           <Input
             id="all-tools-search"
-            label={tab === 'ai' ? 'Search AI tools' : 'Search HABARI tools'}
+            label={tab === 'ai' ? 'Search AI tools' : 'Search tools'}
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder={tab === 'ai' ? "Try 'writing', 'images', 'research' or 'coding'" : "Try 'percentage' or 'time zone'"}
           />
+          <button type="button" onClick={() => { setTab('ai'); setCategory(null); }} aria-pressed={tab === 'ai'} className={`mt-2 inline-flex items-center gap-2 rounded-xl border px-5 py-3 text-sm font-bold transition-colors ${tab === 'ai' ? 'border-primary-600 bg-primary-600 text-white' : 'border-primary-200 bg-primary-50 text-primary-700 hover:border-primary-400'}`}>
+            <Sparkles className="h-4 w-4" aria-hidden="true" /> AI Tools
+          </button>
           {tab === 'habari' ? (
             <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by category">
               <CategoryChip label="All" active={category === null} onClick={() => setCategory(null)} />
