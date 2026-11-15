@@ -26,6 +26,8 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     faqs: [
       { question: 'Which case should I use for a heading?', answer: 'Follow the style guide for the publication or organization. Sentence case is common for accessible, readable headings; title case is used by some editorial styles.' },
       { question: 'Does converting case change the meaning of text?', answer: 'Usually it changes presentation rather than wording, but capitalization can matter in names, acronyms, file paths and some programming identifiers. Review the result before using it.' },
+      { question: "Can I convert text into camelCase or snake_case?", answer: "Yes, if offered. camelCase joins words and capitalizes later words; snake_case joins them with underscores. Review acronyms and punctuation after conversion." },
+      { question: "Will changing capitalization fix spelling or grammar?", answer: "No. A case converter changes capitalization and sometimes separators; it does not proofread or rewrite the text." },
     ],
   },
   'age-calculator': {
@@ -46,6 +48,8 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     faqs: [
       { question: 'How do I calculate a percentage of a number?', answer: 'Convert the percentage to a decimal by dividing by 100, then multiply by the number. For example, 20% of 45 is 0.20 × 45 = 9.' },
       { question: 'Is percentage change the same as percentage points?', answer: 'No. Percentage change compares a relative difference with the starting value. Percentage points describe the arithmetic difference between two percentages, such as a rise from 10% to 12% being 2 percentage points.' },
+      { question: "How do I calculate percentage increase?", answer: "Subtract the original value from the new value, divide by the original value and multiply by 100. Use the starting value as the baseline." },
+      { question: "What if the original value is zero?", answer: "A percentage change from zero is undefined because the calculation divides by the original value. Describe the absolute change instead." },
     ],
   },
   'random-number-generator': {
@@ -55,6 +59,8 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     faqs: [
       { question: 'What does allowing repeats mean?', answer: 'When repeats are allowed, the same value can appear more than once in a batch. When repeats are disabled, each selected value should be unique within that batch.' },
       { question: 'Can a generated number predict a lottery result?', answer: 'No. A random selection does not predict future lottery outcomes or improve the odds of winning.' },
+      { question: "Can I generate numbers without duplicates?", answer: "Choose a unique-results or no-repeat option if available. The quantity cannot exceed the number of distinct values in the selected range." },
+      { question: "Is this suitable for security keys or official lotteries?", answer: "Do not assume so. Security keys require cryptographically secure randomness, and regulated drawings may have specific fairness and audit requirements." },
     ],
   },
   'live-digital-clock': {
@@ -64,6 +70,8 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     faqs: [
       { question: 'Why is the clock showing the wrong time?', answer: 'The browser generally relies on your device time and time-zone configuration. Check the operating system’s date, time and automatic time-zone settings.' },
       { question: 'What is the difference between 12-hour and 24-hour time?', answer: 'The 12-hour clock uses AM and PM, while the 24-hour clock runs from 00:00 to 23:59 and does not need an AM/PM label.' },
+      { question: "Does the clock use my computer’s local time?", answer: "It normally follows the device or browser time-zone settings. If it is wrong, check the date, time and automatic time-zone settings on your device." },
+      { question: "What is the difference between 12-hour and 24-hour time?", answer: "The 12-hour format uses AM and PM; the 24-hour format runs from 00:00 to 23:59. Use the display option if the clock provides one." },
     ],
   },
   'world-time-converter': {
@@ -73,6 +81,8 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     faqs: [
       { question: 'Why does the time difference change during the year?', answer: 'Some locations change their clocks for daylight saving while others do not. The difference between two cities can therefore change seasonally.' },
       { question: 'Why should I enter a date as well as a time?', answer: 'Time-zone offsets depend on the date. Entering the date helps account for daylight-saving transitions and whether the converted time falls on the previous or next day.' },
+      { question: "Can two cities have different time differences during the year?", answer: "Yes. Daylight-saving changes occur on different dates in different regions, and some places do not observe them. Select the actual meeting date." },
+      { question: "Why might the converted time show the previous or next day?", answer: "The destination may be many hours ahead or behind the source location. Check the date as well as the clock time when scheduling." },
     ],
   },
   'loan-calculator': {
@@ -82,6 +92,8 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     faqs: [
       { question: 'Does the estimate include lender fees?', answer: 'Only if the calculator explicitly asks for and includes those fees. Origination charges, insurance, late fees and other costs may change the amount you actually pay.' },
       { question: 'Why can a longer loan term cost more overall?', answer: 'A longer term usually means interest accrues over more payment periods. The regular payment may be lower, while the sum of payments and interest can be higher.' },
+      { question: "What information do I need for a loan estimate?", answer: "You generally need the amount borrowed, annual interest rate and repayment term. Some calculators also ask for payment frequency, fees or other assumptions." },
+      { question: "Is the estimated payment guaranteed by a lender?", answer: "No. It is an estimate based on the values entered. A lender’s offer may include fees, different rate calculations or other conditions." },
     ],
   },
   'discount-calculator': {
@@ -91,6 +103,8 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     faqs: [
       { question: 'How do I find the sale price after a discount?', answer: 'Multiply the original price by 1 minus the discount rate. For 25% off, multiply by 0.75; an $80 item becomes $60 before any additional charges.' },
       { question: 'Are two discounts simply added together?', answer: 'Not always. Sequential discounts are usually applied one after another to the reduced price. For example, 20% off followed by 10% off gives a 28% total reduction, not 30%.' },
+      { question: "How much do I save with a percentage discount?", answer: "Multiply the original price by the discount rate as a decimal. For example, 20% of $50 is $10 in savings, leaving $40 before tax or other charges." },
+      { question: "Does the sale price include sales tax?", answer: "Only if the calculator includes a tax input and applies it. Check the store’s checkout total for the amount you will actually pay." },
     ],
   },
   'password-generator': {
@@ -100,6 +114,8 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     faqs: [
       { question: 'How long should a password be?', answer: 'Use the longest length accepted by the service, with a unique password for every account. A password manager can help create and store long random passwords.' },
       { question: 'Should I include symbols and numbers?', answer: 'Use the character options supported by the account service. Length and uniqueness are especially important; follow any site-specific restrictions and avoid predictable substitutions.' },
+      { question: "Can I reuse a generated password on multiple websites?", answer: "No. Use a different password for every account so a breach at one service does not expose your other accounts." },
+      { question: "Where should I store a generated password?", answer: "Use a trusted password manager. Avoid saving passwords in public notes, sharing them in messages or entering them into untrusted websites." },
     ],
   },
   'json-formatter': {
@@ -109,6 +125,8 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     faqs: [
       { question: 'Why is my JSON invalid?', answer: 'Common causes include missing commas or quotation marks, single-quoted strings, unquoted keys, trailing commas and mismatched braces or brackets. Read the error position and inspect nearby characters.' },
       { question: 'Does minifying JSON change its data?', answer: 'A correct minifier removes formatting whitespace while preserving the JSON structure and values. Keep a readable copy for editing and validate the compact output before using it.' },
+      { question: "Can JSON contain comments or trailing commas?", answer: "Standard JSON does not allow comments or trailing commas. Remove them and check that strings and property names use double quotation marks." },
+      { question: "Should I paste private data into an online formatter?", answer: "Avoid entering passwords, access tokens, personal records or confidential data unless you have verified how the tool processes and protects that information." },
     ],
   },
   'base64-encoder-decoder': {
@@ -118,6 +136,8 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     faqs: [
       { question: 'Does Base64 protect private information?', answer: 'No. Anyone who has the encoded value can decode it. Base64 changes representation, not confidentiality.' },
       { question: 'Why does decoding sometimes fail?', answer: 'The input may contain invalid characters, missing or misplaced padding, or data that is not valid text in the expected character encoding. Check that you copied the complete value.' },
+      { question: "Can Base64 encode files as well as text?", answer: "Base64 represents bytes as text, so it can represent file data too. Check whether the tool accepts files or only text input." },
+      { question: "Why does Base64 output sometimes end with an equals sign?", answer: "The equals sign is padding used to fit the encoded output to Base64’s block format. It is normal in many Base64 strings." },
     ],
   },
   'uuid-generator': {
@@ -127,6 +147,8 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     faqs: [
       { question: 'What is a version 4 UUID?', answer: 'A version 4 UUID is generated using random or pseudorandom values with specified version and variant bits. It is commonly used where a decentralized identifier is useful.' },
       { question: 'Can two UUIDs ever be the same?', answer: 'A collision is possible in principle, although properly generated version 4 UUIDs have a very large space of possible values and collisions are extremely unlikely at ordinary scales.' },
+      { question: "Where are UUIDs commonly used?", answer: "UUIDs are often used as database identifiers, object references, request IDs and test data where a decentralized identifier is useful." },
+      { question: "Is a UUID a secure password or access token?", answer: "No. A UUID is an identifier, not an authentication secret. Use purpose-built secure tokens and access controls to protect resources." },
     ],
   },
   'url-encoder-decoder': {
@@ -136,6 +158,8 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     faqs: [
       { question: 'Why do spaces become %20?', answer: 'Percent encoding represents a byte using a percent sign followed by two hexadecimal digits. The UTF-8 byte for a space is commonly represented as %20.' },
       { question: 'Should I encode the whole web address?', answer: 'Usually encode the individual path or query value that needs it. Encoding the whole URL can also encode structural characters such as slashes, question marks and ampersands.' },
+      { question: "What does percent encoding mean?", answer: "It represents a byte using a percent sign followed by two hexadecimal digits, allowing special characters inside a URL component." },
+      { question: "Why should I avoid encoding a URL twice?", answer: "Double encoding changes already encoded percent signs and can produce a different value. Encode the relevant component once and verify the final link." },
     ],
   },
   'regex-tester': {
@@ -145,6 +169,8 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     faqs: [
       { question: 'What do the common regex flags do?', answer: 'Flags vary by engine, but common options include case-insensitive matching, multiline anchors and dot-all behavior. Check the target engine documentation before relying on a flag.' },
       { question: 'Why does my pattern work here but not in my code?', answer: 'The tester and your programming language may use different regex engines or escaping layers. Copy the pattern carefully and test it in the same runtime and context as your application.' },
+      { question: "What is a capture group?", answer: "A capture group is a part of a pattern placed in parentheses. It lets you retrieve the substring that matched that part of the expression." },
+      { question: "How can I test a regular expression properly?", answer: "Try ordinary examples, edge cases, empty input, punctuation and unexpected characters. Then test it in the same regex engine used by your application." },
     ],
   },
   'yaml-to-json-converter': {
@@ -154,6 +180,8 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     faqs: [
       { question: 'Why does valid YAML sometimes convert differently than expected?', answer: 'YAML parsers may interpret unquoted values as numbers, booleans or null. Quote values that must remain strings and inspect the converted data types.' },
       { question: 'Are YAML comments preserved in JSON?', answer: 'JSON has no comment syntax, so comments are generally not represented in the converted output. Keep important explanations in separate documentation.' },
+      { question: "Are YAML comments kept in JSON output?", answer: "No. Standard JSON has no comment syntax, so YAML comments are not represented in converted JSON." },
+      { question: "Why should I check converted dates and values?", answer: "YAML parsers can interpret unquoted values as numbers, booleans or dates. Review the output and quote values that must remain strings." },
     ],
   },
   'text-diff-checker': {
@@ -163,6 +191,8 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     faqs: [
       { question: 'Which version should go in the first box?', answer: 'Usually put the original version first and the newer version second. This makes additions and removals easier to interpret as changes from old to new.' },
       { question: 'Can a diff checker tell me whether a change is correct?', answer: 'No. It identifies textual differences, not whether the revision is accurate, legally acceptable or technically correct. Review the content and test any changed code separately.' },
+      { question: "What does a text diff checker highlight?", answer: "It compares two text versions and identifies content that was added, removed or left unchanged. The exact display depends on whether it compares lines, words or characters." },
+      { question: "Can it compare complete documents?", answer: "Yes, if the text fits the tool’s input limits. For long documents, compare relevant sections and review formatting, tables and images separately." },
     ],
   },
   'unix-timestamp-converter': {
@@ -172,6 +202,8 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     faqs: [
       { question: 'What is the Unix epoch?', answer: 'It is the reference point used by Unix time: 00:00:00 UTC on 1 January 1970. A timestamp counts elapsed seconds or, in some systems, milliseconds from that point.' },
       { question: 'How can I tell seconds from milliseconds?', answer: 'Many current timestamps have roughly ten digits in seconds and thirteen in milliseconds, but this is only a clue. Verify the expected unit in the API or application documentation.' },
+      { question: "What is a Unix timestamp?", answer: "It is a count of seconds, or sometimes milliseconds, since 1 January 1970 at 00:00:00 UTC. Check which unit the value uses." },
+      { question: "Why is my converted time different from another display?", answer: "One result may be shown in UTC and another in local time. Confirm the time zone and whether the input uses seconds or milliseconds." },
     ],
   },
   'color-converter': {
@@ -181,6 +213,8 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     faqs: [
       { question: 'What is the difference between HEX and RGB?', answer: 'HEX writes red, green and blue channel values using hexadecimal pairs, while RGB writes the channel values as decimal numbers. Both commonly describe colors in sRGB.' },
       { question: 'When is HSL useful?', answer: 'HSL separates hue, saturation and lightness, which can make it easier to create lighter, darker or less saturated variations. Check the final color in context.' },
+      { question: "What is the difference between HEX, RGB and HSL?", answer: "HEX uses hexadecimal channel values, RGB uses red, green and blue components, and HSL describes hue, saturation and lightness." },
+      { question: "Will a color look identical on every screen?", answer: "Not always. Displays, color profiles, brightness and surrounding colors affect appearance. Use the numeric value as the reference when consistency matters." },
     ],
   },
   'html-entity-encoder-decoder': {
@@ -190,6 +224,8 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     faqs: [
       { question: 'What is an HTML entity?', answer: 'It is a character reference used in HTML, written as a named entity such as &amp; or a numeric reference. It can represent reserved characters and characters that are awkward to type.' },
       { question: 'Does entity encoding make user input safe?', answer: 'Not by itself. Safe handling depends on the output context and application framework. Use established escaping and sanitization practices rather than relying on a simple conversion tool.' },
+      { question: "What is an HTML entity?", answer: "An HTML entity is a written representation of a character, often used for reserved characters such as ampersands or angle brackets. For example, &amp; represents an ampersand." },
+      { question: "Does entity encoding make a webpage completely secure?", answer: "No. Encoding is context-dependent and does not replace safe HTML handling, input validation or appropriate output escaping." },
     ],
   },
   'chatgpt': {
@@ -199,6 +235,8 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     faqs: [
       { question: 'Can ChatGPT make mistakes?', answer: 'Yes. It can produce plausible-sounding errors, so verify facts, calculations, citations and code before relying on them.' },
       { question: 'What makes a prompt more useful?', answer: 'State the goal, provide relevant non-sensitive context, specify the audience and format, and explain any constraints. Review the result and refine the prompt if needed.' },
+      { question: "What tasks can ChatGPT help with?", answer: "It can help explain topics, draft writing, brainstorm, work through coding questions and analyze supported files. Features depend on account access and current product settings." },
+      { question: "Should I verify answers from ChatGPT?", answer: "Yes. Check important facts, calculations, citations and advice against reliable sources, especially before important decisions." },
     ],
   },
   'google-gemini': {
@@ -208,6 +246,8 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     faqs: [
       { question: 'Is Gemini the same as Google Search?', answer: 'No. Gemini is an AI assistant that generates responses, while Google Search helps locate web pages and other indexed information. Check sources for important claims.' },
       { question: 'Can Gemini connect with Google apps?', answer: 'Some integrations may be available depending on account, region and settings. Review the current permissions and connected-app controls before enabling them.' },
+      { question: "Can Gemini help with writing and learning?", answer: "It can assist with explanations, brainstorming, drafting and other supported tasks. Review responses and confirm important facts with trustworthy sources." },
+      { question: "Are all Gemini features available to every user?", answer: "No. Features can vary by country, age, account type, plan and product changes. Check Google’s official information for current availability." },
     ],
   },
   'claude': {
@@ -217,6 +257,8 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     faqs: [
       { question: 'Can Claude summarize long documents?', answer: 'It can help summarize supported documents and text, subject to current file, context and plan limits. Verify important passages in the source.' },
       { question: 'Can Claude write or review code?', answer: 'It can suggest code and explain changes, but generated code should be reviewed, tested and checked for security before use.' },
+      { question: "Can Claude help review long documents?", answer: "Claude can work with supported document inputs and help summarize or analyze their contents, subject to current limits. Check conclusions against the original." },
+      { question: "Can Claude-generated code be used without testing?", answer: "No. Review and test code in the intended environment, and check security, dependencies and licensing before using it." },
     ],
   },
   'perplexity': {
@@ -226,6 +268,8 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     faqs: [
       { question: 'Should I trust every citation in an answer?', answer: 'No. Open each source and confirm that it exists, is relevant, current and actually supports the statement attributed to it.' },
       { question: 'When is an AI research answer not enough?', answer: 'For legal, medical, financial, academic or high-impact decisions, consult authoritative primary sources and qualified professionals where appropriate.' },
+      { question: "Does Perplexity provide sources for its answers?", answer: "It commonly presents links or citations alongside research answers. Open the original sources and confirm they support the claims." },
+      { question: "Can I rely on an AI research summary without opening sources?", answer: "For important research, no. Summaries can omit context or misinterpret sources. Read primary or authoritative material and compare sources." },
     ],
   },
   'notebooklm': {
@@ -235,6 +279,8 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     faqs: [
       { question: 'Does NotebookLM search everything on the internet?', answer: 'Its answers are centered on the sources and features available in the notebook. Do not assume it has searched the entire web.' },
       { question: 'Why should I check its source references?', answer: 'References help you locate relevant passages, but you should read the passage in context and confirm that it supports the generated answer.' },
+      { question: "What sources can I add to NotebookLM?", answer: "Supported source types can include documents and web-based material, depending on current product limits. Check the official source options." },
+      { question: "Are NotebookLM answers guaranteed to be correct?", answer: "No. Sources may be incomplete or inaccurate. Check quotations and conclusions against the original material." },
     ],
   },
   'canva': {
@@ -244,6 +290,8 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     faqs: [
       { question: 'Can I use every Canva design commercially?', answer: 'Not automatically. Usage depends on the license for each asset, the plan and the intended use. Read Canva’s current licensing terms and any third-party asset restrictions.' },
       { question: 'What should I check before exporting?', answer: 'Check dimensions, text legibility, image quality, bleed or margins for print, and whether the selected file format suits the destination.' },
+      { question: "What can I create with Canva?", answer: "Canva supports designs such as presentations, posters, social graphics and other visual materials. Templates and features depend on the current product and plan." },
+      { question: "Can I use every Canva asset commercially?", answer: "Not automatically. Check the license and usage terms for each asset, template and generated element before commercial use." },
     ],
   },
   'adobe-firefly': {
@@ -253,6 +301,8 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     faqs: [
       { question: 'Can generated Firefly content be used commercially?', answer: 'Commercial-use conditions depend on the specific feature, plan, content type and current Adobe terms. Check the applicable terms before publishing or selling the result.' },
       { question: 'Why do image prompts need detail?', answer: 'Subject, setting, composition, style and lighting details help narrow the intended result. Iterate and inspect the image rather than assuming the first generation is accurate.' },
+      { question: "What is Adobe Firefly used for?", answer: "Firefly provides generative AI features for creating or editing visual and other creative assets. Available tools depend on the current Adobe product and plan." },
+      { question: "Can I use Firefly outputs commercially?", answer: "Check current Firefly terms, the specific feature used and any asset restrictions. Do not assume every input or output has identical rights." },
     ],
   },
   'leonardo-ai': {
@@ -262,6 +312,8 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     faqs: [
       { question: 'How can I improve an image prompt?', answer: 'Be specific about the subject, action, environment, camera view, lighting and visual style. Remove conflicting instructions and iterate based on the output.' },
       { question: 'Can I sell images generated with Leonardo AI?', answer: 'That depends on the current license, subscription and content rules. Read the terms that apply to your account and intended use before selling or licensing work.' },
+      { question: "How can I get better results from an AI image prompt?", answer: "Describe the subject, setting, composition, lighting, style and important details. Generate variations and refine the prompt based on what is missing." },
+      { question: "Can I use generated images commercially?", answer: "Review the platform’s current plan, licensing terms and rights associated with uploaded reference material before commercial use." },
     ],
   },
   'capcut': {
@@ -271,6 +323,8 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     faqs: [
       { question: 'Can I use any music in a CapCut video?', answer: 'No. Music rights depend on the track, license, account and platform where the video is published. Confirm permission for your intended use.' },
       { question: 'Why do captions need manual review?', answer: 'Automatic transcription can mishear names, accents and technical terms. Correct the text, timing and punctuation before exporting.' },
+      { question: "Can CapCut automatically create captions?", answer: "It offers caption-related features in supported versions and workflows. Proofread captions because speech recognition can mishear names and technical terms." },
+      { question: "What should I check before exporting a video?", answer: "Review aspect ratio, resolution, frame rate, audio levels, captions and platform requirements. Check rights for music, footage, fonts and other assets." },
     ],
   },
   'runway': {
@@ -280,6 +334,8 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     faqs: [
       { question: 'Why can an AI video look inconsistent?', answer: 'Generated motion may change object details, faces, text or scene continuity between frames. Treat the result as a draft and inspect the full clip.' },
       { question: 'Can I use generated clips in client work?', answer: 'Check the current plan and content license, plus any rights involving people, brands, music or reference materials used in the project.' },
+      { question: "What is text-to-video generation?", answer: "It creates a video clip from a written description. Results vary, so review motion and continuity and refine the clip before publishing." },
+      { question: "Can I use generated clips commercially?", answer: "Check the current Runway plan and terms, including ownership, permitted use and restrictions on input materials or generated content." },
     ],
   },
   'grammarly': {
@@ -289,6 +345,8 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     faqs: [
       { question: 'Should I accept every grammar suggestion?', answer: 'No. Read each suggestion in context. A tool may misunderstand specialized vocabulary, intentional style or the meaning of a sentence.' },
       { question: 'Can Grammarly write in my place?', answer: 'Writing assistance can suggest or generate text, but you should fact-check it, make sure it reflects your intent and follow any disclosure or academic rules that apply.' },
+      { question: "Does Grammarly replace proofreading?", answer: "No. It can suggest changes to grammar, spelling, tone and clarity, but review each suggestion to preserve your meaning and voice." },
+      { question: "Should I accept every writing suggestion?", answer: "No. Some suggestions may change nuance, terminology or style. Accept only edits that fit your audience and intended meaning." },
     ],
   },
   'deepl-write': {
@@ -298,6 +356,8 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     faqs: [
       { question: 'Does a rewrite always preserve my meaning?', answer: 'Not necessarily. Review changes to emphasis, certainty, technical vocabulary and commitments before using the revised version.' },
       { question: 'When should I use a translator instead?', answer: 'Use a translation service when you need to move text between languages. A writing assistant is primarily for improving wording in a supported language.' },
+      { question: "What does DeepL Write change?", answer: "It suggests alternative wording and improvements to phrasing, fluency or tone. Choose revisions that preserve your intended meaning." },
+      { question: "Can I paste confidential work into a writing assistant?", answer: "Check the service’s privacy terms and your organization’s data rules first. Do not submit sensitive text unless the use is permitted." },
     ],
   },
   'elevenlabs': {
@@ -307,6 +367,8 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     faqs: [
       { question: 'How can I improve text-to-speech pronunciation?', answer: 'Use clear punctuation, spell out ambiguous abbreviations where needed and test names or specialist terms in a short sample before generating the full narration.' },
       { question: 'Can I clone someone else’s voice?', answer: 'Only use voice-cloning features with the required permission and in compliance with the provider’s rules and applicable law. Do not impersonate someone deceptively.' },
+      { question: "What can ElevenLabs create?", answer: "Its tools may support text-to-speech, voice generation and other audio workflows. Features, languages and limits depend on the current service and plan." },
+      { question: "Can I clone or imitate someone’s voice?", answer: "Only use voice data with informed permission and in accordance with law and platform rules. Never use voice generation to deceive or impersonate someone." },
     ],
   },
   'suno': {
@@ -316,6 +378,8 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     faqs: [
       { question: 'Can I monetize every song generated with Suno?', answer: 'Do not assume so. Check the current plan-specific license and terms for the track, and consider any rights in uploaded lyrics, samples or other source material.' },
       { question: 'How can I get a more coherent result?', answer: 'Give a focused description of genre, mood, tempo, instrumentation and vocal approach. Keep contradictory instructions out of the prompt and iterate from a draft.' },
+      { question: "How do I get a more specific result from a music prompt?", answer: "Describe genre, mood, tempo, instrumentation, vocal approach and song structure. Iterate on the prompt and review the result." },
+      { question: "Can I publish or monetize music generated with Suno?", answer: "Rights and commercial-use permissions can depend on the plan and terms that applied when the track was created. Check official terms before distribution." },
     ],
   },
   'github-copilot': {
@@ -325,6 +389,8 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     faqs: [
       { question: 'Can Copilot-generated code be wrong?', answer: 'Yes. Treat suggestions as untrusted drafts, inspect the logic and dependencies, and run tests and security checks before using them.' },
       { question: 'Should I paste API keys into a coding assistant?', answer: 'No. Keep secrets out of prompts and source code. Use environment variables or a secrets manager and follow your organization’s data policies.' },
+      { question: "What does GitHub Copilot help developers do?", answer: "It can suggest code, explain snippets and assist with development tasks in supported environments. Review suggestions for correctness and security." },
+      { question: "Should I accept Copilot code suggestions automatically?", answer: "No. Test the code, inspect dependencies and check for security issues, licensing concerns and unintended behavior before merging." },
     ],
   },
   'cursor': {
@@ -334,6 +400,8 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     faqs: [
       { question: 'Should I accept a multi-file change immediately?', answer: 'No. Review each changed file, check for unrelated edits and run tests. Keep a clean version-control checkpoint so you can revert safely.' },
       { question: 'Can Cursor understand an entire project?', answer: 'It can use indexed or selected project context, subject to settings and limits. Verify its assumptions against the actual code rather than treating its explanation as authoritative.' },
+      { question: "How can Cursor help with an existing codebase?", answer: "It can assist with code navigation, explanations, edits and multi-file development. Review proposed changes and confirm they fit the project architecture." },
+      { question: "Should I let an AI coding editor change files without review?", answer: "No. Inspect diffs, run tests and keep version-control checkpoints. Avoid granting access to secrets or sensitive files unnecessarily." },
     ],
   },
   'notion-ai': {
@@ -343,6 +411,8 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     faqs: [
       { question: 'Can Notion AI create reliable meeting minutes?', answer: 'It can draft a summary from available notes, but it may omit context or misattribute an action. Have a participant verify decisions, owners and deadlines.' },
       { question: 'Will every workspace have the same AI features?', answer: 'No. Feature access can depend on plan, region, administrator settings and product changes. Check the workspace’s current plan and controls.' },
+      { question: "What can Notion AI help with in a workspace?", answer: "Depending on current features, it can help summarize, draft, search or organize workspace information. Review outputs and permissions." },
+      { question: "Should I use AI features with sensitive workspace information?", answer: "Check workspace permissions, product settings and current data terms before using AI with confidential or restricted information." },
     ],
   },
   'zapier': {
@@ -352,6 +422,8 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     faqs: [
       { question: 'What is a trigger in an automation?', answer: 'A trigger is the event that starts a workflow, such as a new form submission or a new record. Actions run after the trigger when the workflow conditions are met.' },
       { question: 'Why should I test an automation before turning it on?', answer: 'Testing helps catch incorrect field mappings, duplicate actions, missing permissions and unexpected data transfers before the workflow affects real records.' },
+      { question: "What is the difference between a trigger and an action?", answer: "A trigger is the event that starts an automation, such as a new form submission. An action is the task the workflow performs afterward." },
+      { question: "How can I prevent duplicate records in an automation?", answer: "Use lookup or deduplication steps where available, test with sample data and define what should happen when the same trigger occurs more than once." },
     ],
   },
 };
