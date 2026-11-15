@@ -33,6 +33,8 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     faqs: [
       { question: 'Can I calculate age on a past or future date?', answer: 'Yes, if the calculator accepts that comparison date. Enter the birth date and the date you want to evaluate; the birth date must not be later than the comparison date.' },
       { question: 'How do leap years affect the result?', answer: 'Leap years add 29 February to the calendar. A person born on that date may have a birthday convention that depends on local rules or personal preference in non-leap years.' },
+      { question: 'How is age different from the number of days lived?', answer: 'Calendar age counts completed years, months and days. Dividing total days by 365 gives only an approximation because months have different lengths and leap years add an extra day.' },
+      { question: 'Can I use the result to prove someone’s legal age?', answer: 'No. The calculator is for personal estimates and planning. Official age checks must follow the identity-document and eligibility rules of the relevant organization or jurisdiction.' },
     ],
   },
   'percentage-calculator': {
