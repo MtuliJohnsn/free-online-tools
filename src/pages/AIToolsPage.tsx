@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react';
 import {
-  ArrowUpRight, Bot, BookOpen, BriefcaseBusiness, Code2, Image, Mic2, Search,
+  ArrowRight, Bot, BookOpen, BriefcaseBusiness, Code2, Image, Mic2, Search,
   Sparkles, Video, WandSparkles, PenLine, LayoutGrid, Check, Star,
 } from 'lucide-react';
 import { useDocumentMeta } from '@/lib/useDocumentMeta';
+import { Link } from '@/lib/router';
 
 type Category =
   | 'All tools'
@@ -23,6 +24,7 @@ type AITool = {
   bestFor: string;
   access: string;
   url: string;
+  guideUrl: string;
   featured?: boolean;
 };
 
@@ -39,24 +41,24 @@ const CATEGORIES: { name: Category; icon: typeof Bot }[] = [
 ];
 
 const TOOLS: AITool[] = [
-  { name: 'ChatGPT', category: 'AI assistants', description: 'Ask questions, write, brainstorm, analyze files and create images with an all-purpose AI assistant.', bestFor: 'Everyday AI help', access: 'Free plan available', url: 'https://chatgpt.com', featured: true },
-  { name: 'Google Gemini', category: 'AI assistants', description: 'Get help with ideas, questions, writing and tasks across Google services.', bestFor: 'Google users', access: 'Free plan available', url: 'https://gemini.google.com', featured: true },
-  { name: 'Claude', category: 'AI assistants', description: 'Work through complex questions, long documents, thoughtful writing and coding tasks.', bestFor: 'Writing & analysis', access: 'Free plan available', url: 'https://claude.ai' },
-  { name: 'Perplexity', category: 'Research & learning', description: 'Research topics with answers that include links to the sources used.', bestFor: 'Web research', access: 'Free plan available', url: 'https://www.perplexity.ai', featured: true },
-  { name: 'NotebookLM', category: 'Research & learning', description: 'Ask questions about your own documents and organize research around your sources.', bestFor: 'Your documents', access: 'Free access available', url: 'https://notebooklm.google.com' },
-  { name: 'Canva', category: 'Images & design', description: 'Create social posts, presentations, posters and designs with helpful AI features.', bestFor: 'Easy graphic design', access: 'Free plan available', url: 'https://www.canva.com' },
-  { name: 'Adobe Firefly', category: 'Images & design', description: 'Generate and edit images and creative assets using Adobe’s generative AI tools.', bestFor: 'Creative image generation', access: 'Free credits available', url: 'https://firefly.adobe.com' },
-  { name: 'Leonardo AI', category: 'Images & design', description: 'Create AI images and visual concepts from text prompts.', bestFor: 'AI artwork', access: 'Free plan available', url: 'https://leonardo.ai' },
-  { name: 'CapCut', category: 'Video', description: 'Edit videos for social media with templates, captions and AI-assisted features.', bestFor: 'Social video editing', access: 'Free features available', url: 'https://www.capcut.com' },
-  { name: 'Runway', category: 'Video', description: 'Explore AI tools for generating and editing video clips and visual effects.', bestFor: 'AI video creation', access: 'Limited free credits', url: 'https://runwayml.com' },
-  { name: 'Grammarly', category: 'Writing', description: 'Improve clarity, tone, grammar and readability in everyday writing.', bestFor: 'Polishing writing', access: 'Free plan available', url: 'https://www.grammarly.com' },
-  { name: 'DeepL Write', category: 'Writing', description: 'Rewrite sentences and improve wording, tone and fluency.', bestFor: 'Rewriting & editing', access: 'Free use available', url: 'https://www.deepl.com/write' },
-  { name: 'ElevenLabs', category: 'Voice & music', description: 'Create natural-sounding AI voices and convert text into speech.', bestFor: 'AI voiceovers', access: 'Free plan available', url: 'https://elevenlabs.io' },
-  { name: 'Suno', category: 'Voice & music', description: 'Create songs and music from written prompts and ideas.', bestFor: 'AI music creation', access: 'Free plan available', url: 'https://suno.com' },
-  { name: 'GitHub Copilot', category: 'Coding', description: 'Get coding suggestions and AI help directly inside supported code editors.', bestFor: 'Code suggestions', access: 'Free plan available', url: 'https://github.com/features/copilot' },
-  { name: 'Cursor', category: 'Coding', description: 'Use an AI-powered code editor to understand, write and update software.', bestFor: 'AI-assisted coding', access: 'Free tier available', url: 'https://cursor.com' },
-  { name: 'Notion AI', category: 'Productivity', description: 'Summarize notes, organize information and help move work forward in Notion.', bestFor: 'Notes & workspaces', access: 'AI features may require a paid plan', url: 'https://www.notion.com/product/ai' },
-  { name: 'Zapier', category: 'Productivity', description: 'Connect apps and automate repetitive workflows, with AI features available.', bestFor: 'Workflow automation', access: 'Free plan available', url: 'https://zapier.com' },
+  { name: 'ChatGPT', guideUrl: '/tools/chatgpt', category: 'AI assistants', description: 'Ask questions, write, brainstorm, analyze files and create images with an all-purpose AI assistant.', bestFor: 'Everyday AI help', access: 'Free plan available', url: 'https://chatgpt.com', featured: true },
+  { name: 'Google Gemini', guideUrl: '/tools/google-gemini', category: 'AI assistants', description: 'Get help with ideas, questions, writing and tasks across Google services.', bestFor: 'Google users', access: 'Free plan available', url: 'https://gemini.google.com', featured: true },
+  { name: 'Claude', guideUrl: '/tools/claude', category: 'AI assistants', description: 'Work through complex questions, long documents, thoughtful writing and coding tasks.', bestFor: 'Writing & analysis', access: 'Free plan available', url: 'https://claude.ai' },
+  { name: 'Perplexity', guideUrl: '/tools/perplexity', category: 'Research & learning', description: 'Research topics with answers that include links to the sources used.', bestFor: 'Web research', access: 'Free plan available', url: 'https://www.perplexity.ai', featured: true },
+  { name: 'NotebookLM', guideUrl: '/tools/notebooklm', category: 'Research & learning', description: 'Ask questions about your own documents and organize research around your sources.', bestFor: 'Your documents', access: 'Free access available', url: 'https://notebooklm.google.com' },
+  { name: 'Canva', guideUrl: '/tools/canva', category: 'Images & design', description: 'Create social posts, presentations, posters and designs with helpful AI features.', bestFor: 'Easy graphic design', access: 'Free plan available', url: 'https://www.canva.com' },
+  { name: 'Adobe Firefly', guideUrl: '/tools/adobe-firefly', category: 'Images & design', description: 'Generate and edit images and creative assets using Adobe’s generative AI tools.', bestFor: 'Creative image generation', access: 'Free credits available', url: 'https://firefly.adobe.com' },
+  { name: 'Leonardo AI', guideUrl: '/tools/leonardo-ai', category: 'Images & design', description: 'Create AI images and visual concepts from text prompts.', bestFor: 'AI artwork', access: 'Free plan available', url: 'https://leonardo.ai' },
+  { name: 'CapCut', guideUrl: '/tools/capcut', category: 'Video', description: 'Edit videos for social media with templates, captions and AI-assisted features.', bestFor: 'Social video editing', access: 'Free features available', url: 'https://www.capcut.com' },
+  { name: 'Runway', guideUrl: '/tools/runway', category: 'Video', description: 'Explore AI tools for generating and editing video clips and visual effects.', bestFor: 'AI video creation', access: 'Limited free credits', url: 'https://runwayml.com' },
+  { name: 'Grammarly', guideUrl: '/tools/grammarly', category: 'Writing', description: 'Improve clarity, tone, grammar and readability in everyday writing.', bestFor: 'Polishing writing', access: 'Free plan available', url: 'https://www.grammarly.com' },
+  { name: 'DeepL Write', guideUrl: '/tools/deepl-write', category: 'Writing', description: 'Rewrite sentences and improve wording, tone and fluency.', bestFor: 'Rewriting & editing', access: 'Free use available', url: 'https://www.deepl.com/write' },
+  { name: 'ElevenLabs', guideUrl: '/tools/elevenlabs', category: 'Voice & music', description: 'Create natural-sounding AI voices and convert text into speech.', bestFor: 'AI voiceovers', access: 'Free plan available', url: 'https://elevenlabs.io' },
+  { name: 'Suno', guideUrl: '/tools/suno', category: 'Voice & music', description: 'Create songs and music from written prompts and ideas.', bestFor: 'AI music creation', access: 'Free plan available', url: 'https://suno.com' },
+  { name: 'GitHub Copilot', guideUrl: '/tools/github-copilot', category: 'Coding', description: 'Get coding suggestions and AI help directly inside supported code editors.', bestFor: 'Code suggestions', access: 'Free plan available', url: 'https://github.com/features/copilot' },
+  { name: 'Cursor', guideUrl: '/tools/cursor', category: 'Coding', description: 'Use an AI-powered code editor to understand, write and update software.', bestFor: 'AI-assisted coding', access: 'Free tier available', url: 'https://cursor.com' },
+  { name: 'Notion AI', guideUrl: '/tools/notion-ai', category: 'Productivity', description: 'Summarize notes, organize information and help move work forward in Notion.', bestFor: 'Notes & workspaces', access: 'AI features may require a paid plan', url: 'https://www.notion.com/product/ai' },
+  { name: 'Zapier', guideUrl: '/tools/zapier', category: 'Productivity', description: 'Connect apps and automate repetitive workflows, with AI features available.', bestFor: 'Workflow automation', access: 'Free plan available', url: 'https://zapier.com' },
 ];
 
 export function AIToolsPage() {
@@ -121,7 +123,7 @@ export function AIToolsPage() {
           <div>
             <p className="text-sm font-bold uppercase tracking-[0.16em] text-primary-700">Explore & discover</p>
             <h2 className="mt-2 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">Find your AI match</h2>
-            <p className="mt-2 max-w-2xl text-slate-600">Search the collection or explore a category. Each listing tells you what the tool does and where to try it.</p>
+            <p className="mt-2 max-w-2xl text-slate-600">Search the collection or explore a category. Each listing opens a detailed HABARI guide with practical instructions, features and answers to common questions.</p>
           </div>
           <div className="inline-flex items-center gap-2 self-start rounded-full bg-white px-4 py-2 text-sm font-bold text-violet-700 shadow-md shadow-violet-100 ring-1 ring-violet-100 sm:self-auto">
             <WandSparkles className="h-4 w-4 text-violet-600" /> Curated directory
@@ -170,9 +172,9 @@ export function AIToolsPage() {
                 <div className="mt-4 flex items-center gap-2 text-xs font-semibold text-emerald-700">
                   <Check className="h-4 w-4" /> {tool.access}
                 </div>
-                <a href={tool.url} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-slate-950 to-violet-950 px-4 py-3 text-sm font-bold text-white shadow-md shadow-violet-200/60 transition hover:from-violet-700 hover:to-indigo-700 focus:outline-none focus:ring-4 focus:ring-violet-200">
-                  Visit official website <ArrowUpRight className="h-4 w-4" />
-                </a>
+                <Link to={tool.guideUrl} className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-slate-950 to-violet-950 px-4 py-3 text-sm font-bold text-white shadow-md shadow-violet-200/60 transition hover:from-violet-700 hover:to-indigo-700 focus:outline-none focus:ring-4 focus:ring-violet-200">
+                  Read {tool.name} guide <ArrowRight className="h-4 w-4" />
+                </Link>
               </article>
             ))}
           </div>
@@ -193,7 +195,7 @@ export function AIToolsPage() {
                 <h2 className="text-xl font-extrabold">Explore smarter. Create more.</h2>
                 <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-300">Many AI websites offer free access with limits on messages, credits or features. Availability and pricing can change, so always check the provider’s official page before signing up or paying.</p>
               </div>
-              <span className="inline-flex shrink-0 items-center gap-2 text-sm font-bold text-cyan-200"><Check className="h-4 w-4" /> Official links only</span>
+              <span className="inline-flex shrink-0 items-center gap-2 text-sm font-bold text-cyan-200"><Check className="h-4 w-4" /> Detailed guides inside HABARI</span>
             </div>
           </div>
           <p className="mt-5 text-center text-xs leading-5 text-slate-500">HABARI is an independent directory and is not affiliated with the listed AI providers. Tool names and trademarks belong to their respective owners.</p>
