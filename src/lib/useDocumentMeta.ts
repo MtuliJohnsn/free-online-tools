@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { useLocation } from '@/lib/router';
 
 const SITE_NAME = 'HABARI';
 const CANONICAL_ORIGIN = 'https://habari.uk';
@@ -19,6 +20,8 @@ function setMetaContent(selector: string, attribute: 'name' | 'property', key: s
 }
 
 export function useDocumentMeta({ title, description }: DocumentMeta): void {
+  const { pathname } = useLocation();
+
   useEffect(() => {
     const fullTitle = title === SITE_NAME ? title : `${title} | ${SITE_NAME}`;
     document.title = fullTitle;
@@ -26,9 +29,9 @@ export function useDocumentMeta({ title, description }: DocumentMeta): void {
     setMetaContent('meta[property="og:title"]', 'property', 'og:title', fullTitle);
     setMetaContent('meta[property="og:description"]', 'property', 'og:description', description);
 
-    // Always publish the preferred HTTPS URL, regardless of whether a visitor
-    // or crawler arrived through an HTTP or alternate-host URL.
-    const canonicalUrl = new URL(window.location.pathname, CANONICAL_ORIGIN).toString();
+    // Canonical metadata uses the preferred host and pathname only; it does not redirect visitors.
+    const canonicalPath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
+    const canonicalUrl = new URL(canonicalPath || '/', CANONICAL_ORIGIN).toString();
     setMetaContent('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
 
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
@@ -38,5 +41,5 @@ export function useDocumentMeta({ title, description }: DocumentMeta): void {
       document.head.appendChild(canonical);
     }
     canonical.href = canonicalUrl;
-  }, [title, description]);
+  }, [title, description, pathname]);
 }
