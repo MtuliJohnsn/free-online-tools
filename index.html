@@ -48,13 +48,7 @@
       content="https://habari.uk/HABARI-Digital-Toolbox-Banner.png"
     />
 
-    <script>
-      const canonicalPath = window.location.pathname === '/' ? '/' : window.location.pathname.replace(/\\/+$/, '');
-      const canonical = document.createElement('link');
-      canonical.rel = 'canonical';
-      canonical.href = new URL(canonicalPath || '/', 'https://habari.uk').toString();
-      document.head.appendChild(canonical);
-    </script>
+    <link rel="canonical" href="https://habari.uk/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
