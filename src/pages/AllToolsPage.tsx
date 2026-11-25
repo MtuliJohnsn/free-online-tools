@@ -97,6 +97,23 @@ export function AllToolsPage() {
           )}
         </div>
 
+        {tab === 'ai' ? (
+          <section className="mt-8 rounded-2xl border border-violet-100 bg-violet-50/70 p-6 sm:p-7" aria-labelledby="ai-tool-selection-title">
+            <p className="text-xs font-bold uppercase tracking-wider text-violet-700">A practical starting point</p>
+            <h2 id="ai-tool-selection-title" className="mt-2 text-xl font-bold text-navy-900">Choose an AI tool by the job you need to do</h2>
+            <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">Different AI services solve different problems. Start with the task, then compare the workflow, output quality and limits before choosing a service.</p>
+            <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="rounded-xl border border-violet-100 bg-white p-4"><h3 className="font-bold text-navy-900">Research and learning</h3><p className="mt-2 text-sm leading-6 text-slate-600">Look for source links, document-grounded answers and clear ways to check where information came from. Open original sources before relying on a summary.</p><p className="mt-3 text-xs font-semibold text-violet-700">Explore: Perplexity, NotebookLM, Gemini</p></div>
+              <div className="rounded-xl border border-violet-100 bg-white p-4"><h3 className="font-bold text-navy-900">Writing and editing</h3><p className="mt-2 text-sm leading-6 text-slate-600">Decide whether you need a first draft, a rewrite or proofreading. Compare edits with your original so important details and your intended meaning remain intact.</p><p className="mt-3 text-xs font-semibold text-violet-700">Explore: ChatGPT, Claude, Grammarly, DeepL Write</p></div>
+              <div className="rounded-xl border border-violet-100 bg-white p-4"><h3 className="font-bold text-navy-900">Images and design</h3><p className="mt-2 text-sm leading-6 text-slate-600">Check control over layout, style and revisions. Review image artifacts, asset permissions and commercial-use terms before publishing.</p><p className="mt-3 text-xs font-semibold text-violet-700">Explore: Canva, Adobe Firefly, Leonardo AI</p></div>
+              <div className="rounded-xl border border-violet-100 bg-white p-4"><h3 className="font-bold text-navy-900">Video and audio</h3><p className="mt-2 text-sm leading-6 text-slate-600">Check export quality, generation limits, caption accuracy and rights for music, footage and voices. Preview the finished result before sharing it.</p><p className="mt-3 text-xs font-semibold text-violet-700">Explore: CapCut, Runway, ElevenLabs, Suno</p></div>
+              <div className="rounded-xl border border-violet-100 bg-white p-4"><h3 className="font-bold text-navy-900">Coding and software</h3><p className="mt-2 text-sm leading-6 text-slate-600">Prefer tools that fit your editor and project workflow. Review every proposed change, protect secrets and run tests before accepting generated code.</p><p className="mt-3 text-xs font-semibold text-violet-700">Explore: GitHub Copilot, Cursor</p></div>
+              <div className="rounded-xl border border-violet-100 bg-white p-4"><h3 className="font-bold text-navy-900">Productivity and automation</h3><p className="mt-2 text-sm leading-6 text-slate-600">Map the steps you want to automate, check app permissions and test with sample data before connecting a workflow to real records.</p><p className="mt-3 text-xs font-semibold text-violet-700">Explore: Notion AI, Zapier</p></div>
+            </div>
+            <div className="mt-5 border-t border-violet-200 pt-4"><h3 className="font-bold text-navy-900">Before you sign up</h3><ul className="mt-2 grid gap-2 text-sm leading-6 text-slate-600 sm:grid-cols-3"><li>• Confirm the current free limits and paid features on the provider’s own site.</li><li>• Read the privacy and data-retention terms before uploading private material.</li><li>• Test one real task and judge the result, not just the marketing claims.</li></ul></div>
+          </section>
+        ) : null}
+
         {tab === 'habari' ? (
           <>
             <div className="mt-8 flex flex-wrap items-center justify-between gap-4" aria-live="polite">
