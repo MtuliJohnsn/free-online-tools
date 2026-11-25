@@ -137,7 +137,11 @@ export function AICreativeToolsPage() {
 
         <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((tool) => {
-            const colors = CATEGORY_COLORS[tool.category];
+            const colors = CATEGORY_COLORS[tool.category] ?? {
+              icon: 'from-indigo-500 to-blue-600',
+              label: 'bg-indigo-50 text-indigo-700',
+              border: 'hover:border-indigo-300',
+            };
             return (
               <article key={tool.slug} className={`group relative flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-6 shadow-[0_8px_30px_-18px_rgba(15,23,42,0.22)] transition-all duration-300 hover:-translate-y-2 hover:border-indigo-200 hover:shadow-[0_24px_55px_-24px_rgba(79,70,229,0.35)] ${colors.border}`}>
                 <span className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${colors.icon}`} aria-hidden="true" />
