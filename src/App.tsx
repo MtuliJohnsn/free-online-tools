@@ -26,7 +26,7 @@ class PageErrorBoundary extends Component<{ children: ReactNode }, { hasError: b
   }
 
   componentDidCatch(error: Error, _info: ErrorInfo) {
-    console.error('HABARI page failed to render:', error);
+    console.error('HABARI page failed to render:', error, _info);
   }
 
   render() {
