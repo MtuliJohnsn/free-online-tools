@@ -105,7 +105,7 @@ export function AIToolsPage() {
               Your next great idea starts <span className="bg-gradient-to-r from-fuchsia-300 via-violet-300 to-cyan-200 bg-clip-text text-transparent">with the right AI.</span>
             </h1>
             <p className="mt-5 max-w-xl text-base leading-8 text-slate-300 sm:text-lg">
-              Explore 100 AI services with independent HABARI guides. Compare practical uses, workflows, strengths and common questions, then follow the official provider link to decide whether a tool fits your task.
+              A handpicked collection of brilliant AI tools to help you create, discover, work smarter and bring your ideas to life. Find your next favourite tool. Explore practical HABARI guides, compare real-world uses and follow official provider links.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#browse-ai-tools" className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-fuchsia-500 via-violet-500 to-indigo-500 px-5 py-3 font-bold text-white shadow-xl shadow-violet-950/40 transition hover:-translate-y-0.5 hover:brightness-110">
