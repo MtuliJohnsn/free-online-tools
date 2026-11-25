@@ -787,6 +787,513 @@ const GUIDES: Record<string, Guide> = {
       { question: 'Can I connect work or customer data?', answer: 'Review privacy, retention, access controls and organizational policies first. Use the minimum permissions and test with non-sensitive data.' },
       { question: 'Will automations always run correctly?', answer: 'No. Monitor runs, configure error handling and periodically test workflows when connected apps or processes change.' }
     ]
+  },
+  'gamma': {
+    name: 'Gamma',
+    url: 'https://gamma.app',
+    overview: 'Gamma is a service for presentations tasks. Turns prompts and source material into visual slides and shareable pages. This guide explains practical ways to evaluate it and what to check before using its output.',
+    bestFor: 'Creating first-draft presentations.',
+    workflow: ['Describe the audience, purpose, length and key message; add an outline or source notes if available.', 'Review the slide structure, edit the narrative and verify every figure, image and factual statement.', 'Rehearse, check accessibility and export or share in a format your audience can use.'],
+    strengths: ['Speeds up early slide and outline creation', 'Provides visual layouts to refine', 'Useful for sharing and collaboration'],
+    questions: [
+      { question: 'Can it create a complete presentation?', answer: 'It can draft slides and layouts, but review the narrative, evidence, visuals and speaker notes.' },
+      { question: 'Are templates and exports free?', answer: 'Plan limits, export formats and premium templates vary. Check current provider details.' },
+      { question: 'Can I use generated images in a business deck?', answer: 'Check the license for each asset and the provider\'s current commercial-use terms.' }
+    ]
+  },
+  'beautiful-ai': {
+    name: 'Beautiful.ai',
+    url: 'https://www.beautiful.ai',
+    overview: 'Beautiful.ai is a service for presentations tasks. A presentation platform with guided layouts and design automation for business slides. This guide explains practical ways to evaluate it and what to check before using its output.',
+    bestFor: 'Polished business presentations.',
+    workflow: ['Describe the audience, purpose, length and key message; add an outline or source notes if available.', 'Review the slide structure, edit the narrative and verify every figure, image and factual statement.', 'Rehearse, check accessibility and export or share in a format your audience can use.'],
+    strengths: ['Speeds up early slide and outline creation', 'Provides visual layouts to refine', 'Useful for sharing and collaboration'],
+    questions: [
+      { question: 'Can it create a complete presentation?', answer: 'It can draft slides and layouts, but review the narrative, evidence, visuals and speaker notes.' },
+      { question: 'Are templates and exports free?', answer: 'Plan limits, export formats and premium templates vary. Check current provider details.' },
+      { question: 'Can I use generated images in a business deck?', answer: 'Check the license for each asset and the provider\'s current commercial-use terms.' }
+    ]
+  },
+  'pitch': {
+    name: 'Pitch',
+    url: 'https://pitch.com',
+    overview: 'Pitch is a service for presentations tasks. A collaborative platform for creating, sharing and reviewing slide decks. This guide explains practical ways to evaluate it and what to check before using its output.',
+    bestFor: 'Team slide collaboration.',
+    workflow: ['Describe the audience, purpose, length and key message; add an outline or source notes if available.', 'Review the slide structure, edit the narrative and verify every figure, image and factual statement.', 'Rehearse, check accessibility and export or share in a format your audience can use.'],
+    strengths: ['Speeds up early slide and outline creation', 'Provides visual layouts to refine', 'Useful for sharing and collaboration'],
+    questions: [
+      { question: 'Can it create a complete presentation?', answer: 'It can draft slides and layouts, but review the narrative, evidence, visuals and speaker notes.' },
+      { question: 'Are templates and exports free?', answer: 'Plan limits, export formats and premium templates vary. Check current provider details.' },
+      { question: 'Can I use generated images in a business deck?', answer: 'Check the license for each asset and the provider\'s current commercial-use terms.' }
+    ]
+  },
+  'slidesai': {
+    name: 'SlidesAI',
+    url: 'https://www.slidesai.io',
+    overview: 'SlidesAI is a service for presentations tasks. Turns written content into presentation slide drafts for supported slide workflows. This guide explains practical ways to evaluate it and what to check before using its output.',
+    bestFor: 'Turning notes into slide drafts.',
+    workflow: ['Describe the audience, purpose, length and key message; add an outline or source notes if available.', 'Review the slide structure, edit the narrative and verify every figure, image and factual statement.', 'Rehearse, check accessibility and export or share in a format your audience can use.'],
+    strengths: ['Speeds up early slide and outline creation', 'Provides visual layouts to refine', 'Useful for sharing and collaboration'],
+    questions: [
+      { question: 'Can it create a complete presentation?', answer: 'It can draft slides and layouts, but review the narrative, evidence, visuals and speaker notes.' },
+      { question: 'Are templates and exports free?', answer: 'Plan limits, export formats and premium templates vary. Check current provider details.' },
+      { question: 'Can I use generated images in a business deck?', answer: 'Check the license for each asset and the provider\'s current commercial-use terms.' }
+    ]
+  },
+  'prezi-ai': {
+    name: 'Prezi AI',
+    url: 'https://prezi.com',
+    overview: 'Prezi AI is a service for presentations tasks. AI-assisted tools for developing visual storytelling and presentation drafts. This guide explains practical ways to evaluate it and what to check before using its output.',
+    bestFor: 'Visual storytelling.',
+    workflow: ['Describe the audience, purpose, length and key message; add an outline or source notes if available.', 'Review the slide structure, edit the narrative and verify every figure, image and factual statement.', 'Rehearse, check accessibility and export or share in a format your audience can use.'],
+    strengths: ['Speeds up early slide and outline creation', 'Provides visual layouts to refine', 'Useful for sharing and collaboration'],
+    questions: [
+      { question: 'Can it create a complete presentation?', answer: 'It can draft slides and layouts, but review the narrative, evidence, visuals and speaker notes.' },
+      { question: 'Are templates and exports free?', answer: 'Plan limits, export formats and premium templates vary. Check current provider details.' },
+      { question: 'Can I use generated images in a business deck?', answer: 'Check the license for each asset and the provider\'s current commercial-use terms.' }
+    ]
+  },
+  'figma-ai': {
+    name: 'Figma AI',
+    url: 'https://www.figma.com/ai',
+    overview: 'Figma AI is a service for design tasks. AI-assisted features for interface design, prototyping and design workflows. This guide explains practical ways to evaluate it and what to check before using its output.',
+    bestFor: 'UI design and prototyping.',
+    workflow: ['Describe the audience, goal, dimensions and visual direction for the design or interface.', 'Refine layout, typography, contrast, responsive behavior and brand consistency.', 'Check usability and asset permissions before exporting or publishing.'],
+    strengths: ['Supports visual or interface prototyping', 'Helps explore different design directions', 'Useful for preparing assets and early concepts'],
+    questions: [
+      { question: 'Can it replace a professional designer?', answer: 'It can speed up drafts, but final work needs human review for accessibility, usability and brand fit.' },
+      { question: 'Can I publish generated assets?', answer: 'Review service terms, asset licenses, trademark restrictions and source-image permissions.' },
+      { question: 'Does it support teams?', answer: 'Collaboration and export features depend on product and plan.' }
+    ]
+  },
+  'framer-ai': {
+    name: 'Framer AI',
+    url: 'https://www.framer.com/ai',
+    overview: 'Framer AI is a service for design tasks. AI-assisted tools for generating and refining website layouts and copy. This guide explains practical ways to evaluate it and what to check before using its output.',
+    bestFor: 'Website prototypes and landing pages.',
+    workflow: ['Describe the audience, goal, dimensions and visual direction for the design or interface.', 'Refine layout, typography, contrast, responsive behavior and brand consistency.', 'Check usability and asset permissions before exporting or publishing.'],
+    strengths: ['Supports visual or interface prototyping', 'Helps explore different design directions', 'Useful for preparing assets and early concepts'],
+    questions: [
+      { question: 'Can it replace a professional designer?', answer: 'It can speed up drafts, but final work needs human review for accessibility, usability and brand fit.' },
+      { question: 'Can I publish generated assets?', answer: 'Review service terms, asset licenses, trademark restrictions and source-image permissions.' },
+      { question: 'Does it support teams?', answer: 'Collaboration and export features depend on product and plan.' }
+    ]
+  },
+  'uizard': {
+    name: 'Uizard',
+    url: 'https://uizard.io',
+    overview: 'Uizard is a service for design tasks. Turns text prompts and sketches into interface mockups and prototypes. This guide explains practical ways to evaluate it and what to check before using its output.',
+    bestFor: 'App and website wireframes.',
+    workflow: ['Describe the audience, goal, dimensions and visual direction for the design or interface.', 'Refine layout, typography, contrast, responsive behavior and brand consistency.', 'Check usability and asset permissions before exporting or publishing.'],
+    strengths: ['Supports visual or interface prototyping', 'Helps explore different design directions', 'Useful for preparing assets and early concepts'],
+    questions: [
+      { question: 'Can it replace a professional designer?', answer: 'It can speed up drafts, but final work needs human review for accessibility, usability and brand fit.' },
+      { question: 'Can I publish generated assets?', answer: 'Review service terms, asset licenses, trademark restrictions and source-image permissions.' },
+      { question: 'Does it support teams?', answer: 'Collaboration and export features depend on product and plan.' }
+    ]
+  },
+  'napkin-ai': {
+    name: 'Napkin AI',
+    url: 'https://www.napkin.ai',
+    overview: 'Napkin AI is a service for design tasks. Turns written ideas into diagrams and visual graphics. This guide explains practical ways to evaluate it and what to check before using its output.',
+    bestFor: 'Diagrams from written explanations.',
+    workflow: ['Describe the audience, goal, dimensions and visual direction for the design or interface.', 'Refine layout, typography, contrast, responsive behavior and brand consistency.', 'Check usability and asset permissions before exporting or publishing.'],
+    strengths: ['Supports visual or interface prototyping', 'Helps explore different design directions', 'Useful for preparing assets and early concepts'],
+    questions: [
+      { question: 'Can it replace a professional designer?', answer: 'It can speed up drafts, but final work needs human review for accessibility, usability and brand fit.' },
+      { question: 'Can I publish generated assets?', answer: 'Review service terms, asset licenses, trademark restrictions and source-image permissions.' },
+      { question: 'Does it support teams?', answer: 'Collaboration and export features depend on product and plan.' }
+    ]
+  },
+  'microsoft-designer': {
+    name: 'Microsoft Designer',
+    url: 'https://designer.microsoft.com',
+    overview: 'Microsoft Designer is a service for design tasks. AI-assisted image and layout creation for everyday visual content. This guide explains practical ways to evaluate it and what to check before using its output.',
+    bestFor: 'Social graphics and visual assets.',
+    workflow: ['Describe the audience, goal, dimensions and visual direction for the design or interface.', 'Refine layout, typography, contrast, responsive behavior and brand consistency.', 'Check usability and asset permissions before exporting or publishing.'],
+    strengths: ['Supports visual or interface prototyping', 'Helps explore different design directions', 'Useful for preparing assets and early concepts'],
+    questions: [
+      { question: 'Can it replace a professional designer?', answer: 'It can speed up drafts, but final work needs human review for accessibility, usability and brand fit.' },
+      { question: 'Can I publish generated assets?', answer: 'Review service terms, asset licenses, trademark restrictions and source-image permissions.' },
+      { question: 'Does it support teams?', answer: 'Collaboration and export features depend on product and plan.' }
+    ]
+  },
+  'surfer-seo': {
+    name: 'Surfer SEO',
+    url: 'https://surferseo.com',
+    overview: 'Surfer SEO is a service for marketing & seo tasks. SEO content platform with tools for researching and optimizing web pages and articles. This guide explains practical ways to evaluate it and what to check before using its output.',
+    bestFor: 'Content optimization.',
+    workflow: ['Define the audience, channel and measurable goal for the campaign or page.', 'Compare research recommendations with real search intent and customer evidence.', 'Edit for accuracy and originality, then measure results after publishing.'],
+    strengths: ['Supports content and campaign planning', 'Can structure research and optimization work', 'Useful for drafting ideas for editorial review'],
+    questions: [
+      { question: 'Will it guarantee better rankings or sales?', answer: 'No tool can guarantee rankings or conversions. Measure performance with real audience and analytics data.' },
+      { question: 'Can I publish generated copy unchanged?', answer: 'Review originality, factual claims, brand voice, links and compliance requirements.' },
+      { question: 'Are research features free?', answer: 'Access and limits vary by provider and plan. Check current pricing.' }
+    ]
+  },
+  'semrush': {
+    name: 'Semrush',
+    url: 'https://www.semrush.com',
+    overview: 'Semrush is a service for marketing & seo tasks. Digital marketing platform for search visibility, keyword research and competitive analysis. This guide explains practical ways to evaluate it and what to check before using its output.',
+    bestFor: 'SEO research and marketing analysis.',
+    workflow: ['Define the audience, channel and measurable goal for the campaign or page.', 'Compare research recommendations with real search intent and customer evidence.', 'Edit for accuracy and originality, then measure results after publishing.'],
+    strengths: ['Supports content and campaign planning', 'Can structure research and optimization work', 'Useful for drafting ideas for editorial review'],
+    questions: [
+      { question: 'Will it guarantee better rankings or sales?', answer: 'No tool can guarantee rankings or conversions. Measure performance with real audience and analytics data.' },
+      { question: 'Can I publish generated copy unchanged?', answer: 'Review originality, factual claims, brand voice, links and compliance requirements.' },
+      { question: 'Are research features free?', answer: 'Access and limits vary by provider and plan. Check current pricing.' }
+    ]
+  },
+  'adcreative-ai': {
+    name: 'AdCreative.ai',
+    url: 'https://www.adcreative.ai',
+    overview: 'AdCreative.ai is a service for marketing & seo tasks. Generates and evaluates advertising visuals and copy concepts. This guide explains practical ways to evaluate it and what to check before using its output.',
+    bestFor: 'Ad creative concepts.',
+    workflow: ['Define the audience, channel and measurable goal for the campaign or page.', 'Compare research recommendations with real search intent and customer evidence.', 'Edit for accuracy and originality, then measure results after publishing.'],
+    strengths: ['Supports content and campaign planning', 'Can structure research and optimization work', 'Useful for drafting ideas for editorial review'],
+    questions: [
+      { question: 'Will it guarantee better rankings or sales?', answer: 'No tool can guarantee rankings or conversions. Measure performance with real audience and analytics data.' },
+      { question: 'Can I publish generated copy unchanged?', answer: 'Review originality, factual claims, brand voice, links and compliance requirements.' },
+      { question: 'Are research features free?', answer: 'Access and limits vary by provider and plan. Check current pricing.' }
+    ]
+  },
+  'ocoya': {
+    name: 'Ocoya',
+    url: 'https://www.ocoya.com',
+    overview: 'Ocoya is a service for marketing & seo tasks. Marketing content platform for creating and managing social media posts and assets. This guide explains practical ways to evaluate it and what to check before using its output.',
+    bestFor: 'Social media content.',
+    workflow: ['Define the audience, channel and measurable goal for the campaign or page.', 'Compare research recommendations with real search intent and customer evidence.', 'Edit for accuracy and originality, then measure results after publishing.'],
+    strengths: ['Supports content and campaign planning', 'Can structure research and optimization work', 'Useful for drafting ideas for editorial review'],
+    questions: [
+      { question: 'Will it guarantee better rankings or sales?', answer: 'No tool can guarantee rankings or conversions. Measure performance with real audience and analytics data.' },
+      { question: 'Can I publish generated copy unchanged?', answer: 'Review originality, factual claims, brand voice, links and compliance requirements.' },
+      { question: 'Are research features free?', answer: 'Access and limits vary by provider and plan. Check current pricing.' }
+    ]
+  },
+  'rytr': {
+    name: 'Rytr',
+    url: 'https://rytr.me',
+    overview: 'Rytr is a service for writing & language tasks. AI writing assistant for drafting emails, product descriptions and social copy. This guide explains practical ways to evaluate it and what to check before using its output.',
+    bestFor: 'Short-form writing.',
+    workflow: ['Draft or paste the text you want to create or improve, and define its audience and tone.', 'Review suggestions against your intended meaning, facts and terminology.', 'Proofread the final copy and check originality and any relevant usage requirements.'],
+    strengths: ['Provides focused support for written content', 'Can help improve clarity or production speed', 'Useful for repeatable editing workflows'],
+    questions: [
+      { question: 'Should I accept every rewrite?', answer: 'No. Review each change to preserve meaning, voice, factual accuracy and required terminology.' },
+      { question: 'Can it guarantee original or accurate writing?', answer: 'No. Check facts and quotations and ensure the final work meets your originality requirements.' },
+      { question: 'Is there a free version?', answer: 'Access and usage limits vary. Check the provider\'s current pricing and plan details.' }
+    ]
+  },
+  'ollama': {
+    name: 'Ollama',
+    url: 'https://ollama.com',
+    overview: 'Ollama is a service for local ai tasks. Runs supported language models locally on a computer. This guide explains practical ways to evaluate it and what to check before using its output.',
+    bestFor: 'Local language models.',
+    workflow: ['Check hardware requirements and choose a supported model for your computer and task.', 'Install the model using official instructions and test with a small, non-sensitive prompt.', 'Review model quality, storage and network settings; keep the software updated.'],
+    strengths: ['Can run supported models on local hardware', 'Offers control over model setup', 'Useful for local-first experimentation'],
+    questions: [
+      { question: 'Does local AI mean data never leaves my computer?', answer: 'Not automatically. Check network behavior, telemetry, extensions and cloud-connected features.' },
+      { question: 'Will every model run on my computer?', answer: 'No. Model size, memory, processor and graphics hardware affect compatibility and speed.' },
+      { question: 'Are there extra costs?', answer: 'Apps may be free or open source, but hardware, model licenses and hosted services may have costs.' }
+    ]
+  },
+  'lm-studio': {
+    name: 'LM Studio',
+    url: 'https://lmstudio.ai',
+    overview: 'LM Studio is a service for local ai tasks. Desktop app for discovering, downloading and running compatible local language models. This guide explains practical ways to evaluate it and what to check before using its output.',
+    bestFor: 'Testing local AI models.',
+    workflow: ['Check hardware requirements and choose a supported model for your computer and task.', 'Install the model using official instructions and test with a small, non-sensitive prompt.', 'Review model quality, storage and network settings; keep the software updated.'],
+    strengths: ['Can run supported models on local hardware', 'Offers control over model setup', 'Useful for local-first experimentation'],
+    questions: [
+      { question: 'Does local AI mean data never leaves my computer?', answer: 'Not automatically. Check network behavior, telemetry, extensions and cloud-connected features.' },
+      { question: 'Will every model run on my computer?', answer: 'No. Model size, memory, processor and graphics hardware affect compatibility and speed.' },
+      { question: 'Are there extra costs?', answer: 'Apps may be free or open source, but hardware, model licenses and hosted services may have costs.' }
+    ]
+  },
+  'jan': {
+    name: 'Jan',
+    url: 'https://jan.ai',
+    overview: 'Jan is a service for local ai tasks. Open-source desktop AI assistant designed to run supported models locally. This guide explains practical ways to evaluate it and what to check before using its output.',
+    bestFor: 'Local-first AI experimentation.',
+    workflow: ['Check hardware requirements and choose a supported model for your computer and task.', 'Install the model using official instructions and test with a small, non-sensitive prompt.', 'Review model quality, storage and network settings; keep the software updated.'],
+    strengths: ['Can run supported models on local hardware', 'Offers control over model setup', 'Useful for local-first experimentation'],
+    questions: [
+      { question: 'Does local AI mean data never leaves my computer?', answer: 'Not automatically. Check network behavior, telemetry, extensions and cloud-connected features.' },
+      { question: 'Will every model run on my computer?', answer: 'No. Model size, memory, processor and graphics hardware affect compatibility and speed.' },
+      { question: 'Are there extra costs?', answer: 'Apps may be free or open source, but hardware, model licenses and hosted services may have costs.' }
+    ]
+  },
+  'anythingllm': {
+    name: 'AnythingLLM',
+    url: 'https://anythingllm.com',
+    overview: 'AnythingLLM is a service for local ai tasks. AI assistant platform for documents and knowledge bases using local or hosted models. This guide explains practical ways to evaluate it and what to check before using its output.',
+    bestFor: 'Document knowledge bases.',
+    workflow: ['Check hardware requirements and choose a supported model for your computer and task.', 'Install the model using official instructions and test with a small, non-sensitive prompt.', 'Review model quality, storage and network settings; keep the software updated.'],
+    strengths: ['Can run supported models on local hardware', 'Offers control over model setup', 'Useful for local-first experimentation'],
+    questions: [
+      { question: 'Does local AI mean data never leaves my computer?', answer: 'Not automatically. Check network behavior, telemetry, extensions and cloud-connected features.' },
+      { question: 'Will every model run on my computer?', answer: 'No. Model size, memory, processor and graphics hardware affect compatibility and speed.' },
+      { question: 'Are there extra costs?', answer: 'Apps may be free or open source, but hardware, model licenses and hosted services may have costs.' }
+    ]
+  },
+  'open-webui': {
+    name: 'Open WebUI',
+    url: 'https://openwebui.com',
+    overview: 'Open WebUI is a service for local ai tasks. Self-hostable interface for interacting with supported language models and AI services. This guide explains practical ways to evaluate it and what to check before using its output.',
+    bestFor: 'Self-hosted AI chat.',
+    workflow: ['Check hardware requirements and choose a supported model for your computer and task.', 'Install the model using official instructions and test with a small, non-sensitive prompt.', 'Review model quality, storage and network settings; keep the software updated.'],
+    strengths: ['Can run supported models on local hardware', 'Offers control over model setup', 'Useful for local-first experimentation'],
+    questions: [
+      { question: 'Does local AI mean data never leaves my computer?', answer: 'Not automatically. Check network behavior, telemetry, extensions and cloud-connected features.' },
+      { question: 'Will every model run on my computer?', answer: 'No. Model size, memory, processor and graphics hardware affect compatibility and speed.' },
+      { question: 'Are there extra costs?', answer: 'Apps may be free or open source, but hardware, model licenses and hosted services may have costs.' }
+    ]
+  },
+  'hugging-face': {
+    name: 'Hugging Face',
+    url: 'https://huggingface.co',
+    overview: 'Hugging Face is a service for ai models & platforms tasks. Platform for discovering machine-learning models, datasets, demos and developer resources. This guide explains practical ways to evaluate it and what to check before using its output.',
+    bestFor: 'Open models and ML resources.',
+    workflow: ['Find a model or dataset that matches your task and review its documentation.', 'Check the model card, license, intended use, hardware and API requirements.', 'Evaluate representative examples and review privacy, cost and licensing before integration.'],
+    strengths: ['Provides access to model and developer resources', 'Supports technical exploration and evaluation', 'Useful for comparing models'],
+    questions: [
+      { question: 'Can I use any model commercially?', answer: 'No. Review the specific model license, acceptable-use terms and dataset conditions.' },
+      { question: 'Do I need an API key?', answer: 'Some resources are downloadable; hosted inference or API access may require an account or paid usage.' },
+      { question: 'How should I compare models?', answer: 'Test representative examples and compare quality, latency, cost, privacy and licensing.' }
+    ]
+  },
+  'chatpdf': {
+    name: 'ChatPDF',
+    url: 'https://www.chatpdf.com',
+    overview: 'ChatPDF is a service for research tasks. Document question-answering service for asking questions about uploaded PDFs. This guide explains practical ways to evaluate it and what to check before using its output.',
+    bestFor: 'PDF research.',
+    workflow: ['Enter a focused topic, question or document and define what evidence you need.', 'Inspect original papers, links or references and compare evidence rather than relying on summaries.', 'Verify important claims, record sources you checked and follow relevant citation rules.'],
+    strengths: ['Helps organize information discovery', 'Supports document- or web-based research', 'Useful for finding material that needs verification'],
+    questions: [
+      { question: 'Can I rely on research summaries?', answer: 'Use summaries as a starting point, not as a substitute for original sources. Verify authors, dates, methods and evidence.' },
+      { question: 'Is every result peer reviewed?', answer: 'Coverage varies. Check publication type, venue, date and source quality.' },
+      { question: 'Can I use it for academic work?', answer: 'Follow institutional rules for AI assistance and verify every citation.' }
+    ]
+  },
+  'humata-ai': {
+    name: 'Humata AI',
+    url: 'https://www.humata.ai',
+    overview: 'Humata AI is a service for research tasks. Document assistant for asking questions about files and extracting information. This guide explains practical ways to evaluate it and what to check before using its output.',
+    bestFor: 'Document review.',
+    workflow: ['Enter a focused topic, question or document and define what evidence you need.', 'Inspect original papers, links or references and compare evidence rather than relying on summaries.', 'Verify important claims, record sources you checked and follow relevant citation rules.'],
+    strengths: ['Helps organize information discovery', 'Supports document- or web-based research', 'Useful for finding material that needs verification'],
+    questions: [
+      { question: 'Can I rely on research summaries?', answer: 'Use summaries as a starting point, not as a substitute for original sources. Verify authors, dates, methods and evidence.' },
+      { question: 'Is every result peer reviewed?', answer: 'Coverage varies. Check publication type, venue, date and source quality.' },
+      { question: 'Can I use it for academic work?', answer: 'Follow institutional rules for AI assistance and verify every citation.' }
+    ]
+  },
+  'scispace': {
+    name: 'SciSpace',
+    url: 'https://scispace.com',
+    overview: 'SciSpace is a service for research tasks. Research platform for discovering, reading and understanding scientific literature. This guide explains practical ways to evaluate it and what to check before using its output.',
+    bestFor: 'Academic papers.',
+    workflow: ['Enter a focused topic, question or document and define what evidence you need.', 'Inspect original papers, links or references and compare evidence rather than relying on summaries.', 'Verify important claims, record sources you checked and follow relevant citation rules.'],
+    strengths: ['Helps organize information discovery', 'Supports document- or web-based research', 'Useful for finding material that needs verification'],
+    questions: [
+      { question: 'Can I rely on research summaries?', answer: 'Use summaries as a starting point, not as a substitute for original sources. Verify authors, dates, methods and evidence.' },
+      { question: 'Is every result peer reviewed?', answer: 'Coverage varies. Check publication type, venue, date and source quality.' },
+      { question: 'Can I use it for academic work?', answer: 'Follow institutional rules for AI assistance and verify every citation.' }
+    ]
+  },
+  'you-com': {
+    name: 'You.com',
+    url: 'https://you.com',
+    overview: 'You.com is a service for research tasks. AI search and assistant platform for exploring topics and web information. This guide explains practical ways to evaluate it and what to check before using its output.',
+    bestFor: 'AI web search.',
+    workflow: ['Enter a focused topic, question or document and define what evidence you need.', 'Inspect original papers, links or references and compare evidence rather than relying on summaries.', 'Verify important claims, record sources you checked and follow relevant citation rules.'],
+    strengths: ['Helps organize information discovery', 'Supports document- or web-based research', 'Useful for finding material that needs verification'],
+    questions: [
+      { question: 'Can I rely on research summaries?', answer: 'Use summaries as a starting point, not as a substitute for original sources. Verify authors, dates, methods and evidence.' },
+      { question: 'Is every result peer reviewed?', answer: 'Coverage varies. Check publication type, venue, date and source quality.' },
+      { question: 'Can I use it for academic work?', answer: 'Follow institutional rules for AI assistance and verify every citation.' }
+    ]
+  },
+  'genspark': {
+    name: 'Genspark',
+    url: 'https://www.genspark.ai',
+    overview: 'Genspark is a service for research tasks. AI research and agent platform for exploring topics and compiling information. This guide explains practical ways to evaluate it and what to check before using its output.',
+    bestFor: 'Multi-step research.',
+    workflow: ['Enter a focused topic, question or document and define what evidence you need.', 'Inspect original papers, links or references and compare evidence rather than relying on summaries.', 'Verify important claims, record sources you checked and follow relevant citation rules.'],
+    strengths: ['Helps organize information discovery', 'Supports document- or web-based research', 'Useful for finding material that needs verification'],
+    questions: [
+      { question: 'Can I rely on research summaries?', answer: 'Use summaries as a starting point, not as a substitute for original sources. Verify authors, dates, methods and evidence.' },
+      { question: 'Is every result peer reviewed?', answer: 'Coverage varies. Check publication type, venue, date and source quality.' },
+      { question: 'Can I use it for academic work?', answer: 'Follow institutional rules for AI assistance and verify every citation.' }
+    ]
+  },
+  'opus-clip': {
+    name: 'Opus Clip',
+    url: 'https://www.opus.pro',
+    overview: 'Opus Clip is a service for video & animation tasks. Video repurposing platform for turning longer videos into shorter social clips. This guide explains practical ways to evaluate it and what to check before using its output.',
+    bestFor: 'Short-form video clips.',
+    workflow: ['Prepare a script, source clip or clear creative brief and choose the relevant video workflow.', 'Generate a short draft and review pacing, captions, visual consistency and audio.', 'Check export quality and rights for footage, music, voices and generated media.'],
+    strengths: ['Supports video creation or repurposing', 'Can shorten parts of editing workflows', 'Useful for social and explainer content'],
+    questions: [
+      { question: 'Can it make a finished video automatically?', answer: 'It may create drafts, but final videos often need manual timing, sound, captions and quality checks.' },
+      { question: 'Can I monetize the output?', answer: 'Check rights for generated clips, source media, music, avatars and voices.' },
+      { question: 'Are exports unlimited?', answer: 'Credits, length, resolution and watermark rules may depend on your plan.' }
+    ]
+  },
+  'captions': {
+    name: 'Captions',
+    url: 'https://www.captions.ai',
+    overview: 'Captions is a service for video & animation tasks. Video creation and editing app with tools for captions and creator workflows. This guide explains practical ways to evaluate it and what to check before using its output.',
+    bestFor: 'Creator video editing.',
+    workflow: ['Prepare a script, source clip or clear creative brief and choose the relevant video workflow.', 'Generate a short draft and review pacing, captions, visual consistency and audio.', 'Check export quality and rights for footage, music, voices and generated media.'],
+    strengths: ['Supports video creation or repurposing', 'Can shorten parts of editing workflows', 'Useful for social and explainer content'],
+    questions: [
+      { question: 'Can it make a finished video automatically?', answer: 'It may create drafts, but final videos often need manual timing, sound, captions and quality checks.' },
+      { question: 'Can I monetize the output?', answer: 'Check rights for generated clips, source media, music, avatars and voices.' },
+      { question: 'Are exports unlimited?', answer: 'Credits, length, resolution and watermark rules may depend on your plan.' }
+    ]
+  },
+  'invideo-ai': {
+    name: 'InVideo AI',
+    url: 'https://invideo.io',
+    overview: 'InVideo AI is a service for video & animation tasks. Video creation platform that turns scripts and prompts into editable video drafts. This guide explains practical ways to evaluate it and what to check before using its output.',
+    bestFor: 'Marketing and explainer videos.',
+    workflow: ['Prepare a script, source clip or clear creative brief and choose the relevant video workflow.', 'Generate a short draft and review pacing, captions, visual consistency and audio.', 'Check export quality and rights for footage, music, voices and generated media.'],
+    strengths: ['Supports video creation or repurposing', 'Can shorten parts of editing workflows', 'Useful for social and explainer content'],
+    questions: [
+      { question: 'Can it make a finished video automatically?', answer: 'It may create drafts, but final videos often need manual timing, sound, captions and quality checks.' },
+      { question: 'Can I monetize the output?', answer: 'Check rights for generated clips, source media, music, avatars and voices.' },
+      { question: 'Are exports unlimited?', answer: 'Credits, length, resolution and watermark rules may depend on your plan.' }
+    ]
+  },
+  'fliki': {
+    name: 'Fliki',
+    url: 'https://fliki.ai',
+    overview: 'Fliki is a service for video & animation tasks. Text-to-video and text-to-speech platform for narrated visual content. This guide explains practical ways to evaluate it and what to check before using its output.',
+    bestFor: 'Narrated videos.',
+    workflow: ['Prepare a script, source clip or clear creative brief and choose the relevant video workflow.', 'Generate a short draft and review pacing, captions, visual consistency and audio.', 'Check export quality and rights for footage, music, voices and generated media.'],
+    strengths: ['Supports video creation or repurposing', 'Can shorten parts of editing workflows', 'Useful for social and explainer content'],
+    questions: [
+      { question: 'Can it make a finished video automatically?', answer: 'It may create drafts, but final videos often need manual timing, sound, captions and quality checks.' },
+      { question: 'Can I monetize the output?', answer: 'Check rights for generated clips, source media, music, avatars and voices.' },
+      { question: 'Are exports unlimited?', answer: 'Credits, length, resolution and watermark rules may depend on your plan.' }
+    ]
+  },
+  'd-id': {
+    name: 'D-ID',
+    url: 'https://www.d-id.com',
+    overview: 'D-ID is a service for video & animation tasks. Creates talking-avatar videos and visual communication content. This guide explains practical ways to evaluate it and what to check before using its output.',
+    bestFor: 'Avatar explainers.',
+    workflow: ['Prepare a script, source clip or clear creative brief and choose the relevant video workflow.', 'Generate a short draft and review pacing, captions, visual consistency and audio.', 'Check export quality and rights for footage, music, voices and generated media.'],
+    strengths: ['Supports video creation or repurposing', 'Can shorten parts of editing workflows', 'Useful for social and explainer content'],
+    questions: [
+      { question: 'Can it make a finished video automatically?', answer: 'It may create drafts, but final videos often need manual timing, sound, captions and quality checks.' },
+      { question: 'Can I monetize the output?', answer: 'Check rights for generated clips, source media, music, avatars and voices.' },
+      { question: 'Are exports unlimited?', answer: 'Credits, length, resolution and watermark rules may depend on your plan.' }
+    ]
+  },
+  'adobe-podcast': {
+    name: 'Adobe Podcast',
+    url: 'https://podcast.adobe.com',
+    overview: 'Adobe Podcast is a service for voice & audio tasks. Audio platform with tools for enhancing speech recordings and podcast content. This guide explains practical ways to evaluate it and what to check before using its output.',
+    bestFor: 'Speech cleanup.',
+    workflow: ['Prepare audio you have permission to use and choose the relevant processing task.', 'Preview the output and listen for artifacts, timing issues and speech clarity.', 'Export in the required format and check usage rights before commercial use.'],
+    strengths: ['Offers focused audio processing', 'Useful for preparing recordings', 'Can support podcast and creator workflows'],
+    questions: [
+      { question: 'Can I use processed audio commercially?', answer: 'Check provider terms and rights for the original recording, music and generated voices.' },
+      { question: 'Will enhancement be perfect?', answer: 'No. Listen for artifacts and compare the result with the original.' },
+      { question: 'Are there upload limits?', answer: 'File size, duration, formats and processing limits vary by provider and plan.' }
+    ]
+  },
+  'lalal-ai': {
+    name: 'LALAL.AI',
+    url: 'https://www.lalal.ai',
+    overview: 'LALAL.AI is a service for voice & audio tasks. Audio processing service for separating vocals and instruments into stems. This guide explains practical ways to evaluate it and what to check before using its output.',
+    bestFor: 'Audio stem separation.',
+    workflow: ['Prepare audio you have permission to use and choose the relevant processing task.', 'Preview the output and listen for artifacts, timing issues and speech clarity.', 'Export in the required format and check usage rights before commercial use.'],
+    strengths: ['Offers focused audio processing', 'Useful for preparing recordings', 'Can support podcast and creator workflows'],
+    questions: [
+      { question: 'Can I use processed audio commercially?', answer: 'Check provider terms and rights for the original recording, music and generated voices.' },
+      { question: 'Will enhancement be perfect?', answer: 'No. Listen for artifacts and compare the result with the original.' },
+      { question: 'Are there upload limits?', answer: 'File size, duration, formats and processing limits vary by provider and plan.' }
+    ]
+  },
+  'soundraw': {
+    name: 'Soundraw',
+    url: 'https://soundraw.io',
+    overview: 'Soundraw is a service for voice & audio tasks. AI music platform for generating and customizing music for creative projects. This guide explains practical ways to evaluate it and what to check before using its output.',
+    bestFor: 'Background music.',
+    workflow: ['Prepare audio you have permission to use and choose the relevant processing task.', 'Preview the output and listen for artifacts, timing issues and speech clarity.', 'Export in the required format and check usage rights before commercial use.'],
+    strengths: ['Offers focused audio processing', 'Useful for preparing recordings', 'Can support podcast and creator workflows'],
+    questions: [
+      { question: 'Can I use processed audio commercially?', answer: 'Check provider terms and rights for the original recording, music and generated voices.' },
+      { question: 'Will enhancement be perfect?', answer: 'No. Listen for artifacts and compare the result with the original.' },
+      { question: 'Are there upload limits?', answer: 'File size, duration, formats and processing limits vary by provider and plan.' }
+    ]
+  },
+  'beatoven-ai': {
+    name: 'Beatoven.ai',
+    url: 'https://www.beatoven.ai',
+    overview: 'Beatoven.ai is a service for voice & audio tasks. Generates background scores for videos, podcasts and other media. This guide explains practical ways to evaluate it and what to check before using its output.',
+    bestFor: 'Podcast and video scores.',
+    workflow: ['Prepare audio you have permission to use and choose the relevant processing task.', 'Preview the output and listen for artifacts, timing issues and speech clarity.', 'Export in the required format and check usage rights before commercial use.'],
+    strengths: ['Offers focused audio processing', 'Useful for preparing recordings', 'Can support podcast and creator workflows'],
+    questions: [
+      { question: 'Can I use processed audio commercially?', answer: 'Check provider terms and rights for the original recording, music and generated voices.' },
+      { question: 'Will enhancement be perfect?', answer: 'No. Listen for artifacts and compare the result with the original.' },
+      { question: 'Are there upload limits?', answer: 'File size, duration, formats and processing limits vary by provider and plan.' }
+    ]
+  },
+  'julius-ai': {
+    name: 'Julius AI',
+    url: 'https://julius.ai',
+    overview: 'Julius AI is a service for data & analytics tasks. AI data assistant for exploring datasets, analytical questions and visualizations. This guide explains practical ways to evaluate it and what to check before using its output.',
+    bestFor: 'Spreadsheet analysis.',
+    workflow: ['Prepare a clean dataset and remove personal or confidential fields that are unnecessary.', 'Ask a specific analytical question and inspect calculations, filters, labels and assumptions.', 'Compare figures with source data and document limitations before drawing conclusions.'],
+    strengths: ['Makes data exploration conversational', 'Can help create charts and summaries', 'Useful for investigating datasets'],
+    questions: [
+      { question: 'Are AI calculations always correct?', answer: 'No. Verify formulas, filters, units and totals against source data.' },
+      { question: 'Can I upload company data?', answer: 'Only after reviewing privacy, retention, access controls and organizational policy.' },
+      { question: 'Can charts prove causation?', answer: 'No. Check sample size, missing values, bias and alternative explanations.' }
+    ]
+  },
+  'chatbase': {
+    name: 'Chatbase',
+    url: 'https://www.chatbase.co',
+    overview: 'Chatbase is a service for customer support tasks. Builds AI chat assistants using business content and connected knowledge sources. This guide explains practical ways to evaluate it and what to check before using its output.',
+    bestFor: 'Website support bots.',
+    workflow: ['Define which support questions the assistant should handle and gather approved help content.', 'Configure knowledge sources and escalation paths, then test common questions and edge cases.', 'Review accuracy and tone, provide human escalation and monitor responses for errors.'],
+    strengths: ['Supports responses to common questions', 'Can connect answers to approved knowledge', 'Useful with human oversight'],
+    questions: [
+      { question: 'Can it answer every customer question?', answer: 'No. Keep its knowledge base current and provide a clear route to a human agent.' },
+      { question: 'Can it access customer information?', answer: 'Only configure necessary and authorized permissions, after reviewing privacy and security.' },
+      { question: 'Should support be fully automated?', answer: 'Use human review for sensitive or unusual cases and monitor automated responses.' }
+    ]
+  },
+  'tidio-ai': {
+    name: 'Tidio AI',
+    url: 'https://www.tidio.com',
+    overview: 'Tidio AI is a service for customer support tasks. Customer service platform with AI-assisted chat and support automation. This guide explains practical ways to evaluate it and what to check before using its output.',
+    bestFor: 'Customer support chat.',
+    workflow: ['Define which support questions the assistant should handle and gather approved help content.', 'Configure knowledge sources and escalation paths, then test common questions and edge cases.', 'Review accuracy and tone, provide human escalation and monitor responses for errors.'],
+    strengths: ['Supports responses to common questions', 'Can connect answers to approved knowledge', 'Useful with human oversight'],
+    questions: [
+      { question: 'Can it answer every customer question?', answer: 'No. Keep its knowledge base current and provide a clear route to a human agent.' },
+      { question: 'Can it access customer information?', answer: 'Only configure necessary and authorized permissions, after reviewing privacy and security.' },
+      { question: 'Should support be fully automated?', answer: 'Use human review for sensitive or unusual cases and monitor automated responses.' }
+    ]
+  },
+  'photoroom': {
+    name: 'Photoroom',
+    url: 'https://www.photoroom.com',
+    overview: 'Photoroom is a service for design tasks. Image editing platform with AI tools for product photos, backgrounds and marketing visuals. This guide explains practical ways to evaluate it and what to check before using its output.',
+    bestFor: 'Product photography.',
+    workflow: ['Describe the audience, goal, dimensions and visual direction for the design or interface.', 'Refine layout, typography, contrast, responsive behavior and brand consistency.', 'Check usability and asset permissions before exporting or publishing.'],
+    strengths: ['Supports visual or interface prototyping', 'Helps explore different design directions', 'Useful for preparing assets and early concepts'],
+    questions: [
+      { question: 'Can it replace a professional designer?', answer: 'It can speed up drafts, but final work needs human review for accessibility, usability and brand fit.' },
+      { question: 'Can I publish generated assets?', answer: 'Review service terms, asset licenses, trademark restrictions and source-image permissions.' },
+      { question: 'Does it support teams?', answer: 'Collaboration and export features depend on product and plan.' }
+    ]
   }
 };
 
