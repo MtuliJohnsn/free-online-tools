@@ -125,8 +125,8 @@ const AI_TOOLS: AiTool[] = [
 
 export function AllToolsPage() {
   useDocumentMeta({
-    title: 'All Tools — Free Online Tools & AI Tools | HABARI',
-    description: 'Explore HABARI online tools and a curated directory of external AI tools for writing, research, design, video, voice and coding.',
+    title: 'Free Online Tools & 100 AI Services | HABARI Directory',
+    description: 'Browse practical free online calculators, text and developer tools, plus 100 AI services with task-based guidance and links to detailed HABARI guides.',
   });
 
   const { search } = useLocation();
