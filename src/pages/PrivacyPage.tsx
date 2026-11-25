@@ -5,7 +5,7 @@ const LAST_UPDATED = 'November 25, 2026';
 
 export function PrivacyPage() {
   useDocumentMeta({
-    title: 'Privacy Policy',
+    title: 'Privacy Policy | HABARI',
     description: 'How HABARI handles your information, including how our free tools, contact form and advertising work.',
   });
 
