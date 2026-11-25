@@ -65,14 +65,14 @@ export function AICreativeToolsPage() {
   }, [tools, category, query, sort]);
 
   return (
-    <main className="min-h-screen bg-slate-50 text-slate-900">
+    <main className="min-h-screen bg-[linear-gradient(180deg,#f8faff_0%,#f3f5fb_48%,#ffffff_100%)] text-slate-900">
       <PageHeader
         eyebrow="HABARI CREATIVE AI DIRECTORY"
-        title="Discover creative AI tools for images and video."
-        description="Explore a curated collection of apps, open image and video models, and useful creative helpers. Compare what each project does, check its free-use terms and visit the official source."
+        title="Create something extraordinary with AI."
+        description="From striking images to cinematic video, find the creative AI tools that bring your ideas to life. Explore 98 curated picks, compare what is free and discover the right tool for your next project."
       >
-        <div className="mt-7 flex flex-wrap items-center gap-3">
-          <a href="#creative-directory" className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-indigo-950/20 transition hover:brightness-110">
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <a href="#creative-directory" className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 via-blue-500 to-violet-600 px-6 py-3.5 text-sm font-extrabold text-white shadow-xl shadow-indigo-950/30 transition duration-300 hover:-translate-y-0.5 hover:shadow-2xl hover:brightness-110">
             Browse creative tools <ArrowRight className="h-4 w-4" />
           </a>
           <span className="inline-flex items-center rounded-xl border border-white/15 bg-white/[0.07] px-4 py-3 text-sm font-semibold text-slate-200">98 curated picks · 4 categories</span>
@@ -91,7 +91,7 @@ export function AICreativeToolsPage() {
         </div>
       </PageHeader>
 
-      <section id="creative-directory" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:py-14">
+      <section id="creative-directory" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-16">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary-700">Find your next creative tool</p>
@@ -101,7 +101,7 @@ export function AICreativeToolsPage() {
           <p className="text-sm font-semibold text-slate-500" aria-live="polite">Showing {filtered.length} of {tools.length || 98} tools</p>
         </div>
 
-        <div className="mt-7 grid gap-3 md:grid-cols-[1fr_220px]">
+        <div className="mt-7 rounded-3xl border border-white bg-white/85 p-3 shadow-xl shadow-indigo-950/[0.06] ring-1 ring-slate-200/70 backdrop-blur sm:p-4 md:grid md:grid-cols-[1fr_220px] md:gap-3">
           <label className="relative block">
             <span className="sr-only">Search creative AI tools</span>
             <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
@@ -128,7 +128,7 @@ export function AICreativeToolsPage() {
           })}
         </div>
 
-        <div className="mt-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm leading-6 text-slate-600">
+        <div className="mt-3 rounded-2xl border border-indigo-100/80 bg-gradient-to-r from-white via-indigo-50/60 to-cyan-50/60 px-5 py-4 text-sm leading-6 text-slate-700 shadow-sm">
           {CATEGORIES.find((item) => item.name === category)?.description}
         </div>
 
@@ -139,18 +139,18 @@ export function AICreativeToolsPage() {
           {filtered.map((tool) => {
             const colors = CATEGORY_COLORS[tool.category];
             return (
-              <article key={tool.slug} className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${colors.border}`}>
+              <article key={tool.slug} className={`group relative flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-6 shadow-[0_8px_30px_-18px_rgba(15,23,42,0.22)] transition-all duration-300 hover:-translate-y-2 hover:border-indigo-200 hover:shadow-[0_24px_55px_-24px_rgba(79,70,229,0.35)] ${colors.border}`}>
                 <span className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${colors.icon}`} aria-hidden="true" />
                 <div className="flex items-start justify-between gap-3">
                   <span className={`flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br ${colors.icon} text-lg font-extrabold text-white shadow-md transition-transform duration-300 group-hover:scale-110`} aria-hidden="true">{tool.name.slice(0, 1).toUpperCase()}</span>
                   <span className={`w-fit rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider ${colors.label}`}>{tool.category}</span>
                 </div>
-                <h3 className="mt-5 text-lg font-bold text-navy-900">{tool.name}</h3>
+                <h3 className="mt-5 text-xl font-extrabold tracking-tight text-navy-900 transition-colors group-hover:text-primary-700">{tool.name}</h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">{tool.description}</p>
                 <div className="mt-5 border-t border-slate-100 pt-4">
                   <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">Free-use notes</p>
                   <p className="mt-1 line-clamp-3 text-xs leading-5 text-slate-600">{tool.free}</p>
-                  <button type="button" onClick={() => setSelected(tool)} className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-700 transition hover:text-primary-900">
+                  <button type="button" onClick={() => setSelected(tool)} className="mt-4 inline-flex items-center gap-2 rounded-xl bg-slate-50 px-4 py-2.5 text-sm font-bold text-primary-700 transition-all hover:bg-primary-700 hover:text-white">
                     View tool details <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </button>
                 </div>
