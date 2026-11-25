@@ -15,5 +15,22 @@ export async function loadAICreativeTools(): Promise<AICreativeTool[]> {
   const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
   const stream = new Blob([bytes.buffer as ArrayBuffer]).stream().pipeThrough(new DecompressionStream('gzip'));
   const json = await new Response(stream).text();
-  return JSON.parse(json) as AICreativeTool[];
+  const parsed: unknown = JSON.parse(json);
+
+  if (!Array.isArray(parsed)) {
+    throw new Error('Creative AI directory data is not a list.');
+  }
+
+  // Validate each entry so one incomplete record cannot crash the entire page.
+  return parsed
+    .filter((item): item is Record<string, unknown> => Boolean(item) && typeof item === 'object')
+    .map((item, index) => ({
+      name: typeof item.name === 'string' && item.name.trim() ? item.name : 'Creative AI tool',
+      slug: typeof item.slug === 'string' && item.slug.trim() ? item.slug : `creative-ai-tool-${index + 1}`,
+      category: typeof item.category === 'string' ? item.category : 'Apps & interfaces',
+      description: typeof item.description === 'string' ? item.description : 'Explore this creative AI project and review its official documentation for details.',
+      free: typeof item.free === 'string' ? item.free : 'Check the official website for current access, pricing and usage limits.',
+      url: typeof item.url === 'string' ? item.url : '#',
+      linkLabel: typeof item.linkLabel === 'string' ? item.linkLabel : 'Visit official website',
+    })) as AICreativeTool[];
 }
