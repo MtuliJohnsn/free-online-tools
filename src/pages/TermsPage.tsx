@@ -5,7 +5,7 @@ const LAST_UPDATED = 'November 25, 2026';
 
 export function TermsPage() {
   useDocumentMeta({
-    title: 'Terms and Conditions',
+    title: 'Terms and Conditions | HABARI',
     description: 'The terms that apply when you use HABARI free online tools and website.',
   });
 
