@@ -31,8 +31,8 @@ const REASONS = ['Suggest a new tool', 'Report a bug or wrong result', 'Share fe
 
 export function ContactPage() {
   useDocumentMeta({
-    title: 'Contact Us',
-    description: 'Contact the HABARI team with questions, feedback, tool suggestions or partnership enquiries.',
+    title: 'Contact HABARI | Questions, Feedback & Tool Suggestions',
+    description: 'Get in touch with HABARI to report a tool issue, suggest a new feature, share feedback or ask about partnerships and advertising.',
   });
 
   const [form, setForm] = useState<ContactForm>(EMPTY_FORM);
