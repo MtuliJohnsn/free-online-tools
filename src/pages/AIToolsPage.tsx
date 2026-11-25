@@ -6,6 +6,7 @@ import {
 import { useDocumentMeta } from '@/lib/useDocumentMeta';
 import { Link } from '@/lib/router';
 import { AI_TOOL_DIRECTORY } from '@/data/aiTools';
+import { ExternalLink } from 'lucide-react';
 
 type Category =
   | 'All tools'
@@ -16,7 +17,14 @@ type Category =
   | 'Writing'
   | 'Voice & music'
   | 'Coding'
-  | 'Productivity';
+  | 'Productivity'
+  | 'Presentations'
+  | 'Design'
+  | 'Marketing & SEO'
+  | 'Local AI'
+  | 'AI Models & Platforms'
+  | 'Data & analytics'
+  | 'Customer support';
 
 type AITool = {
   name: string;
@@ -39,6 +47,13 @@ const CATEGORIES: { name: Category; icon: typeof Bot }[] = [
   { name: 'Voice & music', icon: Mic2 },
   { name: 'Coding', icon: Code2 },
   { name: 'Productivity', icon: BriefcaseBusiness },
+  { name: 'Presentations', icon: Sparkles },
+  { name: 'Design', icon: Image },
+  { name: 'Marketing & SEO', icon: Search },
+  { name: 'Local AI', icon: Code2 },
+  { name: 'AI Models & Platforms', icon: Bot },
+  { name: 'Data & analytics', icon: BookOpen },
+  { name: 'Customer support', icon: BriefcaseBusiness },
 ];
 
 const CATEGORY_DESCRIPTIONS: Record<Exclude<Category, 'All tools'>, string> = {
@@ -50,6 +65,13 @@ const CATEGORY_DESCRIPTIONS: Record<Exclude<Category, 'All tools'>, string> = {
   'Voice & music': 'Explore text-to-speech, voice generation, narration and AI-assisted music creation.',
   Coding: 'Discover coding assistants and AI editors that can explain code, suggest changes and support software development.',
   Productivity: 'Find tools that help organize information, connect apps, automate tasks and streamline everyday workflows.',
+  Presentations: 'Compare tools for turning ideas, notes and source material into slide decks and visual presentations.',
+  Design: 'Explore tools for interface mockups, website layouts, diagrams and visual design workflows.',
+  'Marketing & SEO': 'Find services for keyword research, content optimization, campaign planning and marketing creative.',
+  'Local AI': 'Explore desktop and self-hosted tools for running models or building AI workflows with more control over your setup.',
+  'AI Models & Platforms': 'Discover model libraries and platforms for exploring machine-learning models, datasets and demos.',
+  'Data & analytics': 'Compare tools that help analyze datasets, explore results and turn questions into data insights.',
+  'Customer support': 'Explore platforms for website chat, customer questions and AI-assisted support workflows.',
 };
 
 const TOOLS: AITool[] = AI_TOOL_DIRECTORY;
@@ -191,6 +213,9 @@ export function AIToolsPage() {
                 <Link to={tool.guideUrl} className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-slate-950 to-violet-950 px-4 py-3 text-sm font-bold text-white shadow-md shadow-violet-200/60 transition hover:from-violet-700 hover:to-indigo-700 focus:outline-none focus:ring-4 focus:ring-violet-200">
                   Read {tool.name} guide <ArrowRight className="h-4 w-4" />
                 </Link>
+                <a href={tool.url} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center justify-center gap-2 text-sm font-semibold text-violet-700 hover:text-violet-900">
+                  Official website <ExternalLink className="h-3.5 w-3.5" />
+                </a>
               </article>
             ))}
           </div>
