@@ -126,8 +126,8 @@ function whenToUse(tool: ToolDefinition) {
 export function ToolFinderPage() {
   const { search } = useLocation();
   useDocumentMeta({
-    title: 'Tool Finder & Guides — Find the Right Free Tool | HABARI',
-    description: 'Search HABARI by task, explore every tool, learn what each tool does and how to use it, and find answers to common questions.',
+    title: 'HABARI Tool Finder | Search Tools by Task and Read Guides',
+    description: 'Find a calculator, text utility, developer helper or AI service by describing your task. Compare results and follow practical step-by-step guides.',
   });
 
   const [query, setQuery] = useState('');
