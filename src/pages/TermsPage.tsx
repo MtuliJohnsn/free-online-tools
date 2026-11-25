@@ -1,7 +1,7 @@
 import { useDocumentMeta } from '@/lib/useDocumentMeta';
 import { PageHeader } from '@/components/PageHeader';
 
-const LAST_UPDATED = 'November 2, 2026';
+const LAST_UPDATED = 'November 25, 2026';
 
 export function TermsPage() {
   useDocumentMeta({
@@ -24,8 +24,7 @@ export function TermsPage() {
         <section className="space-y-4">
           <h2 className="text-2xl font-bold text-navy-900">Using our tools</h2>
           <p>
-            HABARI provides free tools for general information and everyday use. You may use them for personal and commercial purposes. You are
-            responsible for checking results before relying on them.
+            HABARI provides browser-based utilities, informational guides and links to selected third-party services. You may use the website for lawful personal or commercial purposes. You are responsible for checking inputs and results before relying on them. Features may be changed, suspended or withdrawn as the website develops.
           </p>
           <p>
             Calculators such as the loan, discount and age calculators give estimates based on the figures you enter. They are not financial, legal or
@@ -52,8 +51,7 @@ export function TermsPage() {
         <section className="space-y-4">
           <h2 className="text-2xl font-bold text-navy-900">Advertising and links</h2>
           <p>
-            HABARI may display advertisements and may link to third-party websites. We do not control those websites or advertisers and are not
-            responsible for their content, products or services.
+            HABARI may display advertisements, including advertising delivered by Google AdSense, and may link to third-party websites and services. We do not control third-party providers, their availability, pricing, privacy practices, advertisements, products or content. A link or listing is provided for convenience and does not constitute an endorsement.
           </p>
         </section>
 
