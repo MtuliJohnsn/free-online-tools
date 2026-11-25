@@ -23,8 +23,8 @@ const VALUES = [
 
 export function AboutPage() {
   useDocumentMeta({
-    title: 'About Us',
-    description: 'Learn about HABARI, a free online tools website built to make everyday tasks quicker and easier.',
+    title: 'About HABARI | Our Free Tools and Editorial Guides',
+    description: 'Learn what HABARI offers, how our browser-based tools work, how we prepare practical guides and how to use online and AI services thoughtfully.',
   });
 
   return (
