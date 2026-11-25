@@ -8,7 +8,7 @@ import { ToolCard } from '@/components/ToolCard';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/FormControls';
 
-type DirectoryTab = 'habari' | 'ai';
+type DirectoryTab = 'habari' | 'ai' | 'creative';
 
 type AiTool = {
   name: string;
@@ -157,9 +157,12 @@ export function AllToolsPage() {
           <button type="button" role="tab" aria-selected={tab === 'ai'} onClick={() => { setTab('ai'); setCategory(null); }} className={`inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-bold transition-colors ${tab === 'ai' ? 'border-primary-600 bg-primary-600 text-white' : 'border-slate-300 bg-white text-navy-800 hover:border-primary-300'}`}>
             <Sparkles className="h-4 w-4" aria-hidden="true" /> AI Tools ({AI_TOOLS.length})
           </button>
+          <button type="button" role="tab" aria-selected={tab === 'creative'} onClick={() => { setTab('creative'); setCategory(null); setQuery(''); }} className={`inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-bold transition-colors ${tab === 'creative' ? 'border-primary-600 bg-primary-600 text-white' : 'border-slate-300 bg-white text-navy-800 hover:border-primary-300'}`}>
+            <Image className="h-4 w-4" aria-hidden="true" /> Creative AI (98)
+          </button>
         </div>
 
-        <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
+        {tab !== 'creative' ? <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
           <Input
             id="all-tools-search"
             label={tab === 'ai' ? 'Search AI tools' : 'Search tools'}
@@ -178,7 +181,24 @@ export function AllToolsPage() {
           ) : (
             <p className="text-sm text-slate-500">Search by task or AI tool category.</p>
           )}
-        </div>
+        </div> : null}
+
+        {tab === 'creative' ? (
+          <section className="mt-8 rounded-2xl border border-cyan-200 bg-gradient-to-br from-slate-950 to-indigo-950 p-7 text-white sm:p-9" aria-labelledby="creative-ai-directory-title">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-200">HABARI Creative AI directory</p>
+            <h2 id="creative-ai-directory-title" className="mt-2 text-2xl font-black sm:text-3xl">Explore 98 image and video AI tools</h2>
+            <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-300">Compare creative apps, image models, video models and image-and-video helpers. Browse practical descriptions, access notes and category filters before choosing a tool.</p>
+            <div className="mt-6 flex flex-wrap gap-3 text-sm font-semibold">
+              <span className="rounded-full border border-white/20 bg-white/10 px-3 py-2">22 apps & interfaces</span>
+              <span className="rounded-full border border-white/20 bg-white/10 px-3 py-2">40 image models</span>
+              <span className="rounded-full border border-white/20 bg-white/10 px-3 py-2">19 video models</span>
+              <span className="rounded-full border border-white/20 bg-white/10 px-3 py-2">17 creative helpers</span>
+            </div>
+            <Link to="/ai-creative-tools" className="mt-7 inline-flex items-center gap-2 rounded-xl bg-cyan-300 px-5 py-3 text-sm font-extrabold text-slate-950 transition hover:bg-cyan-200">
+              Browse all 98 Creative AI tools <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </section>
+        ) : null}
 
         {tab === 'ai' ? (
           <section className="mt-8 rounded-2xl border border-violet-100 bg-violet-50/70 p-6 sm:p-7" aria-labelledby="ai-tool-selection-title">
