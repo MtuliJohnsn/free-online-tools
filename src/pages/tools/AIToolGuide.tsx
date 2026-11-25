@@ -1320,7 +1320,6 @@ export function AIToolGuide() {
         <p className="inline-flex rounded-full border border-cyan-200/20 bg-white/[0.07] px-3 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-cyan-100">HABARI AI GUIDE</p>
         <h1 className="mt-5 text-3xl font-extrabold tracking-tight sm:text-4xl">{name}</h1>
         <p className="mt-3 max-w-2xl leading-7 text-slate-300">{guide.bestFor}</p>
-        <a href={guide.url} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-indigo-950/30 transition hover:-translate-y-0.5 hover:brightness-110">Visit official website <ExternalLink className="h-4 w-4" /><ArrowUpRight className="h-4 w-4" /></a>
       </header>
 
       <section>
