@@ -230,6 +230,51 @@ export function HomePage() {
         </div>
       </section>
 
+      <section className="border-y border-white/[0.07] bg-[#0b1019] px-4 py-16 sm:px-6 sm:py-20" aria-labelledby="using-tools-heading">
+        <div className="mx-auto max-w-7xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-cyan-200">A practical starting point</p>
+          <h2 id="using-tools-heading" className="mt-3 max-w-3xl text-3xl font-semibold tracking-[-0.04em] text-white sm:text-4xl">
+            Choose a tool that fits the task.
+          </h2>
+          <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-400 sm:text-base">
+            Different tasks need different checks. Use these quick pointers to choose a useful starting point, understand the result and know when to verify it elsewhere.
+          </p>
+          <div className="mt-9 grid gap-4 md:grid-cols-2">
+            <article className="rounded-2xl border border-white/10 bg-white/[0.035] p-6">
+              <h3 className="text-base font-semibold text-white">Calculations and estimates</h3>
+              <p className="mt-3 text-sm leading-7 text-slate-400">
+                Use the percentage calculator for a share or change, the discount calculator to compare a sale price, and the loan calculator to explore fixed-rate repayment scenarios. Check the inputs, units and assumptions before using a figure in a financial decision.
+              </p>
+              <Link to="/tools?category=calculators" className="mt-4 inline-flex text-sm font-semibold text-cyan-200 hover:text-white">Browse calculators <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" /></Link>
+            </article>
+            <article className="rounded-2xl border border-white/10 bg-white/[0.035] p-6">
+              <h3 className="text-base font-semibold text-white">Writing and text preparation</h3>
+              <p className="mt-3 text-sm leading-7 text-slate-400">
+                Check word and character limits before submitting, then use case conversion to adjust headings or labels. A formatting tool changes presentation; it does not proofread facts, spelling or meaning.
+              </p>
+              <Link to="/tools?category=text" className="mt-4 inline-flex text-sm font-semibold text-cyan-200 hover:text-white">Browse text tools <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" /></Link>
+            </article>
+            <article className="rounded-2xl border border-white/10 bg-white/[0.035] p-6">
+              <h3 className="text-base font-semibold text-white">Developer and data utilities</h3>
+              <p className="mt-3 text-sm leading-7 text-slate-400">
+                Format JSON to inspect its structure, test a regular expression against sample text, or convert data between supported formats. Validate the output in the application that will use it, especially when data types or encoding matter.
+              </p>
+              <Link to="/tools?category=developer" className="mt-4 inline-flex text-sm font-semibold text-cyan-200 hover:text-white">Browse developer tools <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" /></Link>
+            </article>
+            <article className="rounded-2xl border border-white/10 bg-white/[0.035] p-6">
+              <h3 className="text-base font-semibold text-white">Dates, time and planning</h3>
+              <p className="mt-3 text-sm leading-7 text-slate-400">
+                Use the age calculator for calendar-date comparisons, the live clock for your device time, and the world time converter to compare locations. Confirm time zones and daylight-saving changes before scheduling important events.
+              </p>
+              <Link to="/tools?category=datetime" className="mt-4 inline-flex text-sm font-semibold text-cyan-200 hover:text-white">Browse date and time tools <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" /></Link>
+            </article>
+          </div>
+          <p className="mt-7 max-w-4xl text-xs leading-6 text-slate-500">
+            HABARI tools are intended for general practical use. Results depend on the information entered and the tool's stated limitations. Verify important financial, legal, security or technical decisions with an appropriate authoritative source.
+          </p>
+        </div>
+      </section>
+
       <section className="relative border-y border-white/[0.07] bg-gradient-to-r from-indigo-400/[0.035] via-white/[0.018] to-cyan-300/[0.035] px-4 py-20 sm:px-6 sm:py-24" aria-labelledby="why-heading">
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-1/4 top-0 h-px bg-gradient-to-r from-transparent via-indigo-200/25 to-transparent" />
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-16">
