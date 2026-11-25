@@ -6,7 +6,6 @@ import {
 import { useDocumentMeta from '@/lib/useDocumentMeta';
 import { Link } from '@/lib/router';
 import { AI_TOOL_DIRECTORY } from '@/data/aiTools';
-import { ExternalLink } from 'lucide-react';
 
 type Category =
   | 'All tools'
