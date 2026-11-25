@@ -4,7 +4,7 @@ import { useDocumentMeta } from '@/lib/useDocumentMeta';
 
 export function NotFoundPage() {
   useDocumentMeta({
-    title: 'Page not found',
+    title: 'Page Not Found | HABARI',
     description: 'The page you are looking for does not exist. Browse HABARI free online tools instead.',
   });
 
