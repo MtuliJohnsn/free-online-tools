@@ -177,28 +177,81 @@ export function AICreativeToolsPage() {
       </section>
 
       {selected && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelected(null); }}>
-          <section role="dialog" aria-modal="true" aria-labelledby="creative-tool-dialog-title" className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl sm:p-8">
-            <button type="button" onClick={() => setSelected(null)} aria-label="Close tool details" className="absolute right-4 top-4 rounded-full bg-slate-100 p-2 text-slate-600 transition hover:bg-slate-200"><X className="h-5 w-5" /></button>
-            <p className="pr-12 text-xs font-bold uppercase tracking-[0.16em] text-primary-700">{selected.category}</p>
-            <h2 id="creative-tool-dialog-title" className="mt-3 pr-10 text-3xl font-extrabold tracking-tight text-navy-900">{selected.name}</h2>
-            <div className="mt-6">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500">What it does</h3>
-              <p className="mt-2 text-base leading-7 text-slate-700">{selected.description}</p>
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/75 p-3 backdrop-blur-sm sm:p-5" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelected(null); }}>
+          <section role="dialog" aria-modal="true" aria-labelledby="creative-tool-dialog-title" className="relative max-h-[94vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-slate-200 bg-[#fbfcff] shadow-2xl">
+            <div className="relative overflow-hidden bg-[#090d20] px-6 py-9 text-white sm:px-9">
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_10%_10%,rgba(124,58,237,0.48),transparent_48%),radial-gradient(ellipse_at_90%_90%,rgba(6,182,212,0.28),transparent_45%)]" />
+              <button type="button" onClick={() => setSelected(null)} aria-label="Close tool details" className="absolute right-4 top-4 z-10 rounded-full border border-white/20 bg-white/10 p-2 text-white transition hover:bg-white/20"><X className="h-5 w-5" /></button>
+              <div className="relative">
+                <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-cyan-200">HABARI AI GUIDE · {selected.category}</p>
+                <h2 id="creative-tool-dialog-title" className="mt-3 max-w-2xl pr-8 text-3xl font-black tracking-tight sm:text-4xl">{selected.name}</h2>
+                <p className="mt-3 max-w-2xl text-base leading-7 text-slate-300">{selected.description}</p>
+                <a href={selected.url} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-fuchsia-500 via-violet-500 to-indigo-500 px-5 py-3 font-bold text-white shadow-lg shadow-violet-950/40 transition hover:-translate-y-0.5 hover:brightness-110">
+                  {selected.linkLabel} <ExternalLink className="h-4 w-4" />
+                </a>
+              </div>
             </div>
-            <div className="mt-6 rounded-xl border border-emerald-100 bg-emerald-50/70 p-5">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-emerald-800">What is free</h3>
-              <p className="mt-2 text-sm leading-7 text-slate-700">{selected.free}</p>
-            </div>
-            <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4">
-              <h3 className="text-sm font-bold text-slate-800">Before you install or use it</h3>
-              <p className="mt-1 text-sm leading-6 text-slate-600">Check the official documentation for hardware requirements, model downloads, license terms and usage restrictions. These can differ between the app and the model you choose.</p>
-            </div>
-            <div className="mt-7 flex flex-col-reverse gap-3 sm:flex-row">
-              <button type="button" onClick={() => setSelected(null)} className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50">Back to directory</button>
-              <a href={selected.url} target="_blank" rel="noopener noreferrer" className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary-700 to-indigo-700 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-indigo-200 hover:brightness-110">
-                {selected.linkLabel} <ExternalLink className="h-4 w-4" />
-              </a>
+
+            <div className="space-y-8 px-6 py-7 sm:px-9 sm:py-9">
+              <section>
+                <div className="flex items-center gap-2"><Sparkles className="h-5 w-5 text-violet-700" /><h3 className="text-xl font-extrabold text-slate-950">About this AI tool</h3></div>
+                <p className="mt-3 leading-7 text-slate-600">{selected.name} {selected.description.charAt(0).toLowerCase() + selected.description.slice(1)} This guide highlights practical ways to evaluate the tool and what to check before using its output.</p>
+              </section>
+
+              <section className="rounded-2xl border border-violet-100 bg-gradient-to-r from-violet-50 via-white to-cyan-50 p-5">
+                <h3 className="font-extrabold text-slate-950">What is {selected.name} best for?</h3>
+                <p className="mt-2 leading-7 text-slate-700">{selected.description}</p>
+              </section>
+
+              <section>
+                <h3 className="text-xl font-extrabold text-slate-950">How to use {selected.name}</h3>
+                <ol className="mt-4 space-y-4">
+                  <li className="flex gap-3"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-violet-100 text-sm font-black text-violet-800">1</span><p className="pt-1 leading-7 text-slate-600">Visit the official website or documentation and confirm the supported workflow, system requirements and account or download steps.</p></li>
+                  <li className="flex gap-3"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-violet-100 text-sm font-black text-violet-800">2</span><p className="pt-1 leading-7 text-slate-600">Start with a small test project that matches your goal. Review available settings, model choices, input formats and usage limits.</p></li>
+                  <li className="flex gap-3"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-violet-100 text-sm font-black text-violet-800">3</span><p className="pt-1 leading-7 text-slate-600">Compare the result with your original brief, refine the settings and check quality, licensing and export requirements before publishing.</p></li>
+                </ol>
+              </section>
+
+              <section>
+                <h3 className="text-xl font-extrabold text-slate-950">Key features and uses</h3>
+                <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                  <li className="rounded-xl border border-slate-200 bg-white p-4 text-sm leading-6 text-slate-700">Supports creative image, video or media workflows within its listed category</li>
+                  <li className="rounded-xl border border-slate-200 bg-white p-4 text-sm leading-6 text-slate-700">Offers a starting point for testing ideas and comparing creative approaches</li>
+                  <li className="rounded-xl border border-slate-200 bg-white p-4 text-sm leading-6 text-slate-700">Can fit into a broader editing or production workflow, depending on compatibility</li>
+                  <li className="rounded-xl border border-slate-200 bg-white p-4 text-sm leading-6 text-slate-700">Requires review of output quality, model terms and any technical limitations</li>
+                </ul>
+              </section>
+
+              <section>
+                <div className="flex items-center gap-2"><Sparkles className="h-5 w-5 text-violet-700" /><h3 className="text-xl font-extrabold text-slate-950">What is free?</h3></div>
+                <div className="mt-4 rounded-2xl border border-emerald-100 bg-emerald-50/70 p-5"><p className="leading-7 text-slate-700">{selected.free}</p></div>
+              </section>
+
+              <section>
+                <h3 className="text-xl font-extrabold text-slate-950">Questions and answers about {selected.name}</h3>
+                <div className="mt-4 space-y-3">
+                  <details className="group rounded-xl border border-slate-200 bg-white p-4"><summary className="cursor-pointer font-semibold text-slate-900">Is {selected.name} free to use?</summary><p className="mt-3 leading-7 text-slate-600">{selected.free} Free access, features and usage limits may change, so confirm the current terms on the provider's website.</p></details>
+                  <details className="group rounded-xl border border-slate-200 bg-white p-4"><summary className="cursor-pointer font-semibold text-slate-900">Can I use its output commercially?</summary><p className="mt-3 leading-7 text-slate-600">That depends on the specific app, model, license and assets involved. Read the current license and terms before using generated or modified media in commercial work.</p></details>
+                  <details className="group rounded-xl border border-slate-200 bg-white p-4"><summary className="cursor-pointer font-semibold text-slate-900">Do I need a powerful computer?</summary><p className="mt-3 leading-7 text-slate-600">Requirements vary. Browser-based services may run in the cloud, while local apps and models can require substantial memory, storage or a compatible graphics processor. Check the official requirements first.</p></details>
+                  <details className="group rounded-xl border border-slate-200 bg-white p-4"><summary className="cursor-pointer font-semibold text-slate-900">Is it safe to download or install?</summary><p className="mt-3 leading-7 text-slate-600">Use the official provider or verified project repository, review permissions and avoid unofficial installers. Check model files and dependencies before running them.</p></details>
+                </div>
+              </section>
+
+              <aside className="rounded-2xl border border-amber-200 bg-amber-50 p-5">
+                <h3 className="font-extrabold text-amber-950">Check AI-generated results</h3>
+                <p className="mt-2 text-sm leading-7 text-amber-900">AI outputs can contain visual errors, artifacts or misleading details. Review generated media carefully, respect people’s rights and check the provider’s privacy, safety and licensing terms before publishing.</p>
+              </aside>
+
+              <div className="flex flex-col gap-4 border-t border-slate-200 pt-6 sm:flex-row sm:items-center sm:justify-between">
+                <div><h3 className="font-extrabold text-slate-950">Ready to try {selected.name}?</h3><p className="mt-1 text-sm text-slate-600">Open the provider's official website to explore the latest features and requirements.</p></div>
+                <a href={selected.url} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-violet-700 px-5 py-3 font-bold text-white transition hover:bg-violet-800">{selected.linkLabel} <ExternalLink className="h-4 w-4" /></a>
+              </div>
+
+              <nav aria-label="More HABARI resources" className="flex flex-wrap gap-x-6 gap-y-2 border-t border-slate-200 pt-5 text-sm font-semibold text-violet-700">
+                <button type="button" onClick={() => setSelected(null)} className="hover:underline">Browse all creative AI tools</button>
+                <a href="/ai-tools" className="hover:underline">Browse all AI tools</a>
+                <a href="/tools" className="hover:underline">Explore all online tools</a>
+              </nav>
             </div>
           </section>
         </div>
