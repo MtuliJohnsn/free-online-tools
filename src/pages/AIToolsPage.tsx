@@ -128,6 +128,9 @@ export function AIToolsPage() {
               <span className="inline-flex items-center rounded-xl border border-white/20 bg-white/5 px-4 py-3 text-sm font-semibold text-slate-200 backdrop-blur">
                 {TOOLS.length} practical AI guides
               </span>
+              <Link to="/ai-creative-tools" className="inline-flex items-center gap-2 rounded-xl border border-cyan-200/30 bg-cyan-300/10 px-4 py-3 text-sm font-bold text-cyan-100 transition hover:bg-cyan-300/20">
+                Explore 98 open image & video tools <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
           </div>
           <div className="mx-auto grid w-full max-w-sm grid-cols-2 gap-3">
