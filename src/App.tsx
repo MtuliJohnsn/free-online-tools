@@ -7,6 +7,7 @@ import { AdSenseAutoAds } from '@/components/AdSenseAutoAds';
 
 const AboutPage = lazy(() => import('@/pages/AboutPage').then((m) => ({ default: m.AboutPage })));
 const AIToolsPage = lazy(() => import('@/pages/AIToolsPage').then((m) => ({ default: m.AIToolsPage })));
+const AICreativeToolsPage = lazy(() => import('@/pages/AICreativeToolsPage').then((m) => ({ default: m.AICreativeToolsPage })));
 const AIToolGuide = lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide })));
 const AllToolsPage = lazy(() => import('@/pages/AllToolsPage').then((m) => ({ default: m.AllToolsPage })));
 const ContactPage = lazy(() => import('@/pages/ContactPage').then((m) => ({ default: m.ContactPage })));
@@ -35,6 +36,8 @@ function renderRoute(pathname: string) {
         return <AboutPage />;
       case 'ai-tools':
         return <AIToolsPage />;
+      case 'ai-creative-tools':
+        return <AICreativeToolsPage />;
       case 'contact':
         return <ContactPage />;
       case 'free-movies':
