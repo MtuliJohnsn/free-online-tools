@@ -4,7 +4,6 @@ import { Link } from '@/lib/router';
 import { useDocumentMeta } from '@/lib/useDocumentMeta';
 import { ToolCard } from '@/components/ToolCard';
 import { AdSlot } from '@/components/AdSlot';
-import { TOOL_GUIDE_DETAILS } from '@/data/toolGuideDetails';
 
 interface ToolPageProps {
   tool: ToolDefinition;
@@ -180,49 +179,6 @@ export function ToolPage({ tool }: ToolPageProps) {
         <div className="rounded-3xl border border-white bg-white p-6 shadow-xl shadow-slate-200/60 ring-1 ring-slate-200/70 sm:p-8 animate-fade-in-up">
           <Tool />
         </div>
-
-        {TOOL_GUIDE_DETAILS[tool.slug] ? (
-          <section className="mt-12 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8" aria-labelledby="tool-guide-title">
-            <div className="max-w-4xl">
-              <p className="text-sm font-bold uppercase tracking-wider text-primary-700">HABARI practical guide</p>
-              <h2 id="tool-guide-title" className="mt-2 text-2xl font-bold text-navy-900">How to use the {tool.name}</h2>
-              <p className="mt-4 leading-relaxed text-slate-700">{TOOL_GUIDE_DETAILS[tool.slug].overview}</p>
-
-              {TOOL_GUIDES[tool.slug] ? (
-                <>
-                  <h3 className="mt-7 text-lg font-bold text-navy-900">Step-by-step instructions</h3>
-                  <ol className="mt-3 list-decimal space-y-2 pl-5 leading-relaxed text-slate-700">
-                    {TOOL_GUIDES[tool.slug].steps.map((step) => <li key={step}>{step}</li>)}
-                  </ol>
-                </>
-              ) : null}
-
-              <h3 className="mt-7 text-lg font-bold text-navy-900">Worked example and practical use</h3>
-              <p className="mt-2 leading-relaxed text-slate-700">{TOOL_GUIDE_DETAILS[tool.slug].example}</p>
-
-              <div className="mt-7 rounded-xl border border-amber-200 bg-amber-50 p-5">
-                <h3 className="font-bold text-amber-950">Accuracy, privacy and limitations</h3>
-                <p className="mt-2 text-sm leading-6 text-amber-950/85">{TOOL_GUIDE_DETAILS[tool.slug].check}</p>
-                {TOOL_GUIDES[tool.slug] ? <p className="mt-2 text-sm leading-6 text-amber-950/85">{TOOL_GUIDES[tool.slug].note}</p> : null}
-              </div>
-
-              <div className="mt-8">
-                <h3 className="text-xl font-bold text-navy-900">Frequently asked questions</h3>
-                <div className="mt-4 divide-y divide-slate-200 border-y border-slate-200">
-                  {TOOL_GUIDE_DETAILS[tool.slug].faqs.map((faq) => (
-                    <details key={faq.question} className="group py-4">
-                      <summary className="flex cursor-pointer list-none items-start justify-between gap-4 font-semibold text-navy-900 marker:content-none">
-                        <span>{faq.question}</span>
-                        <span aria-hidden="true" className="text-primary-700 transition-transform group-open:rotate-45">+</span>
-                      </summary>
-                      <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">{faq.answer}</p>
-                    </details>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </section>
-        ) : null}
 
         <AdSlot className="mt-12" />
 
