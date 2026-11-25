@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { useDocumentMeta } from '@/lib/useDocumentMeta';
 import { Link } from '@/lib/router';
+import { AI_TOOL_DIRECTORY } from '@/data/aiTools';
 
 type Category =
   | 'All tools'
@@ -51,31 +52,12 @@ const CATEGORY_DESCRIPTIONS: Record<Exclude<Category, 'All tools'>, string> = {
   Productivity: 'Find tools that help organize information, connect apps, automate tasks and streamline everyday workflows.',
 };
 
-const TOOLS: AITool[] = [
-  { name: 'ChatGPT', guideUrl: '/tools/chatgpt', category: 'AI assistants', description: 'Ask questions, write, brainstorm, analyze files and create images with an all-purpose AI assistant.', bestFor: 'Everyday AI help', access: 'Free plan available', url: 'https://chatgpt.com', featured: true },
-  { name: 'Google Gemini', guideUrl: '/tools/google-gemini', category: 'AI assistants', description: 'Get help with ideas, questions, writing and tasks across Google services.', bestFor: 'Google users', access: 'Free plan available', url: 'https://gemini.google.com', featured: true },
-  { name: 'Claude', guideUrl: '/tools/claude', category: 'AI assistants', description: 'Work through complex questions, long documents, thoughtful writing and coding tasks.', bestFor: 'Writing & analysis', access: 'Free plan available', url: 'https://claude.ai' },
-  { name: 'Perplexity', guideUrl: '/tools/perplexity', category: 'Research & learning', description: 'Research topics with answers that include links to the sources used.', bestFor: 'Web research', access: 'Free plan available', url: 'https://www.perplexity.ai', featured: true },
-  { name: 'NotebookLM', guideUrl: '/tools/notebooklm', category: 'Research & learning', description: 'Ask questions about your own documents and organize research around your sources.', bestFor: 'Your documents', access: 'Free access available', url: 'https://notebooklm.google.com' },
-  { name: 'Canva', guideUrl: '/tools/canva', category: 'Images & design', description: 'Create social posts, presentations, posters and designs with helpful AI features.', bestFor: 'Easy graphic design', access: 'Free plan available', url: 'https://www.canva.com' },
-  { name: 'Adobe Firefly', guideUrl: '/tools/adobe-firefly', category: 'Images & design', description: 'Generate and edit images and creative assets using Adobe’s generative AI tools.', bestFor: 'Creative image generation', access: 'Free credits available', url: 'https://firefly.adobe.com' },
-  { name: 'Leonardo AI', guideUrl: '/tools/leonardo-ai', category: 'Images & design', description: 'Create AI images and visual concepts from text prompts.', bestFor: 'AI artwork', access: 'Free plan available', url: 'https://leonardo.ai' },
-  { name: 'CapCut', guideUrl: '/tools/capcut', category: 'Video', description: 'Edit videos for social media with templates, captions and AI-assisted features.', bestFor: 'Social video editing', access: 'Free features available', url: 'https://www.capcut.com' },
-  { name: 'Runway', guideUrl: '/tools/runway', category: 'Video', description: 'Explore AI tools for generating and editing video clips and visual effects.', bestFor: 'AI video creation', access: 'Limited free credits', url: 'https://runwayml.com' },
-  { name: 'Grammarly', guideUrl: '/tools/grammarly', category: 'Writing', description: 'Improve clarity, tone, grammar and readability in everyday writing.', bestFor: 'Polishing writing', access: 'Free plan available', url: 'https://www.grammarly.com' },
-  { name: 'DeepL Write', guideUrl: '/tools/deepl-write', category: 'Writing', description: 'Rewrite sentences and improve wording, tone and fluency.', bestFor: 'Rewriting & editing', access: 'Free use available', url: 'https://www.deepl.com/write' },
-  { name: 'ElevenLabs', guideUrl: '/tools/elevenlabs', category: 'Voice & music', description: 'Create natural-sounding AI voices and convert text into speech.', bestFor: 'AI voiceovers', access: 'Free plan available', url: 'https://elevenlabs.io' },
-  { name: 'Suno', guideUrl: '/tools/suno', category: 'Voice & music', description: 'Create songs and music from written prompts and ideas.', bestFor: 'AI music creation', access: 'Free plan available', url: 'https://suno.com' },
-  { name: 'GitHub Copilot', guideUrl: '/tools/github-copilot', category: 'Coding', description: 'Get coding suggestions and AI help directly inside supported code editors.', bestFor: 'Code suggestions', access: 'Free plan available', url: 'https://github.com/features/copilot' },
-  { name: 'Cursor', guideUrl: '/tools/cursor', category: 'Coding', description: 'Use an AI-powered code editor to understand, write and update software.', bestFor: 'AI-assisted coding', access: 'Free tier available', url: 'https://cursor.com' },
-  { name: 'Notion AI', guideUrl: '/tools/notion-ai', category: 'Productivity', description: 'Summarize notes, organize information and help move work forward in Notion.', bestFor: 'Notes & workspaces', access: 'AI features may require a paid plan', url: 'https://www.notion.com/product/ai' },
-  { name: 'Zapier', guideUrl: '/tools/zapier', category: 'Productivity', description: 'Connect apps and automate repetitive workflows, with AI features available.', bestFor: 'Workflow automation', access: 'Free plan available', url: 'https://zapier.com' },
-];
+const TOOLS: AITool[] = AI_TOOL_DIRECTORY;
 
 export function AIToolsPage() {
   useDocumentMeta({
-    title: 'Best AI Tools Directory',
-    description: 'Discover useful AI tools for chat, research, images, video, writing, voice, coding and productivity. Browse by category on HABARI.',
+    title: '100 AI Tools Directory | Practical Guides & Official Links | HABARI',
+    description: 'Compare 100 AI tools for research, writing, images, video, audio, coding and productivity. Read practical HABARI guides and visit official provider websites.',
   });
 
   const [category, setCategory] = useState<Category>('All tools');
@@ -102,14 +84,14 @@ export function AIToolsPage() {
               Your next great idea starts <span className="bg-gradient-to-r from-fuchsia-300 via-violet-300 to-cyan-200 bg-clip-text text-transparent">with the right AI.</span>
             </h1>
             <p className="mt-5 max-w-xl text-base leading-8 text-slate-300 sm:text-lg">
-              A handpicked collection of brilliant AI tools to help you create, discover, work smarter and bring your ideas to life. Find your next favourite tool.
+              Explore 100 AI services with independent HABARI guides. Compare practical uses, workflows, strengths and common questions, then follow the official provider link to decide whether a tool fits your task.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#browse-ai-tools" className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-fuchsia-500 via-violet-500 to-indigo-500 px-5 py-3 font-bold text-white shadow-xl shadow-violet-950/40 transition hover:-translate-y-0.5 hover:brightness-110">
                 Explore AI tools <ArrowRight className="h-4 w-4" />
               </a>
               <span className="inline-flex items-center rounded-xl border border-white/20 bg-white/5 px-4 py-3 text-sm font-semibold text-slate-200 backdrop-blur">
-                {TOOLS.length} hand-picked tools
+                {TOOLS.length} practical AI guides
               </span>
             </div>
           </div>
@@ -134,7 +116,7 @@ export function AIToolsPage() {
           <div>
             <p className="text-sm font-bold uppercase tracking-[0.16em] text-primary-700">Explore & discover</p>
             <h2 className="mt-2 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">Find your AI match</h2>
-            <p className="mt-2 max-w-2xl text-slate-600">Search the collection or explore a category. Each listing opens a detailed HABARI guide with practical instructions, features and answers to common questions.</p>
+            <p className="mt-2 max-w-2xl text-slate-600">Search all 100 listings or filter by the kind of work you need to do. Every listing links to a matching HABARI guide with an overview, suggested workflow, strengths and questions to check before signing up.</p>
           </div>
           <div className="inline-flex items-center gap-2 self-start rounded-full bg-white px-4 py-2 text-sm font-bold text-violet-700 shadow-md shadow-violet-100 ring-1 ring-violet-100 sm:self-auto">
             <WandSparkles className="h-4 w-4 text-violet-600" /> Curated directory
@@ -148,7 +130,7 @@ export function AIToolsPage() {
           </div>
           <div className="rounded-2xl border border-violet-100 bg-white p-4 shadow-sm">
             <p className="font-bold text-slate-900">2. Compare the practical details</p>
-            <p className="mt-1 text-sm leading-6 text-slate-600">Check the tool’s main purpose, free-plan limits, supported features and whether it fits your workflow.</p>
+            <p className="mt-1 text-sm leading-6 text-slate-600">Compare the task it supports, account requirements, current usage limits, supported formats and the provider’s privacy terms.</p>
           </div>
           <div className="rounded-2xl border border-violet-100 bg-white p-4 shadow-sm">
             <p className="font-bold text-slate-900">3. Review before relying on it</p>
