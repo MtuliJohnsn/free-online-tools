@@ -139,7 +139,10 @@ const TOOL_GUIDES: Record<string, ToolGuide> = {
 };
 
 export function ToolPage({ tool }: ToolPageProps) {
-  useDocumentMeta({ title: tool.name, description: tool.description });
+  useDocumentMeta({
+    title: `${tool.name} — Free Online Tool | HABARI`,
+    description: `${tool.description} Read the step-by-step instructions, practical example, limitations and answers to common questions.`,
+  });
 
   const Icon = tool.icon;
   const Tool = tool.component;
