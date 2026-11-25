@@ -8,29 +8,891 @@ export type AICreativeTool = {
   linkLabel: string;
 };
 
-const COMPRESSED_DIRECTORY = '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';
+const DIRECTORY: AICreativeTool[] = [
+  {
+    "name": "chaiNNer",
+    "slug": "chainner",
+    "category": "Apps & interfaces",
+    "description": "A node-based local app for chaining upscale, restore and other image-processing models. Useful when you want a pipeline, not a single click.",
+    "free": "Free and open source (GPL-3.0). Run it on your own computer. No card and no usage fee. You need enough RAM or VRAM for the model you pick.",
+    "url": "https://github.com/chaiNNer-org/chaiNNer",
+    "linkLabel": "Official GitHub"
+  },
+  {
+    "name": "Comfy Desktop",
+    "slug": "comfy-desktop",
+    "category": "Apps & interfaces",
+    "description": "Official desktop app from Comfy Org. Install it on your own hardware and run the same open models without setting up the terminal yourself.",
+    "free": "The official desktop build is free to download from Comfy Org. You run it on your own computer, with no card required for the app itself.",
+    "url": "https://www.comfy.org/download",
+    "linkLabel": "Official download"
+  },
+  {
+    "name": "ComfyUI",
+    "slug": "comfyui",
+    "category": "Apps & interfaces",
+    "description": "The most used open-source node editor for local image and video generation. Official templates cover Flux, Qwen-Image, Z-Image, Wan, LTX and more.",
+    "free": "Free and open source (GPL-3.0). Run it on your own computer. No card and no usage fee. You need enough RAM or VRAM for the model you pick.",
+    "url": "https://www.comfy.org/",
+    "linkLabel": "Official site"
+  },
+  {
+    "name": "ComfyUI Manager",
+    "slug": "comfyui-manager",
+    "category": "Apps & interfaces",
+    "description": "The official Comfy Org extension manager. Install, update and disable custom nodes from inside ComfyUI.",
+    "free": "Free and open source (GPL-3.0). Run it on your own computer. No card and no usage fee. You need enough RAM or VRAM for the model you pick.",
+    "url": "https://github.com/Comfy-Org/ComfyUI-Manager",
+    "linkLabel": "Official GitHub"
+  },
+  {
+    "name": "DiffusionBee",
+    "slug": "diffusionbee",
+    "category": "Apps & interfaces",
+    "description": "A one-click Mac app for running Stable Diffusion locally, including on Apple silicon. Official site and GitHub are still live.",
+    "free": "Free and open source (AGPL-3.0). Run it on your own computer. No card and no usage fee. You need enough RAM or VRAM for the model you pick.",
+    "url": "https://diffusionbee.com/",
+    "linkLabel": "Official site"
+  },
+  {
+    "name": "Draw Things",
+    "slug": "draw-things",
+    "category": "Apps & interfaces",
+    "description": "A native AI image and video app for iPhone, iPad and Mac. It runs models on Apple hardware, including offline local generation.",
+    "free": "The official app is free to download. The Draw Things community project is GPL-3.0. You run models on your own Apple device, with no card required for the official app itself.",
+    "url": "https://drawthings.ai/",
+    "linkLabel": "Official site"
+  },
+  {
+    "name": "Easy Diffusion",
+    "slug": "easy-diffusion",
+    "category": "Apps & interfaces",
+    "description": "A one-click local installer and browser UI for Stable Diffusion. Aimed at people who want to start without a complicated setup.",
+    "free": "Free to download from the official GitHub repo. The project's LICENSE grants use free of charge, with extra use-based restrictions in that file. Read the official LICENSE before commercial use.",
+    "url": "https://github.com/easydiffusion/easydiffusion",
+    "linkLabel": "Official GitHub"
+  },
+  {
+    "name": "Fooocus",
+    "slug": "fooocus",
+    "category": "Apps & interfaces",
+    "description": "A simple local Midjourney-style interface by lllyasviel. Focus on the prompt; the app handles many quality settings for you.",
+    "free": "Free and open source (GPL-3.0). Run it on your own computer. No card and no usage fee. You need enough RAM or VRAM for the model you pick.",
+    "url": "https://github.com/lllyasviel/Fooocus",
+    "linkLabel": "Official GitHub"
+  },
+  {
+    "name": "FramePack",
+    "slug": "framepack",
+    "category": "Apps & interfaces",
+    "description": "lllyasviel's local tool for making video diffusion practical on a consumer GPU, by generating frames in a packed, memory-efficient way.",
+    "free": "Free to download from the official GitHub repo (lllyasviel/FramePack) and run on your own computer. No card. Read the repository license and README before commercial use.",
+    "url": "https://github.com/lllyasviel/FramePack",
+    "linkLabel": "Official GitHub"
+  },
+  {
+    "name": "InvokeAI",
+    "slug": "invokeai",
+    "category": "Apps & interfaces",
+    "description": "A polished local studio for image generation and canvas editing. The community edition is open source and runs on your own machine.",
+    "free": "Free and open source (Apache 2.0). Run it on your own computer. No card and no usage fee. You need enough RAM or VRAM for the model you pick.",
+    "url": "https://github.com/invoke-ai/InvokeAI",
+    "linkLabel": "Official GitHub"
+  },
+  {
+    "name": "Kohya SS",
+    "slug": "kohya-ss",
+    "category": "Apps & interfaces",
+    "description": "The well-known local GUI for training and fine-tuning image models (including LoRA) on your own GPU.",
+    "free": "Free and open source (Apache 2.0). Run it on your own computer. No card and no usage fee. You need enough RAM or VRAM for the model you pick.",
+    "url": "https://github.com/bmaltais/kohya_ss",
+    "linkLabel": "Official GitHub"
+  },
+  {
+    "name": "Krita AI Diffusion",
+    "slug": "krita-ai-diffusion",
+    "category": "Apps & interfaces",
+    "description": "Officially maintained plugin that puts local (or managed) image generation, inpaint and outpaint inside Krita, the free painting app.",
+    "free": "Free and open source (GPL-3.0). Run it on your own computer. No card and no usage fee. You need enough RAM or VRAM for the model you pick. Krita itself is also free and open source.",
+    "url": "https://github.com/Acly/krita-ai-diffusion",
+    "linkLabel": "Official GitHub"
+  },
+  {
+    "name": "LivePortrait",
+    "slug": "liveportrait",
+    "category": "Apps & interfaces",
+    "description": "Official Kuaishou / Kling research tool that animates a portrait from a driving video, running locally.",
+    "free": "Free and open source (MIT). Run it on your own computer. No card and no usage fee. You need enough RAM or VRAM for the model you pick.",
+    "url": "https://github.com/KlingAIResearch/LivePortrait",
+    "linkLabel": "Official GitHub"
+  },
+  {
+    "name": "Mochi Diffusion",
+    "slug": "mochi-diffusion",
+    "category": "Apps & interfaces",
+    "description": "A native macOS app that runs Stable Diffusion on Apple silicon using Apple's ML stack, fully on your machine.",
+    "free": "Free and open source. The official repository is MochiDiffusion/MochiDiffusion on GitHub. You run it locally on a Mac, with no card.",
+    "url": "https://github.com/MochiDiffusion/MochiDiffusion",
+    "linkLabel": "Official GitHub"
+  },
+  {
+    "name": "Pinokio",
+    "slug": "pinokio",
+    "category": "Apps & interfaces",
+    "description": "A local browser that can install and run AI apps for you with one click, including many image and video tools.",
+    "free": "Free and open source (MIT). Run it on your own computer. No card and no usage fee. You need enough RAM or VRAM for the model you pick.",
+    "url": "https://github.com/pinokiocomputer/pinokio",
+    "linkLabel": "Official GitHub"
+  },
+  {
+    "name": "SD.Next",
+    "slug": "sd-next",
+    "category": "Apps & interfaces",
+    "description": "Vlad Mandic's all-in-one local UI. It can back onto Diffusers or other backends and run many current open image and video models.",
+    "free": "Free and open source (Apache 2.0). Run it on your own computer. No card and no usage fee. You need enough RAM or VRAM for the model you pick.",
+    "url": "https://github.com/vladmandic/sdnext",
+    "linkLabel": "Official GitHub"
+  },
+  {
+    "name": "Stability Matrix",
+    "slug": "stability-matrix",
+    "category": "Apps & interfaces",
+    "description": "A package manager and launcher for local AI image apps. Install ComfyUI, WebUI and others, and keep models in one library.",
+    "free": "Free and open source (AGPL-3.0). Run it on your own computer. No card and no usage fee. You need enough RAM or VRAM for the model you pick.",
+    "url": "https://github.com/LykosAI/StabilityMatrix",
+    "linkLabel": "Official GitHub"
+  },
+  {
+    "name": "Stable Diffusion WebUI",
+    "slug": "stable-diffusion-webui",
+    "category": "Apps & interfaces",
+    "description": "The original Automatic1111 web UI. A familiar browser interface for running Stable Diffusion and compatible models on your own PC.",
+    "free": "Free and open source (AGPL-3.0). Run it on your own computer. No card and no usage fee. You need enough RAM or VRAM for the model you pick.",
+    "url": "https://github.com/AUTOMATIC1111/stable-diffusion-webui",
+    "linkLabel": "Official GitHub"
+  },
+  {
+    "name": "Stable Diffusion WebUI Forge",
+    "slug": "stable-diffusion-webui-forge",
+    "category": "Apps & interfaces",
+    "description": "A well-known Automatic1111 fork by lllyasviel that focuses on faster loading and lower VRAM for local image generation.",
+    "free": "Free and open source (AGPL-3.0). Run it on your own computer. No card and no usage fee. You need enough RAM or VRAM for the model you pick.",
+    "url": "https://github.com/lllyasviel/stable-diffusion-webui-forge",
+    "linkLabel": "Official GitHub"
+  },
+  {
+    "name": "SwarmUI",
+    "slug": "swarmui",
+    "category": "Apps & interfaces",
+    "description": "A friendly front end (by the developer of Swarm) that can drive ComfyUI in the background for local image and video generation.",
+    "free": "Free and open source (MIT). Run it on your own computer. No card and no usage fee. You need enough RAM or VRAM for the model you pick.",
+    "url": "https://github.com/mcmonkeyprojects/SwarmUI",
+    "linkLabel": "Official GitHub"
+  },
+  {
+    "name": "Upscayl",
+    "slug": "upscayl",
+    "category": "Apps & interfaces",
+    "description": "A free desktop upscaler for Linux, macOS and Windows. Drop in a photo, pick a model, and enlarge it locally.",
+    "free": "Free and open source (AGPL-3.0). Run it on your own computer. No card and no usage fee. You need enough RAM or VRAM for the model you pick.",
+    "url": "https://upscayl.org/",
+    "linkLabel": "Official site"
+  },
+  {
+    "name": "WanGP",
+    "slug": "wangp",
+    "category": "Apps & interfaces",
+    "description": "A local web app for GPU-poor machines. It wraps Wan, LTX, Hunyuan Video, Flux, Qwen-Image and other open models in one interface, with optional Colab.",
+    "free": "Free to download from the official GitHub repo and run on your own GPU. The README describes it as open source; the repo does not publish a standard SPDX license file, so read the README before commercial use.",
+    "url": "https://github.com/deepbeepmeep/WanGP",
+    "linkLabel": "Official GitHub"
+  },
+  {
+    "name": "AuraFlow v0.3",
+    "slug": "auraflow-v0-3",
+    "category": "Image models",
+    "description": "Official AuraFlow v0.3 text-to-image model from fal, with Apache 2.0 weights you can run locally.",
+    "free": "The official weights are free to download (Apache 2.0). You run them locally, so there is no per-image fee or card. Accept any Hugging Face gate if the card asks, then follow the license text on that card.",
+    "url": "https://huggingface.co/fal/AuraFlow-v0.3",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "ERNIE-Image",
+    "slug": "ernie-image",
+    "category": "Image models",
+    "description": "Official Baidu ERNIE-Image model, Apache 2.0, listed in the ComfyUI open-weights catalog.",
+    "free": "The official weights are free to download (Apache 2.0). You run them locally, so there is no per-image fee or card. Accept any Hugging Face gate if the card asks, then follow the license text on that card.",
+    "url": "https://huggingface.co/baidu/ERNIE-Image",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "FIBO",
+    "slug": "fibo",
+    "category": "Image models",
+    "description": "Official BRIA FIBO image model, also listed in the ComfyUI open-weights catalog.",
+    "free": "Free to download and run locally after you follow the official Hugging Face card. The card names the license as BRIA FIBO license (bria-fibo). Read the current license text on that card before any commercial use.",
+    "url": "https://huggingface.co/briaai/FIBO",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "FLUX.1 [dev]",
+    "slug": "flux-1-dev",
+    "category": "Image models",
+    "description": "The widely used FLUX.1 dev text-to-image model from Black Forest Labs. Official weights are on Hugging Face behind the lab's license gate.",
+    "free": "Free to download and run locally after you follow the official Hugging Face card. The card names the license as FLUX.1 [dev] Non-Commercial License. Personal and non-commercial use only, as stated on the official card. Read the current license text on that card before any commercial use.",
+    "url": "https://huggingface.co/black-forest-labs/FLUX.1-dev",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "FLUX.1 [schnell]",
+    "slug": "flux-1-schnell",
+    "category": "Image models",
+    "description": "The original few-step FLUX.1 model from Black Forest Labs. Apache 2.0 weights, still a solid local workhorse.",
+    "free": "The official weights are free to download (Apache 2.0). You run them locally, so there is no per-image fee or card. Accept any Hugging Face gate if the card asks, then follow the license text on that card.",
+    "url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "FLUX.1 Fill [dev]",
+    "slug": "flux-1-fill-dev",
+    "category": "Image models",
+    "description": "Official FLUX.1 inpainting / fill model from Black Forest Labs, for editing regions of an image locally.",
+    "free": "Free to download and run locally after you follow the official Hugging Face card. The card names the license as FLUX.1 [dev] Non-Commercial License. Personal and non-commercial use only, as stated on the official card. Read the current license text on that card before any commercial use.",
+    "url": "https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "FLUX.1 Kontext [dev]",
+    "slug": "flux-1-kontext-dev",
+    "category": "Image models",
+    "description": "Official FLUX.1 model for editing an image from a prompt while keeping context, from Black Forest Labs.",
+    "free": "Free to download and run locally after you follow the official Hugging Face card. The card names the license as FLUX.1 [dev] Non-Commercial License. Personal and non-commercial use only, as stated on the official card. Read the current license text on that card before any commercial use.",
+    "url": "https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "FLUX.1 Krea [dev]",
+    "slug": "flux-1-krea-dev",
+    "category": "Image models",
+    "description": "A Krea-tuned official FLUX.1 dev variant published by Black Forest Labs for local text-to-image use.",
+    "free": "Free to download and run locally after you follow the official Hugging Face card. The card names the license as FLUX.1 [dev] Non-Commercial License. Personal and non-commercial use only, as stated on the official card. Read the current license text on that card before any commercial use.",
+    "url": "https://huggingface.co/black-forest-labs/FLUX.1-Krea-dev",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "FLUX.2 [dev]",
+    "slug": "flux-2-dev",
+    "category": "Image models",
+    "description": "Black Forest Labs' 32B-class FLUX.2 dev model for generation and reference editing. Weights are on the official Hugging Face card.",
+    "free": "Free to download and run locally after you follow the official Hugging Face card. The card names the license as FLUX Non-Commercial License. Personal and non-commercial use only, as stated on the official card. Read the current license text on that card before any commercial use.",
+    "url": "https://huggingface.co/black-forest-labs/FLUX.2-dev",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "FLUX.2 [klein] 4B",
+    "slug": "flux-2-klein-4b",
+    "category": "Image models",
+    "description": "Black Forest Labs' compact FLUX.2 model for generation and editing. The 4B weights are Apache 2.0 and are the practical Flux default on a consumer GPU.",
+    "free": "The official weights are free to download (Apache 2.0). You run them locally, so there is no per-image fee or card. Accept any Hugging Face gate if the card asks, then follow the license text on that card.",
+    "url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "FLUX.2 [klein] 9B",
+    "slug": "flux-2-klein-9b",
+    "category": "Image models",
+    "description": "The larger klein variant from Black Forest Labs. Official card puts it under the FLUX Non-Commercial License.",
+    "free": "Free to download and run locally after you follow the official Hugging Face card. The card names the license as FLUX Non-Commercial License. Personal and non-commercial use only, as stated on the official card. Read the current license text on that card before any commercial use.",
+    "url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-9B",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "FLUX.2 [klein] base 4B",
+    "slug": "flux-2-klein-base-4b",
+    "category": "Image models",
+    "description": "The base (undistilled) 4B FLUX.2 klein weights from Black Forest Labs. Official card marks them Apache 2.0.",
+    "free": "The official weights are free to download (Apache 2.0). You run them locally, so there is no per-image fee or card. Accept any Hugging Face gate if the card asks, then follow the license text on that card.",
+    "url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4B",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "HiDream-I1 Fast",
+    "slug": "hidream-i1-fast",
+    "category": "Image models",
+    "description": "Official fast HiDream-I1 variant. MIT-licensed, meant for quicker local generation.",
+    "free": "The official weights are free to download (MIT). You run them locally, so there is no per-image fee or card. Accept any Hugging Face gate if the card asks, then follow the license text on that card.",
+    "url": "https://huggingface.co/HiDream-ai/HiDream-I1-Fast",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "HiDream-I1 Full",
+    "slug": "hidream-i1-full",
+    "category": "Image models",
+    "description": "Official full-size HiDream-I1 image model. MIT-licensed weights from HiDream-ai.",
+    "free": "The official weights are free to download (MIT). You run them locally, so there is no per-image fee or card. Accept any Hugging Face gate if the card asks, then follow the license text on that card.",
+    "url": "https://huggingface.co/HiDream-ai/HiDream-I1-Full",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "HunyuanImage 2.1",
+    "slug": "hunyuanimage-2-1",
+    "category": "Image models",
+    "description": "Official Tencent HunyuanImage 2.1 weights for local text-to-image.",
+    "free": "Free to download and run locally after you follow the official Hugging Face card. The card names the license as Tencent Hunyuan Community License. Read the current license text on that card before any commercial use.",
+    "url": "https://huggingface.co/tencent/HunyuanImage-2.1",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "HunyuanImage 3.0",
+    "slug": "hunyuanimage-3-0",
+    "category": "Image models",
+    "description": "Official Tencent HunyuanImage 3.0 weights, a later Hunyuan image model on Hugging Face.",
+    "free": "Free to download and run locally after you follow the official Hugging Face card. The card names the license as Tencent Hunyuan Community License. Read the current license text on that card before any commercial use.",
+    "url": "https://huggingface.co/tencent/HunyuanImage-3.0",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "Janus-Pro-7B",
+    "slug": "janus-pro-7b",
+    "category": "Image models",
+    "description": "DeepSeek's official 7B multimodal Janus-Pro model. It can understand and generate images. MIT-licensed weights.",
+    "free": "The official weights are free to download (MIT). You run them locally, so there is no per-image fee or card. Accept any Hugging Face gate if the card asks, then follow the license text on that card.",
+    "url": "https://huggingface.co/deepseek-ai/Janus-Pro-7B",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "Kandinsky 3",
+    "slug": "kandinsky-3",
+    "category": "Image models",
+    "description": "Official Kandinsky 3 text-to-image model from the Kandinsky community org. Apache 2.0 weights.",
+    "free": "The official weights are free to download (Apache 2.0). You run them locally, so there is no per-image fee or card. Accept any Hugging Face gate if the card asks, then follow the license text on that card.",
+    "url": "https://huggingface.co/kandinsky-community/kandinsky-3",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "Kolors",
+    "slug": "kolors",
+    "category": "Image models",
+    "description": "Official Kolors text-to-image model from Kwai, with Apache 2.0 weights.",
+    "free": "The official weights are free to download (Apache 2.0). You run them locally, so there is no per-image fee or card. Accept any Hugging Face gate if the card asks, then follow the license text on that card.",
+    "url": "https://huggingface.co/Kwai-Kolors/Kolors",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "LongCat-Image",
+    "slug": "longcat-image",
+    "category": "Image models",
+    "description": "Official Meituan LongCat image model, Apache 2.0, listed in the ComfyUI open-weights catalog.",
+    "free": "The official weights are free to download (Apache 2.0). You run them locally, so there is no per-image fee or card. Accept any Hugging Face gate if the card asks, then follow the license text on that card.",
+    "url": "https://huggingface.co/meituan-longcat/LongCat-Image",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "Lumina-Image 2.0",
+    "slug": "lumina-image-2-0",
+    "category": "Image models",
+    "description": "Official Lumina-Image 2.0 weights from Alpha-VLLM, Apache 2.0, for local text-to-image.",
+    "free": "The official weights are free to download (Apache 2.0). You run them locally, so there is no per-image fee or card. Accept any Hugging Face gate if the card asks, then follow the license text on that card.",
+    "url": "https://huggingface.co/Alpha-VLLM/Lumina-Image-2.0",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "PixArt-Sigma",
+    "slug": "pixart-sigma",
+    "category": "Image models",
+    "description": "Official PixArt-Sigma XL 1024 text-to-image model (PixArt-alpha). A strong open alternative from the PixArt line.",
+    "free": "Free to download and run locally after you follow the official Hugging Face card. The card names the license as CreativeML Open RAIL++ license. Read the current license text on that card before any commercial use.",
+    "url": "https://huggingface.co/PixArt-alpha/PixArt-Sigma-XL-2-1024-MS",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "Playground v2.5",
+    "slug": "playground-v2-5",
+    "category": "Image models",
+    "description": "Official Playground v2.5 aesthetic 1024px image model, with weights on Hugging Face.",
+    "free": "Free to download and run locally after you follow the official Hugging Face card. The card names the license as Playground v2.5 Community License. Read the current license text on that card before any commercial use.",
+    "url": "https://huggingface.co/playgroundai/playground-v2.5-1024px-aesthetic",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "Qwen-Image",
+    "slug": "qwen-image",
+    "category": "Image models",
+    "description": "The original official Qwen-Image text-to-image model. Apache 2.0 weights, known for typography and bilingual prompts.",
+    "free": "The official weights are free to download (Apache 2.0). You run them locally, so there is no per-image fee or card. Accept any Hugging Face gate if the card asks, then follow the license text on that card.",
+    "url": "https://huggingface.co/Qwen/Qwen-Image",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "Qwen-Image 2.1",
+    "slug": "qwen-image-2-1",
+    "category": "Image models",
+    "description": "Official Qwen-Image 2.1 weights from the Qwen team. Used for local generation and editing; compact GGUF builds are discussed widely, but this card is the official source.",
+    "free": "Free to download and run locally after you follow the official Hugging Face card. The card names the license as Qwen Research license. Read the current license text on that card before any commercial use.",
+    "url": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "Qwen-Image-2512",
+    "slug": "qwen-image-2512",
+    "category": "Image models",
+    "description": "A current official Qwen-Image release (Apache 2.0) from the Qwen team, for local text-to-image including readable text in images.",
+    "free": "The official weights are free to download (Apache 2.0). You run them locally, so there is no per-image fee or card. Accept any Hugging Face gate if the card asks, then follow the license text on that card.",
+    "url": "https://huggingface.co/Qwen/Qwen-Image-2512",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "Qwen-Image-Edit",
+    "slug": "qwen-image-edit",
+    "category": "Image models",
+    "description": "Official Qwen image-editing model. Change an existing picture from a prompt, locally, with Apache 2.0 weights.",
+    "free": "The official weights are free to download (Apache 2.0). You run them locally, so there is no per-image fee or card. Accept any Hugging Face gate if the card asks, then follow the license text on that card.",
+    "url": "https://huggingface.co/Qwen/Qwen-Image-Edit",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "Qwen-Image-Edit-2509",
+    "slug": "qwen-image-edit-2509",
+    "category": "Image models",
+    "description": "A later official Qwen image-editing release (September 2025 tag on the card). Apache 2.0, local image-to-image.",
+    "free": "The official weights are free to download (Apache 2.0). You run them locally, so there is no per-image fee or card. Accept any Hugging Face gate if the card asks, then follow the license text on that card.",
+    "url": "https://huggingface.co/Qwen/Qwen-Image-Edit-2509",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "Qwen-Image-Layered",
+    "slug": "qwen-image-layered",
+    "category": "Image models",
+    "description": "Official Qwen model for layered / composable image generation, with Apache 2.0 weights on Hugging Face.",
+    "free": "The official weights are free to download (Apache 2.0). You run them locally, so there is no per-image fee or card. Accept any Hugging Face gate if the card asks, then follow the license text on that card.",
+    "url": "https://huggingface.co/Qwen/Qwen-Image-Layered",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "Sana 1600M",
+    "slug": "sana-1600m",
+    "category": "Image models",
+    "description": "Official NVIDIA / Efficient-Large-Model Sana 1600M 1024px image model. Apache 2.0, designed to be efficient for its quality.",
+    "free": "The official weights are free to download (Apache 2.0). You run them locally, so there is no per-image fee or card. Accept any Hugging Face gate if the card asks, then follow the license text on that card.",
+    "url": "https://huggingface.co/Efficient-Large-Model/Sana_1600M_1024px_BF16",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "SDXL Turbo",
+    "slug": "sdxl-turbo",
+    "category": "Image models",
+    "description": "Stability AI's few-step SDXL variant for much faster local image generation.",
+    "free": "Free to download and run locally after you follow the official Hugging Face card. The card names the license as Stability AI Non-Commercial Community License (sai-nc-community). Non-commercial use only, as stated on the official card. Read the current license text on that card before any commercial use.",
+    "url": "https://huggingface.co/stabilityai/sdxl-turbo",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "SDXL-Lightning",
+    "slug": "sdxl-lightning",
+    "category": "Image models",
+    "description": "ByteDance's official few-step SDXL accelerators. Run them locally on top of SDXL for faster images.",
+    "free": "Free to download and run locally after you follow the official Hugging Face card. The card names the license as CreativeML Open RAIL++ license. Read the current license text on that card before any commercial use.",
+    "url": "https://huggingface.co/ByteDance/SDXL-Lightning",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "Stable Cascade",
+    "slug": "stable-cascade",
+    "category": "Image models",
+    "description": "Official Stability AI Cascade image model, a faster architecture than classic SDXL, with weights on the official card.",
+    "free": "Free to download and run locally after you follow the official Hugging Face card. The card names the license as Stable Cascade Non-Commercial Community License. Non-commercial limits are stated on the official card. Read the current license text on that card before any commercial use.",
+    "url": "https://huggingface.co/stabilityai/stable-cascade",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "Stable Diffusion 1.5",
+    "slug": "stable-diffusion-1-5",
+    "category": "Image models",
+    "description": "The classic SD 1.5 checkpoint, now hosted at the official stable-diffusion-v1-5 organization. Light enough for older GPUs and a huge ControlNet ecosystem.",
+    "free": "Free to download and run locally after you follow the official Hugging Face card. The card names the license as CreativeML OpenRAIL-M license. Read the current license text on that card before any commercial use.",
+    "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "Stable Diffusion 3.5 Large",
+    "slug": "stable-diffusion-3-5-large",
+    "category": "Image models",
+    "description": "The larger official SD 3.5 model from Stability AI. More demand on VRAM; weights are on the official card.",
+    "free": "Free to download and run locally after you follow the official Hugging Face card. The card names the license as Stability AI Community License. Read the current license text on that card before any commercial use.",
+    "url": "https://huggingface.co/stabilityai/stable-diffusion-3.5-large",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "Stable Diffusion 3.5 Large Turbo",
+    "slug": "stable-diffusion-3-5-large-turbo",
+    "category": "Image models",
+    "description": "Official few-step (turbo) variant of SD 3.5 Large from Stability AI, for faster local runs.",
+    "free": "Free to download and run locally after you follow the official Hugging Face card. The card names the license as Stability AI Community License. Read the current license text on that card before any commercial use.",
+    "url": "https://huggingface.co/stabilityai/stable-diffusion-3.5-large-turbo",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "Stable Diffusion 3.5 Medium",
+    "slug": "stable-diffusion-3-5-medium",
+    "category": "Image models",
+    "description": "Stability AI's official SD 3.5 Medium weights, sized for higher-quality local generation than SDXL on a capable GPU.",
+    "free": "Free to download and run locally after you follow the official Hugging Face card. The card names the license as Stability AI Community License. Read the current license text on that card before any commercial use.",
+    "url": "https://huggingface.co/stabilityai/stable-diffusion-3.5-medium",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "Stable Diffusion XL",
+    "slug": "stable-diffusion-xl",
+    "category": "Image models",
+    "description": "Stability AI's SDXL 1.0 base model. Still one of the easiest high-quality local image models to run, with a huge ecosystem of add-ons.",
+    "free": "Free to download and run locally after you follow the official Hugging Face card. The card names the license as CreativeML Open RAIL++ license. Read the current license text on that card before any commercial use.",
+    "url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "Z-Image",
+    "slug": "z-image",
+    "category": "Image models",
+    "description": "The base official Z-Image weights from Tongyi / Alibaba. Apache 2.0, for local text-to-image.",
+    "free": "The official weights are free to download (Apache 2.0). You run them locally, so there is no per-image fee or card. Accept any Hugging Face gate if the card asks, then follow the license text on that card.",
+    "url": "https://huggingface.co/Tongyi-MAI/Z-Image",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "Z-Image-Turbo",
+    "slug": "z-image-turbo",
+    "category": "Image models",
+    "description": "Tongyi / Alibaba's fast Z-Image model. Official Apache 2.0 weights for local text-to-image, also listed in the ComfyUI open-weights catalog.",
+    "free": "The official weights are free to download (Apache 2.0). You run them locally, so there is no per-image fee or card. Accept any Hugging Face gate if the card asks, then follow the license text on that card.",
+    "url": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "AuraSR",
+    "slug": "aurasr",
+    "category": "Image & video helpers",
+    "description": "Official fal AuraSR GAN super-resolution model for real-world image upscaling, with a public GitHub repo and Hugging Face card.",
+    "free": "Free to download from the official GitHub repo and Hugging Face card. The GitHub repo is licensed CC BY-SA 4.0. Read that license for share-alike terms.",
+    "url": "https://github.com/fal-ai/aura-sr",
+    "linkLabel": "Official GitHub"
+  },
+  {
+    "name": "BiRefNet",
+    "slug": "birefnet",
+    "category": "Image & video helpers",
+    "description": "Official BiRefNet high-quality background-removal / dichotomic segmentation model. MIT-licensed weights.",
+    "free": "The official weights are free to download (MIT). You run them locally, so there is no per-image fee or card. Accept any Hugging Face gate if the card asks, then follow the license text on that card.",
+    "url": "https://huggingface.co/ZhengPeng7/BiRefNet",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "CodeFormer",
+    "slug": "codeformer",
+    "category": "Image & video helpers",
+    "description": "Official S-Lab face-restoration model (NeurIPS 2022). Restores faces in old or messy photos, locally.",
+    "free": "Free to download from the official GitHub repo under the S-Lab License 1.0, which allows redistribution and use for non-commercial purposes, as stated in that LICENSE file.",
+    "url": "https://github.com/sczhou/CodeFormer",
+    "linkLabel": "Official GitHub"
+  },
+  {
+    "name": "ControlNet",
+    "slug": "controlnet",
+    "category": "Image & video helpers",
+    "description": "The original official ControlNet project by lllyasviel. Steer a local image model with edges, depth, pose and other maps.",
+    "free": "Free and open source (Apache 2.0). Run it on your own computer. No card and no usage fee. You need enough RAM or VRAM for the model you pick.",
+    "url": "https://github.com/lllyasviel/ControlNet",
+    "linkLabel": "Official GitHub"
+  },
+  {
+    "name": "ControlNet Canny SDXL",
+    "slug": "controlnet-canny-sdxl",
+    "category": "Image & video helpers",
+    "description": "Official Diffusers ControlNet Canny weights for SDXL, so you can guide SDXL with edge maps locally.",
+    "free": "Free to download and run locally after you follow the official Hugging Face card. The card names the license as CreativeML Open RAIL++ license. Read the current license text on that card before any commercial use.",
+    "url": "https://huggingface.co/diffusers/controlnet-canny-sdxl-1.0",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "Depth Anything V2",
+    "slug": "depth-anything-v2",
+    "category": "Image & video helpers",
+    "description": "Official Depth Anything V2 Large model from the Depth Anything team. Estimates depth maps you can feed into ControlNet or 3D workflows.",
+    "free": "Free to download and run locally after you follow the official Hugging Face card. The card names the license as CC BY-NC 4.0. Non-commercial use only, as stated on the official card. Read the current license text on that card before any commercial use.",
+    "url": "https://huggingface.co/depth-anything/Depth-Anything-V2-Large",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "GFPGAN",
+    "slug": "gfpgan",
+    "category": "Image & video helpers",
+    "description": "Official Tencent ARC face-restoration model. Widely used locally to clean faces after generation or upscaling.",
+    "free": "Free to download from the official GitHub repo. The official LICENSE says GFPGAN is licensed under Apache License 2.0, except for listed third-party components.",
+    "url": "https://github.com/TencentARC/GFPGAN",
+    "linkLabel": "Official GitHub"
+  },
+  {
+    "name": "Hunyuan3D 2",
+    "slug": "hunyuan3d-2",
+    "category": "Image & video helpers",
+    "description": "Official Tencent Hunyuan3D 2 model for generating 3D assets locally, listed in the ComfyUI open-weights catalog.",
+    "free": "Free to download and run locally after you follow the official Hugging Face card. The card names the license as Tencent Hunyuan Community License. Read the current license text on that card before any commercial use.",
+    "url": "https://huggingface.co/tencent/Hunyuan3D-2",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "Hunyuan3D 2.1",
+    "slug": "hunyuan3d-2-1",
+    "category": "Image & video helpers",
+    "description": "A later official Tencent Hunyuan3D 2.1 release, with weights on Hugging Face.",
+    "free": "Free to download and run locally after you follow the official Hugging Face card. The card names the license as Tencent Hunyuan Community License. Read the current license text on that card before any commercial use.",
+    "url": "https://huggingface.co/tencent/Hunyuan3D-2.1",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "IC-Light",
+    "slug": "ic-light",
+    "category": "Image & video helpers",
+    "description": "lllyasviel's official local relighting tool. Change the lighting on a subject while keeping the scene consistent.",
+    "free": "Free and open source (Apache 2.0). Run it on your own computer. No card and no usage fee. You need enough RAM or VRAM for the model you pick.",
+    "url": "https://github.com/lllyasviel/IC-Light",
+    "linkLabel": "Official GitHub"
+  },
+  {
+    "name": "InstantID",
+    "slug": "instantid",
+    "category": "Image & video helpers",
+    "description": "Official InstantID project for keeping a person's identity in new images, without a long training run. Apache 2.0, runs locally.",
+    "free": "Free and open source (Apache 2.0). Run it on your own computer. No card and no usage fee. You need enough RAM or VRAM for the model you pick.",
+    "url": "https://github.com/instantX-research/InstantID",
+    "linkLabel": "Official GitHub"
+  },
+  {
+    "name": "IP-Adapter",
+    "slug": "ip-adapter",
+    "category": "Image & video helpers",
+    "description": "Official IP-Adapter weights (h94) for image-prompt conditioning. Apache 2.0, used widely in ComfyUI and Diffusers.",
+    "free": "The official weights are free to download (Apache 2.0). You run them locally, so there is no per-image fee or card. Accept any Hugging Face gate if the card asks, then follow the license text on that card.",
+    "url": "https://huggingface.co/h94/IP-Adapter",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "Real-ESRGAN",
+    "slug": "real-esrgan",
+    "category": "Image & video helpers",
+    "description": "The classic open-source upscaler for images and video frames. Official code is BSD-3-Clause; you run it locally.",
+    "free": "Free and open source (BSD-3-Clause). Run it on your own computer. No card and no usage fee. You need enough RAM or VRAM for the model you pick.",
+    "url": "https://github.com/xinntao/Real-ESRGAN",
+    "linkLabel": "Official GitHub"
+  },
+  {
+    "name": "RMBG 2.0",
+    "slug": "rmbg-2-0",
+    "category": "Image & video helpers",
+    "description": "Official BRIA RMBG 2.0 background-removal model. Run it locally to cut a subject out of a photo.",
+    "free": "Free to download and run locally after you follow the official Hugging Face card. The card names the license as BRIA RMBG 2.0 license (bria-rmbg-2.0). Read the current license text on that card before any commercial use.",
+    "url": "https://huggingface.co/briaai/RMBG-2.0",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "SAM 2",
+    "slug": "sam-2",
+    "category": "Image & video helpers",
+    "description": "Official Meta Segment Anything 2 (Hiera Large) weights. Apache 2.0, for cutting out objects in images and video locally.",
+    "free": "The official weights are free to download (Apache 2.0). You run them locally, so there is no per-image fee or card. Accept any Hugging Face gate if the card asks, then follow the license text on that card.",
+    "url": "https://huggingface.co/facebook/sam2-hiera-large",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "SeedVR2 7B",
+    "slug": "seedvr2-7b",
+    "category": "Image & video helpers",
+    "description": "Official ByteDance-Seed SeedVR2-7B restoration / video-quality model. Apache 2.0, also listed in the ComfyUI catalog.",
+    "free": "The official weights are free to download (Apache 2.0). You run them locally, so there is no per-image fee or card. Accept any Hugging Face gate if the card asks, then follow the license text on that card.",
+    "url": "https://huggingface.co/ByteDance-Seed/SeedVR2-7B",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "SwinIR",
+    "slug": "swinir",
+    "category": "Image & video helpers",
+    "description": "Official SwinIR image restoration and super-resolution models (Jingyun Liang et al.). Apache 2.0.",
+    "free": "Free and open source (Apache 2.0). Run it on your own computer. No card and no usage fee. You need enough RAM or VRAM for the model you pick.",
+    "url": "https://github.com/JingyunLiang/SwinIR",
+    "linkLabel": "Official GitHub"
+  },
+  {
+    "name": "CogVideoX-2B",
+    "slug": "cogvideox-2b",
+    "category": "Video models",
+    "description": "Official CogVideoX 2B text-to-video model (now under zai-org on Hugging Face). Apache 2.0 weights.",
+    "free": "The official weights are free to download (Apache 2.0). You run them locally, so there is no per-image fee or card. Accept any Hugging Face gate if the card asks, then follow the license text on that card.",
+    "url": "https://huggingface.co/zai-org/CogVideoX-2b",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "CogVideoX-5B",
+    "slug": "cogvideox-5b",
+    "category": "Video models",
+    "description": "Official CogVideoX 5B model. The official license allows free academic research use; commercial use needs a license through the form named on the official card.",
+    "free": "Free to download from the official Hugging Face card. The CogVideoX License on that card allows free use for academic research. Commercial use requires registering for a commercial license through the official form linked from the card.",
+    "url": "https://huggingface.co/zai-org/CogVideoX-5b",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "HunyuanVideo",
+    "slug": "hunyuanvideo",
+    "category": "Video models",
+    "description": "The original official Tencent HunyuanVideo model, still published on Hugging Face.",
+    "free": "Free to download and run locally after you follow the official Hugging Face card. The card names the license as Tencent Hunyuan Community License. Read the current license text on that card before any commercial use.",
+    "url": "https://huggingface.co/tencent/HunyuanVideo",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "HunyuanVideo 1.5",
+    "slug": "hunyuanvideo-1-5",
+    "category": "Video models",
+    "description": "Official Tencent HunyuanVideo 1.5 weights for local text-to-video. Check the community license on the card, including any regional limits.",
+    "free": "Free to download and run locally after you follow the official Hugging Face card. The card names the license as Tencent Hunyuan Community License. Read the current license text on that card before any commercial use.",
+    "url": "https://huggingface.co/tencent/HunyuanVideo-1.5",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "LTX-2",
+    "slug": "ltx-2",
+    "category": "Video models",
+    "description": "Official Lightricks LTX-2 video model, the first of the LTX-2 line, with weights on Hugging Face.",
+    "free": "Free to download and run locally after you follow the official Hugging Face card. The card names the license as LTX-2 Community License Agreement. That agreement includes revenue and commercial limits stated on the official card. Read the current license text on that card before any commercial use.",
+    "url": "https://huggingface.co/Lightricks/LTX-2",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "LTX-2.3",
+    "slug": "ltx-2-3",
+    "category": "Video models",
+    "description": "Official Lightricks LTX-2.3 video model, a prior 2.x release still published on Hugging Face.",
+    "free": "Free to download and run locally after you follow the official Hugging Face card. The card names the license as LTX-2 Community License Agreement. That agreement includes revenue and commercial limits stated on the official card. Read the current license text on that card before any commercial use.",
+    "url": "https://huggingface.co/Lightricks/LTX-2.3",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "LTX-2.5",
+    "slug": "ltx-2-5",
+    "category": "Video models",
+    "description": "Lightricks' official LTX-2.5 video (and audio) model. Current LTX generation, with ComfyUI templates on the official catalog.",
+    "free": "Free to download and run locally after you follow the official Hugging Face card. The card names the license as LTX-2.x Community License Agreement. That agreement includes revenue and commercial limits stated on the official card. Read the current license text on that card before any commercial use.",
+    "url": "https://huggingface.co/Lightricks/LTX-2.5",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "MiniMax H3",
+    "slug": "minimax-h3",
+    "category": "Video models",
+    "description": "Official MiniMax H3 video (and audio) model, also listed in the ComfyUI open-weights catalog.",
+    "free": "Free to download and run locally after you follow the official Hugging Face card. The card names the license as MiniMax H3 Community License Agreement. Read the current license text on that card before any commercial use.",
+    "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "Mochi 1",
+    "slug": "mochi-1",
+    "category": "Video models",
+    "description": "Official Genmo Mochi 1 preview video model. Apache 2.0 weights for local text-to-video.",
+    "free": "The official weights are free to download (Apache 2.0). You run them locally, so there is no per-image fee or card. Accept any Hugging Face gate if the card asks, then follow the license text on that card.",
+    "url": "https://huggingface.co/genmo/mochi-1-preview",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "NVIDIA Cosmos 1.0 7B",
+    "slug": "nvidia-cosmos-1-0-7b",
+    "category": "Video models",
+    "description": "Official NVIDIA Cosmos 1.0 Diffusion 7B Text2World model, for generating world/video sequences locally.",
+    "free": "Free to download and run locally after you follow the official Hugging Face card. The card names the license as NVIDIA Open Model License. Read the current license text on that card before any commercial use.",
+    "url": "https://huggingface.co/nvidia/Cosmos-1.0-Diffusion-7B-Text2World",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "Open-Sora",
+    "slug": "open-sora",
+    "category": "Video models",
+    "description": "Official Open-Sora video generation project from HPC-AI Tech. Apache 2.0 code and weights aimed at open local video production.",
+    "free": "The official weights are free to download (Apache 2.0). You run them locally, so there is no per-image fee or card. Accept any Hugging Face gate if the card asks, then follow the license text on that card.",
+    "url": "https://github.com/hpcaitech/Open-Sora",
+    "linkLabel": "Official GitHub"
+  },
+  {
+    "name": "Open-Sora v2",
+    "slug": "open-sora-v2",
+    "category": "Video models",
+    "description": "Official Open-Sora v2 weights from HPC-AI Tech, Apache 2.0, on Hugging Face.",
+    "free": "The official weights are free to download (Apache 2.0). You run them locally, so there is no per-image fee or card. Accept any Hugging Face gate if the card asks, then follow the license text on that card.",
+    "url": "https://huggingface.co/hpcai-tech/Open-Sora-v2",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "SkyReels V1",
+    "slug": "skyreels-v1",
+    "category": "Video models",
+    "description": "Official Skywork SkyReels-V1 Hunyuan T2V model. Apache 2.0 weights for local text-to-video.",
+    "free": "The official weights are free to download (Apache 2.0). You run them locally, so there is no per-image fee or card. Accept any Hugging Face gate if the card asks, then follow the license text on that card.",
+    "url": "https://huggingface.co/Skywork/SkyReels-V1-Hunyuan-T2V",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "Wan 2.1 I2V 14B 720P",
+    "slug": "wan-2-1-i2v-14b-720p",
+    "category": "Video models",
+    "description": "Official Wan 2.1 14B image-to-video model (720p) from Wan-AI. Apache 2.0.",
+    "free": "The official weights are free to download (Apache 2.0). You run them locally, so there is no per-image fee or card. Accept any Hugging Face gate if the card asks, then follow the license text on that card.",
+    "url": "https://huggingface.co/Wan-AI/Wan2.1-I2V-14B-720P",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "Wan 2.1 T2V 1.3B",
+    "slug": "wan-2-1-t2v-1-3b",
+    "category": "Video models",
+    "description": "The small official Wan 2.1 text-to-video model (1.3B). Apache 2.0, easier to fit on a modest GPU.",
+    "free": "The official weights are free to download (Apache 2.0). You run them locally, so there is no per-image fee or card. Accept any Hugging Face gate if the card asks, then follow the license text on that card.",
+    "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "Wan 2.1 T2V 14B",
+    "slug": "wan-2-1-t2v-14b",
+    "category": "Video models",
+    "description": "Official Wan 2.1 14B text-to-video model from Wan-AI. Apache 2.0, still widely used locally.",
+    "free": "The official weights are free to download (Apache 2.0). You run them locally, so there is no per-image fee or card. Accept any Hugging Face gate if the card asks, then follow the license text on that card.",
+    "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-14B",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "Wan 2.2 I2V A14B",
+    "slug": "wan-2-2-i2v-a14b",
+    "category": "Video models",
+    "description": "Official Wan 2.2 image-to-video MoE model. Apache 2.0 weights from Wan-AI.",
+    "free": "The official weights are free to download (Apache 2.0). You run them locally, so there is no per-image fee or card. Accept any Hugging Face gate if the card asks, then follow the license text on that card.",
+    "url": "https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "Wan 2.2 T2V A14B",
+    "slug": "wan-2-2-t2v-a14b",
+    "category": "Video models",
+    "description": "Official Wan 2.2 text-to-video MoE model (14B active). Apache 2.0; needs much more memory than the 5B variant.",
+    "free": "The official weights are free to download (Apache 2.0). You run them locally, so there is no per-image fee or card. Accept any Hugging Face gate if the card asks, then follow the license text on that card.",
+    "url": "https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B",
+    "linkLabel": "Official model card"
+  },
+  {
+    "name": "Wan 2.2 TI2V 5B",
+    "slug": "wan-2-2-ti2v-5b",
+    "category": "Video models",
+    "description": "The compact official Wan 2.2 text-and-image-to-video model (5B). Apache 2.0, the usual starting point for local Wan video on a consumer GPU.",
+    "free": "The official weights are free to download (Apache 2.0). You run them locally, so there is no per-image fee or card. Accept any Hugging Face gate if the card asks, then follow the license text on that card.",
+    "url": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B",
+    "linkLabel": "Official model card"
+  }
+];
 
 export async function loadAICreativeTools(): Promise<AICreativeTool[]> {
-  const binary = atob(COMPRESSED_DIRECTORY);
-  const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
-  const stream = new Blob([bytes.buffer as ArrayBuffer]).stream().pipeThrough(new DecompressionStream('gzip'));
-  const json = await new Response(stream).text();
-  const parsed: unknown = JSON.parse(json);
-
-  if (!Array.isArray(parsed)) {
-    throw new Error('Creative AI directory data is not a list.');
-  }
-
-  // Validate each entry so one incomplete record cannot crash the entire page.
-  return parsed
-    .filter((item): item is Record<string, unknown> => Boolean(item) && typeof item === 'object')
-    .map((item, index) => ({
-      name: typeof item.name === 'string' && item.name.trim() ? item.name : 'Creative AI tool',
-      slug: typeof item.slug === 'string' && item.slug.trim() ? item.slug : `creative-ai-tool-${index + 1}`,
-      category: typeof item.category === 'string' ? item.category : 'Apps & interfaces',
-      description: typeof item.description === 'string' ? item.description : 'Explore this creative AI project and review its official documentation for details.',
-      free: typeof item.free === 'string' ? item.free : 'Check the official website for current access, pricing and usage limits.',
-      url: typeof item.url === 'string' ? item.url : '#',
-      linkLabel: typeof item.linkLabel === 'string' ? item.linkLabel : 'Visit official website',
-    })) as AICreativeTool[];
+  return DIRECTORY;
 }
