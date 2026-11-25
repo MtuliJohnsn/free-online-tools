@@ -3,6 +3,7 @@ import { Link, useLocation } from '@/lib/router';
 import { useDocumentMeta } from '@/lib/useDocumentMeta';
 
 type Guide = {
+  name?: string;
   url: string;
   overview: string;
   bestFor: string;
@@ -229,6 +230,7 @@ const GUIDES: Record<string, Guide> = {
     ]
   },
   'microsoft-copilot': {
+    name: 'Microsoft Copilot',
     url: 'https://copilot.microsoft.com',
     overview: 'Microsoft Copilot is an AI assistant for answering questions, creating content and working across Microsoft services. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
     bestFor: 'General assistance and Microsoft workflows.',
@@ -241,6 +243,7 @@ const GUIDES: Record<string, Guide> = {
     ]
   },
   'meta-ai': {
+    name: 'Meta AI',
     url: 'https://www.meta.ai',
     overview: 'Meta AI is a conversational AI assistant for questions, brainstorming and everyday creative tasks. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
     bestFor: 'Everyday questions and ideas.',
@@ -253,6 +256,7 @@ const GUIDES: Record<string, Guide> = {
     ]
   },
   'grok': {
+    name: 'Grok',
     url: 'https://grok.com',
     overview: 'Grok is a conversational AI assistant with search and information features. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
     bestFor: 'General assistance and current-topic exploration.',
@@ -265,6 +269,7 @@ const GUIDES: Record<string, Guide> = {
     ]
   },
   'mistral-le-chat': {
+    name: 'Mistral Le Chat',
     url: 'https://chat.mistral.ai',
     overview: 'Mistral Le Chat is an AI assistant for research, writing, coding and document-based tasks. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
     bestFor: 'General assistance and analysis.',
@@ -277,6 +282,7 @@ const GUIDES: Record<string, Guide> = {
     ]
   },
   'deepseek': {
+    name: 'DeepSeek',
     url: 'https://chat.deepseek.com',
     overview: 'DeepSeek is an AI assistant offering conversational, reasoning and coding capabilities. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
     bestFor: 'Reasoning and coding tasks.',
@@ -289,6 +295,7 @@ const GUIDES: Record<string, Guide> = {
     ]
   },
   'poe': {
+    name: 'Poe',
     url: 'https://poe.com',
     overview: 'Poe is a platform for exploring and chatting with AI assistants and bots from different providers. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
     bestFor: 'Trying different AI assistants.',
@@ -301,6 +308,7 @@ const GUIDES: Record<string, Guide> = {
     ]
   },
   'elicit': {
+    name: 'Elicit',
     url: 'https://elicit.com',
     overview: 'Elicit is a research assistant designed to help find and synthesize academic papers. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
     bestFor: 'Literature reviews and academic research.',
@@ -313,6 +321,7 @@ const GUIDES: Record<string, Guide> = {
     ]
   },
   'consensus': {
+    name: 'Consensus',
     url: 'https://consensus.app',
     overview: 'Consensus is a research search engine that helps explore findings from scientific papers. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
     bestFor: 'Evidence discovery from research papers.',
@@ -325,6 +334,7 @@ const GUIDES: Record<string, Guide> = {
     ]
   },
   'scite': {
+    name: 'Scite',
     url: 'https://scite.ai',
     overview: 'Scite is a research platform that helps inspect how scholarly publications are cited. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
     bestFor: 'Checking research context and citations.',
@@ -337,6 +347,7 @@ const GUIDES: Record<string, Guide> = {
     ]
   },
   'researchrabbit': {
+    name: 'ResearchRabbit',
     url: 'https://www.researchrabbit.ai',
     overview: 'ResearchRabbit is a research discovery tool for exploring connected academic papers and authors. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
     bestFor: 'Finding related academic literature.',
@@ -349,6 +360,7 @@ const GUIDES: Record<string, Guide> = {
     ]
   },
   'semantic-scholar': {
+    name: 'Semantic Scholar',
     url: 'https://www.semanticscholar.org',
     overview: 'Semantic Scholar is an academic search platform with AI-supported discovery features. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
     bestFor: 'Searching scholarly literature.',
@@ -361,6 +373,7 @@ const GUIDES: Record<string, Guide> = {
     ]
   },
   'ideogram': {
+    name: 'Ideogram',
     url: 'https://ideogram.ai',
     overview: 'Ideogram is an image-generation platform known for creating visuals that can include readable text. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
     bestFor: 'Posters, graphics and text-led images.',
@@ -373,6 +386,7 @@ const GUIDES: Record<string, Guide> = {
     ]
   },
   'midjourney': {
+    name: 'Midjourney',
     url: 'https://www.midjourney.com',
     overview: 'Midjourney is an AI image-generation service for creating stylized visual concepts from prompts. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
     bestFor: 'Art direction and image generation.',
@@ -385,6 +399,7 @@ const GUIDES: Record<string, Guide> = {
     ]
   },
   'recraft': {
+    name: 'Recraft',
     url: 'https://www.recraft.ai',
     overview: 'Recraft is a visual-generation platform for creating illustrations, icons and design assets. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
     bestFor: 'Brand graphics and vector-style assets.',
@@ -397,6 +412,7 @@ const GUIDES: Record<string, Guide> = {
     ]
   },
   'krea': {
+    name: 'Krea',
     url: 'https://www.krea.ai',
     overview: 'Krea is a creative platform for generating, editing and enhancing visual content with AI. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
     bestFor: 'Visual exploration and image enhancement.',
@@ -409,6 +425,7 @@ const GUIDES: Record<string, Guide> = {
     ]
   },
   'playground': {
+    name: 'Playground',
     url: 'https://playground.com',
     overview: 'Playground is an AI-assisted creative platform for generating and editing images and designs. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
     bestFor: 'Image creation and design experiments.',
@@ -421,6 +438,7 @@ const GUIDES: Record<string, Guide> = {
     ]
   },
   'pika': {
+    name: 'Pika',
     url: 'https://pika.art',
     overview: 'Pika is an AI video creation platform for turning prompts and images into short clips. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
     bestFor: 'Short-form generative video.',
@@ -433,6 +451,7 @@ const GUIDES: Record<string, Guide> = {
     ]
   },
   'luma-dream-machine': {
+    name: 'Luma Dream Machine',
     url: 'https://lumalabs.ai/dream-machine',
     overview: 'Luma Dream Machine is a generative video tool for creating and developing visual scenes from prompts and images. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
     bestFor: 'Generative video and scene concepts.',
@@ -445,6 +464,7 @@ const GUIDES: Record<string, Guide> = {
     ]
   },
   'kling-ai': {
+    name: 'Kling AI',
     url: 'https://klingai.com',
     overview: 'Kling AI is an AI creative platform with tools for generating video and images. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
     bestFor: 'AI-generated video and visuals.',
@@ -457,6 +477,7 @@ const GUIDES: Record<string, Guide> = {
     ]
   },
   'descript': {
+    name: 'Descript',
     url: 'https://www.descript.com',
     overview: 'Descript is an audio and video editor with transcript-based editing and AI production features. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
     bestFor: 'Podcast and video editing.',
@@ -469,6 +490,7 @@ const GUIDES: Record<string, Guide> = {
     ]
   },
   'veed': {
+    name: 'VEED',
     url: 'https://www.veed.io',
     overview: 'VEED is an online video editor with tools for subtitles, cleanup and AI-assisted production. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
     bestFor: 'Browser-based video editing.',
@@ -481,6 +503,7 @@ const GUIDES: Record<string, Guide> = {
     ]
   },
   'synthesia': {
+    name: 'Synthesia',
     url: 'https://www.synthesia.io',
     overview: 'Synthesia is a platform for creating presenter-style videos with AI avatars and voiceovers. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
     bestFor: 'Training and explainer videos.',
@@ -493,6 +516,7 @@ const GUIDES: Record<string, Guide> = {
     ]
   },
   'heygen': {
+    name: 'HeyGen',
     url: 'https://www.heygen.com',
     overview: 'HeyGen is an AI video platform for avatar-led videos, translation and localization workflows. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
     bestFor: 'Avatar videos and video translation.',
@@ -505,6 +529,7 @@ const GUIDES: Record<string, Guide> = {
     ]
   },
   'jasper': {
+    name: 'Jasper',
     url: 'https://www.jasper.ai',
     overview: 'Jasper is an AI writing platform focused on marketing content and brand-oriented workflows. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
     bestFor: 'Marketing content production.',
@@ -517,6 +542,7 @@ const GUIDES: Record<string, Guide> = {
     ]
   },
   'copy-ai': {
+    name: 'Copy.ai',
     url: 'https://www.copy.ai',
     overview: 'Copy.ai is an AI platform for drafting marketing copy and supporting go-to-market workflows. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
     bestFor: 'Marketing copy and sales content.',
@@ -529,6 +555,7 @@ const GUIDES: Record<string, Guide> = {
     ]
   },
   'quillbot': {
+    name: 'QuillBot',
     url: 'https://quillbot.com',
     overview: 'QuillBot is a writing toolkit with paraphrasing, summarizing and grammar-support features. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
     bestFor: 'Rewriting and summarizing text.',
@@ -541,6 +568,7 @@ const GUIDES: Record<string, Guide> = {
     ]
   },
   'wordtune': {
+    name: 'Wordtune',
     url: 'https://www.wordtune.com',
     overview: 'Wordtune is a writing assistant for rewriting sentences and adjusting tone and clarity. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
     bestFor: 'Sentence-level rewriting.',
@@ -553,6 +581,7 @@ const GUIDES: Record<string, Guide> = {
     ]
   },
   'languagetool': {
+    name: 'LanguageTool',
     url: 'https://languagetool.org',
     overview: 'LanguageTool is a grammar and style checker for reviewing writing in multiple languages. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
     bestFor: 'Grammar and style checking.',
@@ -565,6 +594,7 @@ const GUIDES: Record<string, Guide> = {
     ]
   },
   'writesonic': {
+    name: 'Writesonic',
     url: 'https://writesonic.com',
     overview: 'Writesonic is an AI writing and search-visibility platform for creating and improving online content. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
     bestFor: 'Content drafting and optimization.',
@@ -577,6 +607,7 @@ const GUIDES: Record<string, Guide> = {
     ]
   },
   'murf-ai': {
+    name: 'Murf AI',
     url: 'https://murf.ai',
     overview: 'Murf AI is a voice-generation platform for producing narration and voiceovers from text. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
     bestFor: 'Voiceovers for presentations and videos.',
@@ -589,6 +620,7 @@ const GUIDES: Record<string, Guide> = {
     ]
   },
   'playht': {
+    name: 'PlayHT',
     url: 'https://play.ht',
     overview: 'PlayHT is a text-to-speech platform for generating natural-sounding voice content. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
     bestFor: 'Text-to-speech and audio narration.',
@@ -601,6 +633,7 @@ const GUIDES: Record<string, Guide> = {
     ]
   },
   'aiva': {
+    name: 'AIVA',
     url: 'https://www.aiva.ai',
     overview: 'AIVA is an AI music composition platform for creating instrumental music and soundtrack ideas. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
     bestFor: 'Instrumental music composition.',
@@ -613,6 +646,7 @@ const GUIDES: Record<string, Guide> = {
     ]
   },
   'udio': {
+    name: 'Udio',
     url: 'https://www.udio.com',
     overview: 'Udio is an AI music-generation service for exploring and creating music from prompts. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
     bestFor: 'Music generation and song ideas.',
@@ -625,6 +659,7 @@ const GUIDES: Record<string, Guide> = {
     ]
   },
   'replit': {
+    name: 'Replit',
     url: 'https://replit.com',
     overview: 'Replit is a browser-based development environment with AI features for building and debugging apps. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
     bestFor: 'Building and deploying software projects.',
@@ -637,6 +672,7 @@ const GUIDES: Record<string, Guide> = {
     ]
   },
   'bolt-new': {
+    name: 'Bolt.new',
     url: 'https://bolt.new',
     overview: 'Bolt.new is an AI-powered development tool for creating and iterating on web applications from prompts. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
     bestFor: 'Rapid web app prototyping.',
@@ -649,6 +685,7 @@ const GUIDES: Record<string, Guide> = {
     ]
   },
   'lovable': {
+    name: 'Lovable',
     url: 'https://lovable.dev',
     overview: 'Lovable is an AI app-building platform for turning product ideas into working web applications. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
     bestFor: 'Building full-stack app prototypes.',
@@ -661,6 +698,7 @@ const GUIDES: Record<string, Guide> = {
     ]
   },
   'v0': {
+    name: 'v0',
     url: 'https://v0.app',
     overview: 'v0 is an AI interface-generation tool for creating and refining web UI concepts and code. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
     bestFor: 'Generating frontend interfaces.',
@@ -673,6 +711,7 @@ const GUIDES: Record<string, Guide> = {
     ]
   },
   'tabnine': {
+    name: 'Tabnine',
     url: 'https://www.tabnine.com',
     overview: 'Tabnine is an AI coding assistant that provides code completion and development support. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
     bestFor: 'Code completion in developer workflows.',
@@ -685,6 +724,7 @@ const GUIDES: Record<string, Guide> = {
     ]
   },
   'clickup-ai': {
+    name: 'ClickUp AI',
     url: 'https://clickup.com/ai',
     overview: 'ClickUp AI is aI features inside a work-management platform for tasks, documents and team workflows. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
     bestFor: 'Project and task management.',
@@ -697,6 +737,7 @@ const GUIDES: Record<string, Guide> = {
     ]
   },
   'make': {
+    name: 'Make',
     url: 'https://www.make.com',
     overview: 'Make is a visual automation platform for connecting apps and designing multi-step workflows. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
     bestFor: 'No-code workflow automation.',
@@ -709,6 +750,7 @@ const GUIDES: Record<string, Guide> = {
     ]
   },
   'n8n': {
+    name: 'n8n',
     url: 'https://n8n.io',
     overview: 'n8n is a workflow automation platform for connecting services and building custom automations. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
     bestFor: 'Flexible workflow automation.',
@@ -721,6 +763,7 @@ const GUIDES: Record<string, Guide> = {
     ]
   },
   'otter-ai': {
+    name: 'Otter.ai',
     url: 'https://otter.ai',
     overview: 'Otter.ai is an AI meeting assistant that creates transcripts and summaries from conversations. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
     bestFor: 'Meeting notes and transcription.',
@@ -733,6 +776,7 @@ const GUIDES: Record<string, Guide> = {
     ]
   },
   'fireflies-ai': {
+    name: 'Fireflies.ai',
     url: 'https://fireflies.ai',
     overview: 'Fireflies.ai is an AI meeting assistant for recording, transcribing and summarizing conversations. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
     bestFor: 'Meeting transcription and searchable notes.',
@@ -751,7 +795,7 @@ export function AIToolGuide() {
   const segments = pathname.split('/').filter(Boolean);
   const slug = segments[segments.length - 1] ?? '';
   const guide = GUIDES[slug];
-  const name = slug === 'chatgpt' ? 'ChatGPT' : slug === 'google-gemini' ? 'Google Gemini' : slug === 'adobe-firefly' ? 'Adobe Firefly' : slug === 'github-copilot' ? 'GitHub Copilot' : slug === 'deepl-write' ? 'DeepL Write' : slug === 'notion-ai' ? 'Notion AI' : slug === 'leonardo-ai' ? 'Leonardo AI' : slug === 'elevenlabs' ? 'ElevenLabs' : slug.split('-').map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(' ');
+  const name = guide?.name ?? (slug === 'chatgpt' ? 'ChatGPT' : slug === 'google-gemini' ? 'Google Gemini' : slug === 'adobe-firefly' ? 'Adobe Firefly' : slug === 'github-copilot' ? 'GitHub Copilot' : slug === 'deepl-write' ? 'DeepL Write' : slug === 'notion-ai' ? 'Notion AI' : slug === 'leonardo-ai' ? 'Leonardo AI' : slug === 'elevenlabs' ? 'ElevenLabs' : slug.split('-').map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(' ') );
 
   useDocumentMeta({
     title: guide ? `${name} AI Tool Guide: Uses and How to Get Started` : 'AI Tool Guide',
