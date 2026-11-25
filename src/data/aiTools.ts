@@ -1,18 +1,11 @@
-export type AIToolCategory = 'AI assistants' | 'Research & learning' | 'Images & design' | 'Video' | 'Writing' | 'Voice & music' | 'Coding' | 'Productivity';
+export type AIToolCategory = 'AI assistants' | 'Research & learning' | 'Images & design' | 'Video' | 'Writing' | 'Voice & music' | 'Coding' | 'Productivity' | 'Presentations' | 'Design' | 'Marketing & SEO' | 'Local AI' | 'AI Models & Platforms' | 'Data & analytics' | 'Customer support';
 
 export interface AIToolDirectoryItem {
-  name: string;
-  slug: string;
-  category: AIToolCategory;
-  description: string;
-  bestFor: string;
-  access: string;
-  url: string;
-  guideUrl: string;
-  featured?: boolean;
+  name: string; slug: string; category: AIToolCategory; description: string;
+  bestFor: string; access: string; url: string; guideUrl: string; featured?: boolean;
 }
 
-// Each entry is matched to a practical HABARI guide and an official provider website.
+// Every directory entry links to a matching HABARI guide and the provider's official website.
 export const AI_TOOL_DIRECTORY: AIToolDirectoryItem[] = [
   {
     "name": "ChatGPT",
@@ -688,7 +681,7 @@ export const AI_TOOL_DIRECTORY: AIToolDirectoryItem[] = [
   {
     "name": "Gamma",
     "slug": "gamma",
-    "category": "Productivity",
+    "category": "Presentations",
     "description": "Gamma is a service for presentations tasks. Turns prompts and source material into visual slides and shareable pages. This guide explains practical ways to evaluate it and what to check before using its output.",
     "bestFor": "Creating first-draft presentations.",
     "access": "Check provider for current free access and limits",
@@ -699,7 +692,7 @@ export const AI_TOOL_DIRECTORY: AIToolDirectoryItem[] = [
   {
     "name": "Beautiful.ai",
     "slug": "beautiful-ai",
-    "category": "Productivity",
+    "category": "Presentations",
     "description": "Beautiful.ai is a service for presentations tasks. A presentation platform with guided layouts and design automation for business slides. This guide explains practical ways to evaluate it and what to check before using its output.",
     "bestFor": "Polished business presentations.",
     "access": "Check provider for current free access and limits",
@@ -710,7 +703,7 @@ export const AI_TOOL_DIRECTORY: AIToolDirectoryItem[] = [
   {
     "name": "Pitch",
     "slug": "pitch",
-    "category": "Productivity",
+    "category": "Presentations",
     "description": "Pitch is a service for presentations tasks. A collaborative platform for creating, sharing and reviewing slide decks. This guide explains practical ways to evaluate it and what to check before using its output.",
     "bestFor": "Team slide collaboration.",
     "access": "Check provider for current free access and limits",
@@ -721,7 +714,7 @@ export const AI_TOOL_DIRECTORY: AIToolDirectoryItem[] = [
   {
     "name": "SlidesAI",
     "slug": "slidesai",
-    "category": "Productivity",
+    "category": "Presentations",
     "description": "SlidesAI is a service for presentations tasks. Turns written content into presentation slide drafts for supported slide workflows. This guide explains practical ways to evaluate it and what to check before using its output.",
     "bestFor": "Turning notes into slide drafts.",
     "access": "Check provider for current free access and limits",
@@ -732,7 +725,7 @@ export const AI_TOOL_DIRECTORY: AIToolDirectoryItem[] = [
   {
     "name": "Prezi AI",
     "slug": "prezi-ai",
-    "category": "Productivity",
+    "category": "Presentations",
     "description": "Prezi AI is a service for presentations tasks. AI-assisted tools for developing visual storytelling and presentation drafts. This guide explains practical ways to evaluate it and what to check before using its output.",
     "bestFor": "Visual storytelling.",
     "access": "Check provider for current free access and limits",
@@ -743,7 +736,7 @@ export const AI_TOOL_DIRECTORY: AIToolDirectoryItem[] = [
   {
     "name": "Figma AI",
     "slug": "figma-ai",
-    "category": "Images & design",
+    "category": "Design",
     "description": "Figma AI is a service for design tasks. AI-assisted features for interface design, prototyping and design workflows. This guide explains practical ways to evaluate it and what to check before using its output.",
     "bestFor": "UI design and prototyping.",
     "access": "Check provider for current free access and limits",
@@ -754,7 +747,7 @@ export const AI_TOOL_DIRECTORY: AIToolDirectoryItem[] = [
   {
     "name": "Framer AI",
     "slug": "framer-ai",
-    "category": "Images & design",
+    "category": "Design",
     "description": "Framer AI is a service for design tasks. AI-assisted tools for generating and refining website layouts and copy. This guide explains practical ways to evaluate it and what to check before using its output.",
     "bestFor": "Website prototypes and landing pages.",
     "access": "Check provider for current free access and limits",
@@ -765,7 +758,7 @@ export const AI_TOOL_DIRECTORY: AIToolDirectoryItem[] = [
   {
     "name": "Uizard",
     "slug": "uizard",
-    "category": "Images & design",
+    "category": "Design",
     "description": "Uizard is a service for design tasks. Turns text prompts and sketches into interface mockups and prototypes. This guide explains practical ways to evaluate it and what to check before using its output.",
     "bestFor": "App and website wireframes.",
     "access": "Check provider for current free access and limits",
@@ -776,7 +769,7 @@ export const AI_TOOL_DIRECTORY: AIToolDirectoryItem[] = [
   {
     "name": "Napkin AI",
     "slug": "napkin-ai",
-    "category": "Images & design",
+    "category": "Design",
     "description": "Napkin AI is a service for design tasks. Turns written ideas into diagrams and visual graphics. This guide explains practical ways to evaluate it and what to check before using its output.",
     "bestFor": "Diagrams from written explanations.",
     "access": "Check provider for current free access and limits",
@@ -787,7 +780,7 @@ export const AI_TOOL_DIRECTORY: AIToolDirectoryItem[] = [
   {
     "name": "Microsoft Designer",
     "slug": "microsoft-designer",
-    "category": "Images & design",
+    "category": "Design",
     "description": "Microsoft Designer is a service for design tasks. AI-assisted image and layout creation for everyday visual content. This guide explains practical ways to evaluate it and what to check before using its output.",
     "bestFor": "Social graphics and visual assets.",
     "access": "Check provider for current free access and limits",
@@ -798,7 +791,7 @@ export const AI_TOOL_DIRECTORY: AIToolDirectoryItem[] = [
   {
     "name": "Surfer SEO",
     "slug": "surfer-seo",
-    "category": "Productivity",
+    "category": "Marketing & SEO",
     "description": "Surfer SEO is a service for marketing & seo tasks. SEO content platform with tools for researching and optimizing web pages and articles. This guide explains practical ways to evaluate it and what to check before using its output.",
     "bestFor": "Content optimization.",
     "access": "Check provider for current free access and limits",
@@ -809,7 +802,7 @@ export const AI_TOOL_DIRECTORY: AIToolDirectoryItem[] = [
   {
     "name": "Semrush",
     "slug": "semrush",
-    "category": "Productivity",
+    "category": "Marketing & SEO",
     "description": "Semrush is a service for marketing & seo tasks. Digital marketing platform for search visibility, keyword research and competitive analysis. This guide explains practical ways to evaluate it and what to check before using its output.",
     "bestFor": "SEO research and marketing analysis.",
     "access": "Check provider for current free access and limits",
@@ -820,7 +813,7 @@ export const AI_TOOL_DIRECTORY: AIToolDirectoryItem[] = [
   {
     "name": "AdCreative.ai",
     "slug": "adcreative-ai",
-    "category": "Productivity",
+    "category": "Marketing & SEO",
     "description": "AdCreative.ai is a service for marketing & seo tasks. Generates and evaluates advertising visuals and copy concepts. This guide explains practical ways to evaluate it and what to check before using its output.",
     "bestFor": "Ad creative concepts.",
     "access": "Check provider for current free access and limits",
@@ -831,7 +824,7 @@ export const AI_TOOL_DIRECTORY: AIToolDirectoryItem[] = [
   {
     "name": "Ocoya",
     "slug": "ocoya",
-    "category": "Productivity",
+    "category": "Marketing & SEO",
     "description": "Ocoya is a service for marketing & seo tasks. Marketing content platform for creating and managing social media posts and assets. This guide explains practical ways to evaluate it and what to check before using its output.",
     "bestFor": "Social media content.",
     "access": "Check provider for current free access and limits",
@@ -853,7 +846,7 @@ export const AI_TOOL_DIRECTORY: AIToolDirectoryItem[] = [
   {
     "name": "Ollama",
     "slug": "ollama",
-    "category": "AI assistants",
+    "category": "Local AI",
     "description": "Ollama is a service for local ai tasks. Runs supported language models locally on a computer. This guide explains practical ways to evaluate it and what to check before using its output.",
     "bestFor": "Local language models.",
     "access": "Check provider for current free access and limits",
@@ -864,7 +857,7 @@ export const AI_TOOL_DIRECTORY: AIToolDirectoryItem[] = [
   {
     "name": "LM Studio",
     "slug": "lm-studio",
-    "category": "AI assistants",
+    "category": "Local AI",
     "description": "LM Studio is a service for local ai tasks. Desktop app for discovering, downloading and running compatible local language models. This guide explains practical ways to evaluate it and what to check before using its output.",
     "bestFor": "Testing local AI models.",
     "access": "Check provider for current free access and limits",
@@ -875,7 +868,7 @@ export const AI_TOOL_DIRECTORY: AIToolDirectoryItem[] = [
   {
     "name": "Jan",
     "slug": "jan",
-    "category": "AI assistants",
+    "category": "Local AI",
     "description": "Jan is a service for local ai tasks. Open-source desktop AI assistant designed to run supported models locally. This guide explains practical ways to evaluate it and what to check before using its output.",
     "bestFor": "Local-first AI experimentation.",
     "access": "Check provider for current free access and limits",
@@ -886,7 +879,7 @@ export const AI_TOOL_DIRECTORY: AIToolDirectoryItem[] = [
   {
     "name": "AnythingLLM",
     "slug": "anythingllm",
-    "category": "AI assistants",
+    "category": "Local AI",
     "description": "AnythingLLM is a service for local ai tasks. AI assistant platform for documents and knowledge bases using local or hosted models. This guide explains practical ways to evaluate it and what to check before using its output.",
     "bestFor": "Document knowledge bases.",
     "access": "Check provider for current free access and limits",
@@ -897,7 +890,7 @@ export const AI_TOOL_DIRECTORY: AIToolDirectoryItem[] = [
   {
     "name": "Open WebUI",
     "slug": "open-webui",
-    "category": "AI assistants",
+    "category": "Local AI",
     "description": "Open WebUI is a service for local ai tasks. Self-hostable interface for interacting with supported language models and AI services. This guide explains practical ways to evaluate it and what to check before using its output.",
     "bestFor": "Self-hosted AI chat.",
     "access": "Check provider for current free access and limits",
@@ -908,7 +901,7 @@ export const AI_TOOL_DIRECTORY: AIToolDirectoryItem[] = [
   {
     "name": "Hugging Face",
     "slug": "hugging-face",
-    "category": "AI assistants",
+    "category": "AI Models & Platforms",
     "description": "Hugging Face is a service for ai models & platforms tasks. Platform for discovering machine-learning models, datasets, demos and developer resources. This guide explains practical ways to evaluate it and what to check before using its output.",
     "bestFor": "Open models and ML resources.",
     "access": "Check provider for current free access and limits",
@@ -1073,7 +1066,7 @@ export const AI_TOOL_DIRECTORY: AIToolDirectoryItem[] = [
   {
     "name": "Julius AI",
     "slug": "julius-ai",
-    "category": "Productivity",
+    "category": "Data & analytics",
     "description": "Julius AI is a service for data & analytics tasks. AI data assistant for exploring datasets, analytical questions and visualizations. This guide explains practical ways to evaluate it and what to check before using its output.",
     "bestFor": "Spreadsheet analysis.",
     "access": "Check provider for current free access and limits",
@@ -1084,7 +1077,7 @@ export const AI_TOOL_DIRECTORY: AIToolDirectoryItem[] = [
   {
     "name": "Chatbase",
     "slug": "chatbase",
-    "category": "Productivity",
+    "category": "Customer support",
     "description": "Chatbase is a service for customer support tasks. Builds AI chat assistants using business content and connected knowledge sources. This guide explains practical ways to evaluate it and what to check before using its output.",
     "bestFor": "Website support bots.",
     "access": "Check provider for current free access and limits",
@@ -1095,7 +1088,7 @@ export const AI_TOOL_DIRECTORY: AIToolDirectoryItem[] = [
   {
     "name": "Tidio AI",
     "slug": "tidio-ai",
-    "category": "Productivity",
+    "category": "Customer support",
     "description": "Tidio AI is a service for customer support tasks. Customer service platform with AI-assisted chat and support automation. This guide explains practical ways to evaluate it and what to check before using its output.",
     "bestFor": "Customer support chat.",
     "access": "Check provider for current free access and limits",
@@ -1106,7 +1099,7 @@ export const AI_TOOL_DIRECTORY: AIToolDirectoryItem[] = [
   {
     "name": "Photoroom",
     "slug": "photoroom",
-    "category": "Images & design",
+    "category": "Design",
     "description": "Photoroom is a service for design tasks. Image editing platform with AI tools for product photos, backgrounds and marketing visuals. This guide explains practical ways to evaluate it and what to check before using its output.",
     "bestFor": "Product photography.",
     "access": "Check provider for current free access and limits",
