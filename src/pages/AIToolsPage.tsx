@@ -15,7 +15,6 @@ import {
   LayoutGrid,
   Check,
   Star,
-  ExternalLink,
 } from 'lucide-react';
 import { useDocumentMeta } from '@/lib/useDocumentMeta';
 import { Link } from '@/lib/router';
@@ -119,7 +118,7 @@ export function AIToolsPage() {
               Your next great idea starts <span className="bg-gradient-to-r from-fuchsia-300 via-violet-300 to-cyan-200 bg-clip-text text-transparent">with the right AI.</span>
             </h1>
             <p className="mt-5 max-w-xl text-base leading-8 text-slate-300 sm:text-lg">
-              A handpicked collection of brilliant AI tools to help you create, discover, work smarter and bring your ideas to life. Find your next favourite tool. Explore practical HABARI guides, compare real-world uses and follow official provider links.
+              A handpicked collection of brilliant AI tools to help you create, discover, work smarter and bring your ideas to life. Find your next favourite tool. Explore practical HABARI guides and compare real-world uses.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#browse-ai-tools" className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-fuchsia-500 via-violet-500 to-indigo-500 px-5 py-3 font-bold text-white shadow-xl shadow-violet-950/40 transition hover:-translate-y-0.5 hover:brightness-110">
@@ -229,9 +228,6 @@ export function AIToolsPage() {
                 <Link to={tool.guideUrl} className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-slate-950 to-violet-950 px-4 py-3 text-sm font-bold text-white shadow-md shadow-violet-200/60 transition hover:from-violet-700 hover:to-indigo-700 focus:outline-none focus:ring-4 focus:ring-violet-200">
                   Read {tool.name} guide <ArrowRight className="h-4 w-4" />
                 </Link>
-                <a href={tool.url} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center justify-center gap-2 text-sm font-semibold text-violet-700 hover:text-violet-900">
-                  Official website <ExternalLink className="h-3.5 w-3.5" />
-                </a>
               </article>
             ))}
           </div>
