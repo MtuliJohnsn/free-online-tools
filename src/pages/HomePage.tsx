@@ -29,7 +29,7 @@ const TRUST_POINTS = [
 
 export function HomePage() {
   useDocumentMeta({
-    title: 'HABARI | Free Online Tools, Calculators & AI Guides',
+    title: 'Free Online Tools, Calculators & AI Guides',
     description:
       'Use free browser-based calculators, text and developer tools, or compare 100 AI services through practical guides, workflows and official links.',
   });
