@@ -186,9 +186,6 @@ export function AICreativeToolsPage() {
                 <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-cyan-200">HABARI AI GUIDE · {selected.category}</p>
                 <h2 id="creative-tool-dialog-title" className="mt-3 max-w-2xl pr-8 text-3xl font-black tracking-tight sm:text-4xl">{selected.name}</h2>
                 <p className="mt-3 max-w-2xl text-base leading-7 text-slate-300">{selected.description}</p>
-                <a href={selected.url} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-fuchsia-500 via-violet-500 to-indigo-500 px-5 py-3 font-bold text-white shadow-lg shadow-violet-950/40 transition hover:-translate-y-0.5 hover:brightness-110">
-                  {selected.linkLabel} <ExternalLink className="h-4 w-4" />
-                </a>
               </div>
             </div>
 
