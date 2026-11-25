@@ -34,4 +34,4 @@ export default {
       headers,
     });
   },
-} satisfies ExportedHandler<Env>;
+};
