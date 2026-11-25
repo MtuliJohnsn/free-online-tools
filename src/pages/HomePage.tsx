@@ -29,9 +29,9 @@ const TRUST_POINTS = [
 
 export function HomePage() {
   useDocumentMeta({
-    title: 'HABARI — Your Free Digital Toolbox',
+    title: 'HABARI — Free Online Tools and AI Guides',
     description:
-      'Discover free online tools for calculations, text, dates, productivity and more. Simple, useful tools that work right in your browser.',
+      'Use free online tools for calculations, text, dates and productivity, or explore 100 AI tool guides with practical workflows and official links.',
   });
 
   const [searchQuery, setSearchQuery] = useState('');
@@ -301,6 +301,20 @@ export function HomePage() {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="px-4 pb-8 sm:px-6" aria-labelledby="ai-edition-heading">
+        <div className="relative mx-auto grid max-w-7xl gap-7 overflow-hidden rounded-[1.75rem] border border-violet-200/15 bg-gradient-to-br from-[#211638] via-[#111522] to-[#0c1720] p-7 shadow-[0_30px_90px_rgba(0,0,0,0.25)] sm:p-10 md:grid-cols-[1fr_auto] md:items-center">
+          <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full bg-violet-500/15 blur-[90px]" />
+          <div className="relative">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-fuchsia-200">THE HABARI AI EDITION</p>
+            <h2 id="ai-edition-heading" className="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl">Find the right AI for the task.</h2>
+            <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-300">Explore 100 AI services across research, writing, design, video, voice, coding and more. Each listing connects to a practical HABARI guide and the provider’s official website.</p>
+          </div>
+          <Link to="/ai-tools" className="relative inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-fuchsia-500 via-violet-500 to-indigo-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-950/30 transition hover:-translate-y-0.5 hover:brightness-110">
+            Explore AI tools <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
         </div>
       </section>
 
