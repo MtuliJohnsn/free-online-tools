@@ -1314,7 +1314,15 @@ export function AIToolGuide() {
   }
 
   return (
-    <div className="space-y-10">
+    <div className="mx-auto max-w-4xl space-y-10 px-4 py-12 sm:px-6">
+      <header className="relative isolate overflow-hidden rounded-3xl bg-[#0b1020] p-7 text-white shadow-xl shadow-indigo-950/10 sm:p-10">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_8%_0%,rgba(99,102,241,0.34),transparent_48%),radial-gradient(ellipse_at_95%_90%,rgba(34,211,238,0.16),transparent_36%)]" />
+        <p className="inline-flex rounded-full border border-cyan-200/20 bg-white/[0.07] px-3 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-cyan-100">HABARI AI GUIDE</p>
+        <h1 className="mt-5 text-3xl font-extrabold tracking-tight sm:text-4xl">{name}</h1>
+        <p className="mt-3 max-w-2xl leading-7 text-slate-300">{guide.bestFor}</p>
+        <a href={guide.url} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-indigo-950/30 transition hover:-translate-y-0.5 hover:brightness-110">Visit official website <ExternalLink className="h-4 w-4" /><ArrowUpRight className="h-4 w-4" /></a>
+      </header>
+
       <section>
         <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-violet-700"><Lightbulb className="h-4 w-4" /> About this AI tool</div>
         <p className="mt-3 text-base leading-7 text-slate-700">{guide.overview}</p>
