@@ -38,8 +38,8 @@ export function FreeMoviesPage() {
   const [activeFilter, setActiveFilter] = useState<Filter>('All services');
 
   useDocumentMeta({
-    title: 'Free Movies Online – Legal Streaming Sites',
-    description: 'Discover trusted places to watch free movies online legally. Compare free streaming services, account requirements and ad-supported options.',
+    title: 'Where to Watch Free Movies Legally | HABARI Streaming Guide',
+    description: 'Compare free and ad-supported movie streaming services, understand account requirements and check which official platforms may be available in your region.',
   });
 
   const filteredSites = useMemo(() => {
