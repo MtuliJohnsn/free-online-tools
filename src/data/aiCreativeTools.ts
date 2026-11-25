@@ -13,7 +13,7 @@ const COMPRESSED_DIRECTORY = 'H4sIAEZZB2sC/+1da3PbNtb+K5h+2CazghTL8Wb69pNsJ6k2du
 export async function loadAICreativeTools(): Promise<AICreativeTool[]> {
   const binary = atob(COMPRESSED_DIRECTORY);
   const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
-  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  const stream = new Blob([bytes.buffer as ArrayBuffer]).stream().pipeThrough(new DecompressionStream('gzip'));
   const json = await new Response(stream).text();
   return JSON.parse(json) as AICreativeTool[];
 }
