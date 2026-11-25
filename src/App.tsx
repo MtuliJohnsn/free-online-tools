@@ -7,6 +7,7 @@ import { AdSenseAutoAds } from '@/components/AdSenseAutoAds';
 
 const AboutPage = lazy(() => import('@/pages/AboutPage').then((m) => ({ default: m.AboutPage })));
 const AIToolsPage = lazy(() => import('@/pages/AIToolsPage').then((m) => ({ default: m.AIToolsPage })));
+const AIToolGuide = lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide })));
 const AllToolsPage = lazy(() => import('@/pages/AllToolsPage').then((m) => ({ default: m.AllToolsPage })));
 const ContactPage = lazy(() => import('@/pages/ContactPage').then((m) => ({ default: m.ContactPage })));
 const FreeMoviesPage = lazy(() => import('@/pages/FreeMoviesPage').then((m) => ({ default: m.FreeMoviesPage })));
@@ -23,7 +24,10 @@ function renderRoute(pathname: string) {
   if (segments[0] === 'tools' && segments.length === 1) return <AllToolsPage />;
   if (segments[0] === 'tools' && segments.length === 2) {
     const tool = findTool(segments[1]);
-    return tool ? <ToolPage key={tool.slug} tool={tool} /> : <NotFoundPage />;
+    if (!tool) return <NotFoundPage />;
+    return tool.category === 'ai'
+      ? <AIToolGuide key={tool.slug} />
+      : <ToolPage key={tool.slug} tool={tool} />;
   }
   if (segments.length === 1) {
     switch (segments[0]) {
