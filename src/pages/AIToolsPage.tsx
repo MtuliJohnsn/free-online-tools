@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react';
 import {
   ArrowRight, Bot, BookOpen, BriefcaseBusiness, Code2, Image, Mic2, Search,
-  Sparkles, Video, WandSparkles, PenLine, LayoutGrid, Check, Star,
+  Sparkles, Video, WandSparkles, PenLine, LayoutGrid, Check, Star, ExternalLink,
 } from 'lucide-react';
-import { useDocumentMeta } from '@/lib/useDocumentMeta';
+import { useDocumentMeta from '@/lib/useDocumentMeta';
 import { Link } from '@/lib/router';
 import { AI_TOOL_DIRECTORY } from '@/data/aiTools';
 import { ExternalLink } from 'lucide-react';
