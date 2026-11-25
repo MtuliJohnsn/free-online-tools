@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { Component, lazy, Suspense, type ErrorInfo, type ReactNode } from 'react';
 import { Layout } from '@/components/layout/Layout';
 import { findTool } from '@/data/tools';
 import { useLocation } from '@/lib/router';
@@ -17,6 +17,31 @@ const PrivacyPage = lazy(() => import('@/pages/PrivacyPage').then((m) => ({ defa
 const TermsPage = lazy(() => import('@/pages/TermsPage').then((m) => ({ default: m.TermsPage })));
 const ToolPage = lazy(() => import('@/pages/ToolPage').then((m) => ({ default: m.ToolPage })));
 const ToolFinderPage = lazy(() => import('@/pages/ToolFinderPage').then((m) => ({ default: m.ToolFinderPage })));
+
+class PageErrorBoundary extends Component<{ children: ReactNode }, { hasError: boolean }> {
+  state = { hasError: false };
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error: Error, _info: ErrorInfo) {
+    console.error('HABARI page failed to render:', error);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <main className="mx-auto flex min-h-[60vh] max-w-3xl flex-col items-center justify-center px-6 py-16 text-center">
+          <h1 className="text-2xl font-extrabold text-slate-900">This page could not be displayed</h1>
+          <p className="mt-3 text-sm leading-6 text-slate-600">A page component failed to load. Please refresh and try again. If the problem continues, contact HABARI support.</p>
+          <button type="button" onClick={() => window.location.reload()} className="mt-6 rounded-xl bg-primary-700 px-5 py-3 text-sm font-bold text-white hover:bg-primary-800">Reload page</button>
+        </main>
+      );
+    }
+    return this.props.children;
+  }
+}
 
 function renderRoute(pathname: string) {
   const segments = pathname.split('/').filter(Boolean);
@@ -58,7 +83,11 @@ export default function App() {
   return (
     <Layout>
       <AdSenseAutoAds />
-      <Suspense fallback={<div role="status" className="min-h-[60vh]" aria-label="Loading page" />}>{renderRoute(pathname)}</Suspense>
+      <PageErrorBoundary>
+        <Suspense fallback={<div role="status" className="flex min-h-[60vh] items-center justify-center px-6 text-sm font-semibold text-slate-500">Loading HABARI page…</div>}>
+          {renderRoute(pathname)}
+        </Suspense>
+      </PageErrorBoundary>
     </Layout>
   );
 }
