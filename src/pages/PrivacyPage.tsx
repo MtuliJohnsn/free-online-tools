@@ -1,7 +1,7 @@
 import { useDocumentMeta } from '@/lib/useDocumentMeta';
 import { PageHeader } from '@/components/PageHeader';
 
-const LAST_UPDATED = 'November 2, 2026';
+const LAST_UPDATED = 'November 25, 2026';
 
 export function PrivacyPage() {
   useDocumentMeta({
@@ -17,8 +17,7 @@ export function PrivacyPage() {
         <section className="space-y-4">
           <h2 className="text-2xl font-bold text-navy-900">Summary</h2>
           <p>
-            HABARI is built to respect your privacy. Our tools run in your web browser, and the text or numbers you enter into them are not sent to
-            our servers. This policy explains the limited information we do collect and how we use it.
+            HABARI aims to collect only the information needed to operate the website, respond to enquiries and support the services offered here. Many HABARI utilities process the values you enter directly in your browser. This policy explains what may be processed when you visit the site, use a tool, submit the contact form or follow a third-party link.
           </p>
         </section>
 
@@ -39,22 +38,27 @@ export function PrivacyPage() {
         <section className="space-y-4">
           <h2 className="text-2xl font-bold text-navy-900">Cookies and advertising</h2>
           <p>
-            Google AdSense advertising is not currently enabled on HABARI. If advertising is enabled in the future, Google and its advertising partners may use cookies or similar technologies to serve, measure and personalise ads, subject to visitor choices and applicable requirements. Before enabling ads for visitors in the European Economic Area, the United Kingdom or Switzerland, HABARI will configure a Google-certified consent management platform (CMP) that integrates with the IAB Transparency and Consent Framework, and provide the required consent choices.
+            HABARI may display advertisements provided by Google AdSense. Google and its advertising partners may use cookies, device identifiers or similar technologies to deliver ads, limit repeated ads, measure performance and, where permitted by law and your choices, personalise advertising. The information processed can include browser or device details, approximate location derived from network information, and interactions with ads. Availability of personalised advertising and consent choices depends on your location and applicable requirements. Use any consent controls displayed on the site and review Google’s advertising settings and privacy information for additional choices. Blocking cookies in your browser may affect some site or advertising features.
           </p>
         </section>
 
         <section className="space-y-4">
           <h2 className="text-2xl font-bold text-navy-900">Third-party services</h2>
           <p>
-            We use third-party services to host HABARI, deliver contact form messages through Web3Forms, load fonts and, if enabled, provide advertising through Google AdSense. These providers may process technical information such as browser or device data and information needed to deliver their services. Their own privacy policies explain their handling of that information.
+            We rely on service providers to host and deliver HABARI, process contact form submissions through Web3Forms, load web fonts and provide advertising through Google AdSense. When a page loads third-party content or you follow an external link, that provider may receive technical information such as your IP address, browser type, device details and the page or resource requested. Third-party services operate under their own privacy notices and terms.
           </p>
         </section>
 
         <section className="space-y-4">
           <h2 className="text-2xl font-bold text-navy-900">Your choices</h2>
           <p>
-            You can browse HABARI and use its own browser-based utilities without creating a HABARI account. External AI services may require separate accounts and have their own privacy settings. You may ask us to delete a message you sent through the contact form by contacting us through the same form. You can also control cookies through your browser settings and any consent controls provided on the site.
+            You can use HABARI’s own browser-based utilities without creating a HABARI account. Avoid entering sensitive information into any website or external AI service unless you have reviewed how it handles that information. You can control cookies through your browser settings and use available advertising or consent controls. To ask a question about information submitted through the contact form, contact us and include enough detail for us to identify the enquiry; do not send passwords or payment details.
           </p>
+        </section>
+
+        <section className="space-y-4">
+          <h2 className="text-2xl font-bold text-navy-900">Data security and retention</h2>
+          <p>We use reasonable measures intended to protect information handled through the website. No internet transmission or storage system can be guaranteed to be completely secure. Contact-form messages may be retained for as long as reasonably needed to respond, maintain business records or address follow-up questions, subject to applicable requirements. Technical logs and advertising records may be retained by the relevant service providers under their own policies.</p>
         </section>
 
         <section className="space-y-4">
