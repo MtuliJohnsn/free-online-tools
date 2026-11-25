@@ -412,7 +412,7 @@ const TOOLS: ToolDefinition[] = [
     icon: Sparkles,
     keywords: ["automation","workflow","integrations","productivity"],
     component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
-  },,
+  },
   {
     slug: 'microsoft-copilot',
     name: 'Microsoft Copilot',
