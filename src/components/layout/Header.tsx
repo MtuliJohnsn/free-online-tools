@@ -8,6 +8,7 @@ const NAV_ITEMS = [
   { to: '/tools', label: 'All Tools' },
   { to: '/tool-finder', label: 'Tool Finder' },
   { to: '/ai-tools', label: 'AI Tools' },
+  { to: '/ai-creative-tools', label: 'Creative AI' },
   { to: '/free-movies', label: 'Free Movies' },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
