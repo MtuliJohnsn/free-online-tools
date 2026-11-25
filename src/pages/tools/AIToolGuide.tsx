@@ -227,6 +227,522 @@ const GUIDES: Record<string, Guide> = {
       { question: 'Can Zapier automate AI tasks?', answer: 'It can connect supported AI services and other apps in workflows. Available integrations and usage depend on your plan.' },
       { question: 'Will automations run without supervision?', answer: 'They can run automatically after activation, so test carefully, monitor failures and use safeguards for actions that affect customers, money or important records.' }
     ]
+  },
+  'microsoft-copilot': {
+    url: 'https://copilot.microsoft.com',
+    overview: 'Microsoft Copilot is an AI assistant for answering questions, creating content and working across Microsoft services. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
+    bestFor: 'General assistance and Microsoft workflows.',
+    workflow: ['Open the service and describe your goal with enough context to make the request specific.', 'Review the response, ask a focused follow-up and check important claims against reliable sources.', 'Save the useful result and verify accuracy, privacy implications and any usage restrictions before relying on it.'],
+    strengths: ['Conversational interface for varied tasks', 'Can support iterative questions and follow-up', 'Useful for exploring ideas and first drafts'],
+    questions: [
+      { question: 'Is it suitable for beginners?', answer: 'The interface may be approachable, but start with a small task and review the output before using it for important work.' },
+      { question: 'Can I use it for professional work?', answer: 'Check output quality, privacy, licensing and your organization\'s rules before using it in a professional workflow.' },
+      { question: 'Is it free?', answer: 'Plans and limits can change. Check the official provider website for current access, pricing and feature details.' }
+    ]
+  },
+  'meta-ai': {
+    url: 'https://www.meta.ai',
+    overview: 'Meta AI is a conversational AI assistant for questions, brainstorming and everyday creative tasks. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
+    bestFor: 'Everyday questions and ideas.',
+    workflow: ['Open the service and describe your goal with enough context to make the request specific.', 'Review the response, ask a focused follow-up and check important claims against reliable sources.', 'Save the useful result and verify accuracy, privacy implications and any usage restrictions before relying on it.'],
+    strengths: ['Conversational interface for varied tasks', 'Can support iterative questions and follow-up', 'Useful for exploring ideas and first drafts'],
+    questions: [
+      { question: 'Is it suitable for beginners?', answer: 'The interface may be approachable, but start with a small task and review the output before using it for important work.' },
+      { question: 'Can I use it for professional work?', answer: 'Check output quality, privacy, licensing and your organization\'s rules before using it in a professional workflow.' },
+      { question: 'Is it free?', answer: 'Plans and limits can change. Check the official provider website for current access, pricing and feature details.' }
+    ]
+  },
+  'grok': {
+    url: 'https://grok.com',
+    overview: 'Grok is a conversational AI assistant with search and information features. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
+    bestFor: 'General assistance and current-topic exploration.',
+    workflow: ['Open the service and describe your goal with enough context to make the request specific.', 'Review the response, ask a focused follow-up and check important claims against reliable sources.', 'Save the useful result and verify accuracy, privacy implications and any usage restrictions before relying on it.'],
+    strengths: ['Conversational interface for varied tasks', 'Can support iterative questions and follow-up', 'Useful for exploring ideas and first drafts'],
+    questions: [
+      { question: 'Is it suitable for beginners?', answer: 'The interface may be approachable, but start with a small task and review the output before using it for important work.' },
+      { question: 'Can I use it for professional work?', answer: 'Check output quality, privacy, licensing and your organization\'s rules before using it in a professional workflow.' },
+      { question: 'Is it free?', answer: 'Plans and limits can change. Check the official provider website for current access, pricing and feature details.' }
+    ]
+  },
+  'mistral-le-chat': {
+    url: 'https://chat.mistral.ai',
+    overview: 'Mistral Le Chat is an AI assistant for research, writing, coding and document-based tasks. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
+    bestFor: 'General assistance and analysis.',
+    workflow: ['Open the service and describe your goal with enough context to make the request specific.', 'Review the response, ask a focused follow-up and check important claims against reliable sources.', 'Save the useful result and verify accuracy, privacy implications and any usage restrictions before relying on it.'],
+    strengths: ['Conversational interface for varied tasks', 'Can support iterative questions and follow-up', 'Useful for exploring ideas and first drafts'],
+    questions: [
+      { question: 'Is it suitable for beginners?', answer: 'The interface may be approachable, but start with a small task and review the output before using it for important work.' },
+      { question: 'Can I use it for professional work?', answer: 'Check output quality, privacy, licensing and your organization\'s rules before using it in a professional workflow.' },
+      { question: 'Is it free?', answer: 'Plans and limits can change. Check the official provider website for current access, pricing and feature details.' }
+    ]
+  },
+  'deepseek': {
+    url: 'https://chat.deepseek.com',
+    overview: 'DeepSeek is an AI assistant offering conversational, reasoning and coding capabilities. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
+    bestFor: 'Reasoning and coding tasks.',
+    workflow: ['Open the service and describe your goal with enough context to make the request specific.', 'Review the response, ask a focused follow-up and check important claims against reliable sources.', 'Save the useful result and verify accuracy, privacy implications and any usage restrictions before relying on it.'],
+    strengths: ['Conversational interface for varied tasks', 'Can support iterative questions and follow-up', 'Useful for exploring ideas and first drafts'],
+    questions: [
+      { question: 'Is it suitable for beginners?', answer: 'The interface may be approachable, but start with a small task and review the output before using it for important work.' },
+      { question: 'Can I use it for professional work?', answer: 'Check output quality, privacy, licensing and your organization\'s rules before using it in a professional workflow.' },
+      { question: 'Is it free?', answer: 'Plans and limits can change. Check the official provider website for current access, pricing and feature details.' }
+    ]
+  },
+  'poe': {
+    url: 'https://poe.com',
+    overview: 'Poe is a platform for exploring and chatting with AI assistants and bots from different providers. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
+    bestFor: 'Trying different AI assistants.',
+    workflow: ['Open the service and describe your goal with enough context to make the request specific.', 'Review the response, ask a focused follow-up and check important claims against reliable sources.', 'Save the useful result and verify accuracy, privacy implications and any usage restrictions before relying on it.'],
+    strengths: ['Conversational interface for varied tasks', 'Can support iterative questions and follow-up', 'Useful for exploring ideas and first drafts'],
+    questions: [
+      { question: 'Is it suitable for beginners?', answer: 'The interface may be approachable, but start with a small task and review the output before using it for important work.' },
+      { question: 'Can I use it for professional work?', answer: 'Check output quality, privacy, licensing and your organization\'s rules before using it in a professional workflow.' },
+      { question: 'Is it free?', answer: 'Plans and limits can change. Check the official provider website for current access, pricing and feature details.' }
+    ]
+  },
+  'elicit': {
+    url: 'https://elicit.com',
+    overview: 'Elicit is a research assistant designed to help find and synthesize academic papers. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
+    bestFor: 'Literature reviews and academic research.',
+    workflow: ['Open the service and enter a focused topic, paper or research question. Narrow the scope and specify the type of evidence you need.', 'Review the results and inspect the original papers, references, methods and publication dates rather than relying on summaries alone.', 'Record the sources you actually read, verify claims against primary material and follow your institution\'s citation rules.'],
+    strengths: ['Helps discover relevant publications or evidence', 'Supports a more structured research workflow', 'Useful as a starting point for source exploration'],
+    questions: [
+      { question: 'Does it replace reading the original research?', answer: 'No. Treat generated summaries as a discovery aid. Read the original papers, check methods and limitations, and cite the publications you personally reviewed.' },
+      { question: 'Can I use it for academic work?', answer: 'It can help locate and organize research, but follow your institution\'s rules for AI assistance and verify every source and claim.' },
+      { question: 'Are all results peer reviewed?', answer: 'Not necessarily. Check each publication type, venue, date and research method before treating a result as established evidence.' }
+    ]
+  },
+  'consensus': {
+    url: 'https://consensus.app',
+    overview: 'Consensus is a research search engine that helps explore findings from scientific papers. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
+    bestFor: 'Evidence discovery from research papers.',
+    workflow: ['Open the service and enter a focused topic, paper or research question. Narrow the scope and specify the type of evidence you need.', 'Review the results and inspect the original papers, references, methods and publication dates rather than relying on summaries alone.', 'Record the sources you actually read, verify claims against primary material and follow your institution\'s citation rules.'],
+    strengths: ['Helps discover relevant publications or evidence', 'Supports a more structured research workflow', 'Useful as a starting point for source exploration'],
+    questions: [
+      { question: 'Does it replace reading the original research?', answer: 'No. Treat generated summaries as a discovery aid. Read the original papers, check methods and limitations, and cite the publications you personally reviewed.' },
+      { question: 'Can I use it for academic work?', answer: 'It can help locate and organize research, but follow your institution\'s rules for AI assistance and verify every source and claim.' },
+      { question: 'Are all results peer reviewed?', answer: 'Not necessarily. Check each publication type, venue, date and research method before treating a result as established evidence.' }
+    ]
+  },
+  'scite': {
+    url: 'https://scite.ai',
+    overview: 'Scite is a research platform that helps inspect how scholarly publications are cited. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
+    bestFor: 'Checking research context and citations.',
+    workflow: ['Open the service and enter a focused topic, paper or research question. Narrow the scope and specify the type of evidence you need.', 'Review the results and inspect the original papers, references, methods and publication dates rather than relying on summaries alone.', 'Record the sources you actually read, verify claims against primary material and follow your institution\'s citation rules.'],
+    strengths: ['Helps discover relevant publications or evidence', 'Supports a more structured research workflow', 'Useful as a starting point for source exploration'],
+    questions: [
+      { question: 'Does it replace reading the original research?', answer: 'No. Treat generated summaries as a discovery aid. Read the original papers, check methods and limitations, and cite the publications you personally reviewed.' },
+      { question: 'Can I use it for academic work?', answer: 'It can help locate and organize research, but follow your institution\'s rules for AI assistance and verify every source and claim.' },
+      { question: 'Are all results peer reviewed?', answer: 'Not necessarily. Check each publication type, venue, date and research method before treating a result as established evidence.' }
+    ]
+  },
+  'researchrabbit': {
+    url: 'https://www.researchrabbit.ai',
+    overview: 'ResearchRabbit is a research discovery tool for exploring connected academic papers and authors. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
+    bestFor: 'Finding related academic literature.',
+    workflow: ['Open the service and enter a focused topic, paper or research question. Narrow the scope and specify the type of evidence you need.', 'Review the results and inspect the original papers, references, methods and publication dates rather than relying on summaries alone.', 'Record the sources you actually read, verify claims against primary material and follow your institution\'s citation rules.'],
+    strengths: ['Helps discover relevant publications or evidence', 'Supports a more structured research workflow', 'Useful as a starting point for source exploration'],
+    questions: [
+      { question: 'Does it replace reading the original research?', answer: 'No. Treat generated summaries as a discovery aid. Read the original papers, check methods and limitations, and cite the publications you personally reviewed.' },
+      { question: 'Can I use it for academic work?', answer: 'It can help locate and organize research, but follow your institution\'s rules for AI assistance and verify every source and claim.' },
+      { question: 'Are all results peer reviewed?', answer: 'Not necessarily. Check each publication type, venue, date and research method before treating a result as established evidence.' }
+    ]
+  },
+  'semantic-scholar': {
+    url: 'https://www.semanticscholar.org',
+    overview: 'Semantic Scholar is an academic search platform with AI-supported discovery features. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
+    bestFor: 'Searching scholarly literature.',
+    workflow: ['Open the service and enter a focused topic, paper or research question. Narrow the scope and specify the type of evidence you need.', 'Review the results and inspect the original papers, references, methods and publication dates rather than relying on summaries alone.', 'Record the sources you actually read, verify claims against primary material and follow your institution\'s citation rules.'],
+    strengths: ['Helps discover relevant publications or evidence', 'Supports a more structured research workflow', 'Useful as a starting point for source exploration'],
+    questions: [
+      { question: 'Does it replace reading the original research?', answer: 'No. Treat generated summaries as a discovery aid. Read the original papers, check methods and limitations, and cite the publications you personally reviewed.' },
+      { question: 'Can I use it for academic work?', answer: 'It can help locate and organize research, but follow your institution\'s rules for AI assistance and verify every source and claim.' },
+      { question: 'Are all results peer reviewed?', answer: 'Not necessarily. Check each publication type, venue, date and research method before treating a result as established evidence.' }
+    ]
+  },
+  'ideogram': {
+    url: 'https://ideogram.ai',
+    overview: 'Ideogram is an image-generation platform known for creating visuals that can include readable text. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
+    bestFor: 'Posters, graphics and text-led images.',
+    workflow: ['Open the image or design workflow and describe the subject, intended audience, style and composition you want.', 'Generate or edit a first version, then refine the prompt and settings to correct layout, detail, typography and consistency.', 'Export in the required format and check the provider\'s current asset, trademark and commercial-use terms.'],
+    strengths: ['Prompt-led visual creation or editing', 'Useful for exploring different visual directions', 'Can speed up early concept development'],
+    questions: [
+      { question: 'Can I use generated images commercially?', answer: 'That depends on the provider\'s current terms, your plan, the model and any source assets. Check the license before commercial use.' },
+      { question: 'Will the result match my prompt exactly?', answer: 'Not always. Review outputs carefully and refine the prompt, composition and settings to address errors or unwanted details.' },
+      { question: 'Are all features free?', answer: 'Access, credits, export options and advanced features can change. Check the provider\'s official plan information before relying on a feature.' }
+    ]
+  },
+  'midjourney': {
+    url: 'https://www.midjourney.com',
+    overview: 'Midjourney is an AI image-generation service for creating stylized visual concepts from prompts. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
+    bestFor: 'Art direction and image generation.',
+    workflow: ['Open the image or design workflow and describe the subject, intended audience, style and composition you want.', 'Generate or edit a first version, then refine the prompt and settings to correct layout, detail, typography and consistency.', 'Export in the required format and check the provider\'s current asset, trademark and commercial-use terms.'],
+    strengths: ['Prompt-led visual creation or editing', 'Useful for exploring different visual directions', 'Can speed up early concept development'],
+    questions: [
+      { question: 'Can I use generated images commercially?', answer: 'That depends on the provider\'s current terms, your plan, the model and any source assets. Check the license before commercial use.' },
+      { question: 'Will the result match my prompt exactly?', answer: 'Not always. Review outputs carefully and refine the prompt, composition and settings to address errors or unwanted details.' },
+      { question: 'Are all features free?', answer: 'Access, credits, export options and advanced features can change. Check the provider\'s official plan information before relying on a feature.' }
+    ]
+  },
+  'recraft': {
+    url: 'https://www.recraft.ai',
+    overview: 'Recraft is a visual-generation platform for creating illustrations, icons and design assets. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
+    bestFor: 'Brand graphics and vector-style assets.',
+    workflow: ['Open the image or design workflow and describe the subject, intended audience, style and composition you want.', 'Generate or edit a first version, then refine the prompt and settings to correct layout, detail, typography and consistency.', 'Export in the required format and check the provider\'s current asset, trademark and commercial-use terms.'],
+    strengths: ['Prompt-led visual creation or editing', 'Useful for exploring different visual directions', 'Can speed up early concept development'],
+    questions: [
+      { question: 'Can I use generated images commercially?', answer: 'That depends on the provider\'s current terms, your plan, the model and any source assets. Check the license before commercial use.' },
+      { question: 'Will the result match my prompt exactly?', answer: 'Not always. Review outputs carefully and refine the prompt, composition and settings to address errors or unwanted details.' },
+      { question: 'Are all features free?', answer: 'Access, credits, export options and advanced features can change. Check the provider\'s official plan information before relying on a feature.' }
+    ]
+  },
+  'krea': {
+    url: 'https://www.krea.ai',
+    overview: 'Krea is a creative platform for generating, editing and enhancing visual content with AI. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
+    bestFor: 'Visual exploration and image enhancement.',
+    workflow: ['Open the image or design workflow and describe the subject, intended audience, style and composition you want.', 'Generate or edit a first version, then refine the prompt and settings to correct layout, detail, typography and consistency.', 'Export in the required format and check the provider\'s current asset, trademark and commercial-use terms.'],
+    strengths: ['Prompt-led visual creation or editing', 'Useful for exploring different visual directions', 'Can speed up early concept development'],
+    questions: [
+      { question: 'Can I use generated images commercially?', answer: 'That depends on the provider\'s current terms, your plan, the model and any source assets. Check the license before commercial use.' },
+      { question: 'Will the result match my prompt exactly?', answer: 'Not always. Review outputs carefully and refine the prompt, composition and settings to address errors or unwanted details.' },
+      { question: 'Are all features free?', answer: 'Access, credits, export options and advanced features can change. Check the provider\'s official plan information before relying on a feature.' }
+    ]
+  },
+  'playground': {
+    url: 'https://playground.com',
+    overview: 'Playground is an AI-assisted creative platform for generating and editing images and designs. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
+    bestFor: 'Image creation and design experiments.',
+    workflow: ['Open the image or design workflow and describe the subject, intended audience, style and composition you want.', 'Generate or edit a first version, then refine the prompt and settings to correct layout, detail, typography and consistency.', 'Export in the required format and check the provider\'s current asset, trademark and commercial-use terms.'],
+    strengths: ['Prompt-led visual creation or editing', 'Useful for exploring different visual directions', 'Can speed up early concept development'],
+    questions: [
+      { question: 'Can I use generated images commercially?', answer: 'That depends on the provider\'s current terms, your plan, the model and any source assets. Check the license before commercial use.' },
+      { question: 'Will the result match my prompt exactly?', answer: 'Not always. Review outputs carefully and refine the prompt, composition and settings to address errors or unwanted details.' },
+      { question: 'Are all features free?', answer: 'Access, credits, export options and advanced features can change. Check the provider\'s official plan information before relying on a feature.' }
+    ]
+  },
+  'pika': {
+    url: 'https://pika.art',
+    overview: 'Pika is an AI video creation platform for turning prompts and images into short clips. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
+    bestFor: 'Short-form generative video.',
+    workflow: ['Choose the relevant video workflow, then prepare a clear prompt, script or supported source media.', 'Create a short draft and review motion, timing, scene consistency, captions and audio before making further edits.', 'Export a test version, check quality on the target platform and confirm rights for footage, music, voices and generated assets.'],
+    strengths: ['Supports video-focused creative workflows', 'Useful for producing or refining draft content', 'Can shorten parts of the editing process'],
+    questions: [
+      { question: 'Can it create a complete finished video?', answer: 'It may generate or edit parts of a video, but you may still need an editor for precise timing, sound, captions and final quality control.' },
+      { question: 'Can I publish generated videos commercially?', answer: 'Check current plan terms and rights for generated media, music, footage, avatars and voices before publishing.' },
+      { question: 'Are exports unlimited?', answer: 'Generation credits, resolution, duration and export options may depend on the current plan and can change.' }
+    ]
+  },
+  'luma-dream-machine': {
+    url: 'https://lumalabs.ai/dream-machine',
+    overview: 'Luma Dream Machine is a generative video tool for creating and developing visual scenes from prompts and images. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
+    bestFor: 'Generative video and scene concepts.',
+    workflow: ['Choose the relevant video workflow, then prepare a clear prompt, script or supported source media.', 'Create a short draft and review motion, timing, scene consistency, captions and audio before making further edits.', 'Export a test version, check quality on the target platform and confirm rights for footage, music, voices and generated assets.'],
+    strengths: ['Supports video-focused creative workflows', 'Useful for producing or refining draft content', 'Can shorten parts of the editing process'],
+    questions: [
+      { question: 'Can it create a complete finished video?', answer: 'It may generate or edit parts of a video, but you may still need an editor for precise timing, sound, captions and final quality control.' },
+      { question: 'Can I publish generated videos commercially?', answer: 'Check current plan terms and rights for generated media, music, footage, avatars and voices before publishing.' },
+      { question: 'Are exports unlimited?', answer: 'Generation credits, resolution, duration and export options may depend on the current plan and can change.' }
+    ]
+  },
+  'kling-ai': {
+    url: 'https://klingai.com',
+    overview: 'Kling AI is an AI creative platform with tools for generating video and images. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
+    bestFor: 'AI-generated video and visuals.',
+    workflow: ['Choose the relevant video workflow, then prepare a clear prompt, script or supported source media.', 'Create a short draft and review motion, timing, scene consistency, captions and audio before making further edits.', 'Export a test version, check quality on the target platform and confirm rights for footage, music, voices and generated assets.'],
+    strengths: ['Supports video-focused creative workflows', 'Useful for producing or refining draft content', 'Can shorten parts of the editing process'],
+    questions: [
+      { question: 'Can it create a complete finished video?', answer: 'It may generate or edit parts of a video, but you may still need an editor for precise timing, sound, captions and final quality control.' },
+      { question: 'Can I publish generated videos commercially?', answer: 'Check current plan terms and rights for generated media, music, footage, avatars and voices before publishing.' },
+      { question: 'Are exports unlimited?', answer: 'Generation credits, resolution, duration and export options may depend on the current plan and can change.' }
+    ]
+  },
+  'descript': {
+    url: 'https://www.descript.com',
+    overview: 'Descript is an audio and video editor with transcript-based editing and AI production features. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
+    bestFor: 'Podcast and video editing.',
+    workflow: ['Choose the relevant video workflow, then prepare a clear prompt, script or supported source media.', 'Create a short draft and review motion, timing, scene consistency, captions and audio before making further edits.', 'Export a test version, check quality on the target platform and confirm rights for footage, music, voices and generated assets.'],
+    strengths: ['Supports video-focused creative workflows', 'Useful for producing or refining draft content', 'Can shorten parts of the editing process'],
+    questions: [
+      { question: 'Can it create a complete finished video?', answer: 'It may generate or edit parts of a video, but you may still need an editor for precise timing, sound, captions and final quality control.' },
+      { question: 'Can I publish generated videos commercially?', answer: 'Check current plan terms and rights for generated media, music, footage, avatars and voices before publishing.' },
+      { question: 'Are exports unlimited?', answer: 'Generation credits, resolution, duration and export options may depend on the current plan and can change.' }
+    ]
+  },
+  'veed': {
+    url: 'https://www.veed.io',
+    overview: 'VEED is an online video editor with tools for subtitles, cleanup and AI-assisted production. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
+    bestFor: 'Browser-based video editing.',
+    workflow: ['Choose the relevant video workflow, then prepare a clear prompt, script or supported source media.', 'Create a short draft and review motion, timing, scene consistency, captions and audio before making further edits.', 'Export a test version, check quality on the target platform and confirm rights for footage, music, voices and generated assets.'],
+    strengths: ['Supports video-focused creative workflows', 'Useful for producing or refining draft content', 'Can shorten parts of the editing process'],
+    questions: [
+      { question: 'Can it create a complete finished video?', answer: 'It may generate or edit parts of a video, but you may still need an editor for precise timing, sound, captions and final quality control.' },
+      { question: 'Can I publish generated videos commercially?', answer: 'Check current plan terms and rights for generated media, music, footage, avatars and voices before publishing.' },
+      { question: 'Are exports unlimited?', answer: 'Generation credits, resolution, duration and export options may depend on the current plan and can change.' }
+    ]
+  },
+  'synthesia': {
+    url: 'https://www.synthesia.io',
+    overview: 'Synthesia is a platform for creating presenter-style videos with AI avatars and voiceovers. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
+    bestFor: 'Training and explainer videos.',
+    workflow: ['Choose the relevant video workflow, then prepare a clear prompt, script or supported source media.', 'Create a short draft and review motion, timing, scene consistency, captions and audio before making further edits.', 'Export a test version, check quality on the target platform and confirm rights for footage, music, voices and generated assets.'],
+    strengths: ['Supports video-focused creative workflows', 'Useful for producing or refining draft content', 'Can shorten parts of the editing process'],
+    questions: [
+      { question: 'Can it create a complete finished video?', answer: 'It may generate or edit parts of a video, but you may still need an editor for precise timing, sound, captions and final quality control.' },
+      { question: 'Can I publish generated videos commercially?', answer: 'Check current plan terms and rights for generated media, music, footage, avatars and voices before publishing.' },
+      { question: 'Are exports unlimited?', answer: 'Generation credits, resolution, duration and export options may depend on the current plan and can change.' }
+    ]
+  },
+  'heygen': {
+    url: 'https://www.heygen.com',
+    overview: 'HeyGen is an AI video platform for avatar-led videos, translation and localization workflows. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
+    bestFor: 'Avatar videos and video translation.',
+    workflow: ['Choose the relevant video workflow, then prepare a clear prompt, script or supported source media.', 'Create a short draft and review motion, timing, scene consistency, captions and audio before making further edits.', 'Export a test version, check quality on the target platform and confirm rights for footage, music, voices and generated assets.'],
+    strengths: ['Supports video-focused creative workflows', 'Useful for producing or refining draft content', 'Can shorten parts of the editing process'],
+    questions: [
+      { question: 'Can it create a complete finished video?', answer: 'It may generate or edit parts of a video, but you may still need an editor for precise timing, sound, captions and final quality control.' },
+      { question: 'Can I publish generated videos commercially?', answer: 'Check current plan terms and rights for generated media, music, footage, avatars and voices before publishing.' },
+      { question: 'Are exports unlimited?', answer: 'Generation credits, resolution, duration and export options may depend on the current plan and can change.' }
+    ]
+  },
+  'jasper': {
+    url: 'https://www.jasper.ai',
+    overview: 'Jasper is an AI writing platform focused on marketing content and brand-oriented workflows. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
+    bestFor: 'Marketing content production.',
+    workflow: ['Open the writing workspace and paste or draft the text you want to create, revise or check.', 'Compare the suggestions with your original meaning, facts, tone and intended reader; accept only useful changes.', 'Proofread the final version and verify names, figures, quotations and specialist terminology before publishing.'],
+    strengths: ['Focused support for written content', 'Can help improve clarity or production speed', 'Useful for repeatable editing workflows'],
+    questions: [
+      { question: 'Should I accept every suggested rewrite?', answer: 'No. Review each change to preserve your meaning, voice, factual accuracy and any required terminology.' },
+      { question: 'Can it guarantee original or accurate writing?', answer: 'No. Check facts and quotations, and make sure the final work reflects your own judgment and meets applicable originality rules.' },
+      { question: 'Is there a free version?', answer: 'Some services offer limited free access while other features require payment. Check the provider\'s current pricing and usage limits.' }
+    ]
+  },
+  'copy-ai': {
+    url: 'https://www.copy.ai',
+    overview: 'Copy.ai is an AI platform for drafting marketing copy and supporting go-to-market workflows. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
+    bestFor: 'Marketing copy and sales content.',
+    workflow: ['Open the writing workspace and paste or draft the text you want to create, revise or check.', 'Compare the suggestions with your original meaning, facts, tone and intended reader; accept only useful changes.', 'Proofread the final version and verify names, figures, quotations and specialist terminology before publishing.'],
+    strengths: ['Focused support for written content', 'Can help improve clarity or production speed', 'Useful for repeatable editing workflows'],
+    questions: [
+      { question: 'Should I accept every suggested rewrite?', answer: 'No. Review each change to preserve your meaning, voice, factual accuracy and any required terminology.' },
+      { question: 'Can it guarantee original or accurate writing?', answer: 'No. Check facts and quotations, and make sure the final work reflects your own judgment and meets applicable originality rules.' },
+      { question: 'Is there a free version?', answer: 'Some services offer limited free access while other features require payment. Check the provider\'s current pricing and usage limits.' }
+    ]
+  },
+  'quillbot': {
+    url: 'https://quillbot.com',
+    overview: 'QuillBot is a writing toolkit with paraphrasing, summarizing and grammar-support features. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
+    bestFor: 'Rewriting and summarizing text.',
+    workflow: ['Open the writing workspace and paste or draft the text you want to create, revise or check.', 'Compare the suggestions with your original meaning, facts, tone and intended reader; accept only useful changes.', 'Proofread the final version and verify names, figures, quotations and specialist terminology before publishing.'],
+    strengths: ['Focused support for written content', 'Can help improve clarity or production speed', 'Useful for repeatable editing workflows'],
+    questions: [
+      { question: 'Should I accept every suggested rewrite?', answer: 'No. Review each change to preserve your meaning, voice, factual accuracy and any required terminology.' },
+      { question: 'Can it guarantee original or accurate writing?', answer: 'No. Check facts and quotations, and make sure the final work reflects your own judgment and meets applicable originality rules.' },
+      { question: 'Is there a free version?', answer: 'Some services offer limited free access while other features require payment. Check the provider\'s current pricing and usage limits.' }
+    ]
+  },
+  'wordtune': {
+    url: 'https://www.wordtune.com',
+    overview: 'Wordtune is a writing assistant for rewriting sentences and adjusting tone and clarity. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
+    bestFor: 'Sentence-level rewriting.',
+    workflow: ['Open the writing workspace and paste or draft the text you want to create, revise or check.', 'Compare the suggestions with your original meaning, facts, tone and intended reader; accept only useful changes.', 'Proofread the final version and verify names, figures, quotations and specialist terminology before publishing.'],
+    strengths: ['Focused support for written content', 'Can help improve clarity or production speed', 'Useful for repeatable editing workflows'],
+    questions: [
+      { question: 'Should I accept every suggested rewrite?', answer: 'No. Review each change to preserve your meaning, voice, factual accuracy and any required terminology.' },
+      { question: 'Can it guarantee original or accurate writing?', answer: 'No. Check facts and quotations, and make sure the final work reflects your own judgment and meets applicable originality rules.' },
+      { question: 'Is there a free version?', answer: 'Some services offer limited free access while other features require payment. Check the provider\'s current pricing and usage limits.' }
+    ]
+  },
+  'languagetool': {
+    url: 'https://languagetool.org',
+    overview: 'LanguageTool is a grammar and style checker for reviewing writing in multiple languages. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
+    bestFor: 'Grammar and style checking.',
+    workflow: ['Open the writing workspace and paste or draft the text you want to create, revise or check.', 'Compare the suggestions with your original meaning, facts, tone and intended reader; accept only useful changes.', 'Proofread the final version and verify names, figures, quotations and specialist terminology before publishing.'],
+    strengths: ['Focused support for written content', 'Can help improve clarity or production speed', 'Useful for repeatable editing workflows'],
+    questions: [
+      { question: 'Should I accept every suggested rewrite?', answer: 'No. Review each change to preserve your meaning, voice, factual accuracy and any required terminology.' },
+      { question: 'Can it guarantee original or accurate writing?', answer: 'No. Check facts and quotations, and make sure the final work reflects your own judgment and meets applicable originality rules.' },
+      { question: 'Is there a free version?', answer: 'Some services offer limited free access while other features require payment. Check the provider\'s current pricing and usage limits.' }
+    ]
+  },
+  'writesonic': {
+    url: 'https://writesonic.com',
+    overview: 'Writesonic is an AI writing and search-visibility platform for creating and improving online content. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
+    bestFor: 'Content drafting and optimization.',
+    workflow: ['Open the writing workspace and paste or draft the text you want to create, revise or check.', 'Compare the suggestions with your original meaning, facts, tone and intended reader; accept only useful changes.', 'Proofread the final version and verify names, figures, quotations and specialist terminology before publishing.'],
+    strengths: ['Focused support for written content', 'Can help improve clarity or production speed', 'Useful for repeatable editing workflows'],
+    questions: [
+      { question: 'Should I accept every suggested rewrite?', answer: 'No. Review each change to preserve your meaning, voice, factual accuracy and any required terminology.' },
+      { question: 'Can it guarantee original or accurate writing?', answer: 'No. Check facts and quotations, and make sure the final work reflects your own judgment and meets applicable originality rules.' },
+      { question: 'Is there a free version?', answer: 'Some services offer limited free access while other features require payment. Check the provider\'s current pricing and usage limits.' }
+    ]
+  },
+  'murf-ai': {
+    url: 'https://murf.ai',
+    overview: 'Murf AI is a voice-generation platform for producing narration and voiceovers from text. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
+    bestFor: 'Voiceovers for presentations and videos.',
+    workflow: ['Choose the relevant audio workflow and prepare the script, musical brief or source material.', 'Generate a preview, listen closely and adjust pronunciation, pacing, sound or arrangement.', 'Check voice permissions, music rights and the provider\'s current commercial-use terms before publishing or monetizing.'],
+    strengths: ['Purpose-built audio or voice workflow', 'Useful for creating and refining audio drafts', 'Can support creator and production tasks'],
+    questions: [
+      { question: 'Can I use generated audio in monetized content?', answer: 'Check the current plan and license terms for the specific audio, voice and use case before monetizing.' },
+      { question: 'Can I imitate or clone someone\'s voice?', answer: 'Only use voice cloning or likeness features when you have the person\'s explicit authorization and comply with applicable laws and platform rules.' },
+      { question: 'Are generations unlimited?', answer: 'Credits, minutes, downloads and commercial rights can vary by plan. Confirm current limits with the provider.' }
+    ]
+  },
+  'playht': {
+    url: 'https://play.ht',
+    overview: 'PlayHT is a text-to-speech platform for generating natural-sounding voice content. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
+    bestFor: 'Text-to-speech and audio narration.',
+    workflow: ['Choose the relevant audio workflow and prepare the script, musical brief or source material.', 'Generate a preview, listen closely and adjust pronunciation, pacing, sound or arrangement.', 'Check voice permissions, music rights and the provider\'s current commercial-use terms before publishing or monetizing.'],
+    strengths: ['Purpose-built audio or voice workflow', 'Useful for creating and refining audio drafts', 'Can support creator and production tasks'],
+    questions: [
+      { question: 'Can I use generated audio in monetized content?', answer: 'Check the current plan and license terms for the specific audio, voice and use case before monetizing.' },
+      { question: 'Can I imitate or clone someone\'s voice?', answer: 'Only use voice cloning or likeness features when you have the person\'s explicit authorization and comply with applicable laws and platform rules.' },
+      { question: 'Are generations unlimited?', answer: 'Credits, minutes, downloads and commercial rights can vary by plan. Confirm current limits with the provider.' }
+    ]
+  },
+  'aiva': {
+    url: 'https://www.aiva.ai',
+    overview: 'AIVA is an AI music composition platform for creating instrumental music and soundtrack ideas. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
+    bestFor: 'Instrumental music composition.',
+    workflow: ['Choose the relevant audio workflow and prepare the script, musical brief or source material.', 'Generate a preview, listen closely and adjust pronunciation, pacing, sound or arrangement.', 'Check voice permissions, music rights and the provider\'s current commercial-use terms before publishing or monetizing.'],
+    strengths: ['Purpose-built audio or voice workflow', 'Useful for creating and refining audio drafts', 'Can support creator and production tasks'],
+    questions: [
+      { question: 'Can I use generated audio in monetized content?', answer: 'Check the current plan and license terms for the specific audio, voice and use case before monetizing.' },
+      { question: 'Can I imitate or clone someone\'s voice?', answer: 'Only use voice cloning or likeness features when you have the person\'s explicit authorization and comply with applicable laws and platform rules.' },
+      { question: 'Are generations unlimited?', answer: 'Credits, minutes, downloads and commercial rights can vary by plan. Confirm current limits with the provider.' }
+    ]
+  },
+  'udio': {
+    url: 'https://www.udio.com',
+    overview: 'Udio is an AI music-generation service for exploring and creating music from prompts. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
+    bestFor: 'Music generation and song ideas.',
+    workflow: ['Choose the relevant audio workflow and prepare the script, musical brief or source material.', 'Generate a preview, listen closely and adjust pronunciation, pacing, sound or arrangement.', 'Check voice permissions, music rights and the provider\'s current commercial-use terms before publishing or monetizing.'],
+    strengths: ['Purpose-built audio or voice workflow', 'Useful for creating and refining audio drafts', 'Can support creator and production tasks'],
+    questions: [
+      { question: 'Can I use generated audio in monetized content?', answer: 'Check the current plan and license terms for the specific audio, voice and use case before monetizing.' },
+      { question: 'Can I imitate or clone someone\'s voice?', answer: 'Only use voice cloning or likeness features when you have the person\'s explicit authorization and comply with applicable laws and platform rules.' },
+      { question: 'Are generations unlimited?', answer: 'Credits, minutes, downloads and commercial rights can vary by plan. Confirm current limits with the provider.' }
+    ]
+  },
+  'replit': {
+    url: 'https://replit.com',
+    overview: 'Replit is a browser-based development environment with AI features for building and debugging apps. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
+    bestFor: 'Building and deploying software projects.',
+    workflow: ['Open the service and describe the feature, bug or development goal, including the relevant project context.', 'Inspect each suggested change and understand which files, dependencies and project behaviors it affects.', 'Run tests, review security and licensing, protect credentials and back up the project before applying changes to production.'],
+    strengths: ['Designed for software-development tasks', 'Can assist with repetitive implementation work', 'Useful for prototyping or code review support'],
+    questions: [
+      { question: 'Can it build or change an entire application?', answer: 'Some workflows can generate multi-file changes, but review the architecture, dependencies and every proposed edit before accepting them.' },
+      { question: 'Is generated code safe to deploy?', answer: 'Not automatically. Run tests, inspect security-sensitive logic, protect secrets and review dependencies before deployment.' },
+      { question: 'Do I need coding experience?', answer: 'Basic development knowledge helps you assess output, diagnose errors and maintain the resulting project.' }
+    ]
+  },
+  'bolt-new': {
+    url: 'https://bolt.new',
+    overview: 'Bolt.new is an AI-powered development tool for creating and iterating on web applications from prompts. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
+    bestFor: 'Rapid web app prototyping.',
+    workflow: ['Open the service and describe the feature, bug or development goal, including the relevant project context.', 'Inspect each suggested change and understand which files, dependencies and project behaviors it affects.', 'Run tests, review security and licensing, protect credentials and back up the project before applying changes to production.'],
+    strengths: ['Designed for software-development tasks', 'Can assist with repetitive implementation work', 'Useful for prototyping or code review support'],
+    questions: [
+      { question: 'Can it build or change an entire application?', answer: 'Some workflows can generate multi-file changes, but review the architecture, dependencies and every proposed edit before accepting them.' },
+      { question: 'Is generated code safe to deploy?', answer: 'Not automatically. Run tests, inspect security-sensitive logic, protect secrets and review dependencies before deployment.' },
+      { question: 'Do I need coding experience?', answer: 'Basic development knowledge helps you assess output, diagnose errors and maintain the resulting project.' }
+    ]
+  },
+  'lovable': {
+    url: 'https://lovable.dev',
+    overview: 'Lovable is an AI app-building platform for turning product ideas into working web applications. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
+    bestFor: 'Building full-stack app prototypes.',
+    workflow: ['Open the service and describe the feature, bug or development goal, including the relevant project context.', 'Inspect each suggested change and understand which files, dependencies and project behaviors it affects.', 'Run tests, review security and licensing, protect credentials and back up the project before applying changes to production.'],
+    strengths: ['Designed for software-development tasks', 'Can assist with repetitive implementation work', 'Useful for prototyping or code review support'],
+    questions: [
+      { question: 'Can it build or change an entire application?', answer: 'Some workflows can generate multi-file changes, but review the architecture, dependencies and every proposed edit before accepting them.' },
+      { question: 'Is generated code safe to deploy?', answer: 'Not automatically. Run tests, inspect security-sensitive logic, protect secrets and review dependencies before deployment.' },
+      { question: 'Do I need coding experience?', answer: 'Basic development knowledge helps you assess output, diagnose errors and maintain the resulting project.' }
+    ]
+  },
+  'v0': {
+    url: 'https://v0.app',
+    overview: 'v0 is an AI interface-generation tool for creating and refining web UI concepts and code. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
+    bestFor: 'Generating frontend interfaces.',
+    workflow: ['Open the service and describe the feature, bug or development goal, including the relevant project context.', 'Inspect each suggested change and understand which files, dependencies and project behaviors it affects.', 'Run tests, review security and licensing, protect credentials and back up the project before applying changes to production.'],
+    strengths: ['Designed for software-development tasks', 'Can assist with repetitive implementation work', 'Useful for prototyping or code review support'],
+    questions: [
+      { question: 'Can it build or change an entire application?', answer: 'Some workflows can generate multi-file changes, but review the architecture, dependencies and every proposed edit before accepting them.' },
+      { question: 'Is generated code safe to deploy?', answer: 'Not automatically. Run tests, inspect security-sensitive logic, protect secrets and review dependencies before deployment.' },
+      { question: 'Do I need coding experience?', answer: 'Basic development knowledge helps you assess output, diagnose errors and maintain the resulting project.' }
+    ]
+  },
+  'tabnine': {
+    url: 'https://www.tabnine.com',
+    overview: 'Tabnine is an AI coding assistant that provides code completion and development support. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
+    bestFor: 'Code completion in developer workflows.',
+    workflow: ['Open the service and describe the feature, bug or development goal, including the relevant project context.', 'Inspect each suggested change and understand which files, dependencies and project behaviors it affects.', 'Run tests, review security and licensing, protect credentials and back up the project before applying changes to production.'],
+    strengths: ['Designed for software-development tasks', 'Can assist with repetitive implementation work', 'Useful for prototyping or code review support'],
+    questions: [
+      { question: 'Can it build or change an entire application?', answer: 'Some workflows can generate multi-file changes, but review the architecture, dependencies and every proposed edit before accepting them.' },
+      { question: 'Is generated code safe to deploy?', answer: 'Not automatically. Run tests, inspect security-sensitive logic, protect secrets and review dependencies before deployment.' },
+      { question: 'Do I need coding experience?', answer: 'Basic development knowledge helps you assess output, diagnose errors and maintain the resulting project.' }
+    ]
+  },
+  'clickup-ai': {
+    url: 'https://clickup.com/ai',
+    overview: 'ClickUp AI is aI features inside a work-management platform for tasks, documents and team workflows. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
+    bestFor: 'Project and task management.',
+    workflow: ['Choose the task or workflow you want to improve and identify the apps, documents or meetings involved.', 'Connect only the required services, configure permissions and test the workflow with sample information.', 'Check the output and failure handling, then monitor the automation after enabling it on real data.'],
+    strengths: ['Supports repeatable work processes', 'Can reduce manual note-taking or app switching', 'Useful for organizing team or individual workflows'],
+    questions: [
+      { question: 'Does it work with every app?', answer: 'Only supported integrations are available. Check the current integration directory and required account permissions.' },
+      { question: 'Can I connect work or customer data?', answer: 'Review privacy, retention, access controls and organizational policies first. Use the minimum permissions and test with non-sensitive data.' },
+      { question: 'Will automations always run correctly?', answer: 'No. Monitor runs, configure error handling and periodically test workflows when connected apps or processes change.' }
+    ]
+  },
+  'make': {
+    url: 'https://www.make.com',
+    overview: 'Make is a visual automation platform for connecting apps and designing multi-step workflows. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
+    bestFor: 'No-code workflow automation.',
+    workflow: ['Choose the task or workflow you want to improve and identify the apps, documents or meetings involved.', 'Connect only the required services, configure permissions and test the workflow with sample information.', 'Check the output and failure handling, then monitor the automation after enabling it on real data.'],
+    strengths: ['Supports repeatable work processes', 'Can reduce manual note-taking or app switching', 'Useful for organizing team or individual workflows'],
+    questions: [
+      { question: 'Does it work with every app?', answer: 'Only supported integrations are available. Check the current integration directory and required account permissions.' },
+      { question: 'Can I connect work or customer data?', answer: 'Review privacy, retention, access controls and organizational policies first. Use the minimum permissions and test with non-sensitive data.' },
+      { question: 'Will automations always run correctly?', answer: 'No. Monitor runs, configure error handling and periodically test workflows when connected apps or processes change.' }
+    ]
+  },
+  'n8n': {
+    url: 'https://n8n.io',
+    overview: 'n8n is a workflow automation platform for connecting services and building custom automations. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
+    bestFor: 'Flexible workflow automation.',
+    workflow: ['Choose the task or workflow you want to improve and identify the apps, documents or meetings involved.', 'Connect only the required services, configure permissions and test the workflow with sample information.', 'Check the output and failure handling, then monitor the automation after enabling it on real data.'],
+    strengths: ['Supports repeatable work processes', 'Can reduce manual note-taking or app switching', 'Useful for organizing team or individual workflows'],
+    questions: [
+      { question: 'Does it work with every app?', answer: 'Only supported integrations are available. Check the current integration directory and required account permissions.' },
+      { question: 'Can I connect work or customer data?', answer: 'Review privacy, retention, access controls and organizational policies first. Use the minimum permissions and test with non-sensitive data.' },
+      { question: 'Will automations always run correctly?', answer: 'No. Monitor runs, configure error handling and periodically test workflows when connected apps or processes change.' }
+    ]
+  },
+  'otter-ai': {
+    url: 'https://otter.ai',
+    overview: 'Otter.ai is an AI meeting assistant that creates transcripts and summaries from conversations. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
+    bestFor: 'Meeting notes and transcription.',
+    workflow: ['Choose the task or workflow you want to improve and identify the apps, documents or meetings involved.', 'Connect only the required services, configure permissions and test the workflow with sample information.', 'Check the output and failure handling, then monitor the automation after enabling it on real data.'],
+    strengths: ['Supports repeatable work processes', 'Can reduce manual note-taking or app switching', 'Useful for organizing team or individual workflows'],
+    questions: [
+      { question: 'Does it work with every app?', answer: 'Only supported integrations are available. Check the current integration directory and required account permissions.' },
+      { question: 'Can I connect work or customer data?', answer: 'Review privacy, retention, access controls and organizational policies first. Use the minimum permissions and test with non-sensitive data.' },
+      { question: 'Will automations always run correctly?', answer: 'No. Monitor runs, configure error handling and periodically test workflows when connected apps or processes change.' }
+    ]
+  },
+  'fireflies-ai': {
+    url: 'https://fireflies.ai',
+    overview: 'Fireflies.ai is an AI meeting assistant for recording, transcribing and summarizing conversations. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
+    bestFor: 'Meeting transcription and searchable notes.',
+    workflow: ['Choose the task or workflow you want to improve and identify the apps, documents or meetings involved.', 'Connect only the required services, configure permissions and test the workflow with sample information.', 'Check the output and failure handling, then monitor the automation after enabling it on real data.'],
+    strengths: ['Supports repeatable work processes', 'Can reduce manual note-taking or app switching', 'Useful for organizing team or individual workflows'],
+    questions: [
+      { question: 'Does it work with every app?', answer: 'Only supported integrations are available. Check the current integration directory and required account permissions.' },
+      { question: 'Can I connect work or customer data?', answer: 'Review privacy, retention, access controls and organizational policies first. Use the minimum permissions and test with non-sensitive data.' },
+      { question: 'Will automations always run correctly?', answer: 'No. Monitor runs, configure error handling and periodically test workflows when connected apps or processes change.' }
+    ]
   }
 };
 
