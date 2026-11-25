@@ -144,21 +144,22 @@ export function ToolFinderPage() {
 
   return (
     <div className="min-h-screen bg-[#100f15] text-white">
-      <section className="bg-gradient-to-br from-[#f5dafa] via-[#e7d8fb] to-[#c6c8ff] px-4 py-16 text-center text-[#17132d] sm:px-6">
+      <section className="relative isolate overflow-hidden bg-[#0b1020] px-4 py-16 text-center text-white sm:px-6">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_12%_10%,rgba(99,102,241,0.34),transparent_44%),radial-gradient(ellipse_at_88%_85%,rgba(34,211,238,0.16),transparent_36%)]" />
         <div className="mx-auto max-w-4xl">
-          <span className="inline-flex items-center gap-2 rounded-full bg-white/60 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-violet-800">
+          <span className="inline-flex items-center gap-2 rounded-full border border-cyan-200/20 bg-white/[0.07] px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-cyan-100">
             <Compass className="h-4 w-4" aria-hidden="true" /> HABARI Tool Finder & Help Center
           </span>
-          <h1 className="mt-6 text-4xl font-black tracking-tight sm:text-5xl">Find the right tool for your task</h1>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#49415f] sm:text-lg">
+          <h1 className="mt-6 text-4xl font-extrabold tracking-tight sm:text-5xl">Find the right tool for your task</h1>
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
             Search by what you want to do, not just by a tool’s name. Explore practical guides, learn how each tool works and find answers to common questions.
           </p>
           <label htmlFor="tool-finder-search" className="sr-only">Describe what you want to do or search for a tool</label>
           <div className="relative mx-auto mt-8 max-w-2xl">
             <Search className="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-violet-500" aria-hidden="true" />
-            <input id="tool-finder-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="For example: calculate a loan, compare text, convert time..." className="w-full rounded-2xl border border-white bg-white py-4 pl-14 pr-5 text-base text-slate-900 shadow-xl outline-none placeholder:text-slate-400 focus:ring-4 focus:ring-violet-300/50" />
+            <input id="tool-finder-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="For example: calculate a loan, compare text, convert time..." className="w-full rounded-2xl border border-white/20 bg-white py-4 pl-14 pr-5 text-base text-slate-900 shadow-xl outline-none placeholder:text-slate-400 focus:border-cyan-400 focus:ring-4 focus:ring-cyan-300/25" />
           </div>
-          <p className="mt-3 text-sm text-violet-900/75">Try: “make a strong password”, “count words”, “convert a time zone” or “format JSON”.</p>
+          <p className="mt-3 text-sm text-slate-400">Try: “make a strong password”, “count words”, “convert a time zone” or “format JSON”.</p>
         </div>
       </section>
 
