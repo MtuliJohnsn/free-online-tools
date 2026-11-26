@@ -90,8 +90,8 @@ const TOOLS: AITool[] = AI_TOOL_DIRECTORY;
 
 export function AIToolsPage() {
   useDocumentMeta({
-    title: '100 AI Tools Directory | Practical Guides & Official Links | HABARI',
-    description: 'Compare 100 AI tools for research, writing, images, video, audio, coding and productivity. Read practical HABARI guides and visit official provider websites.',
+    title: `${AI_TOOL_DIRECTORY.length} AI Tools Directory | Practical Guides & Official Links | HABARI`,
+    description: `Compare ${AI_TOOL_DIRECTORY.length} AI tools for research, writing, images, video, audio, coding and productivity. Read practical HABARI guides and visit official provider websites.`,
   });
 
   const [category, setCategory] = useState<Category>('All tools');
@@ -118,7 +118,7 @@ export function AIToolsPage() {
               Your next great idea starts <span className="bg-gradient-to-r from-fuchsia-300 via-violet-300 to-cyan-200 bg-clip-text text-transparent">with the right AI.</span>
             </h1>
             <p className="mt-5 max-w-xl text-base leading-8 text-slate-300 sm:text-lg">
-              A handpicked collection of brilliant AI tools to help you create, discover, work smarter and bring your ideas to life. Find your next favourite tool. Explore practical HABARI guides and compare real-world uses.
+              Explore AI services for research, writing, image creation, video, coding and everyday work. Compare what each tool is useful for, follow a practical HABARI guide and visit the provider’s official website.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#browse-ai-tools" className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-fuchsia-500 via-violet-500 to-indigo-500 px-5 py-3 font-bold text-white shadow-xl shadow-violet-950/40 transition hover:-translate-y-0.5 hover:brightness-110">
@@ -128,7 +128,7 @@ export function AIToolsPage() {
                 {TOOLS.length} practical AI guides
               </span>
               <Link to="/ai-creative-tools" className="inline-flex items-center gap-2 rounded-xl border border-cyan-200/30 bg-cyan-300/10 px-4 py-3 text-sm font-bold text-cyan-100 transition hover:bg-cyan-300/20">
-                Explore 98 open image & video tools <ArrowRight className="h-4 w-4" />
+                Explore 98 creative AI resources <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </div>
