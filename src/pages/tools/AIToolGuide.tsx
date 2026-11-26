@@ -1423,8 +1423,8 @@ export function AIToolGuide() {
       <section>
         <div className="flex items-center gap-2"><HelpCircle className="h-5 w-5 text-violet-700" /><h2 className="text-xl font-bold text-slate-900">Questions and answers about {name}</h2></div>
         <div className="mt-4 space-y-3">
-          {guide.questions.map((item) => <details key={item.question} className="group rounded-xl border border-slate-200 p-4"><summary className="cursor-pointer font-semibold text-slate-900 marker:text-violet-600">{item.question}</summary><p className="mt-3 leading-7 text-slate-600">{item.answer}</p></details>)}
-          <details className="rounded-xl border border-slate-200 p-4"><summary className="cursor-pointer font-semibold text-slate-900">Is it safe to enter private information?</summary><p className="mt-3 leading-7 text-slate-600">Do not submit passwords, payment details, confidential business information or sensitive personal data unless you have reviewed the provider’s privacy terms and are authorized to share it.</p></details>
+          {guide.questions.map((item) => <article key={item.question} className="rounded-xl border border-slate-200 p-4"><h3 className="font-semibold text-slate-900">{item.question}</h3><p className="mt-2 leading-7 text-slate-600">{item.answer}</p></article>)}
+          <article className="rounded-xl border border-slate-200 p-4"><h3 className="font-semibold text-slate-900">Is it safe to enter private information?</h3><p className="mt-2 leading-7 text-slate-600">Do not submit passwords, payment details, confidential business information or sensitive personal data unless you have reviewed the provider’s privacy terms and are authorized to share it.</p></article>
         </div>
       </section>
 
