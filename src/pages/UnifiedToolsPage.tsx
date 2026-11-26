@@ -1,47 +1,20 @@
 import { useEffect, useMemo, useState } from 'react';
-import {
-  ArrowRight,
-  AudioLines,
-  Bot,
-  Check,
-  Code2,
-  ExternalLink,
-  Image,
-  Layers3,
-  Search,
-  Sparkles,
-  Video,
-  WandSparkles,
-  type LucideIcon,
-} from 'lucide-react';
+import { ArrowRight, AudioLines, Bot, Check, Code2, ExternalLink, Image, Layers3, Search, Sparkles, Video, WandSparkles, type LucideIcon } from 'lucide-react';
 import { CATEGORIES, searchTools, type CategoryId } from '@/data/tools';
 import { AI_TOOL_DIRECTORY, type AIToolDirectoryItem } from '@/data/aiTools';
 import { loadAICreativeTools, type AICreativeTool } from '@/data/aiCreativeTools';
-import { ToolCard } from '@/components/ToolCard';
 import { Link } from '@/lib/router';
 import { useDocumentMeta } from '@/lib/useDocumentMeta';
 
 type DirectoryTab = 'habari' | 'ai' | 'creative';
 
-type DirectoryCardProps = {
-  name: string;
-  category: string;
-  description: string;
-  detailLabel: string;
-  detail: string;
-  icon: LucideIcon;
-  href: string;
-  action: string;
-  external?: boolean;
-};
-
-const TAB_DETAILS: { id: DirectoryTab; label: string; icon: LucideIcon; description: string }[] = [
-  { id: 'habari', label: 'HABARI Tools', icon: Layers3, description: 'Free, practical tools for everyday tasks.' },
-  { id: 'ai', label: 'AI Tools', icon: Sparkles, description: 'AI services with practical guides and official links.' },
-  { id: 'creative', label: 'Creative AI', icon: Image, description: 'Open image and video models, apps and creative helpers.' },
+const TABS: { id: DirectoryTab; label: string; icon: LucideIcon; note: string }[] = [
+  { id: 'habari', label: 'HABARI Tools', icon: Layers3, note: 'Everyday essentials' },
+  { id: 'ai', label: 'AI Tools', icon: Sparkles, note: 'Guides & providers' },
+  { id: 'creative', label: 'Creative AI', icon: Image, note: 'Images & video' },
 ];
 
-const CREATIVE_CATEGORY_ICONS: Record<AICreativeTool['category'], LucideIcon> = {
+const CREATIVE_ICONS: Record<AICreativeTool['category'], LucideIcon> = {
   'Apps & interfaces': Layers3,
   'Image models': Image,
   'Video models': Video,
@@ -50,42 +23,29 @@ const CREATIVE_CATEGORY_ICONS: Record<AICreativeTool['category'], LucideIcon> = 
 
 export function UnifiedToolsPage() {
   useDocumentMeta({
-    title: 'Free Online Tools & AI Directories | HABARI',
-    description: 'Explore practical online tools, AI service guides and a curated directory of creative image and video AI tools.',
+    title: 'Premium AI & Free Tools Directory | HABARI',
+    description: 'Discover premium-feeling free tools, AI service guides and creative image and video AI directories.',
   });
 
   const [tab, setTab] = useState<DirectoryTab>('habari');
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<string | null>(null);
   const [creativeTools, setCreativeTools] = useState<AICreativeTool[]>([]);
-  const [creativeLoadError, setCreativeLoadError] = useState(false);
 
   useEffect(() => {
     let active = true;
-    loadAICreativeTools().then((items) => {
-      if (active) setCreativeTools(items);
-    }).catch(() => {
-      if (active) setCreativeLoadError(true);
-    });
+    loadAICreativeTools().then((items) => active && setCreativeTools(items)).catch(() => undefined);
     return () => { active = false; };
   }, []);
 
   const habariTools = useMemo(() => searchTools(query, (category as CategoryId | null) ?? null), [query, category]);
   const aiTools = useMemo(() => {
     const term = query.trim().toLowerCase();
-    return AI_TOOL_DIRECTORY.filter((tool) => {
-      const matchesCategory = !category || tool.category === category;
-      const matchesQuery = !term || [tool.name, tool.category, tool.description, tool.bestFor].join(' ').toLowerCase().includes(term);
-      return matchesCategory && matchesQuery;
-    });
+    return AI_TOOL_DIRECTORY.filter((tool) => (!category || tool.category === category) && (!term || [tool.name, tool.category, tool.description, tool.bestFor].join(' ').toLowerCase().includes(term)));
   }, [query, category]);
   const creativeResults = useMemo(() => {
     const term = query.trim().toLowerCase();
-    return creativeTools.filter((tool) => {
-      const matchesCategory = !category || tool.category === category;
-      const matchesQuery = !term || [tool.name, tool.category, tool.description, tool.free].join(' ').toLowerCase().includes(term);
-      return matchesCategory && matchesQuery;
-    });
+    return creativeTools.filter((tool) => (!category || tool.category === category) && (!term || [tool.name, tool.category, tool.description, tool.free].join(' ').toLowerCase().includes(term)));
   }, [creativeTools, query, category]);
 
   const categories = tab === 'habari'
@@ -94,13 +54,8 @@ export function UnifiedToolsPage() {
       ? [...new Set(AI_TOOL_DIRECTORY.map((tool) => tool.category))].map((name) => ({ name, count: AI_TOOL_DIRECTORY.filter((tool) => tool.category === name).length, value: name }))
       : [...new Set(creativeTools.map((tool) => tool.category))].map((name) => ({ name, count: creativeTools.filter((tool) => tool.category === name).length, value: name }));
 
-  const total = tab === 'habari' ? searchTools('').length : tab === 'ai' ? AI_TOOL_DIRECTORY.length : creativeTools.length;
+  const total = tab === 'habari' ? searchTools('').length : tab === 'ai' ? AI_TOOL_DIRECTORY.length : creativeTools.length || 98;
   const count = tab === 'habari' ? habariTools.length : tab === 'ai' ? aiTools.length : creativeResults.length;
-  const searchPlaceholder = tab === 'habari'
-    ? 'Search calculators, text, developer tools…'
-    : tab === 'ai'
-      ? 'Search by tool, task or category…'
-      : 'Search creative apps, models and capabilities…';
 
   function selectTab(nextTab: DirectoryTab) {
     setTab(nextTab);
@@ -114,173 +69,110 @@ export function UnifiedToolsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50/80">
-      <header className="relative isolate overflow-hidden bg-[#090d20] text-white">
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_10%_5%,rgba(99,102,241,0.42),transparent_38%),radial-gradient(ellipse_at_90%_80%,rgba(6,182,212,0.22),transparent_34%)]" />
-        <div aria-hidden="true" className="absolute -right-20 -top-32 -z-10 h-80 w-80 rounded-full bg-violet-500/20 blur-3xl" />
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
-          <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-cyan-100">
-            <Sparkles className="h-4 w-4" aria-hidden="true" /> HABARI directory
-          </p>
-          <div className="mt-5 grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
+    <div className="min-h-screen overflow-hidden bg-[#060713] text-white">
+      <header className="relative isolate overflow-hidden border-b border-white/[0.07]">
+        <div aria-hidden="true" className="absolute inset-0 -z-20 bg-[radial-gradient(circle_at_12%_18%,rgba(124,58,237,0.38),transparent_28%),radial-gradient(circle_at_78%_12%,rgba(34,211,238,0.18),transparent_24%),radial-gradient(circle_at_58%_110%,rgba(236,72,153,0.16),transparent_32%),linear-gradient(135deg,#080a18_0%,#080718_58%,#0a1022_100%)]" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 opacity-30 [background-image:linear-gradient(rgba(255,255,255,.045)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.045)_1px,transparent_1px)] [background-size:52px_52px] [mask-image:linear-gradient(to_bottom,black,transparent)]" />
+        <div aria-hidden="true" className="absolute -right-28 top-[-8rem] h-[26rem] w-[26rem] rounded-full border border-cyan-300/10" />
+        <div aria-hidden="true" className="absolute -right-12 top-[-5rem] h-[20rem] w-[20rem] rounded-full border border-violet-300/10" />
+
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:py-24">
+          <div className="grid items-end gap-10 lg:grid-cols-[1.25fr_.75fr]">
             <div>
-              <h1 className="max-w-3xl text-4xl font-black tracking-tight sm:text-5xl lg:text-6xl">The right tool for <span className="bg-gradient-to-r from-cyan-200 via-indigo-200 to-fuchsia-200 bg-clip-text text-transparent">what’s next.</span></h1>
-              <p className="mt-5 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">Explore useful tools, compare AI services and find creative models—all in one thoughtfully organized directory.</p>
+              <p className="inline-flex items-center gap-2 rounded-full border border-cyan-200/20 bg-cyan-300/[0.07] px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.22em] text-cyan-100 shadow-[0_0_32px_rgba(34,211,238,.12)]">
+                <span className="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_12px_#67e8f9]" /> HABARI collection
+              </p>
+              <h1 className="mt-6 max-w-4xl text-5xl font-black leading-[0.96] tracking-[-0.055em] sm:text-6xl lg:text-7xl">
+                Discover tools.<br /><span className="bg-gradient-to-r from-cyan-200 via-violet-300 to-fuchsia-300 bg-clip-text text-transparent">Create what’s next.</span>
+              </h1>
+              <p className="mt-6 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">A curated universe of practical tools, intelligent services and next-generation creative AI—designed for faster discovery.</p>
             </div>
-            <div className="grid grid-cols-3 gap-2 sm:gap-3" aria-label="Directory overview">
-              <Stat value={searchTools('').length} label="Useful tools" />
+
+            <div className="grid grid-cols-3 gap-3">
+              <Stat value={searchTools('').length} label="Free tools" />
               <Stat value={AI_TOOL_DIRECTORY.length} label="AI guides" />
-              <Stat value={creativeTools.length || 98} label="Creative picks" />
+              <Stat value={total} label="Creative picks" />
             </div>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
-        <section aria-label="Browse directories">
-          <div className="rounded-3xl border border-slate-200 bg-white p-3 shadow-lg shadow-slate-200/60 sm:p-5">
+      <main className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
+        <div aria-hidden="true" className="pointer-events-none absolute left-[-18rem] top-40 h-80 w-80 rounded-full bg-violet-600/10 blur-[100px]" />
+
+        <section aria-label="Browse directories" className="relative">
+          <div className="rounded-[28px] border border-white/[0.09] bg-white/[0.045] p-2 shadow-[0_24px_80px_rgba(0,0,0,.28)] backdrop-blur-xl sm:p-3">
             <div className="grid gap-2 sm:grid-cols-3" role="tablist" aria-label="Choose a tools directory">
-              {TAB_DETAILS.map(({ id, label, icon: Icon, description }) => {
+              {TABS.map(({ id, label, icon: Icon, note }) => {
                 const selected = tab === id;
                 const itemCount = id === 'habari' ? searchTools('').length : id === 'ai' ? AI_TOOL_DIRECTORY.length : creativeTools.length || 98;
                 return (
-                  <button
-                    key={id}
-                    type="button"
-                    role="tab"
-                    id={`${id}-directory-tab`}
-                    aria-selected={selected}
-                    aria-controls={`${id}-directory-panel`}
-                    onClick={() => selectTab(id)}
-                    className={`group flex min-h-20 items-center gap-3 rounded-2xl border px-4 py-3 text-left transition duration-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-200 sm:px-5 ${selected ? 'border-indigo-600 bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-lg shadow-indigo-200' : 'border-transparent bg-slate-50 text-slate-700 hover:border-slate-200 hover:bg-white hover:shadow-md'}`}
-                  >
-                    <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition ${selected ? 'bg-white/15 text-white' : 'bg-white text-indigo-700 shadow-sm group-hover:bg-indigo-50'}`}><Icon className="h-5 w-5" aria-hidden="true" /></span>
-                    <span className="min-w-0 flex-1">
-                      <span className="flex items-center gap-2 font-extrabold">{label}<span className={`rounded-full px-2 py-0.5 text-xs ${selected ? 'bg-white/15 text-white' : 'bg-slate-200/70 text-slate-600'}`}>{itemCount}</span></span>
-                      <span className={`mt-1 block text-xs leading-5 ${selected ? 'text-indigo-100' : 'text-slate-500'}`}>{description}</span>
-                    </span>
-                    <ArrowRight className={`h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 ${selected ? 'text-white' : 'text-slate-400'}`} aria-hidden="true" />
+                  <button key={id} type="button" role="tab" aria-selected={selected} onClick={() => selectTab(id)} className={`group relative flex min-h-24 overflow-hidden rounded-2xl border px-4 py-4 text-left transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 sm:px-5 ${selected ? 'border-violet-300/40 bg-gradient-to-br from-violet-500/30 via-indigo-500/20 to-cyan-400/10 shadow-[inset_0_1px_rgba(255,255,255,.12),0_16px_40px_rgba(99,102,241,.18)]' : 'border-white/[0.06] bg-white/[0.025] hover:border-white/15 hover:bg-white/[0.055]'}`}>
+                    {selected ? <span aria-hidden="true" className="absolute inset-x-5 bottom-0 h-px bg-gradient-to-r from-transparent via-cyan-300 to-transparent shadow-[0_0_16px_#67e8f9]" /> : null}
+                    <span className={`mr-3 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border transition ${selected ? 'border-cyan-200/25 bg-cyan-300/10 text-cyan-200 shadow-[0_0_24px_rgba(34,211,238,.12)]' : 'border-white/10 bg-white/[0.05] text-slate-300 group-hover:text-cyan-200'}`}><Icon className="h-5 w-5" aria-hidden="true" /></span>
+                    <span className="min-w-0 flex-1"><span className="flex items-center justify-between gap-2 font-black text-white">{label}<span className={`rounded-full border px-2 py-0.5 text-[10px] ${selected ? 'border-cyan-200/20 bg-cyan-300/10 text-cyan-100' : 'border-white/10 text-slate-400'}`}>{itemCount}</span></span><span className="mt-1.5 block text-xs text-slate-400">{note}</span></span>
                   </button>
                 );
               })}
             </div>
           </div>
 
-          {tab === 'creative' ? <CreativeFeature counts={categories} total={creativeTools.length || 98} /> : null}
+          {tab === 'creative' ? <CreativeFeature counts={categories} total={total} /> : null}
 
-          <section id={`${tab}-directory-panel`} role="tabpanel" aria-labelledby={`${tab}-directory-tab`} className="mt-7">
-            {tab === 'ai' ? <AiIntro /> : null}
+          <section className="mt-7">
+            {tab === 'ai' ? <div className="mb-5 rounded-2xl border border-violet-300/10 bg-gradient-to-r from-violet-500/[0.10] to-cyan-400/[0.05] p-5"><p className="font-extrabold">Choose the tool that fits the job.</p><p className="mt-1 max-w-3xl text-sm leading-6 text-slate-400">Compare research, writing, design, video, coding and productivity services. Provider features and usage limits can change.</p></div> : null}
 
-            <div className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
-              <div className="grid gap-4 lg:grid-cols-[minmax(260px,1fr)_2fr] lg:items-end">
-                <label className="block">
-                  <span className="mb-2 block text-sm font-bold text-slate-800">Search {tab === 'habari' ? 'tools' : tab === 'ai' ? 'AI tools' : 'creative AI'}</span>
-                  <span className="relative block">
-                    <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" aria-hidden="true" />
-                    <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={searchPlaceholder} className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3.5 pl-12 pr-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100" />
-                  </span>
-                </label>
-                <div>
-                  <div className="mb-2 flex items-center justify-between gap-3">
-                    <p className="text-sm font-bold text-slate-800">Browse by category</p>
-                    {(query || category) ? <button type="button" onClick={clearFilters} className="rounded-lg px-2 py-1 text-xs font-bold text-indigo-700 hover:bg-indigo-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">Clear filters</button> : null}
-                  </div>
-                  <div className="flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Filter by category">
-                    <CategoryChip label="All" count={total} active={!category} onClick={() => setCategory(null)} />
-                    {categories.map((item) => <CategoryChip key={item.value} label={item.name} count={item.count} active={category === item.value} onClick={() => setCategory(category === item.value ? null : item.value)} />)}
-                  </div>
-                </div>
+            <div className="relative rounded-[28px] border border-white/[0.09] bg-white/[0.035] p-4 shadow-[0_24px_80px_rgba(0,0,0,.22)] backdrop-blur-xl sm:p-6">
+              <div className="grid gap-5 lg:grid-cols-[minmax(260px,.75fr)_1.25fr] lg:items-end">
+                <label className="block"><span className="mb-2 block text-xs font-bold uppercase tracking-[0.14em] text-slate-400">Search the collection</span><span className="relative block"><Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-500" /><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={tab === 'habari' ? 'Try percentage, clock, JSON…' : tab === 'ai' ? 'Try writing, research, video…' : 'Try ComfyUI, Flux, upscaler…'} className="w-full rounded-2xl border border-white/[0.09] bg-[#0a0c1b] py-4 pl-12 pr-4 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-cyan-300/50 focus:shadow-[0_0_0_4px_rgba(34,211,238,.07),0_0_32px_rgba(34,211,238,.06)]" /></span></label>
+                <div><div className="mb-2 flex items-center justify-between"><p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-400">Filter by category</p>{(query || category) ? <button type="button" onClick={clearFilters} className="text-xs font-bold text-cyan-300 hover:text-cyan-100">Clear filters</button> : null}</div><div className="flex gap-2 overflow-x-auto pb-1">{categories.map((item) => <CategoryChip key={item.value} label={item.name} count={item.count} active={category === item.value} onClick={() => setCategory(category === item.value ? null : item.value)} /><button type="button" aria-pressed={!category} onClick={() => setCategory(null)} className={`shrink-0 rounded-full border px-4 py-2 text-xs font-bold transition ${!category ? 'border-violet-300/40 bg-violet-400/15 text-violet-100 shadow-[0_0_24px_rgba(139,92,246,.12)]' : 'border-white/[0.08] bg-white/[0.025] text-slate-400 hover:border-white/20 hover:text-white'}`}>All <span className="ml-1 text-slate-500">{total}</span></button>}</div></div>
               </div>
             </div>
 
-            <div className="mt-7 flex flex-wrap items-end justify-between gap-3" aria-live="polite">
-              <div>
-                <p className="text-lg font-extrabold tracking-tight text-slate-900">{tab === 'habari' ? 'Everyday tools' : tab === 'ai' ? 'Explore AI services' : 'Creative AI directory'}</p>
-                <p className="mt-1 text-sm text-slate-500">Showing <span className="font-bold text-slate-800">{count}</span> of {total} {tab === 'habari' ? 'tools' : tab === 'ai' ? 'AI services' : 'creative picks'}{category ? ` · ${category}` : ''}</p>
-              </div>
-              {tab === 'ai' ? <p className="text-xs text-slate-500">Independent directory · provider details may change</p> : null}
-              {tab === 'creative' ? <Link to="/ai-creative-tools" className="inline-flex items-center gap-1.5 text-sm font-bold text-indigo-700 hover:text-indigo-900 focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">Open full directory <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link> : null}
-            </div>
+            <div className="mt-8 flex items-end justify-between gap-4"><div><p className="text-2xl font-black tracking-tight">{tab === 'habari' ? 'Essential tools' : tab === 'ai' ? 'AI selection' : 'Creative universe'}</p><p className="mt-1 text-sm text-slate-500">Showing <span className="font-bold text-cyan-200">{count}</span> of {total}</p></div>{tab === 'creative' ? <Link to="/ai-creative-tools" className="hidden items-center gap-2 text-sm font-bold text-cyan-300 sm:inline-flex">Full experience <ArrowRight className="h-4 w-4" /></Link> : null}</div>
 
-            {tab === 'habari' ? (
-              habariTools.length ? <ul className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{habariTools.map((tool) => <li key={tool.slug}><ToolCard tool={tool} /></li>)}</ul> : <EmptyState onClear={clearFilters} />
-            ) : null}
-
-            {tab === 'ai' ? (
-              aiTools.length ? <ul className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{aiTools.map((tool) => <li key={tool.slug}><AiDirectoryCard tool={tool} /></li>)}</ul> : <EmptyState onClear={clearFilters} />
-            ) : null}
-
-            {tab === 'creative' ? (
-              creativeLoadError ? <EmptyState title="Creative tools couldn’t load" message="Please try again in a moment, or open the full Creative AI directory." onClear={clearFilters} />
-                : creativeTools.length === 0 ? <div className="mt-5 rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500" role="status">Loading creative AI picks…</div>
-                  : creativeResults.length ? <ul className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{creativeResults.map((tool) => <li key={tool.slug}><CreativeDirectoryCard tool={tool} /></li>)}</ul>
-                    : <EmptyState onClear={clearFilters} />
-            ) : null}
+            {tab === 'habari' && <DirectoryGrid>{habariTools.map((tool) => <li key={tool.slug}><HabariCard tool={tool} /></li>)}</DirectoryGrid>}
+            {tab === 'ai' && <DirectoryGrid>{aiTools.map((tool) => <li key={tool.slug}><AiCard tool={tool} /></li>)}</DirectoryGrid>}
+            {tab === 'creative' && <DirectoryGrid>{creativeResults.map((tool) => <li key={tool.slug}><CreativeCard tool={tool} /></li>)}</DirectoryGrid>}
           </section>
         </section>
 
-        <aside className="mt-10 rounded-2xl border border-slate-200 bg-white p-5 text-sm leading-6 text-slate-600 shadow-sm sm:p-6">
-          <p className="font-extrabold text-slate-900">A quick note about AI services</p>
-          <p className="mt-1">AI products may offer free access with usage limits, paid plans, or both. Features, availability and pricing can change, so check official provider pages before signing up or paying. HABARI is an independent directory.</p>
-        </aside>
+        <aside className="mt-10 rounded-3xl border border-white/[0.07] bg-gradient-to-r from-white/[0.04] to-violet-400/[0.04] p-5 text-sm leading-6 text-slate-400 backdrop-blur-xl sm:p-6"><strong class="text-white">About these services:</strong> Availability, free limits and pricing can change. Always review the provider’s official terms before signing up or relying on a tool.</aside>
       </main>
     </div>
   );
 }
 
 function Stat({ value, label }: { value: number; label: string }) {
-  return <div className="min-w-[5.5rem] rounded-2xl border border-white/10 bg-white/[0.07] px-3 py-3 text-center backdrop-blur sm:min-w-24 sm:px-4"><p className="text-xl font-black text-white sm:text-2xl">{value}+</p><p className="mt-1 text-[10px] font-semibold leading-4 text-slate-300 sm:text-xs">{label}</p></div>;
+  return <div className="rounded-2xl border border-white/[0.09] bg-white/[0.055] p-3 text-center backdrop-blur-xl sm:p-5"><p className="text-2xl font-black text-white sm:text-3xl">{value}</p><p className="mt-1 text-[10px] uppercase tracking-wider text-slate-400 sm:text-xs">{label}</p></div>;
 }
 
 function CreativeFeature({ counts, total }: { counts: { name: string; count: number; value: string }[]; total: number }) {
   const icons = [Layers3, Image, Video, WandSparkles];
-  return (
-    <section className="relative mt-6 overflow-hidden rounded-3xl bg-[#0b1020] p-6 text-white shadow-xl shadow-indigo-950/10 sm:p-8 lg:p-9" aria-labelledby="creative-feature-title">
-      <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_92%_15%,rgba(34,211,238,0.2),transparent_34%),radial-gradient(ellipse_at_4%_100%,rgba(139,92,246,0.3),transparent_38%)]" />
-      <div className="relative grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
-        <div>
-          <p className="inline-flex items-center gap-2 rounded-full border border-cyan-100/20 bg-cyan-200/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-cyan-100"><WandSparkles className="h-4 w-4" aria-hidden="true" /> Creative AI spotlight</p>
-          <h2 id="creative-feature-title" className="mt-4 max-w-xl text-2xl font-black tracking-tight sm:text-3xl">Make ideas visible. Bring stories to life.</h2>
-          <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-300">Explore a curated collection of image and video models, creative apps and practical helpers. Compare what each tool does and review access notes before you choose.</p>
-          <Link to="/ai-creative-tools" className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-300 to-indigo-300 px-5 py-3 text-sm font-extrabold text-slate-950 shadow-lg shadow-cyan-950/30 transition hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-cyan-200">Explore all {total} creative picks <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-        </div>
-        <div className="grid grid-cols-2 gap-3">
-          {counts.map((item, index) => {
-            const Icon = icons[index] ?? Sparkles;
-            return <div key={item.value} className="rounded-2xl border border-white/10 bg-white/[0.07] p-4 backdrop-blur sm:p-5"><div className="flex items-center justify-between gap-2"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-cyan-100"><Icon className="h-4 w-4" aria-hidden="true" /></span><span className="text-xl font-black text-white">{item.count}</span></div><p className="mt-3 text-xs font-semibold leading-5 text-slate-300 sm:text-sm">{item.name}</p></div>;
-          })}
-        </div>
-      </div>
-    </section>
-  );
+  return <section className="relative mt-5 overflow-hidden rounded-[32px] border border-violet-300/15 bg-[#080a18] p-6 sm:p-8 lg:p-10"><div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_78%_20%,rgba(34,211,238,.18),transparent_22%),radial-gradient(circle_at_15%_100%,rgba(168,85,247,.22),transparent_28%)]" /><div className="relative grid gap-8 lg:grid-cols-[1fr_.8fr] lg:items-center"><div><p class="text-xs font-black uppercase tracking-[0.2em] text-cyan-300">Creative spotlight</p><h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">Bring imagination into focus.</h2><p className="mt-4 max-w-xl text-sm leading-7 text-slate-300">Explore open creative apps, image models, video engines and image-and-video helpers from one cinematic interface.</p><Link to="/ai-creative-tools" className="mt-6 inline-flex items-center gap-2 rounded-xl border border-cyan-200/30 bg-gradient-to-r from-cyan-300 to-violet-300 px-5 py-3 text-sm font-black text-[#090b18] shadow-[0_12px_40px_rgba(34,211,238,.16)] transition hover:-translate-y-1 hover:shadow-[0_16px_50px_rgba(139,92,246,.25)]">Explore {total} picks <ArrowRight className="h-4 w-4" /></Link></div><div className="grid grid-cols-2 gap-3">{counts.map((item, index) => { const Icon = icons[index] ?? Sparkles; return <div key={item.value} className="rounded-2xl border border-white/[0.09] bg-white/[0.055] p-4 backdrop-blur-xl"><div className="flex items-center justify-between"><Icon className="h-5 w-5 text-cyan-200" /><span className="text-2xl font-black">{item.count}</span></div><p className="mt-3 text-xs font-bold text-slate-400">{item.name}</p></div>; })}</div></div></section>;
 }
 
-function AiIntro() {
-  return <div className="mb-6 rounded-2xl border border-violet-100 bg-gradient-to-r from-violet-50 via-white to-cyan-50 p-5 sm:p-6"><div className="flex gap-4"><span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-violet-700"><Bot className="h-5 w-5" aria-hidden="true" /></span><div><p className="font-extrabold text-slate-900">Start with the task, then compare the tools</p><p className="mt-1 max-w-3xl text-sm leading-6 text-slate-600">Browse practical guides for research, writing, design, video, audio, coding and productivity. Check current provider terms and usage limits before you rely on any service.</p></div></div></div>;
+function DirectoryGrid({ children }: { children: React.ReactNode }) {
+  return <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{children}</ul>;
 }
 
-function AiDirectoryCard({ tool }: { tool: AIToolDirectoryItem }) {
-  return <DirectoryCard name={tool.name} category={tool.category} description={tool.description} detailLabel="Best for" detail={tool.bestFor} icon={iconForCategory(tool.category)} href={tool.guideUrl} action={`Read ${tool.name} guide`} />;
+function CardShell({ name, category, description, icon: Icon, href, action, external = false }: { name: string; category: string; description: string; icon: LucideIcon; href: string; action: string; external?: boolean }) {
+  const content = <><span aria-hidden="true" className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/50 to-transparent" /><div className="flex items-start justify-between gap-3"><span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-violet-300/15 bg-gradient-to-br from-violet-400/15 to-cyan-300/10 text-cyan-200 shadow-[inset_0_1px_rgba(255,255,255,.08)]"><Icon className="h-5 w-5" /></span><span className="rounded-full border border-white/[0.08] px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider text-slate-400">{category}</span></div><h3 className="mt-5 text-xl font-black text-white">{name}</h3><p className="mt-3 flex-1 text-sm leading-6 text-slate-400">{description}</p><span className="mt-5 inline-flex items-center gap-2 text-sm font-black text-cyan-300">{action}{external ? <ExternalLink className="h-4 w-4" /> : <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />}</span></>;
+  const className = 'group relative flex h-full min-h-[260px] flex-col overflow-hidden rounded-3xl border border-white/[0.08] bg-white/[0.045] p-5 backdrop-blur-xl transition-all duration-300 hover:-translate-y-2 hover:border-violet-300/30 hover:bg-white/[0.07] hover:shadow-[0_24px_70px_rgba(76,29,149,.22),0_0_32px_rgba(34,211,238,.06)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300';
+  return external ? <a href={href} target="_blank" rel="noopener noreferrer" className={className}>{content}</a> : <Link to={href} className={className}>{content}</Link>;
 }
 
-function CreativeDirectoryCard({ tool }: { tool: AICreativeTool }) {
-  return <DirectoryCard name={tool.name} category={tool.category} description={tool.description} detailLabel="Access" detail={tool.free} icon={CREATIVE_CATEGORY_ICONS[tool.category]} href={tool.url} action={tool.linkLabel} external />;
+function HabariCard({ tool }: { tool: any }) {
+  const Icon = tool.icon;
+  return <CardShell name={tool.name} category={CATEGORIES.find((item) => item.id === tool.category)?.name ?? ''} description={tool.summary} icon={Icon} href={`/tools/${tool.slug}`} action="Open tool" />;
 }
 
-function DirectoryCard({ name, category, description, detailLabel, detail, icon: Icon, href, action, external = false }: DirectoryCardProps) {
-  const content = (
-    <>
-      <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400" aria-hidden="true" />
-      <div className="flex items-start gap-3"><span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-100 to-cyan-100 text-indigo-700 transition group-hover:scale-105"><Icon className="h-5 w-5" aria-hidden="true" /></span><div className="min-w-0"><p className="text-[11px] font-bold uppercase tracking-wider text-indigo-700">{category}</p><h3 className="mt-1 text-lg font-extrabold text-slate-900">{name}</h3></div></div>
-      <p className="mt-4 flex-1 text-sm leading-6 text-slate-600">{description}</p>
-      <div className="mt-4 rounded-xl bg-slate-50 p-3.5"><p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">{detailLabel}</p><p className="mt-1 line-clamp-3 text-xs leading-5 text-slate-600">{detail}</p></div>
-      <span className="mt-4 inline-flex items-center gap-2 text-sm font-extrabold text-indigo-700">{action}{external ? <ExternalLink className="h-4 w-4" aria-hidden="true" /> : <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />}</span>
-    </>
-  );
-  const className = 'group relative flex h-full min-h-[290px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-indigo-200 hover:shadow-xl hover:shadow-indigo-100/60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-200 sm:p-6';
-  return external
-    ? <a href={href} target="_blank" rel="noopener noreferrer" className={className}>{content}</a>
-    : <Link to={href} className={className}>{content}</Link>;
+function AiCard({ tool }: { tool: AIToolDirectoryItem }) {
+  return <CardShell name={tool.name} category={tool.category} description={tool.description} icon={iconForCategory(tool.category)} href={tool.guideUrl} action="Read guide" />;
+}
+
+function CreativeCard({ tool }: { tool: AICreativeTool }) {
+  return <CardShell name={tool.name} category={tool.category} description={tool.description} icon={CREATIVE_ICONS[tool.category]} href={tool.url} action={tool.linkLabel} external />;
 }
 
 function iconForCategory(category: string): LucideIcon {
@@ -295,9 +187,5 @@ function iconForCategory(category: string): LucideIcon {
 }
 
 function CategoryChip({ label, count, active, onClick }: { label: string; count: number; active: boolean; onClick: () => void }) {
-  return <button type="button" aria-pressed={active} onClick={onClick} className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-100 ${active ? 'border-indigo-600 bg-indigo-600 text-white shadow-md shadow-indigo-200' : 'border-slate-200 bg-white text-slate-600 hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-800'}`}><span>{label}</span><span className={`rounded-full px-1.5 py-0.5 text-[10px] ${active ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'}`}>{count}</span></button>;
-}
-
-function EmptyState({ title = 'No tools match those filters', message = 'Try a different search or category, or clear your filters to see everything.', onClear }: { title?: string; message?: string; onClear: () => void }) {
-  return <div className="mt-5 rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center"><span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-500"><Search className="h-5 w-5" aria-hidden="true" /></span><h3 className="mt-4 text-lg font-extrabold text-slate-900">{title}</h3><p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-600">{message}</p><button type="button" onClick={onClear} className="mt-5 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-200"><Check className="h-4 w-4" aria-hidden="true" />Clear search and filters</button></div>;
+  return <button type="button" aria-pressed={active} onClick={onClick} className={`shrink-0 rounded-full border px-4 py-2 text-xs font-bold transition ${active ? 'border-violet-300/40 bg-violet-400/15 text-violet-100 shadow-[0_0_24px_rgba(139,92,246,.12)]' : 'border-white/[0.08] bg-white/[0.025] text-slate-400 hover:border-white/20 hover:text-white'}`}>{label} <span className="ml-1 text-slate-500">{count}</span></button>;
 }
