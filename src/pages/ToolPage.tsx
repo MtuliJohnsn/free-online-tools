@@ -180,6 +180,45 @@ function getFallbackGuide(tool: ToolDefinition): ToolGuide {
   };
 }
 
+type GuideFaq = { question: string; answer: string };
+
+function getFallbackFaqs(tool: ToolDefinition): GuideFaq[] {
+  const name = tool.name;
+  const byCategory: Record<ToolDefinition['category'], GuideFaq[]> = {
+    calculators: [
+      { question: `What information do I need to use the ${name}?`, answer: 'Use the values requested by each field and check their units before calculating. If the result depends on a rate, date or time period, confirm the assumption you are entering.' },
+      { question: 'How accurate is the result?', answer: 'The result is calculated from the inputs and assumptions supported by this tool. It may not include fees, taxes, lender rules, local requirements or other real-world factors, so compare important figures with the relevant official source.' },
+      { question: 'Can I use the result as professional advice?', answer: 'No. Use it as a general planning estimate, check the calculation independently when the stakes are high, and consult the appropriate qualified professional or provider before making an important decision.' },
+    ],
+    text: [
+      { question: `What kinds of text can I use with the ${name}?`, answer: 'Start with a short sample of the text you intend to process. Check whether the tool preserves line breaks, punctuation, special characters and the original meaning in the way your task requires.' },
+      { question: 'Will the result be ready to publish?', answer: 'Not necessarily. Review spelling, names, numbers, formatting, quotations and context before using the output in a document, application or public post.' },
+      { question: 'Does this tool replace proofreading?', answer: 'No. A text utility performs a specific operation; it does not automatically verify facts, tone, originality or suitability for your audience.' },
+    ],
+    datetime: [
+      { question: `What should I check when using the ${name}?`, answer: 'Confirm the date, time zone, locale and units requested by the tool. For time conversions, include the actual date because daylight-saving rules can change the offset.' },
+      { question: 'Why might my result differ from another device?', answer: 'Devices may use different time zones, locale settings, clock settings or date formats. Check those settings and compare the result using the same reference date and time zone.' },
+      { question: 'Can I rely on the result for an important deadline?', answer: 'Use the result as a helpful conversion or reference, then confirm critical appointments, travel times and deadlines with the official calendar, provider or organization.' },
+    ],
+    productivity: [
+      { question: `How do I get a useful result from the ${name}?`, answer: 'Choose the option that matches your goal, enter only the information the tool requests and review the available settings before generating a result.' },
+      { question: 'Can I save or share the result?', answer: 'That depends on the options provided by the tool and the destination where you plan to use the result. Copy or export only after checking that the output is complete and appropriate.' },
+      { question: 'Is it safe to enter private information?', answer: 'Avoid entering passwords, payment details, confidential records or sensitive personal information. Before using any online service with non-public data, review the page’s privacy information and confirm where processing takes place; do not assume every website or third-party service handles data the same way.' },
+    ],
+    developer: [
+      { question: `What input should I test with the ${name}?`, answer: 'Begin with a small, representative sample that includes ordinary values and likely edge cases. Check the format expected by the tool before pasting production data.' },
+      { question: 'Does a successful result mean my code or data is production-ready?', answer: 'No. A conversion or validation result does not prove security, compatibility, performance or correctness in your application. Test the output in the target runtime and review relevant edge cases.' },
+      { question: 'Can I paste confidential source code or data?', answer: 'Do not submit secrets, credentials, customer data or proprietary material unless you have verified the data-handling requirements. Use sample or sanitized data whenever possible.' },
+    ],
+    ai: [
+      { question: `What tasks is ${name} best suited to?`, answer: `${tool.summary} The best fit depends on the features currently available to your account, the quality of your instructions and the task you need to complete.` },
+      { question: 'Is there a free plan?', answer: 'Plans, trials, regional availability and usage limits can change. Check the provider’s official pricing and account pages for current details before relying on a feature.' },
+      { question: 'Can I trust everything the AI produces?', answer: 'No. AI output can be inaccurate, incomplete, biased or out of date. Verify important claims against reliable sources, review generated code and check usage rights before publishing generated material.' },
+    ],
+  };
+  return byCategory[tool.category];
+}
+
 export function ToolPage({ tool }: ToolPageProps) {
   useDocumentMeta({
     title: `${tool.name} — Free Online Tool | HABARI`,
@@ -191,6 +230,7 @@ export function ToolPage({ tool }: ToolPageProps) {
   const categoryLabel = CATEGORIES.find((category) => category.id === tool.category)?.name ?? '';
   const style = CATEGORY_HERO[tool.category];
   const fallbackGuide = getFallbackGuide(tool);
+  const guideFaqs = TOOL_GUIDE_DETAILS[tool.slug]?.faqs ?? getFallbackFaqs(tool);
   const related = searchTools('', tool.category)
     .filter((item) => item.slug !== tool.slug)
     .slice(0, 3);
@@ -244,22 +284,20 @@ export function ToolPage({ tool }: ToolPageProps) {
                 <h3 className="font-bold text-amber-950">Important notes and limitations</h3>
                 <p className="mt-2 text-sm leading-6 text-amber-950/85">{TOOL_GUIDES[tool.slug]?.note || TOOL_GUIDE_DETAILS[tool.slug]?.check || fallbackGuide.note}</p>
               </div>
-              {TOOL_GUIDE_DETAILS[tool.slug]?.faqs?.length ? (
-                <div className="mt-8">
-                  <h3 className="text-xl font-bold text-navy-900">Frequently asked questions</h3>
-                  <div className="mt-4 divide-y divide-slate-200 border-y border-slate-200">
-                    {TOOL_GUIDE_DETAILS[tool.slug].faqs.map((faq) => (
-                      <details key={faq.question} className="group py-4">
-                        <summary className="flex cursor-pointer list-none items-start justify-between gap-4 font-semibold text-navy-900 marker:content-none">
-                          <span>{faq.question}</span>
-                          <span aria-hidden="true" className="text-primary-700 transition-transform group-open:rotate-45">+</span>
-                        </summary>
-                        <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">{faq.answer}</p>
-                      </details>
-                    ))}
-                  </div>
+              <div className="mt-8">
+                <h3 className="text-xl font-bold text-navy-900">Frequently asked questions</h3>
+                <div className="mt-4 divide-y divide-slate-200 border-y border-slate-200">
+                  {guideFaqs.map((faq) => (
+                    <details key={faq.question} className="group py-4">
+                      <summary className="flex cursor-pointer list-none items-start justify-between gap-4 font-semibold text-navy-900 marker:content-none">
+                        <span>{faq.question}</span>
+                        <span aria-hidden="true" className="text-primary-700 transition-transform group-open:rotate-45">+</span>
+                      </summary>
+                      <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">{faq.answer}</p>
+                    </details>
+                  ))}
                 </div>
-              ) : null}
+              </div>
             </div>
         </section>
 
