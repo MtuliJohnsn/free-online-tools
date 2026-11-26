@@ -123,6 +123,45 @@ function whenToUse(tool: ToolDefinition) {
   }
 }
 
+type ToolFinderFaq = { question: string; answer: string };
+
+function getFallbackFaqs(tool: ToolDefinition): ToolFinderFaq[] {
+  const name = tool.name;
+  const faqs: Record<ToolDefinition['category'], ToolFinderFaq[]> = {
+    calculators: [
+      { question: `What information do I need to use ${name}?`, answer: 'Enter the values requested by each field and check their units. If the result depends on a rate, date or time period, confirm the assumptions before calculating.' },
+      { question: 'How accurate is the result?', answer: 'The result is based on the inputs and calculation method provided by this tool. It may not include fees, taxes, provider rules or other real-world conditions, so verify important figures independently.' },
+      { question: 'Can I use the result as professional advice?', answer: 'No. Treat it as a general estimate or planning aid. For important financial, legal or eligibility decisions, confirm the details with the relevant provider or qualified professional.' },
+    ],
+    text: [
+      { question: `What kind of text can I use with ${name}?`, answer: 'Start with a short sample of the text you want to process. Check whether line breaks, punctuation, special characters and formatting are handled as expected.' },
+      { question: 'Will the result be ready to publish?', answer: 'Review spelling, names, numbers, quotations, formatting and context before using the output in a document, application or public post.' },
+      { question: 'Does this tool replace proofreading?', answer: 'No. A text utility performs a specific operation; it does not automatically verify facts, tone, originality or suitability for your audience.' },
+    ],
+    datetime: [
+      { question: `What should I check when using ${name}?`, answer: 'Confirm the date, time zone, locale and units requested by the tool. For time conversions, use the actual date because daylight-saving rules can change the offset.' },
+      { question: 'Why might my result differ from another device?', answer: 'Devices can use different time zones, locale settings, clock settings or date formats. Compare results using the same reference date and time zone.' },
+      { question: 'Can I rely on the result for an important deadline?', answer: 'Use it as a helpful reference, then confirm critical appointments, travel times and deadlines with the official calendar, provider or organization.' },
+    ],
+    productivity: [
+      { question: `How do I get a useful result from ${name}?`, answer: 'Choose the option that matches your goal, enter the requested information and review the available settings before generating a result.' },
+      { question: 'Can I save or share the result?', answer: 'Use the copy or export options provided by the tool, then check that the output is complete and suitable for its destination.' },
+      { question: 'Should I enter private information?', answer: 'Avoid entering passwords, payment details, confidential records or sensitive personal information. Review the relevant privacy information before using any online service with non-public data.' },
+    ],
+    developer: [
+      { question: `What should I test with ${name}?`, answer: 'Begin with a small, representative sample. Include ordinary inputs and edge cases such as empty values, special characters and unexpected formatting.' },
+      { question: 'Does a successful result guarantee my code or data is correct?', answer: 'No. A conversion or syntax check does not prove that code is secure, compatible or correct for your application. Test the output in your own environment.' },
+      { question: 'Can I use confidential project data?', answer: 'Do not paste secrets, API keys, credentials or proprietary data into an online tool unless you have verified that its data handling is approved for that information.' },
+    ],
+    ai: [
+      { question: `What can I use ${name} for?`, answer: 'Check the guide and the provider’s current feature list to see which tasks are supported. Availability can vary by account, region and plan.' },
+      { question: 'Is the service free?', answer: 'Pricing, free allowances and usage limits can change. Check the provider’s official pricing page before relying on a free feature or starting a paid plan.' },
+      { question: 'Should I trust AI-generated results?', answer: 'No AI service is error-free. Verify factual claims, review generated media and code, and check the provider’s privacy and usage terms before sharing sensitive information.' },
+    ],
+  };
+  return faqs[tool.category];
+}
+
 export function ToolFinderPage() {
   const { search } = useLocation();
   useDocumentMeta({
@@ -188,6 +227,7 @@ export function ToolFinderPage() {
               const Icon = tool.icon;
               const steps = howToUse(tool);
               const guide = TOOL_GUIDE_DETAILS[tool.slug];
+              const faqs = guide?.faqs.length ? guide.faqs : getFallbackFaqs(tool);
               return (
                 <article key={tool.slug} id={tool.slug} className="scroll-mt-24 rounded-3xl border border-white/10 bg-[#211f28] p-6 sm:p-7">
                   <div className="flex items-start gap-4">
@@ -227,7 +267,7 @@ export function ToolFinderPage() {
                   <details className="mt-5 rounded-2xl border border-white/10 p-4">
                     <summary className="cursor-pointer font-semibold text-violet-200">Questions and answers about {tool.name}</summary>
                     <div className="mt-4 space-y-4 text-sm leading-6">
-                      {guide?.faqs.map((faq) => (
+                      {faqs.map((faq) => (
                         <div key={faq.question}>
                           <h5 className="font-bold text-white">{faq.question}</h5>
                           <p className="mt-1 text-slate-300">{faq.answer}</p>
