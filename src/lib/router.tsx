@@ -1,3 +1,5 @@
+/* This module intentionally exports the navigation hook/helper alongside the Link component. */
+/* eslint-disable react-refresh/only-export-components */
 import { useEffect, useState, type AnchorHTMLAttributes, type MouseEvent, type ReactNode } from 'react';
 
 const NAVIGATE_EVENT = 'habari:navigate';
