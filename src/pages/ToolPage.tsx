@@ -203,7 +203,7 @@ function getFallbackFaqs(tool: ToolDefinition): GuideFaq[] {
     productivity: [
       { question: `How do I get a useful result from the ${name}?`, answer: 'Choose the option that matches your goal, enter only the information the tool requests and review the available settings before generating a result.' },
       { question: 'Can I save or share the result?', answer: 'That depends on the options provided by the tool and the destination where you plan to use the result. Copy or export only after checking that the output is complete and appropriate.' },
-      { question: 'Is it safe to enter private information?', answer: 'Avoid entering passwords, payment details or sensitive personal information unless you understand how the service processes it. HABARI browser-based utilities are designed to process their inputs on your device.' },
+      { question: 'Is it safe to enter private information?', answer: 'Avoid entering passwords, payment details, confidential records or sensitive personal information. Before using any online service with non-public data, review the page’s privacy information and confirm where processing takes place; do not assume every website or third-party service handles data the same way.' },
     ],
     developer: [
       { question: `What input should I test with the ${name}?`, answer: 'Begin with a small, representative sample that includes ordinary values and likely edge cases. Check the format expected by the tool before pasting production data.' },
