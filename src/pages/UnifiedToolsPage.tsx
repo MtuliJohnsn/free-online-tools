@@ -17,6 +17,7 @@ import {
 import { CATEGORIES, categoryName, searchTools, type CategoryId, type ToolDefinition } from '@/data/tools';
 import { AI_TOOL_DIRECTORY, type AIToolDirectoryItem } from '@/data/aiTools';
 import { loadAICreativeTools, type AICreativeTool } from '@/data/aiCreativeTools';
+import { ToolCard } from '@/components/ToolCard';
 import { Link } from '@/lib/router';
 import { useDocumentMeta } from '@/lib/useDocumentMeta';
 
