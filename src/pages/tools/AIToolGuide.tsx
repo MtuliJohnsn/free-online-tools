@@ -1297,12 +1297,49 @@ const GUIDES: Record<string, Guide> = {
   }
 };
 
+
+type PracticalExample = { task: string; prompt: string; review: string };
+
+function getPracticalExample(slug: string, name: string): PracticalExample {
+  const examples: Record<string, PracticalExample> = {
+    chatgpt: { task: 'Turn rough notes into a clear one-page project plan', prompt: 'Act as a project-planning assistant. Turn these notes into a one-page plan with a goal, tasks in priority order, realistic milestones, risks and unanswered questions. Do not invent details; mark anything I need to confirm. Notes: [paste non-sensitive notes]', review: 'Check dates, assumptions and every factual claim. Replace generic suggestions with decisions that fit your actual project.' },
+    'google-gemini': { task: 'Plan a weekend itinerary around your interests', prompt: 'Build a two-day itinerary for [destination] focused on [interests]. Group nearby activities, include a relaxed pace and identify details that need current verification, such as opening hours and transport.', review: 'Verify opening hours, travel times, ticket requirements and local conditions before making bookings.' },
+    claude: { task: 'Review a long draft for structure and clarity', prompt: 'Review the draft below for its main argument, missing context, repetition and unclear passages. First diagnose the issues, then suggest a revised outline. Preserve my meaning and do not add unsupported facts. Draft: [paste text]', review: 'Compare the proposed outline with the original and ensure important nuance, names and figures have not been lost.' },
+    perplexity: { task: 'Explore a topic and build a source checklist', prompt: 'Research [topic]. Separate established facts from disputed or uncertain claims. Give me primary sources to read first, publication dates and specific questions each source can help answer.', review: 'Open the cited sources yourself. Confirm that each source exists, is relevant and actually supports the statement.' },
+    notebooklm: { task: 'Study a set of class or work documents', prompt: 'Using only the sources in this notebook, create a study guide with key terms, a concise summary, five review questions and references to the source sections. Say when the sources do not contain an answer.', review: 'Follow the source references and check that the guide has not confused separate documents or omitted important qualifications.' },
+    canva: { task: 'Create a consistent social campaign', prompt: 'Help me plan a three-post social campaign for [business or project] aimed at [audience]. Suggest one message per post, a visual direction, a clear call to action and a consistent color and typography approach.', review: 'Check text legibility on mobile, brand consistency, image permissions and the dimensions required by each platform.' },
+    'adobe-firefly': { task: 'Develop a visual concept for a campaign', prompt: 'Create a visual concept for [purpose]. Subject: [subject]. Setting: [setting]. Composition: [layout]. Mood and lighting: [description]. Leave clear space for headline text and avoid logos or recognizable copyrighted characters.', review: 'Inspect details for visual artifacts and confirm the applicable usage terms and permissions before commercial use.' },
+    'leonardo-ai': { task: 'Explore variations of a product or character concept', prompt: 'Generate a concept image of [subject] for [audience/use]. Specify the viewpoint, background, lighting, palette and aspect ratio. Keep the subject consistent and avoid text, logos and extra objects.', review: 'Check anatomy, object details, consistency across variations and rights for any source images or generated output.' },
+    capcut: { task: 'Edit a short vertical explainer video', prompt: 'Create an edit outline for a 30-second vertical explainer about [topic]. Break it into a hook, three concise points and a closing call to action. Suggest captions and b-roll for each section.', review: 'Watch the export with sound off and on. Correct captions, check music rights and confirm that key text stays inside safe areas.' },
+    runway: { task: 'Storyboard a short visual sequence', prompt: 'Create a four-shot storyboard for a 15-second video about [idea]. For each shot describe subject, camera movement, action, lighting and transition. Keep the same subject and visual style throughout.', review: 'Review motion, continuity, unwanted changes and artifacts frame by frame; confirm source-media and output rights.' },
+    grammarly: { task: 'Proofread a professional message without changing its meaning', prompt: 'Review this message for grammar, clarity and tone. Show the original issue and suggested edit, explain any change that could affect meaning, and keep the voice natural. Text: [paste message]', review: 'Accept only edits that preserve your intended meaning. Double-check names, figures, specialist terms and sensitive wording.' },
+    'deepl-write': { task: 'Make a paragraph clearer and more natural', prompt: 'Improve the clarity and flow of this paragraph for [audience]. Keep the meaning, facts and level of formality unchanged. Provide two alternatives and explain the difference. Text: [paste paragraph]', review: 'Compare both versions with the original so that important meaning, nuance and technical wording remain accurate.' },
+    elevenlabs: { task: 'Prepare narration for a short tutorial', prompt: 'Format this tutorial script for spoken narration. Use short sentences, natural pauses and clear pronunciation notes for unusual names. Do not change the factual content. Script: [paste script]', review: 'Listen to the full recording, correct pronunciation and pacing, and confirm you have permission for the selected voice and script.' },
+    suno: { task: 'Develop an original music brief', prompt: 'Create an original instrumental music brief for [use]. Describe mood, tempo range, instrumentation, energy changes and ending. Avoid naming or imitating a specific artist or existing song.', review: 'Listen for unwanted similarities, review the plan-specific usage terms and keep records of the prompt and generation date.' },
+    'github-copilot': { task: 'Understand an unfamiliar function before editing it', prompt: 'Explain what this function does, its inputs and outputs, edge cases and possible failure modes. Do not change the code yet. Then suggest tests that would verify its behavior. Code: [paste code]', review: 'Run tests, inspect the surrounding project context and review security, dependencies and licensing before accepting code suggestions.' },
+    cursor: { task: 'Plan a small, contained code change', prompt: 'Before editing, identify the files likely involved in [change]. Explain the current behavior, proposed change, risks and tests. Make the smallest change that meets the requirement and summarize the files changed.', review: 'Inspect the diff, run the project checks and test the affected flow. Do not accept broad changes without understanding them.' },
+    'notion-ai': { task: 'Turn meeting notes into trackable actions', prompt: 'Organize these meeting notes into decisions, action items, owners, due dates and unresolved questions. If an owner or date is missing, label it as unassigned rather than guessing. Notes: [paste notes]', review: 'Confirm owners and deadlines with participants and check access permissions before sharing the workspace page.' },
+    zapier: { task: 'Design a safe first automation', prompt: 'Design a simple workflow that moves [trigger information] from [app A] to [app B]. List the trigger, each action, required fields, duplicate prevention, failure alerts and a safe test using sample data.', review: 'Test with sample records, check permissions and duplicate handling, and monitor failures before enabling the workflow for live data.' }
+  };
+  if (examples[slug]) return examples[slug];
+  const lower = slug.toLowerCase();
+  if (/image|photo|design|art|visual|logo/.test(lower)) return { task: 'Create and refine a visual concept', prompt: 'Describe a visual for [purpose] and [audience]. Specify the subject, composition, style, color palette, dimensions and what must be excluded. Generate a draft, then refine one issue at a time.', review: 'Inspect visual details, accessibility, source-image permissions, trademarks and the provider’s current usage terms.' };
+  if (/video|avatar|animat/.test(lower)) return { task: 'Plan a short video draft', prompt: 'Create a 30-second video outline about [topic] for [audience], with a hook, three scenes, narration, captions and a closing action. Keep the visual style consistent.', review: 'Check pacing, captions, visual consistency, audio quality and rights for all media, voices and music.' };
+  if (/audio|voice|music|speech|podcast/.test(lower)) return { task: 'Prepare a clean audio production brief', prompt: 'Prepare an audio brief for [purpose] and [audience]. Specify duration, tone, structure, pronunciation notes and the intended output format.', review: 'Listen for artifacts and pronunciation errors, and confirm consent and commercial-use permissions for voices and source audio.' };
+  if (/code|dev|program|api|model|local/.test(lower)) return { task: 'Evaluate a small development task', prompt: 'Explain how to approach [development task]. List assumptions, a minimal implementation plan, edge cases and tests. Ask before making destructive changes.', review: 'Test generated code, inspect dependencies and permissions, and never place secrets or production credentials in prompts.' };
+  if (/research|paper|scholar|learn|study/.test(lower)) return { task: 'Build a focused research question', prompt: 'Help investigate [topic]. Break it into answerable questions, identify primary sources to seek and distinguish evidence from assumptions. Do not invent citations.', review: 'Read original sources, check dates and methodology, and distinguish correlation from causation.' };
+  if (/write|grammar|text|copy|content/.test(lower)) return { task: 'Improve a draft for a specific audience', prompt: 'Edit this draft for [audience] and [purpose]. Improve clarity and structure while preserving facts and meaning. List any claims that need evidence. Draft: [paste text]', review: 'Check facts, tone, originality and whether the edited version still says what you intended.' };
+  return { task: 'Test the tool on one real, low-risk task', prompt: 'I want to use this tool for [specific task]. Explain a practical first attempt, what information you need, what output I should expect and how I can check the result. Ask questions instead of guessing.', review: 'Compare the result with your original requirements, verify important details and check privacy, export and usage limits before relying on it.' };
+}
+
 export function AIToolGuide() {
   const { pathname } = useLocation();
   const segments = pathname.split('/').filter(Boolean);
   const slug = segments[segments.length - 1] ?? '';
   const guide = GUIDES[slug];
   const name = guide?.name ?? (slug === 'chatgpt' ? 'ChatGPT' : slug === 'google-gemini' ? 'Google Gemini' : slug === 'adobe-firefly' ? 'Adobe Firefly' : slug === 'github-copilot' ? 'GitHub Copilot' : slug === 'deepl-write' ? 'DeepL Write' : slug === 'notion-ai' ? 'Notion AI' : slug === 'leonardo-ai' ? 'Leonardo AI' : slug === 'elevenlabs' ? 'ElevenLabs' : slug.split('-').map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(' ') );
+
+  const practicalExample = guide ? getPracticalExample(slug, name) : null;
 
   useDocumentMeta({
     title: guide ? `${name} AI Tool Guide: Uses and How to Get Started` : 'AI Tool Guide',
@@ -1337,6 +1374,23 @@ export function AIToolGuide() {
           {guide.workflow.map((step, index) => <li key={step} className="flex gap-3 rounded-xl border border-slate-200 p-4"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-violet-100 text-sm font-bold text-violet-800">{index + 1}</span><span className="leading-7 text-slate-700">{step}</span></li>)}
         </ol>
       </section>
+
+
+      {practicalExample && (
+        <section className="rounded-2xl border border-cyan-100 bg-gradient-to-br from-cyan-50 to-violet-50 p-6 sm:p-7">
+          <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-cyan-800"><Lightbulb className="h-4 w-4" /> Put it into practice</div>
+          <h2 className="mt-3 text-xl font-bold text-slate-950">{practicalExample.task}</h2>
+          <p className="mt-2 text-sm leading-6 text-slate-600">Use this as a starting point. Replace the bracketed details with your own task and keep private or confidential information out of the prompt.</p>
+          <div className="mt-4 rounded-xl border border-white bg-white/90 p-4">
+            <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Example prompt</p>
+            <p className="mt-2 whitespace-pre-line text-sm leading-7 text-slate-800">{practicalExample.prompt}</p>
+          </div>
+          <div className="mt-4">
+            <h3 className="font-bold text-slate-900">How to judge the result</h3>
+            <p className="mt-1 text-sm leading-6 text-slate-700">{practicalExample.review}</p>
+          </div>
+        </section>
+      )}
 
       <section>
         <h2 className="text-xl font-bold text-slate-900">Key features and uses</h2>
