@@ -252,6 +252,40 @@ export function AICreativeToolsPage() {
         )}
       </section>
 
+      <section aria-labelledby="creative-workflow-guide" className="border-t border-slate-200 bg-slate-50">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-16">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary-700">A practical selection guide</p>
+          <h2 id="creative-workflow-guide" className="mt-2 text-3xl font-extrabold tracking-tight text-navy-900">Choose a tool by the job you need to finish</h2>
+          <p className="mt-3 max-w-3xl leading-7 text-slate-600">Creative AI products are not interchangeable. A model creates an output, an interface helps you run a workflow, and a helper changes or prepares existing media. Start with the job, then compare the requirements that affect the final result.</p>
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            <article className="rounded-2xl border border-violet-100 bg-white p-6 shadow-sm">
+              <h3 className="text-lg font-bold text-slate-950">Apps & interfaces</h3>
+              <p className="mt-2 text-sm leading-7 text-slate-600">Best when you need to organize models, connect processing steps or repeat a workflow. Compare operating-system support, setup complexity, extension compatibility, hardware needs and how easily you can save or share a workflow.</p>
+              <p className="mt-3 text-sm font-semibold text-violet-800">Test: build one small workflow and repeat it after closing and reopening the app.</p>
+            </article>
+            <article className="rounded-2xl border border-pink-100 bg-white p-6 shadow-sm">
+              <h3 className="text-lg font-bold text-slate-950">Image models</h3>
+              <p className="mt-2 text-sm leading-7 text-slate-600">Best when you want to generate a still image or visual concept. Compare prompt accuracy, composition, detail, text rendering, required companion files, generation speed and the exact model license.</p>
+              <p className="mt-3 text-sm font-semibold text-pink-800">Test: use the same prompt, aspect ratio and settings, then inspect the outputs at full size.</p>
+            </article>
+            <article className="rounded-2xl border border-sky-100 bg-white p-6 shadow-sm">
+              <h3 className="text-lg font-bold text-slate-950">Video models</h3>
+              <p className="mt-2 text-sm leading-7 text-slate-600">Best when you need motion from a prompt, still image or source clip. Compare supported input modes, clip duration, resolution, motion consistency, render time, credit limits and whether audio is included.</p>
+              <p className="mt-3 text-sm font-semibold text-sky-800">Test: generate the same short scene and watch the whole clip for flicker, shape changes and unnatural motion.</p>
+            </article>
+            <article className="rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm">
+              <h3 className="text-lg font-bold text-slate-950">Image & video helpers</h3>
+              <p className="mt-2 text-sm leading-7 text-slate-600">Best when you already have media and need to upscale, restore, convert or prepare it. Compare supported formats, batch limits, output dimensions, processing time and whether the result preserves color or metadata.</p>
+              <p className="mt-3 text-sm font-semibold text-emerald-800">Test: process a copy of a small sample and compare it with the original before changing the full file.</p>
+            </article>
+          </div>
+          <div className="mt-7 rounded-2xl border border-amber-200 bg-amber-50 p-5">
+            <h3 className="font-bold text-amber-950">Before you publish or pay</h3>
+            <p className="mt-2 text-sm leading-7 text-amber-900">Check the current official documentation for model and asset licenses, privacy and data retention, commercial-use restrictions, watermarks, export formats and recurring costs. “Free” may refer only to an open-source download or a limited tier; it does not automatically grant unrestricted rights or remove hardware and hosting costs.</p>
+          </div>
+        </div>
+      </section>
+
       <section className="border-t border-slate-200 bg-white">
         <div className="mx-auto max-w-7xl px-4 py-9 text-sm leading-6 text-slate-500 sm:px-6">
           <p><strong className="text-slate-700">A note about “free”:</strong> Some entries are open-source projects or can be run locally, but may require capable computer hardware, model downloads or acceptance of separate model licenses. Free access does not automatically mean unrestricted commercial use. Review the official project and model terms before using them in paid work.</p>
