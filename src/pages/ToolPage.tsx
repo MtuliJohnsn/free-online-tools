@@ -22,6 +22,12 @@ const CATEGORY_HERO: Record<ToolDefinition['category'], { background: string; ic
 type ToolGuide = { intro: string; steps: string[]; example: string; note: string };
 
 const TOOL_GUIDES: Record<string, ToolGuide> = {
+  'word-counter': {
+    intro: 'Count words, characters and other text measures to check length limits for documents, applications, posts and writing assignments.',
+    steps: ['Paste or type your text into the editor.', 'Review the live word and character counts shown by the tool.', 'Edit the text and watch the counts update; copy the text when it meets your required length.'],
+    example: 'Paste a short paragraph such as “HABARI offers free online tools.” and use the word count to confirm how many words it contains.',
+    note: 'Counts can differ between platforms because they may treat hyphens, apostrophes, numbers and line breaks differently. Check the specific counting rules for any form or publication with a strict limit.'
+  },
   'case-converter': {
     intro: 'Convert text capitalization without retyping a heading, title, sentence or block of text.',
     steps: ['Paste the text you want to change.', 'Compare the available capitalization styles.', 'Copy the version you need and paste it into your document.'],
