@@ -138,6 +138,42 @@ const TOOL_GUIDES: Record<string, ToolGuide> = {
   },
 };
 
+function getFallbackGuide(tool: ToolDefinition): ToolGuide {
+  const categoryGuidance: Record<ToolDefinition['category'], { steps: string[]; note: string }> = {
+    calculators: {
+      steps: ['Read each field label and enter values in the units requested.', 'Check the dates, rates, quantities and other assumptions before calculating.', 'Change one input at a time to compare scenarios, then keep a note of the assumptions behind the result.'],
+      note: 'Calculator results depend on the inputs and assumptions entered. Treat estimates as planning aids and confirm important financial, legal or eligibility figures with the relevant provider or official source.',
+    },
+    text: {
+      steps: ['Paste or type the text you want to work with.', 'Choose the operation that matches your goal and inspect the preview or result.', 'Read through the output before copying it into a document, form or published post.'],
+      note: 'Automated text operations do not understand every context. Check names, quotations, numbers, formatting and the original meaning before using the result.',
+    },
+    datetime: {
+      steps: ['Select the date, time, city or time-zone option required by the task.', 'Enter the value carefully and confirm whether the tool expects local time, UTC, seconds or milliseconds.', 'Check the displayed date and time zone as well as the result itself.'],
+      note: 'Time and date results can be affected by device settings, daylight-saving rules and time-zone changes. Verify important appointments and deadlines with your calendar or an authoritative source.',
+    },
+    productivity: {
+      steps: ['Choose the task or output you want to organize.', 'Enter the information requested and review any available options.', 'Check the result against your original information before saving or sharing it.'],
+      note: 'Use the output as an aid to your workflow, not as a substitute for checking important details. Avoid entering confidential or personal information unless you understand how the tool handles it.',
+    },
+    developer: {
+      steps: ['Paste a small, representative sample of the data or code.', 'Choose the conversion, validation or testing action and read any error messages.', 'Test the output in your own development environment, including edge cases, before using it in production.'],
+      note: 'A successful conversion or syntax check does not prove that code is secure, correct or compatible with your application. Review the output and test it with the tools and runtime used by your project.',
+    },
+    ai: {
+      steps: ['Define the outcome you want and choose the relevant task or provider.', 'Give the service clear instructions and only the context needed for the task.', 'Review the result, verify factual claims and check the provider’s current privacy, pricing and usage terms.'],
+      note: 'AI-generated content can be inaccurate, incomplete or out of date. Do not treat it as professional advice, and do not upload sensitive information unless the provider’s data practices are suitable for your use.',
+    },
+  };
+  const guidance = categoryGuidance[tool.category];
+  return {
+    intro: tool.description || tool.summary,
+    steps: guidance.steps,
+    example: `A practical starting point: ${tool.summary} Try the tool with a simple sample first, review the result, and then use your real values or content.`,
+    note: guidance.note,
+  };
+}
+
 export function ToolPage({ tool }: ToolPageProps) {
   useDocumentMeta({
     title: `${tool.name} — Free Online Tool | HABARI`,
@@ -148,6 +184,7 @@ export function ToolPage({ tool }: ToolPageProps) {
   const Tool = tool.component;
   const categoryLabel = CATEGORIES.find((category) => category.id === tool.category)?.name ?? '';
   const style = CATEGORY_HERO[tool.category];
+  const fallbackGuide = getFallbackGuide(tool);
   const related = searchTools('', tool.category)
     .filter((item) => item.slug !== tool.slug)
     .slice(0, 3);
@@ -186,25 +223,25 @@ export function ToolPage({ tool }: ToolPageProps) {
 
         <AdSlot className="mt-12" />
 
-        {(TOOL_GUIDES[tool.slug] || (tool.slug !== 'word-counter' && TOOL_GUIDE_DETAILS[tool.slug])) ? (
+        {true ? (
           <section className="mt-12 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8" aria-labelledby="tool-guide-title">
             <div className="max-w-4xl">
               <p className="text-sm font-bold uppercase tracking-wider text-primary-700">HABARI practical guide</p>
               <h2 id="tool-guide-title" className="mt-2 text-2xl font-bold text-navy-900">How to use the {tool.name}</h2>
-              <p className="mt-4 leading-relaxed text-slate-700">{TOOL_GUIDES[tool.slug]?.intro || TOOL_GUIDE_DETAILS[tool.slug]?.overview}</p>
+              <p className="mt-4 leading-relaxed text-slate-700">{TOOL_GUIDES[tool.slug]?.intro || TOOL_GUIDE_DETAILS[tool.slug]?.overview || fallbackGuide.intro}</p>
               {TOOL_GUIDES[tool.slug]?.steps ? (
                 <>
                   <h3 className="mt-7 text-lg font-bold text-navy-900">Step-by-step instructions</h3>
                   <ol className="mt-3 list-decimal space-y-2 pl-5 leading-relaxed text-slate-700">
-                    {TOOL_GUIDES[tool.slug].steps.map((step) => <li key={step}>{step}</li>)}
+                    {(TOOL_GUIDES[tool.slug]?.steps || fallbackGuide.steps).map((step) => <li key={step}>{step}</li>)}
                   </ol>
                 </>
               ) : null}
               <h3 className="mt-7 text-lg font-bold text-navy-900">Practical example</h3>
-              <p className="mt-2 leading-relaxed text-slate-700">{TOOL_GUIDES[tool.slug]?.example || TOOL_GUIDE_DETAILS[tool.slug]?.example}</p>
+              <p className="mt-2 leading-relaxed text-slate-700">{TOOL_GUIDES[tool.slug]?.example || TOOL_GUIDE_DETAILS[tool.slug]?.example || fallbackGuide.example}</p>
               <div className="mt-7 rounded-xl border border-amber-200 bg-amber-50 p-5">
                 <h3 className="font-bold text-amber-950">Important notes and limitations</h3>
-                <p className="mt-2 text-sm leading-6 text-amber-950/85">{TOOL_GUIDES[tool.slug]?.note || TOOL_GUIDE_DETAILS[tool.slug]?.check}</p>
+                <p className="mt-2 text-sm leading-6 text-amber-950/85">{TOOL_GUIDES[tool.slug]?.note || TOOL_GUIDE_DETAILS[tool.slug]?.check || fallbackGuide.note}</p>
               </div>
               {TOOL_GUIDE_DETAILS[tool.slug]?.faqs?.length ? (
                 <div className="mt-8">
