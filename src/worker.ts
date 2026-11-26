@@ -27,6 +27,9 @@ export default {
     headers.delete('content-length');
     headers.delete('content-encoding');
     headers.delete('etag');
+    headers.set('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+    headers.set('Pragma', 'no-cache');
+    headers.set('Expires', '0');
 
     return new Response(routeAwareHtml, {
       status: response.status,
