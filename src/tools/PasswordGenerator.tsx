@@ -30,16 +30,17 @@ const CHECKBOXES: { key: 'uppercase' | 'lowercase' | 'numbers' | 'symbols' | 'ex
 
 export function PasswordGenerator() {
   const [options, setOptions] = useState<PasswordOptions>(DEFAULT_OPTIONS);
-  const [seed, setSeed] = useState(0);
+  const [password, setPassword] = useState(() => generatePassword(DEFAULT_OPTIONS));
 
   const hasSet = hasCharacterSet(options);
-  const password = useMemo(() => (hasSet ? generatePassword(options) : ''), [options, seed, hasSet]);
   const strength = useMemo(() => estimatePasswordStrength(options), [options]);
   const styles = STRENGTH_STYLES[strength.label];
   const meterWidth = `${Math.min(100, (strength.bits / 128) * 100).toFixed(0)}%`;
 
   function update<K extends keyof PasswordOptions>(key: K, value: PasswordOptions[K]) {
-    setOptions((current) => ({ ...current, [key]: value }));
+    const nextOptions = { ...options, [key]: value };
+    setOptions(nextOptions);
+    setPassword(hasCharacterSet(nextOptions) ? generatePassword(nextOptions) : '');
   }
 
   return (
@@ -108,7 +109,7 @@ export function PasswordGenerator() {
       ) : null}
 
       <div className="flex flex-wrap gap-3">
-        <Button onClick={() => setSeed((value) => value + 1)} disabled={!hasSet}>
+        <Button onClick={() => setPassword(hasSet ? generatePassword(options) : '')} disabled={!hasSet}>
           <RotateCcw className="h-4 w-4" aria-hidden="true" />
           Generate new password
         </Button>
@@ -117,7 +118,7 @@ export function PasswordGenerator() {
           variant="secondary"
           onClick={() => {
             setOptions(DEFAULT_OPTIONS);
-            setSeed(0);
+            setPassword(generatePassword(DEFAULT_OPTIONS));
           }}
         >
           Reset
