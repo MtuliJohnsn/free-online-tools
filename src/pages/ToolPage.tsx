@@ -223,20 +223,15 @@ export function ToolPage({ tool }: ToolPageProps) {
 
         <AdSlot className="mt-12" />
 
-        {true ? (
-          <section className="mt-12 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8" aria-labelledby="tool-guide-title">
+        <section className="mt-12 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8" aria-labelledby="tool-guide-title">
             <div className="max-w-4xl">
               <p className="text-sm font-bold uppercase tracking-wider text-primary-700">HABARI practical guide</p>
               <h2 id="tool-guide-title" className="mt-2 text-2xl font-bold text-navy-900">How to use the {tool.name}</h2>
               <p className="mt-4 leading-relaxed text-slate-700">{TOOL_GUIDES[tool.slug]?.intro || TOOL_GUIDE_DETAILS[tool.slug]?.overview || fallbackGuide.intro}</p>
-              {TOOL_GUIDES[tool.slug]?.steps ? (
-                <>
-                  <h3 className="mt-7 text-lg font-bold text-navy-900">Step-by-step instructions</h3>
-                  <ol className="mt-3 list-decimal space-y-2 pl-5 leading-relaxed text-slate-700">
-                    {(TOOL_GUIDES[tool.slug]?.steps || fallbackGuide.steps).map((step) => <li key={step}>{step}</li>)}
-                  </ol>
-                </>
-              ) : null}
+              <h3 className="mt-7 text-lg font-bold text-navy-900">Step-by-step instructions</h3>
+              <ol className="mt-3 list-decimal space-y-2 pl-5 leading-relaxed text-slate-700">
+                {(TOOL_GUIDES[tool.slug]?.steps || fallbackGuide.steps).map((step) => <li key={step}>{step}</li>)}
+              </ol>
               <h3 className="mt-7 text-lg font-bold text-navy-900">Practical example</h3>
               <p className="mt-2 leading-relaxed text-slate-700">{TOOL_GUIDES[tool.slug]?.example || TOOL_GUIDE_DETAILS[tool.slug]?.example || fallbackGuide.example}</p>
               <div className="mt-7 rounded-xl border border-amber-200 bg-amber-50 p-5">
@@ -260,8 +255,7 @@ export function ToolPage({ tool }: ToolPageProps) {
                 </div>
               ) : null}
             </div>
-          </section>
-        ) : null}
+        </section>
 
         {related.length > 0 ? (
           <div className="mt-16">
