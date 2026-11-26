@@ -29,6 +29,83 @@ const CATEGORY_COLORS: Record<AICreativeTool['category'], { icon: string; label:
   'Image & video helpers': { icon: 'from-emerald-500 to-teal-500', label: 'bg-emerald-50 text-emerald-700', border: 'hover:border-emerald-300' },
 };
 
+
+type CreativeGuidance = {
+  purpose: string;
+  workflow: string[];
+  features: string[];
+  testLabel: string;
+  testExample: string;
+  qualityCheck: string;
+  setupQuestion: string;
+  setupAnswer: string;
+};
+
+function getCreativeGuidance(tool: AICreativeTool): CreativeGuidance {
+  switch (tool.category) {
+    case 'Apps & interfaces':
+      return {
+        purpose: 'Use this project when you need a workspace to install, connect or manage creative models and repeatable generation steps. The main decision is whether your computer and the app ecosystem support the models and extensions you plan to use.',
+        workflow: [
+          'Read the official installation instructions and confirm your operating system, storage, memory and graphics requirements before downloading.',
+          'Install from the official project source, then add one compatible model or extension at a time so problems are easier to identify.',
+          'Build a small workflow with a low-resolution test file. Save the working settings before adding more nodes, models or plugins.'
+        ],
+        features: ['Local setup can give you more control over files and workflow settings', 'Node or extension support can connect multiple processing steps', 'Model compatibility and hardware requirements vary by project', 'Updates can affect custom nodes, dependencies and saved workflows'],
+        testLabel: 'A useful first test',
+        testExample: 'Import a small, non-sensitive image and run one simple operation from start to finish. Record the model version, settings and output so you can repeat the result.',
+        qualityCheck: 'Check the official release notes, supported model versions, dependency instructions and project license. Back up working workflows before updating.',
+        setupQuestion: 'What should I check before installing it?',
+        setupAnswer: 'Confirm the official download source, operating-system support, required runtimes, disk space, memory and graphics compatibility. Avoid unofficial installers and extensions you cannot verify.'
+      };
+    case 'Image models':
+      return {
+        purpose: 'Choose an image model by the kind of image you need, the visual style, the hardware or hosted interface available to you, and the model license. A model file is not always a complete, ready-to-use application.',
+        workflow: [
+          'Read the model card and license. Check the intended use, restrictions, supported resolution and any required base model or text encoder.',
+          'Choose a compatible interface or hosted service, then load the model and start with the recommended settings.',
+          'Use the same prompt and settings for a few test generations. Compare composition, detail, text rendering and consistency before refining.'
+        ],
+        features: ['Model architecture and training focus influence the kinds of images it handles well', 'Prompt adherence and text rendering can differ substantially', 'Some models require separate encoders, VAEs or base checkpoints', 'License terms may distinguish personal, research and commercial use'],
+        testLabel: 'A comparison prompt',
+        testExample: 'Try: “A ceramic coffee cup on a wooden desk beside a sunlit window, editorial product photography, clean background, natural shadows.” Keep the prompt and aspect ratio the same when comparing models.',
+        qualityCheck: 'Inspect hands, faces, small text, object edges and repeated details at full size. Check the exact model license and any restrictions before publishing or selling the result.',
+        setupQuestion: 'Can every image model be used commercially?',
+        setupAnswer: 'No. Usage rights depend on the exact model license, its source materials, the interface and the provider’s terms. Read the license for the specific model version rather than assuming all models share the same rules.'
+      };
+    case 'Video models':
+      return {
+        purpose: 'Compare video models by input type, motion quality, clip length, resolution, generation speed and hardware or credit limits. A convincing still frame does not guarantee a coherent moving sequence.',
+        workflow: [
+          'Check whether the model supports text-to-video, image-to-video or video-to-video and note its maximum duration and output dimensions.',
+          'Start with a short, simple scene and describe one clear camera movement or subject action rather than several competing events.',
+          'Review the whole clip for motion consistency, object changes, flicker and continuity. Adjust one prompt or setting at a time.'
+        ],
+        features: ['Input modes may include text, still images or source video', 'Clip duration, frame rate and resolution affect render time and cost', 'Motion consistency is different from single-frame image quality', 'Some workflows require a compatible GPU or paid hosted credits'],
+        testLabel: 'A motion test prompt',
+        testExample: 'Try: “A red bicycle rolls slowly along a quiet tree-lined path; fixed side-view camera, steady afternoon light, continuous motion.” Use the same short prompt and duration for each model.',
+        qualityCheck: 'Watch the clip from beginning to end. Look for changing object shapes, flickering details, unnatural movement, unwanted camera cuts and audio or watermark restrictions.',
+        setupQuestion: 'Why does video generation need more resources?',
+        setupAnswer: 'Video models process multiple frames and temporal information, so resolution, duration and frame rate can increase memory use, render time or hosted-service credits. Check the current model requirements before starting a large job.'
+      };
+    case 'Image & video helpers':
+      return {
+        purpose: 'Use a helper for a specific finishing task such as enlarging, restoring, converting or preparing an image or clip. The best result depends on the source file and the amount of detail the tool is asked to reconstruct.',
+        workflow: [
+          'Identify the problem first: low resolution, compression artifacts, noise, damaged detail or an unsupported file format.',
+          'Keep an unchanged copy of the source, then test the helper on a small crop or duplicate before processing the full file.',
+          'Compare source and output at the same display size. Check sharpness, color, artifacts, dimensions, format and file size.'
+        ],
+        features: ['Different helpers solve different problems and are not interchangeable', 'Upscaling can invent detail rather than recover the original scene', 'Conversion may change compression, metadata, color or transparency', 'Large files and high-resolution outputs can take longer to process'],
+        testLabel: 'A safe quality test',
+        testExample: 'Choose a crop containing fine text, hair, fabric or a textured edge. Process a copy and compare it side by side with the original before applying the same settings to the full file.',
+        qualityCheck: 'Look for halos, plastic-looking textures, oversharpening, color shifts and lost metadata. Keep the original because enhancement and conversion may be irreversible.',
+        setupQuestion: 'Will an upscaler restore details that were never in the original?',
+        setupAnswer: 'Not reliably. Upscalers estimate plausible detail and can create convincing but inaccurate texture. Treat the result as an enhancement, not proof of what the original image contained.'
+      };
+  }
+}
+
 export function AICreativeToolsPage() {
   useDocumentMeta({
     title: '98 Creative AI Tools for Images & Video | HABARI',
@@ -63,6 +140,8 @@ export function AICreativeToolsPage() {
     if (sort === 'za') results.sort((a, b) => b.name.localeCompare(a.name));
     return results;
   }, [tools, category, query, sort]);
+
+  const guidance = selected ? getCreativeGuidance(selected) : null;
 
   return (
     <main className="min-h-screen bg-[linear-gradient(180deg,#f8faff_0%,#f3f5fb_48%,#ffffff_100%)] text-slate-900">
@@ -196,31 +275,34 @@ export function AICreativeToolsPage() {
             <div className="space-y-8 px-6 py-7 sm:px-9 sm:py-9">
               <section>
                 <div className="flex items-center gap-2"><Sparkles className="h-5 w-5 text-violet-700" /><h3 className="text-xl font-extrabold text-slate-950">About this AI tool</h3></div>
-                <p className="mt-3 leading-7 text-slate-600">{selected.name} {selected.description.charAt(0).toLowerCase() + selected.description.slice(1)} This guide highlights practical ways to evaluate the tool and what to check before using its output.</p>
+                <p className="mt-3 leading-7 text-slate-600">{guidance?.purpose}</p>
               </section>
 
               <section className="rounded-2xl border border-violet-100 bg-gradient-to-r from-violet-50 via-white to-cyan-50 p-5">
                 <h3 className="font-extrabold text-slate-950">What is {selected.name} best for?</h3>
-                <p className="mt-2 leading-7 text-slate-700">{selected.description}</p>
+                <p className="mt-2 leading-7 text-slate-700">{guidance?.purpose}</p>
               </section>
 
               <section>
                 <h3 className="text-xl font-extrabold text-slate-950">How to use {selected.name}</h3>
                 <ol className="mt-4 space-y-4">
-                  <li className="flex gap-3"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-violet-100 text-sm font-black text-violet-800">1</span><p className="pt-1 leading-7 text-slate-600">Visit the official website or documentation and confirm the supported workflow, system requirements and account or download steps.</p></li>
-                  <li className="flex gap-3"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-violet-100 text-sm font-black text-violet-800">2</span><p className="pt-1 leading-7 text-slate-600">Start with a small test project that matches your goal. Review available settings, model choices, input formats and usage limits.</p></li>
-                  <li className="flex gap-3"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-violet-100 text-sm font-black text-violet-800">3</span><p className="pt-1 leading-7 text-slate-600">Compare the result with your original brief, refine the settings and check quality, licensing and export requirements before publishing.</p></li>
+                  {guidance?.workflow.map((step, index) => (
+                    <li key={step} className="flex gap-3"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-violet-100 text-sm font-black text-violet-800">{index + 1}</span><p className="pt-1 leading-7 text-slate-600">{step}</p></li>
+                  ))}
                 </ol>
               </section>
 
               <section>
                 <h3 className="text-xl font-extrabold text-slate-950">Key features and uses</h3>
                 <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-                  <li className="rounded-xl border border-slate-200 bg-white p-4 text-sm leading-6 text-slate-700">Supports creative image, video or media workflows within its listed category</li>
-                  <li className="rounded-xl border border-slate-200 bg-white p-4 text-sm leading-6 text-slate-700">Offers a starting point for testing ideas and comparing creative approaches</li>
-                  <li className="rounded-xl border border-slate-200 bg-white p-4 text-sm leading-6 text-slate-700">Can fit into a broader editing or production workflow, depending on compatibility</li>
-                  <li className="rounded-xl border border-slate-200 bg-white p-4 text-sm leading-6 text-slate-700">Requires review of output quality, model terms and any technical limitations</li>
+                  {guidance?.features.map((feature) => <li key={feature} className="rounded-xl border border-slate-200 bg-white p-4 text-sm leading-6 text-slate-700">{feature}</li>)}
                 </ul>
+              </section>
+
+
+              <section className="rounded-2xl border border-cyan-100 bg-cyan-50/60 p-5">
+                <h3 className="font-extrabold text-slate-950">{guidance?.testLabel}</h3>
+                <p className="mt-2 leading-7 text-slate-700">{guidance?.testExample}</p>
               </section>
 
               <section>
@@ -232,9 +314,8 @@ export function AICreativeToolsPage() {
                 <h3 className="text-xl font-extrabold text-slate-950">Questions and answers about {selected.name}</h3>
                 <div className="mt-4 space-y-3">
                   <details className="group rounded-xl border border-slate-200 bg-white p-4"><summary className="cursor-pointer font-semibold text-slate-900">Is {selected.name} free to use?</summary><p className="mt-3 leading-7 text-slate-600">{selected.free} Free access, features and usage limits may change, so confirm the current terms on the provider's website.</p></details>
-                  <details className="group rounded-xl border border-slate-200 bg-white p-4"><summary className="cursor-pointer font-semibold text-slate-900">Can I use its output commercially?</summary><p className="mt-3 leading-7 text-slate-600">That depends on the specific app, model, license and assets involved. Read the current license and terms before using generated or modified media in commercial work.</p></details>
-                  <details className="group rounded-xl border border-slate-200 bg-white p-4"><summary className="cursor-pointer font-semibold text-slate-900">Do I need a powerful computer?</summary><p className="mt-3 leading-7 text-slate-600">Requirements vary. Browser-based services may run in the cloud, while local apps and models can require substantial memory, storage or a compatible graphics processor. Check the official requirements first.</p></details>
-                  <details className="group rounded-xl border border-slate-200 bg-white p-4"><summary className="cursor-pointer font-semibold text-slate-900">Is it safe to download or install?</summary><p className="mt-3 leading-7 text-slate-600">Use the official provider or verified project repository, review permissions and avoid unofficial installers. Check model files and dependencies before running them.</p></details>
+                  <details className="group rounded-xl border border-slate-200 bg-white p-4"><summary className="cursor-pointer font-semibold text-slate-900">Can I use its output commercially?</summary><p className="mt-3 leading-7 text-slate-600">{guidance?.qualityCheck}</p></details>
+                  <details className="group rounded-xl border border-slate-200 bg-white p-4"><summary className="cursor-pointer font-semibold text-slate-900">{guidance?.setupQuestion}</summary><p className="mt-3 leading-7 text-slate-600">{guidance?.setupAnswer}</p></details>
                 </div>
               </section>
 
