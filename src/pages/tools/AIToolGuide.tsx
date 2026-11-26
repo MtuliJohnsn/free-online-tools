@@ -1424,7 +1424,6 @@ export function AIToolGuide() {
         <div className="flex items-center gap-2"><HelpCircle className="h-5 w-5 text-violet-700" /><h2 className="text-xl font-bold text-slate-900">Questions and answers about {name}</h2></div>
         <div className="mt-4 space-y-3">
           {guide.questions.map((item) => <details key={item.question} className="group rounded-xl border border-slate-200 p-4"><summary className="cursor-pointer font-semibold text-slate-900 marker:text-violet-600">{item.question}</summary><p className="mt-3 leading-7 text-slate-600">{item.answer}</p></details>)}
-          <details className="rounded-xl border border-slate-200 p-4"><summary className="cursor-pointer font-semibold text-slate-900">Is this AI tool free?</summary><p className="mt-3 leading-7 text-slate-600">Plans, free usage limits, credits and feature availability can change. Check the provider’s official website for current pricing before signing up or paying.</p></details>
           <details className="rounded-xl border border-slate-200 p-4"><summary className="cursor-pointer font-semibold text-slate-900">Is it safe to enter private information?</summary><p className="mt-3 leading-7 text-slate-600">Do not submit passwords, payment details, confidential business information or sensitive personal data unless you have reviewed the provider’s privacy terms and are authorized to share it.</p></details>
         </div>
       </section>
