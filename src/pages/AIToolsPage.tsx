@@ -153,7 +153,7 @@ export function AIToolsPage() {
           <div>
             <p className="text-sm font-bold uppercase tracking-[0.16em] text-primary-700">Explore & discover</p>
             <h2 className="mt-2 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">Find your AI match</h2>
-            <p className="mt-2 max-w-2xl text-slate-600">Search all 100 listings or filter by the kind of work you need to do. Every listing links to a matching HABARI guide with an overview, suggested workflow, strengths and questions to check before signing up.</p>
+            <p className="mt-2 max-w-2xl text-slate-600">Search all {TOOLS.length} listings or filter by the kind of work you need to do. Every listing links to a matching HABARI guide with an overview, suggested workflow, strengths and questions to check before signing up.</p>
           </div>
           <div className="inline-flex items-center gap-2 self-start rounded-full bg-white px-4 py-2 text-sm font-bold text-violet-700 shadow-md shadow-violet-100 ring-1 ring-violet-100 sm:self-auto">
             <WandSparkles className="h-4 w-4 text-violet-600" /> Curated directory
@@ -174,6 +174,34 @@ export function AIToolsPage() {
             <p className="mt-1 text-sm leading-6 text-slate-600">AI can make mistakes. Verify important facts and avoid sharing passwords or sensitive personal information.</p>
           </div>
         </div>
+
+
+        <section aria-labelledby="choose-ai-tool" className="mt-8 rounded-3xl border border-violet-100 bg-white p-6 shadow-sm sm:p-8">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-violet-700">A practical buying guide</p>
+          <h3 id="choose-ai-tool" className="mt-2 text-2xl font-extrabold text-slate-950">How to choose an AI tool that actually fits</h3>
+          <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">The most popular product is not automatically the best choice. Start with the job you need done, test the same small task in two or three suitable tools, then compare the quality of the result and the effort required to fix it.</p>
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            <div className="rounded-2xl bg-violet-50 p-5">
+              <h4 className="font-bold text-slate-900">Before creating an account</h4>
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-slate-700">
+                <li>Confirm that the tool supports your task and required file formats.</li>
+                <li>Check whether a free plan has meaningful limits, watermarks or export restrictions.</li>
+                <li>Read how uploaded content is stored, used and deleted.</li>
+                <li>Check whether you can export your work if you stop using the service.</li>
+              </ul>
+            </div>
+            <div className="rounded-2xl bg-cyan-50 p-5">
+              <h4 className="font-bold text-slate-900">A simple side-by-side test</h4>
+              <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-6 text-slate-700">
+                <li>Choose one task with a clear definition of success.</li>
+                <li>Use the same brief and source material in each tool.</li>
+                <li>Score accuracy, usefulness, editing time and ease of use.</li>
+                <li>Only pay if the improvement is worth the price and limitations.</li>
+              </ol>
+            </div>
+          </div>
+          <p className="mt-5 text-xs leading-5 text-slate-500">HABARI’s descriptions are editorial summaries, not performance guarantees. Features, plans and terms can change; confirm current details with each provider.</p>
+        </section>
 
         <div className="mt-8 max-w-xl">
           <label htmlFor="ai-tool-search" className="sr-only">Search AI tools</label>
