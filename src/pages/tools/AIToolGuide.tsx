@@ -1300,7 +1300,7 @@ const GUIDES: Record<string, Guide> = {
 
 type PracticalExample = { task: string; prompt: string; review: string };
 
-function getPracticalExample(slug: string, name: string): PracticalExample {
+function getPracticalExample(slug: string): PracticalExample {
   const examples: Record<string, PracticalExample> = {
     chatgpt: { task: 'Turn rough notes into a clear one-page project plan', prompt: 'Act as a project-planning assistant. Turn these notes into a one-page plan with a goal, tasks in priority order, realistic milestones, risks and unanswered questions. Do not invent details; mark anything I need to confirm. Notes: [paste non-sensitive notes]', review: 'Check dates, assumptions and every factual claim. Replace generic suggestions with decisions that fit your actual project.' },
     'google-gemini': { task: 'Plan a weekend itinerary around your interests', prompt: 'Build a two-day itinerary for [destination] focused on [interests]. Group nearby activities, include a relaxed pace and identify details that need current verification, such as opening hours and transport.', review: 'Verify opening hours, travel times, ticket requirements and local conditions before making bookings.' },
@@ -1339,7 +1339,7 @@ export function AIToolGuide() {
   const guide = GUIDES[slug];
   const name = guide?.name ?? (slug === 'chatgpt' ? 'ChatGPT' : slug === 'google-gemini' ? 'Google Gemini' : slug === 'adobe-firefly' ? 'Adobe Firefly' : slug === 'github-copilot' ? 'GitHub Copilot' : slug === 'deepl-write' ? 'DeepL Write' : slug === 'notion-ai' ? 'Notion AI' : slug === 'leonardo-ai' ? 'Leonardo AI' : slug === 'elevenlabs' ? 'ElevenLabs' : slug.split('-').map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(' ') );
 
-  const practicalExample = guide ? getPracticalExample(slug, name) : null;
+  const practicalExample = guide ? getPracticalExample(slug) : null;
 
   useDocumentMeta({
     title: guide ? `${name} AI Tool Guide: Uses and How to Get Started` : 'AI Tool Guide',
