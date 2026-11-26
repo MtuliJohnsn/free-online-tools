@@ -280,7 +280,7 @@ export function AICreativeToolsPage() {
 
               <section className="rounded-2xl border border-violet-100 bg-gradient-to-r from-violet-50 via-white to-cyan-50 p-5">
                 <h3 className="font-extrabold text-slate-950">What is {selected.name} best for?</h3>
-                <p className="mt-2 leading-7 text-slate-700">{guidance?.purpose}</p>
+                <p className="mt-2 leading-7 text-slate-700">{selected.description}</p>
               </section>
 
               <section>
@@ -314,7 +314,7 @@ export function AICreativeToolsPage() {
                 <h3 className="text-xl font-extrabold text-slate-950">Questions and answers about {selected.name}</h3>
                 <div className="mt-4 space-y-3">
                   <details className="group rounded-xl border border-slate-200 bg-white p-4"><summary className="cursor-pointer font-semibold text-slate-900">Is {selected.name} free to use?</summary><p className="mt-3 leading-7 text-slate-600">{selected.free} Free access, features and usage limits may change, so confirm the current terms on the provider's website.</p></details>
-                  <details className="group rounded-xl border border-slate-200 bg-white p-4"><summary className="cursor-pointer font-semibold text-slate-900">Can I use its output commercially?</summary><p className="mt-3 leading-7 text-slate-600">{guidance?.qualityCheck}</p></details>
+                  <details className="group rounded-xl border border-slate-200 bg-white p-4"><summary className="cursor-pointer font-semibold text-slate-900">What should I check before using the result?</summary><p className="mt-3 leading-7 text-slate-600">{guidance?.qualityCheck}</p></details>
                   <details className="group rounded-xl border border-slate-200 bg-white p-4"><summary className="cursor-pointer font-semibold text-slate-900">{guidance?.setupQuestion}</summary><p className="mt-3 leading-7 text-slate-600">{guidance?.setupAnswer}</p></details>
                 </div>
               </section>
