@@ -9,7 +9,7 @@ const AboutPage = lazy(() => import('@/pages/AboutPage').then((m) => ({ default:
 const AIToolsPage = lazy(() => import('@/pages/AIToolsPage').then((m) => ({ default: m.AIToolsPage })));
 const AICreativeToolsPage = lazy(() => import('@/pages/AICreativeToolsPage').then((m) => ({ default: m.AICreativeToolsPage })));
 const AIToolGuide = lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide })));
-const AllToolsPage = lazy(() => import('@/pages/AllToolsPage').then((m) => ({ default: m.AllToolsPage })));
+const AllToolsPage = lazy(() => import('@/pages/UnifiedToolsPage').then((m) => ({ default: m.UnifiedToolsPage })));
 const ContactPage = lazy(() => import('@/pages/ContactPage').then((m) => ({ default: m.ContactPage })));
 const FreeMoviesPage = lazy(() => import('@/pages/FreeMoviesPage').then((m) => ({ default: m.FreeMoviesPage })));
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
