@@ -40,6 +40,7 @@ type Category =
 
 type AITool = {
   name: string;
+  slug: string;
   category: Exclude<Category, 'All tools'>;
   description: string;
   bestFor: string;
