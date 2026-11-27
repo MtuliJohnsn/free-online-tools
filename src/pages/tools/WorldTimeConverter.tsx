@@ -43,6 +43,11 @@ export function WorldTimeConverter() {
   const epochMs = useMemo(() => (parsed ? wallTimeToEpochMs(sourceZone, parsed) : null), [parsed, sourceZone]);
   const sourceDay = parsed ? dayOrdinal(parsed) : null;
   const sourceZoneOptions = [...new Set([getLocalTimeZone(), ...WORLD_TIME_ZONES])];
+  const sourceTimeError = sourceTime && !parsed
+    ? 'Enter a valid date and time from 1900 onwards.'
+    : parsed && epochMs === null
+      ? 'This local time does not exist in the selected time zone because the clocks move forward. Choose another time.'
+      : undefined;
 
   function handleSetNow() {
     setSourceTime(nowInZone(sourceZone));
@@ -61,7 +66,7 @@ export function WorldTimeConverter() {
           type="datetime-local"
           value={sourceTime}
           onChange={(event) => setSourceTime(event.target.value)}
-          error={sourceTime && !parsed ? 'Enter a valid date and time.' : undefined}
+          error={sourceTimeError}
         />
         <Select id="world-source-zone" label="Time zone of that time" value={sourceZone} onChange={(event) => setSourceZone(event.target.value)}>
           {sourceZoneOptions.map((zone) => (

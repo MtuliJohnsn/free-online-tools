@@ -73,12 +73,31 @@ function getZoneOffsetMs(timeZone: string, epochMs: number): number {
   return wallAsUtc - Math.floor(epochMs / 1000) * 1000;
 }
 
-export function wallTimeToEpochMs(timeZone: string, wall: Omit<WallTime, 'second'>): number {
+export function wallTimeToEpochMs(timeZone: string, wall: Omit<WallTime, 'second'>): number | null {
   const guess = Date.UTC(wall.year, wall.month - 1, wall.day, wall.hour, wall.minute);
-  const firstOffset = getZoneOffsetMs(timeZone, guess);
-  const firstAttempt = guess - firstOffset;
-  const secondOffset = getZoneOffsetMs(timeZone, firstAttempt);
-  return guess - secondOffset;
+  const offsets = new Set<number>();
+
+  // Sample either side of the requested wall time so both sides of a
+  // daylight-saving transition are considered.
+  for (const hours of [-36, -24, -12, 0, 12, 24, 36]) {
+    offsets.add(getZoneOffsetMs(timeZone, guess + hours * 3_600_000));
+  }
+
+  const candidates = [...offsets]
+    .map((offset) => guess - offset)
+    .filter((candidate) => {
+      const actual = getWallTime(candidate, timeZone);
+      return actual.year === wall.year
+        && actual.month === wall.month
+        && actual.day === wall.day
+        && actual.hour === wall.hour
+        && actual.minute === wall.minute;
+    })
+    .sort((a, b) => a - b);
+
+  // A spring-forward gap has no matching instant. During a fall-back overlap,
+  // choose the earlier of the two valid instants consistently.
+  return candidates[0] ?? null;
 }
 
 export function formatWallTimeInput(wall: WallTime): string {
@@ -87,10 +106,10 @@ export function formatWallTimeInput(wall: WallTime): string {
 }
 
 export function parseWallTimeInput(value: string): Omit<WallTime, 'second'> | null {
-  const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(value);
+  const match = /^(\\d{4})-(\\d{2})-(\\d{2})T(\\d{2}):(\\d{2})$/.exec(value);
   if (!match) return null;
   const [year, month, day, hour, minute] = match.slice(1).map(Number);
-  if (month < 1 || month > 12 || hour > 23 || minute > 59) return null;
+  if (year < 1900 || month < 1 || month > 12 || hour > 23 || minute > 59) return null;
 
   const isLeapYear = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
   const daysInMonth = [
