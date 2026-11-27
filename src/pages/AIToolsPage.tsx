@@ -40,6 +40,7 @@ type Category =
 
 type AITool = {
   name: string;
+  slug: string;
   category: Exclude<Category, 'All tools'>;
   description: string;
   bestFor: string;
@@ -201,6 +202,36 @@ export function AIToolsPage() {
             </div>
           </div>
           <p className="mt-5 text-xs leading-5 text-slate-500">HABARI’s descriptions are editorial summaries, not performance guarantees. Features, plans and terms can change; confirm current details with each provider.</p>
+        </section>
+
+        <section aria-labelledby="ai-task-guide" className="mt-8 rounded-3xl border border-violet-100 bg-white p-6 shadow-sm sm:p-8">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-cyan-700">Choose by the job</p>
+          <h3 id="ai-task-guide" className="mt-2 text-2xl font-extrabold text-slate-950">Which AI tools should you try first?</h3>
+          <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">Start with the task, not the brand. These pairs illustrate different ways to approach a job; they are not rankings or claims that one service is always better. Open the HABARI guides to understand each tool before visiting its provider.</p>
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            {[
+              { task: 'Research a topic', first: 'perplexity', second: 'notebooklm', reason: 'Perplexity is a starting point for exploring a topic and following linked sources. NotebookLM is useful when you want to ask questions about a collection of sources you provide.' },
+              { task: 'Draft and improve writing', first: 'chatgpt', second: 'grammarly', reason: 'A general assistant can help develop and restructure a draft. A writing assistant can then help review clarity, grammar and tone.' },
+              { task: 'Create visual content', first: 'canva', second: 'adobe-firefly', reason: 'A design platform helps assemble finished layouts and social graphics. An image-generation tool is more focused on creating or editing visual assets.' },
+              { task: 'Make a video', first: 'capcut', second: 'runway', reason: 'A video editor is suited to assembling clips, captions and audio. A generative video platform is suited to experimenting with AI-created footage and effects.' },
+              { task: 'Work on code', first: 'github-copilot', second: 'cursor', reason: 'A coding assistant can provide suggestions inside supported development workflows. An AI-focused editor can help you navigate and modify a project in its editing environment.' },
+            ].map((item) => {
+              const firstTool = TOOLS.find((tool) => tool.slug === item.first);
+              const secondTool = TOOLS.find((tool) => tool.slug === item.second);
+              if (!firstTool || !secondTool) return null;
+              return (
+                <article key={item.task} className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+                  <h4 className="font-bold text-slate-950">{item.task}</h4>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">{item.reason}</p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    <Link to={firstTool.guideUrl} className="inline-flex items-center gap-1 rounded-lg bg-violet-100 px-3 py-2 text-sm font-bold text-violet-900 transition hover:bg-violet-200">{firstTool.name} guide <ArrowRight className="h-3.5 w-3.5" /></Link>
+                    <Link to={secondTool.guideUrl} className="inline-flex items-center gap-1 rounded-lg bg-cyan-100 px-3 py-2 text-sm font-bold text-cyan-900 transition hover:bg-cyan-200">{secondTool.name} guide <ArrowRight className="h-3.5 w-3.5" /></Link>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+          <p className="mt-5 text-xs leading-5 text-slate-500">These are task-based starting points based on each provider’s described purpose, not independent benchmark results. Features, access limits and terms can change; check the official provider before relying on a feature or paying.</p>
         </section>
 
         <div className="mt-8 max-w-xl">
