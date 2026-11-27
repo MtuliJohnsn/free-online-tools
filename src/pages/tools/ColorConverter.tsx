@@ -9,6 +9,7 @@ export function ColorConverter() {
   const [hsl, setHsl] = useState<HslColor>({ h: 217, s: 91, l: 60 });
 
   const previewColor = useMemo(() => rgbToHex(rgb), [rgb]);
+  const hexError = hex.trim() && !hexToRgb(hex) ? 'Enter a valid 3- or 6-digit HEX color, such as #3b82f6.' : undefined;
 
   function clamp(n: number, min: number, max: number) {
     return Math.min(max, Math.max(min, n));
@@ -72,6 +73,7 @@ export function ColorConverter() {
             onChange={(event) => fromHex(event.target.value)}
             placeholder="#3b82f6"
             className="font-mono text-sm"
+            error={hexError}
           />
         </div>
 
