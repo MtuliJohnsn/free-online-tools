@@ -106,7 +106,7 @@ export function formatWallTimeInput(wall: WallTime): string {
 }
 
 export function parseWallTimeInput(value: string): Omit<WallTime, 'second'> | null {
-  const match = /^(\\d{4})-(\\d{2})-(\\d{2})T(\\d{2}):(\\d{2})$/.exec(value);
+  const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(value);
   if (!match) return null;
   const [year, month, day, hour, minute] = match.slice(1).map(Number);
   if (year < 1900 || month < 1 || month > 12 || hour > 23 || minute > 59) return null;
