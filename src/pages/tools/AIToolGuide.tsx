@@ -9,6 +9,7 @@ type Guide = {
   bestFor: string;
   workflow: string[];
   strengths: string[];
+  accessNotes?: string;
   questions: { question: string; answer: string }[];
 };
 
@@ -310,67 +311,57 @@ const GUIDES: Record<string, Guide> = {
   'elicit': {
     name: 'Elicit',
     url: 'https://elicit.com',
-    overview: 'Elicit is a research assistant designed to help find and synthesize academic papers. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
-    bestFor: 'Literature reviews and academic research.',
-    workflow: ['Open the service and enter a focused topic, paper or research question. Narrow the scope and specify the type of evidence you need.', 'Review the results and inspect the original papers, references, methods and publication dates rather than relying on summaries alone.', 'Record the sources you actually read, verify claims against primary material and follow your institution\'s citation rules.'],
-    strengths: ['Helps discover relevant publications or evidence', 'Supports a more structured research workflow', 'Useful as a starting point for source exploration'],
-    questions: [
-      { question: 'Does it replace reading the original research?', answer: 'No. Treat generated summaries as a discovery aid. Read the original papers, check methods and limitations, and cite the publications you personally reviewed.' },
-      { question: 'Can I use it for academic work?', answer: 'It can help locate and organize research, but follow your institution\'s rules for AI assistance and verify every source and claim.' },
-      { question: 'Are all results peer reviewed?', answer: 'Not necessarily. Check each publication type, venue, date and research method before treating a result as established evidence.' }
-    ]
+    overview: "Elicit is an AI research assistant for finding academic papers and organizing evidence. It can search scholarly literature, summarize papers, answer questions using available full text and help build structured tables for a research question. It is most useful for narrowing a reading list and extracting details that you then verify in the original studies.",
+    bestFor: "Finding relevant studies, comparing paper details and preparing an initial evidence table for a literature review.",
+    accessNotes: "Elicit's current Basic plan is free and includes broad paper search, paper summaries and chat with papers when full text is available. Use of Research Agent and Research Reports is limited on the free plan; higher usage, exports and systematic-review workflows are paid features. Limits and plan details can change, so check the plan shown in your account before starting a large review.",
+    workflow: ["Turn your topic into a focused, answerable research question. Decide which population, intervention or subject, comparison and outcomes matter before searching.","Search for papers, then use a table to extract comparable details such as study design, sample, measures, findings and limitations. Add your own PDFs only when you have permission to use them.","Open the original papers and verify every extracted value, quotation and citation. Record missing information as not reported rather than allowing a summary to fill the gap."],
+    strengths: ["Searches a large academic-paper collection and helps narrow a topic into a reading list","Summarizes available papers and supports question-and-answer work against source material","Structured extraction tables can make study characteristics easier to compare"],
+    questions: [{"question":"Can Elicit replace a systematic literature review?","answer":"No. It can assist with discovery and screening, but a defensible systematic review still needs a documented search strategy, explicit inclusion criteria, human screening and verification of extracted data."},{"question":"What can I do on the free plan?","answer":"The current Basic plan includes paper search, paper summaries and chat with papers where full text is available. Research Agent and Research Report usage is limited; check the current plan page for exact limits."},{"question":"Does Elicit have full text for every paper?","answer":"No. Full-text access depends on what is available to Elicit and the rights or access you have. Some records provide metadata or abstracts only; use your library or publisher access when needed."},{"question":"Can I cite an Elicit summary?","answer":"Cite the original paper you have checked, not the AI summary. Confirm authors, title, publication details and the exact finding in the source."}],
+
   },
   'consensus': {
     name: 'Consensus',
     url: 'https://consensus.app',
-    overview: 'Consensus is a research search engine that helps explore findings from scientific papers. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
-    bestFor: 'Evidence discovery from research papers.',
-    workflow: ['Open the service and enter a focused topic, paper or research question. Narrow the scope and specify the type of evidence you need.', 'Review the results and inspect the original papers, references, methods and publication dates rather than relying on summaries alone.', 'Record the sources you actually read, verify claims against primary material and follow your institution\'s citation rules.'],
-    strengths: ['Helps discover relevant publications or evidence', 'Supports a more structured research workflow', 'Useful as a starting point for source exploration'],
-    questions: [
-      { question: 'Does it replace reading the original research?', answer: 'No. Treat generated summaries as a discovery aid. Read the original papers, check methods and limitations, and cite the publications you personally reviewed.' },
-      { question: 'Can I use it for academic work?', answer: 'It can help locate and organize research, but follow your institution\'s rules for AI assistance and verify every source and claim.' },
-      { question: 'Are all results peer reviewed?', answer: 'Not necessarily. Check each publication type, venue, date and research method before treating a result as established evidence.' }
-    ]
+    overview: "Consensus is an academic search and synthesis tool built around questions that can be investigated in published research. It helps find relevant papers, summarize findings across studies and show where evidence appears to agree or differ. Its answers are starting points for reading the cited studies, not a substitute for evaluating their methods.",
+    bestFor: "Quickly exploring what published research says about a focused question and locating papers to read in more depth.",
+    accessNotes: "Consensus offers a free tier with limited usage. Its current help documentation lists 30 included API/MCP calls per month on the free plan; that allowance is shared across supported connected tools. Limits for the main website and individual features may differ, so check your account's usage dashboard before planning a large review.",
+    workflow: ["Write a narrow question that names the topic and, where relevant, the population, intervention or outcome. A yes-or-no question can be useful when you want to inspect the tool's evidence-agreement summary.","Review the papers behind the answer. Compare study type, population, sample size, outcome measures and publication date instead of relying only on a headline or aggregate indicator.","Open the cited studies, note disagreements and limitations, and separate what the research measured from what you are inferring. Save the original papers you actually read."],
+    strengths: ["Searches academic literature using natural-language research questions","Can summarize and compare findings across multiple studies with citations","Helps surface areas of agreement, disagreement and unanswered questions"],
+    questions: [{"question":"Does Consensus prove that scientists agree?","answer":"No. An agreement indicator is a navigation aid based on the papers found and how the question is framed. Inspect the studies, their quality and the range of evidence before describing a consensus."},{"question":"Can I use Consensus for free?","answer":"Yes, a free tier is available with limits. The current help page lists 30 API/MCP calls per month for free accounts; website features and limits should be checked in your account."},{"question":"Are all papers returned by Consensus peer reviewed?","answer":"Do not assume that. Check each record's publication type, journal or venue, date and status, and distinguish preprints from peer-reviewed articles."},{"question":"Can Consensus replace reading research papers?","answer":"No. Use its summaries to find relevant work, then read the methods, results and limitations in the original papers before relying on a finding."}],
+
   },
   'scite': {
     name: 'Scite',
     url: 'https://scite.ai',
-    overview: 'Scite is a research platform that helps inspect how scholarly publications are cited. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
-    bestFor: 'Checking research context and citations.',
-    workflow: ['Open the service and enter a focused topic, paper or research question. Narrow the scope and specify the type of evidence you need.', 'Review the results and inspect the original papers, references, methods and publication dates rather than relying on summaries alone.', 'Record the sources you actually read, verify claims against primary material and follow your institution\'s citation rules.'],
-    strengths: ['Helps discover relevant publications or evidence', 'Supports a more structured research workflow', 'Useful as a starting point for source exploration'],
-    questions: [
-      { question: 'Does it replace reading the original research?', answer: 'No. Treat generated summaries as a discovery aid. Read the original papers, check methods and limitations, and cite the publications you personally reviewed.' },
-      { question: 'Can I use it for academic work?', answer: 'It can help locate and organize research, but follow your institution\'s rules for AI assistance and verify every source and claim.' },
-      { question: 'Are all results peer reviewed?', answer: 'Not necessarily. Check each publication type, venue, date and research method before treating a result as established evidence.' }
-    ]
+    overview: "Scite is a research platform that helps readers examine how scholarly papers are cited by later publications. Its Smart Citations show citation statements and classify whether a later paper appears to support, contrast with or simply mention an earlier work. This adds context to citation counts, but the labels are not a verdict on a paper's overall quality.",
+    bestFor: "Checking how a study has been discussed by later research, investigating contrasting findings and reviewing references before citing a paper.",
+    accessNotes: "Scite's current pricing page advertises a seven-day trial for its paid platform and lists paid Basic and Pro plans. Do not assume that the full Assistant, Search, Smart Citation reports or collection features remain free after a trial. Check the checkout terms and cancel before the trial ends if you do not want a paid subscription.",
+    workflow: ["Search for a paper by title, DOI or research topic. Open its citation report and look beyond the total citation count.","Read the citation statements and their surrounding passages. Note whether later papers support, contrast with or merely mention the original finding, and check the year and type of citing publication.","Open the citing papers and inspect their methods and context. If checking a manuscript, review flagged references and confirm any retraction or editorial notice with the publisher."],
+    strengths: ["Smart Citations add context to how later papers refer to a study","Citation statements can help locate supporting and contrasting evidence","Reports, collections and reference-check workflows support literature monitoring"],
+    questions: [{"question":"Does a supporting citation mean a paper is correct?","answer":"No. It only describes the context of a later citation. Read the citing passage and both papers; several supporting citations do not establish that a result is reliable."},{"question":"Is Scite free?","answer":"The current pricing page promotes a seven-day trial and paid subscriptions. Check the exact trial and renewal terms before entering payment details."},{"question":"Can Scite identify contradictory research?","answer":"It can surface citation statements classified as contrasting, which can help you find debate or replication issues. You still need to read the papers and judge whether they address comparable questions."},{"question":"Should I use citation counts to rank research quality?","answer":"No. Citation counts and classifications are context clues, not quality scores. Consider study design, methods, sample, publication status and independent replication."}],
+
   },
   'researchrabbit': {
     name: 'ResearchRabbit',
     url: 'https://www.researchrabbit.ai',
-    overview: 'ResearchRabbit is a research discovery tool for exploring connected academic papers and authors. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
-    bestFor: 'Finding related academic literature.',
-    workflow: ['Open the service and enter a focused topic, paper or research question. Narrow the scope and specify the type of evidence you need.', 'Review the results and inspect the original papers, references, methods and publication dates rather than relying on summaries alone.', 'Record the sources you actually read, verify claims against primary material and follow your institution\'s citation rules.'],
-    strengths: ['Helps discover relevant publications or evidence', 'Supports a more structured research workflow', 'Useful as a starting point for source exploration'],
-    questions: [
-      { question: 'Does it replace reading the original research?', answer: 'No. Treat generated summaries as a discovery aid. Read the original papers, check methods and limitations, and cite the publications you personally reviewed.' },
-      { question: 'Can I use it for academic work?', answer: 'It can help locate and organize research, but follow your institution\'s rules for AI assistance and verify every source and claim.' },
-      { question: 'Are all results peer reviewed?', answer: 'Not necessarily. Check each publication type, venue, date and research method before treating a result as established evidence.' }
-    ]
+    overview: "ResearchRabbit is a literature-discovery tool that maps connections between academic papers and authors. Starting from one or more relevant papers, you can explore related work, build collections and share a reading list. It is especially useful for citation chasing after you have found a strong starting paper.",
+    bestFor: "Expanding a reading list, following citation connections and organizing papers around a research topic.",
+    accessNotes: "ResearchRabbit's current Free Forever tier includes unlimited searches and collections, sharing, and up to 50 seed papers. The paid ResearchRabbit+ tier adds larger seed sets, advanced filters, multiple projects and alerts. The free tier currently keeps search history for a limited period, so save important papers to a collection.",
+    workflow: ["Begin with one or two papers that are genuinely relevant to your question. Add them as seed papers rather than starting with a broad, unrelated list.","Explore papers that cite, are cited by or are related to your seeds. Follow promising connections and save relevant results into a named collection.","Review publication dates and study methods, then read the original papers. Use the map to discover connections, not as proof that every connected paper is relevant or high quality."],
+    strengths: ["Visual maps make citation and author connections easier to explore","Collections help organize and share a focused reading list","The free tier supports ongoing searches and collections for small-to-medium discovery tasks"],
+    questions: [{"question":"Can I use ResearchRabbit for free?","answer":"Yes. The current Free Forever plan includes unlimited searches and collections, sharing and up to 50 seed papers. Paid features add larger projects, advanced filters and alerts."},{"question":"What is a seed paper?","answer":"A seed is a paper you already consider relevant. ResearchRabbit uses it as a starting point to find connected publications, so choose seeds that closely match your research question."},{"question":"Does a citation map show every important paper?","answer":"No. Maps depend on indexed records and citation relationships. Combine them with database searches, reference lists and subject expertise so you do not miss work outside the visible network."},{"question":"Does ResearchRabbit provide every paper's full text?","answer":"No. It helps discover and organize publications; full-text access depends on open-access availability, publisher access or your institution's subscriptions."}],
+
   },
   'semantic-scholar': {
     name: 'Semantic Scholar',
     url: 'https://www.semanticscholar.org',
-    overview: 'Semantic Scholar is an academic search platform with AI-supported discovery features. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
-    bestFor: 'Searching scholarly literature.',
-    workflow: ['Open the service and enter a focused topic, paper or research question. Narrow the scope and specify the type of evidence you need.', 'Review the results and inspect the original papers, references, methods and publication dates rather than relying on summaries alone.', 'Record the sources you actually read, verify claims against primary material and follow your institution\'s citation rules.'],
-    strengths: ['Helps discover relevant publications or evidence', 'Supports a more structured research workflow', 'Useful as a starting point for source exploration'],
-    questions: [
-      { question: 'Does it replace reading the original research?', answer: 'No. Treat generated summaries as a discovery aid. Read the original papers, check methods and limitations, and cite the publications you personally reviewed.' },
-      { question: 'Can I use it for academic work?', answer: 'It can help locate and organize research, but follow your institution\'s rules for AI assistance and verify every source and claim.' },
-      { question: 'Are all results peer reviewed?', answer: 'Not necessarily. Check each publication type, venue, date and research method before treating a result as established evidence.' }
-    ]
+    overview: "Semantic Scholar is a free, AI-supported academic search engine for discovering scientific literature. It helps readers find papers, inspect citation relationships, save articles and follow new work through research feeds and alerts. It is a discovery service: it does not review or endorse the claims made in the papers it indexes.",
+    bestFor: "Searching scholarly literature, finding related papers and keeping track of new publications in a field.",
+    accessNotes: "Semantic Scholar's paper search is free and can be used without signing in. A free account adds a personal library, research feeds and alerts. Full text is not available for every record; some links lead to publisher pages or paywalled articles.",
+    workflow: ["Search with the main concepts from your question and refine the results by year, field, venue or publication type where those filters are available. Use full terms because the search does not support Boolean operators or wildcards.","Compare titles, abstracts, study types and publication dates. Sort by relevance, citation count or recency as appropriate, but do not treat ranking or citation totals as a quality judgment.","Open the paper record and follow an available PDF, open-access or publisher link. Save useful papers to your library and create alerts if you want to track later publications."],
+    strengths: ["Free search and discovery across a large collection of academic papers","Paper pages surface abstracts, citation links and related research signals","A free account can save papers and create topic, author or paper alerts"],
+    questions: [{"question":"Do I need an account to search Semantic Scholar?","answer":"No. Searching and viewing paper records is free without signing in. An account is useful for saving papers, research feeds and email alerts."},{"question":"Can I read every paper for free?","answer":"No. Semantic Scholar links to available PDFs and open-access copies when it can, but some full texts remain behind publisher paywalls or have no full-text link."},{"question":"Does Semantic Scholar endorse the papers it lists?","answer":"No. It is a discovery and indexing service, not an editorial body. Check the journal or venue, methods, publication status and any corrections or retractions yourself."},{"question":"Can I use Boolean operators in its search box?","answer":"The current search does not support Boolean operators or wildcards. Use focused phrases, quoted text and the available filters to narrow results."}],
+
   },
   'ideogram': {
     name: 'Ideogram',
@@ -1448,6 +1439,12 @@ export function AIToolGuide() {
           <h2 className="font-bold text-slate-900">What is {name} best for?</h2>
           <p className="mt-2 leading-7 text-slate-700">{guide.bestFor}</p>
         </div>
+        {guide.accessNotes && (
+          <div className="mt-4 rounded-2xl border border-slate-200 bg-slate-50 p-5">
+            <h2 className="font-bold text-slate-900">Free access and limitations</h2>
+            <p className="mt-2 leading-7 text-slate-700">{guide.accessNotes}</p>
+          </div>
+        )}
       </section>
 
       <section>
