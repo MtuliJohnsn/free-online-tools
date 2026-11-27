@@ -19,16 +19,20 @@ export function AgeCalculator() {
     [parsedBirth, parsedAsOf],
   );
 
-  let error: string | undefined;
-  if (birthDate && !parsedBirth) error = 'Enter a valid birth date from 1900 onwards.';
-  else if (asOfDate && !parsedAsOf) error = 'Enter a valid date to compare against.';
-  else if (parsedBirth && parsedAsOf && !result) error = 'The birth date must be before the comparison date.';
+  const birthError = birthDate && !parsedBirth
+    ? 'Enter a valid birth date from 1900 onwards.'
+    : parsedBirth && parsedAsOf && !result
+      ? 'The birth date must be before the comparison date.'
+      : undefined;
+  const asOfError = asOfDate && !parsedAsOf
+    ? 'Enter a valid comparison date from 1900 onwards.'
+    : undefined;
 
   return (
     <div className="space-y-8">
       <div className="grid gap-6 sm:grid-cols-2">
-        <Input id="age-birth" label="Date of birth" type="date" min="1900-01-01" value={birthDate} onChange={(event) => setBirthDate(event.target.value)} error={error} />
-        <Input id="age-as-of" label="Calculate age on" type="date" min="1900-01-01" value={asOfDate} onChange={(event) => setAsOfDate(event.target.value)} />
+        <Input id="age-birth" label="Date of birth" type="date" min="1900-01-01" value={birthDate} onChange={(event) => setBirthDate(event.target.value)} error={birthError} />
+        <Input id="age-as-of" label="Calculate age on" type="date" min="1900-01-01" value={asOfDate} onChange={(event) => setAsOfDate(event.target.value)} error={asOfError} />
       </div>
 
       <div className="flex flex-wrap gap-3">
