@@ -1,7 +1,7 @@
 import { useDocumentMeta } from '@/lib/useDocumentMeta';
 import { PageHeader } from '@/components/PageHeader';
 
-const LAST_UPDATED = 'November 25, 2026';
+const LAST_UPDATED = 'November 28, 2026';
 
 export function TermsPage() {
   useDocumentMeta({
@@ -51,7 +51,7 @@ export function TermsPage() {
         <section className="space-y-4">
           <h2 className="text-2xl font-bold text-navy-900">Advertising and links</h2>
           <p>
-            HABARI may display advertisements, including advertising delivered by Google AdSense, and may link to third-party websites and services. We do not control third-party providers, their availability, pricing, privacy practices, advertisements, products or content. A link or listing is provided for convenience and does not constitute an endorsement.
+            Advertising through Google AdSense is currently disabled on HABARI. If advertising is enabled in the future, ads may be delivered by Google and its partners subject to applicable law, the consent choices available to visitors and the disclosures in our Privacy Policy. HABARI may also link to third-party websites and services. We do not control third-party providers, their availability, pricing, privacy practices, advertisements, products or content. A link or listing is provided for convenience and does not constitute an endorsement.
           </p>
         </section>
 
