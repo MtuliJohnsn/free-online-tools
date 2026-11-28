@@ -30,13 +30,16 @@ HABARI is a React, TypeScript and Vite website containing browser-based utilitie
 Run these commands before deploying:
 
 ```bash
+npm ci
 npm run typecheck
 npm run lint
 npm run build
 ```
 
-GitHub Actions runs the same checks for pushes to `main` and pull requests targeting `main`.
+GitHub Actions runs the same checks for pushes to `main` and pull requests targeting `main`. The workflow uses read-only repository permissions and does not modify or push dependency lockfiles. Review dependency updates separately and commit the reviewed lockfile through a normal change.
 
 ## Advertising
 
-The AdSense publisher script is present in the site shell. Ad units are disabled until both `ADSENSE_CLIENT_ID` and `ADSENSE_AD_SLOT` are configured in `src/lib/ads.ts`. Before serving ads, verify the site's consent setup and privacy disclosures for the regions where visitors are located.
+AdSense Auto ads are disabled in `src/lib/ads.ts`. The publisher verification meta tag is present in `index.html`, and the publisher record is in `public/ads.txt`. The AdSense JavaScript is not loaded while `ADSENSE_ENABLED` is false.
+
+Do not enable ads until the site has been approved in AdSense and the required consent-management configuration and privacy disclosures have been verified for the regions served. When those checks are complete, enable the guarded loader in `src/lib/ads.ts`; the loader in `src/components/AdSenseAutoAds.tsx` is the single owner of the script.
