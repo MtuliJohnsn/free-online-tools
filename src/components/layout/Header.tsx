@@ -86,7 +86,7 @@ export function Header() {
         <nav id="mobile-nav" aria-label="Mobile" className="border-t border-white/[0.07] bg-[#090d15] px-4 py-3 xl:hidden">
           <ul className="mx-auto flex max-w-7xl flex-col gap-1">
             {NAV_ITEMS.map((item) => {
-              const active = isActive(pathname, item.to);
+              const active = isActive(pathname, hash, item.to);
               return (
                 <li key={item.to}>
                   <Link
