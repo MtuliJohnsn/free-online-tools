@@ -9,6 +9,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { CATEGORIES, findTool, searchTools, type CategoryId } from '@/data/tools';
+import { AI_TOOL_DIRECTORY } from '@/data/aiTools';
 import { Link } from '@/lib/router';
 import { useDocumentMeta } from '@/lib/useDocumentMeta';
 
@@ -20,6 +21,7 @@ const QUICK_TOOL_SLUGS = [
   'age-calculator',
 ];
 const QUICK_TOOLS = QUICK_TOOL_SLUGS.map(findTool).filter((tool) => tool !== undefined);
+const FEATURED_AI_TOOLS = AI_TOOL_DIRECTORY.filter((tool) => tool.featured).slice(0, 6);
 
 const TRUST_POINTS = [
   { icon: Zap, label: 'Free to use' },
@@ -304,17 +306,36 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="px-4 pb-8 sm:px-6" aria-labelledby="ai-edition-heading">
-        <div className="relative mx-auto grid max-w-7xl gap-7 overflow-hidden rounded-[1.75rem] border border-violet-200/15 bg-gradient-to-br from-[#211638] via-[#111522] to-[#0c1720] p-7 shadow-[0_30px_90px_rgba(0,0,0,0.25)] sm:p-10 md:grid-cols-[1fr_auto] md:items-center">
-          <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full bg-violet-500/15 blur-[90px]" />
-          <div className="relative">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-fuchsia-200">THE HABARI AI EDITION</p>
-            <h2 id="ai-edition-heading" className="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl">Find the right AI for the task.</h2>
-            <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-300">Explore 100 AI services across research, writing, design, video, voice, coding and more. Each listing connects to a practical HABARI guide and the provider’s official website.</p>
+      <section id="ai-tools" className="scroll-mt-24 border-y border-violet-200/10 bg-[#0b0d18] px-4 py-20 sm:px-6 sm:py-24" aria-labelledby="ai-edition-heading">
+        <div className="mx-auto max-w-7xl">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-fuchsia-200">THE HABARI AI EDITION</p>
+              <h2 id="ai-edition-heading" className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">Explore AI tools by what you need to do.</h2>
+              <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-300">Start with these selected services. Each HABARI guide explains what the tool does, when it is useful, a practical workflow, access considerations and questions to check before using it.</p>
+            </div>
+            <Link to="/ai-tools" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-violet-200/20 bg-violet-300/10 px-4 py-3 text-sm font-semibold text-violet-100 transition hover:bg-violet-300/15">
+              Browse all 100 AI tools <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
-          <Link to="/ai-tools" className="relative inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-fuchsia-500 via-violet-500 to-indigo-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-950/30 transition hover:-translate-y-0.5 hover:brightness-110">
-            Explore AI tools <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+
+          <ul className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {FEATURED_AI_TOOLS.map((tool) => (
+              <li key={tool.slug}>
+                <article className="flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.035] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-fuchsia-200">{tool.category}</p>
+                  <h3 className="mt-3 text-lg font-semibold text-white">{tool.name}</h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-300">{tool.description}</p>
+                  <p className="mt-3 text-xs leading-5 text-slate-400"><span className="font-semibold text-slate-300">Useful for:</span> {tool.bestFor}</p>
+                  <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-5 text-sm font-semibold">
+                    <Link to={tool.guideUrl} className="inline-flex items-center gap-1.5 text-cyan-200 hover:text-white">Read HABARI guide <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+                    <a href={tool.url} target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-white">Official website</a>
+                  </div>
+                </article>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-xs leading-6 text-slate-500">Tool features, pricing, availability and usage limits can change. Check each provider’s official website before relying on a feature or purchasing a plan.</p>
         </div>
       </section>
 
