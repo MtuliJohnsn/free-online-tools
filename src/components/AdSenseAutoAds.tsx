@@ -3,17 +3,14 @@ import { ADSENSE_CLIENT_ID, ADSENSE_ENABLED } from '@/lib/ads';
 
 export function AdSenseAutoAds() {
   useEffect(() => {
+    // This component is the only owner of the AdSense script.
+    // It does nothing while approval and consent requirements remain unverified.
     if (!ADSENSE_ENABLED || !ADSENSE_CLIENT_ID) return;
 
-    // index.html may already load the publisher script for site verification.
-    // Reuse it rather than injecting a duplicate when Auto ads are enabled.
     const existingScript = document.querySelector<HTMLScriptElement>(
       'script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]',
     );
-    if (existingScript) {
-      existingScript.id = existingScript.id || 'habari-adsense-script';
-      return;
-    }
+    if (existingScript) return;
 
     const script = document.createElement('script');
     script.id = 'habari-adsense-script';
