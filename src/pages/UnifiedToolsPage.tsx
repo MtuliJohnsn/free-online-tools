@@ -3,7 +3,7 @@ import { ArrowRight, AudioLines, Bot, Code2, ExternalLink, Image, Layers3, Searc
 import { CATEGORIES, searchTools, type CategoryId, type ToolDefinition } from '@/data/tools';
 import { AI_TOOL_DIRECTORY, type AIToolDirectoryItem } from '@/data/aiTools';
 import { loadAICreativeTools, type AICreativeTool } from '@/data/aiCreativeTools';
-import { Link } from '@/lib/router';
+import { Link, useLocation } from '@/lib/router';
 import { useDocumentMeta } from '@/lib/useDocumentMeta';
 
 type DirectoryTab = 'habari' | 'ai' | 'creative';
@@ -27,10 +27,19 @@ export function UnifiedToolsPage() {
     description: 'Discover premium-feeling free tools, AI service guides and creative image and video AI directories.',
   });
 
-  const [tab, setTab] = useState<DirectoryTab>('habari');
+  const { search: locationSearch } = useLocation();
+  const requestedCategory = new URLSearchParams(locationSearch).get('category');
+  const [tab, setTab] = useState<DirectoryTab>(requestedCategory === 'ai' ? 'ai' : 'habari');
   const [query, setQuery] = useState('');
-  const [category, setCategory] = useState<string | null>(null);
+  const [category, setCategory] = useState<string | null>(requestedCategory === 'ai' ? null : requestedCategory);
   const [creativeTools, setCreativeTools] = useState<AICreativeTool[]>([]);
+
+  useEffect(() => {
+    const nextCategory = new URLSearchParams(locationSearch).get('category');
+    setTab(nextCategory === 'ai' ? 'ai' : 'habari');
+    setCategory(nextCategory === 'ai' ? null : nextCategory);
+    setQuery('');
+  }, [locationSearch]);
 
   useEffect(() => {
     let active = true;
