@@ -7,10 +7,11 @@ const NAVIGATE_EVENT = 'habari:navigate';
 export interface CurrentLocation {
   pathname: string;
   search: string;
+  hash: string;
 }
 
 function readLocation(): CurrentLocation {
-  return { pathname: window.location.pathname, search: window.location.search };
+  return { pathname: window.location.pathname, search: window.location.search, hash: window.location.hash };
 }
 
 export function useLocation(): CurrentLocation {
@@ -20,9 +21,11 @@ export function useLocation(): CurrentLocation {
     const update = () => setLocation(readLocation());
     window.addEventListener('popstate', update);
     window.addEventListener(NAVIGATE_EVENT, update);
+    window.addEventListener('hashchange', update);
     return () => {
       window.removeEventListener('popstate', update);
       window.removeEventListener(NAVIGATE_EVENT, update);
+      window.removeEventListener('hashchange', update);
     };
   }, []);
 
@@ -52,6 +55,9 @@ export function Link({ to, onClick, children, ...rest }: LinkProps) {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
       return;
     }
+    // Let the browser handle hash links so section navigation works across routes
+    // and with keyboard, history, and direct-link navigation.
+    if (new URL(to, window.location.origin).hash) return;
     event.preventDefault();
     navigate(to);
   }
