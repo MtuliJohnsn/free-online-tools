@@ -9,6 +9,7 @@ const NAV_ITEMS = [
   { to: '/ai-tools', label: 'AI directory' },
   { to: '/ai-creative-tools', label: 'Creative AI' },
   { to: '/tool-finder', label: 'Tool finder' },
+  { to: '/free-movies', label: 'Free Movies' },
   { to: '/about', label: 'About' },
 ];
 
@@ -37,28 +38,28 @@ export function Header() {
     <header className={`sticky top-0 z-40 border-b border-white/10 bg-[#090d15]/95 text-white backdrop-blur-xl transition-shadow ${scrolled ? 'shadow-lg shadow-black/25' : ''}`}>
       <div className="mx-auto flex min-h-20 max-w-7xl items-center justify-between gap-5 px-4 py-3 sm:px-6">
         <div className="[&_a]:text-white [&_svg]:text-cyan-200"><Logo /></div>
-        <nav aria-label="Main navigation" className="hidden lg:block">
+        <nav aria-label="Main navigation" className="hidden xl:block">
           <ul className="flex items-center gap-1">
             {NAV_ITEMS.map((item) => (
               <li key={item.to}>
                 <Link to={item.to} aria-current={isActive(pathname, item.to) ? 'page' : undefined}
-                  className={`rounded-full px-4 py-2.5 text-sm font-medium transition-colors ${isActive(pathname,item.to) ? 'bg-indigo-300/15 text-white' : 'text-slate-300 hover:bg-white/10 hover:text-white'}`}>
+                  className={`rounded-full px-3 py-2.5 text-sm font-medium transition-colors ${isActive(pathname,item.to) ? 'bg-indigo-300/15 text-white' : 'text-slate-300 hover:bg-white/10 hover:text-white'}`}>
                   {item.label}
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
-        <Link to="/contact" className="hidden min-h-11 items-center gap-2 rounded-xl border border-indigo-300/25 bg-indigo-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-950/30 transition hover:bg-indigo-400 lg:inline-flex">
+        <Link to="/contact" className="hidden min-h-11 items-center gap-2 rounded-xl border border-indigo-300/25 bg-indigo-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-950/30 transition hover:bg-indigo-400 xl:inline-flex">
           Get in touch <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
-        <button type="button" className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white hover:bg-white/10 lg:hidden"
+        <button type="button" className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white hover:bg-white/10 xl:hidden"
           aria-expanded={menuOpen} aria-controls="mobile-nav" aria-label={menuOpen ? 'Close menu' : 'Open menu'} onClick={() => setMenuOpen((open) => !open)}>
           {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
         </button>
       </div>
       {menuOpen ? (
-        <nav id="mobile-nav" aria-label="Mobile navigation" className="border-t border-white/10 bg-[#090d15] px-4 py-3 lg:hidden">
+        <nav id="mobile-nav" aria-label="Mobile navigation" className="border-t border-white/10 bg-[#090d15] px-4 py-3 xl:hidden">
           <ul className="mx-auto flex max-w-7xl flex-col gap-1">
             {[...NAV_ITEMS, { to: '/contact', label: 'Contact us' }].map((item) => (
               <li key={item.to}>
