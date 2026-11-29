@@ -1,40 +1,54 @@
 import type { Env } from './worker-env';
 
+// This table is generated at build time from the public sitemap and the
+// application's own tool directory. It gives bots meaningful metadata even
+// when they do not execute the React application.
+import { routeMeta } from './generated/routeMeta';
+
+const ORIGIN = 'https://habari.uk';
+
+function escapeHtml(value: string): string {
+  return value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function replaceMeta(html: string, attribute: 'name' | 'property', key: string, value: string): string {
+  const escapedKey = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const tagPattern = new RegExp(`<meta\\b(?=[^>]*\\b${attribute}=["']${escapedKey}["'])[^>]*>`, 'i');
+  const tag = `<meta ${attribute}="${key}" content="${escapeHtml(value)}" />`;
+  return tagPattern.test(html) ? html.replace(tagPattern, tag) : html.replace('</head>', `  ${tag}\n</head>`);
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const response = await env.ASSETS.fetch(request);
     const contentType = response.headers.get('content-type') ?? '';
 
-    if (!response.ok || !contentType.includes('text/html')) {
-      return response;
-    }
+    if (!response.ok || !contentType.includes('text/html')) return response;
 
     const url = new URL(request.url);
     const pathname = url.pathname === '/' ? '/' : url.pathname.replace(/\/+$/, '') || '/';
-    const canonicalUrl = `https://habari.uk${pathname}`;
-    const html = await response.text();
-    const routeAwareHtml = html
-      .replace(
-        /<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/i,
-        `<link rel="canonical" href="${canonicalUrl}" />`,
-      )
-      .replace(
-        /(<meta\b(?=[^>]*\bproperty=["']og:url["'])[^>]*\bcontent=["'])[^"']*(["'][^>]*>)/i,
-        `$1${canonicalUrl}$2`,
-      );
+    const canonicalUrl = `${ORIGIN}${pathname}`;
+    const meta = routeMeta[pathname];
+    let html = await response.text();
+    if (meta) {
+      html = html.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(meta.title)}</title>`);
+      html = replaceMeta(html, 'name', 'description', meta.description);
+      html = replaceMeta(html, 'property', 'og:title', meta.title);
+      html = replaceMeta(html, 'property', 'og:description', meta.description);
+      html = replaceMeta(html, 'name', 'twitter:title', meta.title);
+      html = replaceMeta(html, 'name', 'twitter:description', meta.description);
+    } else if (pathname !== '/') {
+      html = replaceMeta(html, 'name', 'robots', 'noindex, follow');
+    }
+    html = html.replace(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/i, `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`);
+    html = replaceMeta(html, 'property', 'og:url', canonicalUrl);
 
     const headers = new Headers(response.headers);
     headers.delete('content-length');
     headers.delete('content-encoding');
     headers.delete('etag');
-    headers.set('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
-    headers.set('Pragma', 'no-cache');
-    headers.set('Expires', '0');
-
-    return new Response(routeAwareHtml, {
-      status: response.status,
-      statusText: response.statusText,
-      headers,
-    });
+    // Avoid disabling all browser caching for every HTML page.
+    headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
+    return new Response(html, { status: response.status, statusText: response.statusText, headers });
   },
 };
