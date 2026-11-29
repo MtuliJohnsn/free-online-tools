@@ -107,7 +107,7 @@ export function FreeMoviesPage() {
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">Movie inspiration</p>
               <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">Fresh movie picks</h2>
             </div>
-            <p className="text-sm text-slate-400">Six hand-picked classics for your next movie night</p>
+            <p className="text-sm text-slate-400">Six film suggestions; free streaming availability is not verified</p>
           </div>
           <ul className="mt-7 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-6">
             {FEATURED_MOVIES.map((movie) => (
@@ -119,6 +119,8 @@ export function FreeMoviesPage() {
                     width="342"
                     height="513"
                     loading="lazy"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
                     className="aspect-[2/3] w-full object-cover transition duration-300 group-hover:scale-105"
                   />
                 </div>
@@ -138,7 +140,7 @@ export function FreeMoviesPage() {
           <div>
             <p className="text-sm font-semibold uppercase tracking-wider text-primary-700">Explore platforms</p>
             <h2 className="mt-2 text-2xl font-bold text-navy-900 sm:text-3xl">Where to watch for free</h2>
-            <p className="mt-2 text-slate-600">Search by service name or filter by how access works.</p>
+            <p className="mt-2 text-slate-600">Search by service name or filter by how access works. Check the official provider for regional availability, account requirements and title-specific rights. HABARI does not host films.</p>
           </div>
           <p className="text-sm font-medium text-slate-500" aria-live="polite">
             Showing {filteredSites.length} of {MOVIE_SITES.length} services

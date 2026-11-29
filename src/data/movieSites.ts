@@ -11,7 +11,7 @@ export const MOVIE_SITES: MovieSite[] = [
   {
     name: 'Internet Archive',
     url: 'https://archive.org/details/feature_films',
-    description: 'A large library of public domain feature films, classics and documentaries that you can stream or download at no cost.',
+    description: 'A collection of classic films and documentaries. Check the rights statement for each item and your local copyright rules before streaming or downloading.',
     access: 'Free to watch',
   },
   {
@@ -29,7 +29,7 @@ export const MOVIE_SITES: MovieSite[] = [
   {
     name: 'YouTube Free Movies',
     url: 'https://www.youtube.com',
-    description: 'YouTube offers a free movies section with licensed films, available on any device with a Google account.',
+    description: 'Look for official, rights-holder-authorized free films on YouTube. Availability, sign-in requirements and advertising vary by region and title.',
     access: 'Free with account',
   },
   {

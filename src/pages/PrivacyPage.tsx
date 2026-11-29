@@ -45,7 +45,7 @@ export function PrivacyPage() {
         <section className="space-y-4">
           <h2 className="text-2xl font-bold text-navy-900">Third-party services</h2>
           <p>
-            We rely on service providers to host and deliver HABARI, process contact form submissions through Web3Forms and load web fonts. When a page loads third-party content or you follow an external link, that provider may receive technical information such as your IP address, browser type, device details and the page or resource requested. Third-party services operate under their own privacy notices and terms.
+            We rely on service providers to host and deliver HABARI, process contact form submissions through Web3Forms and load web fonts and movie poster images from TMDB. When a page loads third-party content or you follow an external link, that provider may receive technical information such as your IP address, browser type, device details and the page or resource requested. Third-party services operate under their own privacy notices and terms.
           </p>
         </section>
 
