@@ -1,0 +1,524 @@
+/** HTML metadata for public routes listed in sitemap.xml. Keep in sync when routes change. */
+export interface RouteMetadata { title: string; description: string }
+export const routeMeta: Record<string, RouteMetadata> = {
+  "/": {
+    "title": "Free Online Tools, Calculators & AI Guides | HABARI",
+    "description": "Use free browser-based calculators, text and developer tools, and discover independent practical guides to popular AI services."
+  },
+  "/tools": {
+    "title": "Free Online Tools and AI Service Guides | HABARI",
+    "description": "Browse browser-based calculators, text tools, date and time utilities, developer helpers and independent AI service guides."
+  },
+  "/ai-tools": {
+    "title": "Explore AI Tools: Independent Guides and Comparisons | HABARI",
+    "description": "Find AI assistants, research services, image and video tools with practical workflows and official provider links."
+  },
+  "/ai-creative-tools": {
+    "title": "Creative AI Tools for Images and Video | HABARI",
+    "description": "Explore creative AI services for image generation, design and video with independent information and links to providers."
+  },
+  "/tool-finder": {
+    "title": "Find the Right Free Tool | HABARI",
+    "description": "Choose a practical calculator, text helper, developer utility or AI service guide for your task."
+  },
+  "/about": {
+    "title": "About HABARI and Our Online Tools | HABARI",
+    "description": "Learn about our free browser-based tools, independent AI guides, accuracy notes and editorial approach."
+  },
+  "/contact": {
+    "title": "Contact HABARI | HABARI",
+    "description": "Contact HABARI to report a problem, suggest a tool, send feedback or ask about partnerships."
+  },
+  "/privacy": {
+    "title": "Privacy Policy | HABARI",
+    "description": "Read about data handling, browser-based tools, third-party services, cookies and advertising on HABARI."
+  },
+  "/terms": {
+    "title": "Terms and Conditions | HABARI",
+    "description": "Read the terms for using HABARI online tools, independent guides and website."
+  },
+  "/free-movies": {
+    "title": "Legal Free Movie Streaming Guide | HABARI",
+    "description": "Discover independent information about legal free movie streaming services and the availability considerations to check."
+  },
+  "/tools/word-counter": {
+    "title": "Word Counter — Free Online Tool | HABARI",
+    "description": "Free word counter. See words, characters, sentences, paragraphs, reading and speaking time as you type. Includes instructions and practical tips."
+  },
+  "/tools/case-converter": {
+    "title": "Case Converter — Free Online Tool | HABARI",
+    "description": "Free case converter. Switch text between UPPERCASE, lowercase, Title Case, camelCase, snake_case, kebab-case and more. Includes instructions and practical tips."
+  },
+  "/tools/age-calculator": {
+    "title": "Age Calculator — Free Online Tool | HABARI",
+    "description": "Free age calculator. Get your exact age in years, months and days, total weeks and hours, and days until your next birthday. Includes instructions and practical tips."
+  },
+  "/tools/percentage-calculator": {
+    "title": "Percentage Calculator — Free Online Tool | HABARI",
+    "description": "Free percentage calculator. Calculate X% of Y, find what percent X is of Y, and measure percentage increase or decrease. Includes instructions and practical tips."
+  },
+  "/tools/random-number-generator": {
+    "title": "Random Number Generator — Free Online Tool | HABARI",
+    "description": "Free random number generator. Pick random whole numbers between any minimum and maximum, with optional unique results. Includes instructions and practical tips."
+  },
+  "/tools/live-digital-clock": {
+    "title": "Live Digital Clock — Free Online Tool | HABARI",
+    "description": "Free live digital clock. See the current time and date in your time zone, updating every second, in 12 or 24-hour format. Includes instructions and practical tips."
+  },
+  "/tools/world-time-converter": {
+    "title": "World Time Converter — Free Online Tool | HABARI",
+    "description": "Free world time converter. Compare one moment across cities in different time zones, including day differences. Includes instructions and practical tips."
+  },
+  "/tools/loan-calculator": {
+    "title": "Loan Calculator — Free Online Tool | HABARI",
+    "description": "Free loan calculator. Estimate monthly loan payments, total interest and a year-by-year breakdown of principal and balance. Includes instructions and practical tips."
+  },
+  "/tools/discount-calculator": {
+    "title": "Discount Calculator — Free Online Tool | HABARI",
+    "description": "Free discount calculator. Work out the final sale price, how much you save, and the total with sales tax, with optional stacked discounts. Includes instructions and practical tips."
+  },
+  "/tools/password-generator": {
+    "title": "Password Generator — Free Online Tool | HABARI",
+    "description": "Free password generator. Create strong random passwords with custom length and character types, created privately in your browser. Includes instructions and practical tips."
+  },
+  "/tools/json-formatter": {
+    "title": "JSON Formatter & Validator — Free Online Tool | HABARI",
+    "description": "Free JSON formatter and validator. Beautify or minify JSON and spot syntax errors instantly. Includes instructions and practical tips."
+  },
+  "/tools/base64-encoder-decoder": {
+    "title": "Base64 Encoder & Decoder — Free Online Tool | HABARI",
+    "description": "Free Base64 encoder and decoder. Convert text to Base64 and back, with clear error handling for invalid input. Includes instructions and practical tips."
+  },
+  "/tools/uuid-generator": {
+    "title": "UUID Generator — Free Online Tool | HABARI",
+    "description": "Free UUID generator. Create one or many version 4 UUIDs in your browser with secure random values. Includes instructions and practical tips."
+  },
+  "/tools/url-encoder-decoder": {
+    "title": "URL Encoder & Decoder — Free Online Tool | HABARI",
+    "description": "Free URL encoder and decoder. Safely percent-encode special characters or decode URL-encoded strings. Includes instructions and practical tips."
+  },
+  "/tools/regex-tester": {
+    "title": "Regex Tester — Free Online Tool | HABARI",
+    "description": "Free regex tester. Enter a pattern and test text, see matches, capture groups and errors in real time. Includes instructions and practical tips."
+  },
+  "/tools/yaml-to-json-converter": {
+    "title": "YAML to JSON Converter — Free Online Tool | HABARI",
+    "description": "Free YAML to JSON converter. Paste YAML and get clean, formatted JSON output instantly. Includes instructions and practical tips."
+  },
+  "/tools/text-diff-checker": {
+    "title": "Text Diff Checker — Free Online Tool | HABARI",
+    "description": "Free text diff checker. Paste original and changed text to see a line-by-line comparison with additions and removals. Includes instructions and practical tips."
+  },
+  "/tools/unix-timestamp-converter": {
+    "title": "Unix Timestamp Converter — Free Online Tool | HABARI",
+    "description": "Free Unix timestamp converter. Switch between timestamps and human-readable dates, with seconds and milliseconds support. Includes instructions and practical tips."
+  },
+  "/tools/color-converter": {
+    "title": "Color Converter — Free Online Tool | HABARI",
+    "description": "Free color converter. Switch between HEX, RGB and HSL color values with a live preview and copy buttons. Includes instructions and practical tips."
+  },
+  "/tools/html-entity-encoder-decoder": {
+    "title": "HTML Entity Encoder & Decoder — Free Online Tool | HABARI",
+    "description": "Free HTML entity encoder and decoder. Escape characters like <, >, & and decode entities back to text. Includes instructions and practical tips."
+  },
+  "/tools/chatgpt": {
+    "title": "ChatGPT — AI Tool Guide | HABARI",
+    "description": "ChatGPT: independent AI service guide. An AI assistant for questions, writing, brainstorming, coding, file analysis and image creation."
+  },
+  "/tools/google-gemini": {
+    "title": "Google Gemini — AI Tool Guide | HABARI",
+    "description": "Google Gemini: independent AI service guide. Google’s AI assistant for questions, writing, learning, planning and creative tasks."
+  },
+  "/tools/claude": {
+    "title": "Claude — AI Tool Guide | HABARI",
+    "description": "Claude: independent AI service guide. An AI assistant for long-form writing, document analysis, reasoning and coding."
+  },
+  "/tools/perplexity": {
+    "title": "Perplexity — AI Tool Guide | HABARI",
+    "description": "Perplexity: independent AI service guide. An AI-powered answer and research engine that provides links to supporting sources."
+  },
+  "/tools/notebooklm": {
+    "title": "NotebookLM — AI Tool Guide | HABARI",
+    "description": "NotebookLM: independent AI service guide. A research assistant that helps you understand and ask questions about your own sources."
+  },
+  "/tools/canva": {
+    "title": "Canva — AI Tool Guide | HABARI",
+    "description": "Canva: independent AI service guide. A visual design platform with AI-assisted features for graphics, presentations and social content."
+  },
+  "/tools/adobe-firefly": {
+    "title": "Adobe Firefly — AI Tool Guide | HABARI",
+    "description": "Adobe Firefly: independent AI service guide. Adobe’s generative AI tools for creating and editing images and other creative assets."
+  },
+  "/tools/leonardo-ai": {
+    "title": "Leonardo AI — AI Tool Guide | HABARI",
+    "description": "Leonardo AI: independent AI service guide. A generative AI platform for creating images and visual concepts from prompts."
+  },
+  "/tools/capcut": {
+    "title": "CapCut — AI Tool Guide | HABARI",
+    "description": "CapCut: independent AI service guide. A video editor with templates, captions and AI-assisted tools for social content."
+  },
+  "/tools/runway": {
+    "title": "Runway — AI Tool Guide | HABARI",
+    "description": "Runway: independent AI service guide. A creative platform with AI tools for generating and editing video."
+  },
+  "/tools/grammarly": {
+    "title": "Grammarly — AI Tool Guide | HABARI",
+    "description": "Grammarly: independent AI service guide. A writing assistant that checks grammar, clarity, tone and readability."
+  },
+  "/tools/deepl-write": {
+    "title": "DeepL Write — AI Tool Guide | HABARI",
+    "description": "DeepL Write: independent AI service guide. A writing assistant for improving phrasing, fluency and tone."
+  },
+  "/tools/elevenlabs": {
+    "title": "ElevenLabs — AI Tool Guide | HABARI",
+    "description": "ElevenLabs: independent AI service guide. AI voice tools for text-to-speech, voice generation and audio workflows."
+  },
+  "/tools/suno": {
+    "title": "Suno — AI Tool Guide | HABARI",
+    "description": "Suno: independent AI service guide. An AI music creation service that generates songs from written prompts."
+  },
+  "/tools/github-copilot": {
+    "title": "GitHub Copilot — AI Tool Guide | HABARI",
+    "description": "GitHub Copilot: independent AI service guide. An AI coding assistant that suggests code and helps developers work in supported environments."
+  },
+  "/tools/cursor": {
+    "title": "Cursor — AI Tool Guide | HABARI",
+    "description": "Cursor: independent AI service guide. An AI-powered code editor for understanding, writing and updating software projects."
+  },
+  "/tools/notion-ai": {
+    "title": "Notion AI — AI Tool Guide | HABARI",
+    "description": "Notion AI: independent AI service guide. AI features for summarizing, drafting and organizing work in Notion."
+  },
+  "/tools/zapier": {
+    "title": "Zapier — AI Tool Guide | HABARI",
+    "description": "Zapier: independent AI service guide. An automation platform that connects apps and can add AI to repeatable workflows."
+  },
+  "/tools/microsoft-copilot": {
+    "title": "Microsoft Copilot — AI Tool Guide | HABARI",
+    "description": "Microsoft Copilot: independent AI service guide. An AI assistant for answering questions, creating content and working across Microsoft services."
+  },
+  "/tools/meta-ai": {
+    "title": "Meta AI — AI Tool Guide | HABARI",
+    "description": "Meta AI: independent AI service guide. A conversational AI assistant for questions, brainstorming and everyday creative tasks."
+  },
+  "/tools/grok": {
+    "title": "Grok — AI Tool Guide | HABARI",
+    "description": "Grok: independent AI service guide. A conversational AI assistant with search and information features."
+  },
+  "/tools/mistral-le-chat": {
+    "title": "Mistral Le Chat — AI Tool Guide | HABARI",
+    "description": "Mistral Le Chat: independent AI service guide. An AI assistant for research, writing, coding and document-based tasks."
+  },
+  "/tools/deepseek": {
+    "title": "DeepSeek — AI Tool Guide | HABARI",
+    "description": "DeepSeek: independent AI service guide. An AI assistant offering conversational, reasoning and coding capabilities."
+  },
+  "/tools/poe": {
+    "title": "Poe — AI Tool Guide | HABARI",
+    "description": "Poe: independent AI service guide. A platform for exploring and chatting with AI assistants and bots from different providers."
+  },
+  "/tools/elicit": {
+    "title": "Elicit — AI Tool Guide | HABARI",
+    "description": "Elicit: independent AI service guide. A research assistant designed to help find and synthesize academic papers."
+  },
+  "/tools/consensus": {
+    "title": "Consensus — AI Tool Guide | HABARI",
+    "description": "Consensus: independent AI service guide. A research search engine that helps explore findings from scientific papers."
+  },
+  "/tools/scite": {
+    "title": "Scite — AI Tool Guide | HABARI",
+    "description": "Scite: independent AI service guide. A research platform that helps inspect how scholarly publications are cited."
+  },
+  "/tools/researchrabbit": {
+    "title": "ResearchRabbit — AI Tool Guide | HABARI",
+    "description": "ResearchRabbit: independent AI service guide. A research discovery tool for exploring connected academic papers and authors."
+  },
+  "/tools/semantic-scholar": {
+    "title": "Semantic Scholar — AI Tool Guide | HABARI",
+    "description": "Semantic Scholar: independent AI service guide. An academic search platform with AI-supported discovery features."
+  },
+  "/tools/ideogram": {
+    "title": "Ideogram — AI Tool Guide | HABARI",
+    "description": "Ideogram: independent AI service guide. An image-generation platform known for creating visuals that can include readable text."
+  },
+  "/tools/midjourney": {
+    "title": "Midjourney — AI Tool Guide | HABARI",
+    "description": "Midjourney: independent AI service guide. An AI image-generation service for creating stylized visual concepts from prompts."
+  },
+  "/tools/recraft": {
+    "title": "Recraft — AI Tool Guide | HABARI",
+    "description": "Recraft: independent AI service guide. A visual-generation platform for creating illustrations, icons and design assets."
+  },
+  "/tools/krea": {
+    "title": "Krea — AI Tool Guide | HABARI",
+    "description": "Krea: independent AI service guide. A creative platform for generating, editing and enhancing visual content with AI."
+  },
+  "/tools/playground": {
+    "title": "Playground — AI Tool Guide | HABARI",
+    "description": "Playground: independent AI service guide. An AI-assisted creative platform for generating and editing images and designs."
+  },
+  "/tools/pika": {
+    "title": "Pika — AI Tool Guide | HABARI",
+    "description": "Pika: independent AI service guide. An AI video creation platform for turning prompts and images into short clips."
+  },
+  "/tools/luma-dream-machine": {
+    "title": "Luma Dream Machine — AI Tool Guide | HABARI",
+    "description": "Luma Dream Machine: independent AI service guide. A generative video tool for creating and developing visual scenes from prompts and images."
+  },
+  "/tools/kling-ai": {
+    "title": "Kling AI — AI Tool Guide | HABARI",
+    "description": "Kling AI: independent AI service guide. An AI creative platform with tools for generating video and images."
+  },
+  "/tools/descript": {
+    "title": "Descript — AI Tool Guide | HABARI",
+    "description": "Descript: independent AI service guide. An audio and video editor with transcript-based editing and AI production features."
+  },
+  "/tools/veed": {
+    "title": "VEED — AI Tool Guide | HABARI",
+    "description": "VEED: independent AI service guide. An online video editor with tools for subtitles, cleanup and AI-assisted production."
+  },
+  "/tools/synthesia": {
+    "title": "Synthesia — AI Tool Guide | HABARI",
+    "description": "Synthesia: independent AI service guide. A platform for creating presenter-style videos with AI avatars and voiceovers."
+  },
+  "/tools/heygen": {
+    "title": "HeyGen — AI Tool Guide | HABARI",
+    "description": "HeyGen: independent AI service guide. An AI video platform for avatar-led videos, translation and localization workflows."
+  },
+  "/tools/jasper": {
+    "title": "Jasper — AI Tool Guide | HABARI",
+    "description": "Jasper: independent AI service guide. An AI writing platform focused on marketing content and brand-oriented workflows."
+  },
+  "/tools/copy-ai": {
+    "title": "Copy.ai — AI Tool Guide | HABARI",
+    "description": "Copy.ai: independent AI service guide. An AI platform for drafting marketing copy and supporting go-to-market workflows."
+  },
+  "/tools/quillbot": {
+    "title": "QuillBot — AI Tool Guide | HABARI",
+    "description": "QuillBot: independent AI service guide. A writing toolkit with paraphrasing, summarizing and grammar-support features."
+  },
+  "/tools/wordtune": {
+    "title": "Wordtune — AI Tool Guide | HABARI",
+    "description": "Wordtune: independent AI service guide. A writing assistant for rewriting sentences and adjusting tone and clarity."
+  },
+  "/tools/languagetool": {
+    "title": "LanguageTool — AI Tool Guide | HABARI",
+    "description": "LanguageTool: independent AI service guide. A grammar and style checker for reviewing writing in multiple languages."
+  },
+  "/tools/writesonic": {
+    "title": "Writesonic — AI Tool Guide | HABARI",
+    "description": "Writesonic: independent AI service guide. An AI writing and search-visibility platform for creating and improving online content."
+  },
+  "/tools/murf-ai": {
+    "title": "Murf AI — AI Tool Guide | HABARI",
+    "description": "Murf AI: independent AI service guide. A voice-generation platform for producing narration and voiceovers from text."
+  },
+  "/tools/playht": {
+    "title": "PlayHT — AI Tool Guide | HABARI",
+    "description": "PlayHT: independent AI service guide. A text-to-speech platform for generating natural-sounding voice content."
+  },
+  "/tools/aiva": {
+    "title": "AIVA — AI Tool Guide | HABARI",
+    "description": "AIVA: independent AI service guide. An AI music composition platform for creating instrumental music and soundtrack ideas."
+  },
+  "/tools/udio": {
+    "title": "Udio — AI Tool Guide | HABARI",
+    "description": "Udio: independent AI service guide. An AI music-generation service for exploring and creating music from prompts."
+  },
+  "/tools/replit": {
+    "title": "Replit — AI Tool Guide | HABARI",
+    "description": "Replit: independent AI service guide. A browser-based development environment with AI features for building and debugging apps."
+  },
+  "/tools/bolt-new": {
+    "title": "Bolt.new — AI Tool Guide | HABARI",
+    "description": "Bolt.new: independent AI service guide. An AI-powered development tool for creating and iterating on web applications from prompts."
+  },
+  "/tools/lovable": {
+    "title": "Lovable — AI Tool Guide | HABARI",
+    "description": "Lovable: independent AI service guide. An AI app-building platform for turning product ideas into working web applications."
+  },
+  "/tools/v0": {
+    "title": "v0 — AI Tool Guide | HABARI",
+    "description": "v0: independent AI service guide. An AI interface-generation tool for creating and refining web UI concepts and code."
+  },
+  "/tools/tabnine": {
+    "title": "Tabnine — AI Tool Guide | HABARI",
+    "description": "Tabnine: independent AI service guide. An AI coding assistant that provides code completion and development support."
+  },
+  "/tools/clickup-ai": {
+    "title": "ClickUp AI — AI Tool Guide | HABARI",
+    "description": "ClickUp AI: independent AI service guide. AI features inside a work-management platform for tasks, documents and team workflows."
+  },
+  "/tools/make": {
+    "title": "Make — AI Tool Guide | HABARI",
+    "description": "Make: independent AI service guide. A visual automation platform for connecting apps and designing multi-step workflows."
+  },
+  "/tools/n8n": {
+    "title": "n8n — AI Tool Guide | HABARI",
+    "description": "n8n: independent AI service guide. A workflow automation platform for connecting services and building custom automations."
+  },
+  "/tools/otter-ai": {
+    "title": "Otter.ai — AI Tool Guide | HABARI",
+    "description": "Otter.ai: independent AI service guide. An AI meeting assistant that creates transcripts and summaries from conversations."
+  },
+  "/tools/fireflies-ai": {
+    "title": "Fireflies.ai — AI Tool Guide | HABARI",
+    "description": "Fireflies.ai: independent AI service guide. An AI meeting assistant for recording, transcribing and summarizing conversations."
+  },
+  "/tools/gamma": {
+    "title": "Gamma — AI Tool Guide | HABARI",
+    "description": "Gamma: independent AI service guide. Turns prompts and source material into visual slides and shareable pages."
+  },
+  "/tools/beautiful-ai": {
+    "title": "Beautiful.ai — AI Tool Guide | HABARI",
+    "description": "Beautiful.ai: independent AI service guide. A presentation platform with guided layouts and design automation for business slides."
+  },
+  "/tools/pitch": {
+    "title": "Pitch — AI Tool Guide | HABARI",
+    "description": "Pitch: independent AI service guide. A collaborative platform for creating, sharing and reviewing slide decks."
+  },
+  "/tools/slidesai": {
+    "title": "SlidesAI — AI Tool Guide | HABARI",
+    "description": "SlidesAI: independent AI service guide. Turns written content into presentation slide drafts for supported slide workflows."
+  },
+  "/tools/prezi-ai": {
+    "title": "Prezi AI — AI Tool Guide | HABARI",
+    "description": "Prezi AI: independent AI service guide. AI-assisted tools for developing visual storytelling and presentation drafts."
+  },
+  "/tools/figma-ai": {
+    "title": "Figma AI — AI Tool Guide | HABARI",
+    "description": "Figma AI: independent AI service guide. AI-assisted features for interface design, prototyping and design workflows."
+  },
+  "/tools/framer-ai": {
+    "title": "Framer AI — AI Tool Guide | HABARI",
+    "description": "Framer AI: independent AI service guide. AI-assisted tools for generating and refining website layouts and copy."
+  },
+  "/tools/uizard": {
+    "title": "Uizard — AI Tool Guide | HABARI",
+    "description": "Uizard: independent AI service guide. Turns text prompts and sketches into interface mockups and prototypes."
+  },
+  "/tools/napkin-ai": {
+    "title": "Napkin AI — AI Tool Guide | HABARI",
+    "description": "Napkin AI: independent AI service guide. Turns written ideas into diagrams and visual graphics."
+  },
+  "/tools/microsoft-designer": {
+    "title": "Microsoft Designer — AI Tool Guide | HABARI",
+    "description": "Microsoft Designer: independent AI service guide. AI-assisted image and layout creation for everyday visual content."
+  },
+  "/tools/surfer-seo": {
+    "title": "Surfer SEO — AI Tool Guide | HABARI",
+    "description": "Surfer SEO: independent AI service guide. SEO content platform with tools for researching and optimizing web pages and articles."
+  },
+  "/tools/semrush": {
+    "title": "Semrush — AI Tool Guide | HABARI",
+    "description": "Semrush: independent AI service guide. Digital marketing platform for search visibility, keyword research and competitive analysis."
+  },
+  "/tools/adcreative-ai": {
+    "title": "AdCreative.ai — AI Tool Guide | HABARI",
+    "description": "AdCreative.ai: independent AI service guide. Generates and evaluates advertising visuals and copy concepts."
+  },
+  "/tools/ocoya": {
+    "title": "Ocoya — AI Tool Guide | HABARI",
+    "description": "Ocoya: independent AI service guide. Marketing content platform for creating and managing social media posts and assets."
+  },
+  "/tools/rytr": {
+    "title": "Rytr — AI Tool Guide | HABARI",
+    "description": "Rytr: independent AI service guide. AI writing assistant for drafting emails, product descriptions and social copy."
+  },
+  "/tools/ollama": {
+    "title": "Ollama — AI Tool Guide | HABARI",
+    "description": "Ollama: independent AI service guide. Runs supported language models locally on a computer."
+  },
+  "/tools/lm-studio": {
+    "title": "LM Studio — AI Tool Guide | HABARI",
+    "description": "LM Studio: independent AI service guide. Desktop app for discovering, downloading and running compatible local language models."
+  },
+  "/tools/jan": {
+    "title": "Jan — AI Tool Guide | HABARI",
+    "description": "Jan: independent AI service guide. Open-source desktop AI assistant designed to run supported models locally."
+  },
+  "/tools/anythingllm": {
+    "title": "AnythingLLM — AI Tool Guide | HABARI",
+    "description": "AnythingLLM: independent AI service guide. AI assistant platform for documents and knowledge bases using local or hosted models."
+  },
+  "/tools/open-webui": {
+    "title": "Open WebUI — AI Tool Guide | HABARI",
+    "description": "Open WebUI: independent AI service guide. Self-hostable interface for interacting with supported language models and AI services."
+  },
+  "/tools/hugging-face": {
+    "title": "Hugging Face — AI Tool Guide | HABARI",
+    "description": "Hugging Face: independent AI service guide. Platform for discovering machine-learning models, datasets, demos and developer resources."
+  },
+  "/tools/chatpdf": {
+    "title": "ChatPDF — AI Tool Guide | HABARI",
+    "description": "ChatPDF: independent AI service guide. Document question-answering service for asking questions about uploaded PDFs."
+  },
+  "/tools/humata-ai": {
+    "title": "Humata AI — AI Tool Guide | HABARI",
+    "description": "Humata AI: independent AI service guide. Document assistant for asking questions about files and extracting information."
+  },
+  "/tools/scispace": {
+    "title": "SciSpace — AI Tool Guide | HABARI",
+    "description": "SciSpace: independent AI service guide. Research platform for discovering, reading and understanding scientific literature."
+  },
+  "/tools/you-com": {
+    "title": "You.com — AI Tool Guide | HABARI",
+    "description": "You.com: independent AI service guide. AI search and assistant platform for exploring topics and web information."
+  },
+  "/tools/genspark": {
+    "title": "Genspark — AI Tool Guide | HABARI",
+    "description": "Genspark: independent AI service guide. AI research and agent platform for exploring topics and compiling information."
+  },
+  "/tools/opus-clip": {
+    "title": "Opus Clip — AI Tool Guide | HABARI",
+    "description": "Opus Clip: independent AI service guide. Video repurposing platform for turning longer videos into shorter social clips."
+  },
+  "/tools/captions": {
+    "title": "Captions — AI Tool Guide | HABARI",
+    "description": "Captions: independent AI service guide. Video creation and editing app with tools for captions and creator workflows."
+  },
+  "/tools/invideo-ai": {
+    "title": "InVideo AI — AI Tool Guide | HABARI",
+    "description": "InVideo AI: independent AI service guide. Video creation platform that turns scripts and prompts into editable video drafts."
+  },
+  "/tools/fliki": {
+    "title": "Fliki — AI Tool Guide | HABARI",
+    "description": "Fliki: independent AI service guide. Text-to-video and text-to-speech platform for narrated visual content."
+  },
+  "/tools/d-id": {
+    "title": "D-ID — AI Tool Guide | HABARI",
+    "description": "D-ID: independent AI service guide. Creates talking-avatar videos and visual communication content."
+  },
+  "/tools/adobe-podcast": {
+    "title": "Adobe Podcast — AI Tool Guide | HABARI",
+    "description": "Adobe Podcast: independent AI service guide. Audio platform with tools for enhancing speech recordings and podcast content."
+  },
+  "/tools/lalal-ai": {
+    "title": "LALAL.AI — AI Tool Guide | HABARI",
+    "description": "LALAL.AI: independent AI service guide. Audio processing service for separating vocals and instruments into stems."
+  },
+  "/tools/soundraw": {
+    "title": "Soundraw — AI Tool Guide | HABARI",
+    "description": "Soundraw: independent AI service guide. AI music platform for generating and customizing music for creative projects."
+  },
+  "/tools/beatoven-ai": {
+    "title": "Beatoven.ai — AI Tool Guide | HABARI",
+    "description": "Beatoven.ai: independent AI service guide. Generates background scores for videos, podcasts and other media."
+  },
+  "/tools/julius-ai": {
+    "title": "Julius AI — AI Tool Guide | HABARI",
+    "description": "Julius AI: independent AI service guide. AI data assistant for exploring datasets, analytical questions and visualizations."
+  },
+  "/tools/chatbase": {
+    "title": "Chatbase — AI Tool Guide | HABARI",
+    "description": "Chatbase: independent AI service guide. Builds AI chat assistants using business content and connected knowledge sources."
+  },
+  "/tools/tidio-ai": {
+    "title": "Tidio AI — AI Tool Guide | HABARI",
+    "description": "Tidio AI: independent AI service guide. Customer service platform with AI-assisted chat and support automation."
+  },
+  "/tools/photoroom": {
+    "title": "Photoroom — AI Tool Guide | HABARI",
+    "description": "Photoroom: independent AI service guide. Image editing platform with AI tools for product photos, backgrounds and marketing visuals."
+  }
+};
