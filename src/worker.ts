@@ -42,6 +42,15 @@ export default {
     }
     html = html.replace(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/i, `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`);
     html = replaceMeta(html, 'property', 'og:url', canonicalUrl);
+    const imageKey = meta && pathname !== '/' ? pathname.slice(1).replace(/\//g, '--') : 'home';
+    const imageUrl = `${ORIGIN}/share/${imageKey}.png`;
+    html = replaceMeta(html, 'property', 'og:image', imageUrl);
+    html = replaceMeta(html, 'property', 'og:image:width', '1200');
+    html = replaceMeta(html, 'property', 'og:image:height', '630');
+    html = replaceMeta(html, 'property', 'og:image:type', 'image/png');
+    html = replaceMeta(html, 'property', 'og:image:alt', meta?.title ?? 'HABARI online tools');
+    html = replaceMeta(html, 'name', 'twitter:card', 'summary_large_image');
+    html = replaceMeta(html, 'name', 'twitter:image', imageUrl);
 
     const headers = new Headers(response.headers);
     headers.delete('content-length');
