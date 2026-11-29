@@ -15,6 +15,7 @@
       radial-gradient(ellipse at 92% 5%, rgba(34, 211, 238, 0.07), transparent 32rem),
       #f7f8fc;
     font-feature-settings: "ss01" on;
+    text-rendering: optimizeLegibility;
   }
 
   ::selection {
@@ -24,6 +25,10 @@
 
   :focus-visible {
     @apply outline-none ring-2 ring-indigo-500 ring-offset-2;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
   }
 
   a {
