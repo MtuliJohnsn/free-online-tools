@@ -15,7 +15,7 @@ function replaceMeta(html: string, attribute: 'name' | 'property', key: string, 
   const escapedKey = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const tagPattern = new RegExp(`<meta\\b(?=[^>]*\\b${attribute}=["']${escapedKey}["'])[^>]*>`, 'i');
   const tag = `<meta ${attribute}="${key}" content="${escapeHtml(value)}" />`;
-  return tagPattern.test(html) ? html.replace(tagPattern, tag) : html.replace('</head>', `  ${tag}\\n</head>`);
+  return tagPattern.test(html) ? html.replace(tagPattern, tag) : html.replace('</head>', `  ${tag}\n</head>`);
 }
 
 export default {
@@ -26,12 +26,12 @@ export default {
     if (!response.ok || !contentType.includes('text/html')) return response;
 
     const url = new URL(request.url);
-    const pathname = url.pathname === '/' ? '/' : url.pathname.replace(/\\/+$/, '') || '/';
+    const pathname = url.pathname === '/' ? '/' : url.pathname.replace(/\/+$/, '') || '/';
     const canonicalUrl = `${ORIGIN}${pathname}`;
     const meta = routeMeta[pathname];
     let html = await response.text();
     if (meta) {
-      html = html.replace(/<title>[^<]*<\\/title>/i, `<title>${escapeHtml(meta.title)}</title>`);
+      html = html.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(meta.title)}</title>`);
       html = replaceMeta(html, 'name', 'description', meta.description);
       html = replaceMeta(html, 'property', 'og:title', meta.title);
       html = replaceMeta(html, 'property', 'og:description', meta.description);
@@ -40,7 +40,7 @@ export default {
     } else if (pathname !== '/') {
       html = replaceMeta(html, 'name', 'robots', 'noindex, follow');
     }
-    html = html.replace(/<link\\b(?=[^>]*\\brel=["']canonical["'])[^>]*>/i, `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`);
+    html = html.replace(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/i, `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`);
     html = replaceMeta(html, 'property', 'og:url', canonicalUrl);
 
     const headers = new Headers(response.headers);
