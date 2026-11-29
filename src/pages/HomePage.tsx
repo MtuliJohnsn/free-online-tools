@@ -26,7 +26,7 @@ const FEATURED_AI_TOOLS = AI_TOOL_DIRECTORY.filter((tool) => tool.featured).slic
 const TRUST_POINTS = [
   { icon: Zap, label: 'Free to use' },
   { icon: LockKeyhole, label: 'No account needed' },
-  { icon: ShieldCheck, label: 'Simple and secure' },
+  { icon: ShieldCheck, label: 'Browser-based utilities' },
 ];
 
 export function HomePage() {
@@ -38,7 +38,9 @@ export function HomePage() {
 
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<'all' | CategoryId>('all');
+  const [showAll, setShowAll] = useState(false);
   const visibleTools = searchTools(searchQuery, selectedCategory === 'all' ? undefined : selectedCategory);
+  const displayedTools = showAll ? visibleTools : visibleTools.slice(0, 12);
 
   return (
     <div className="relative isolate min-h-screen overflow-hidden bg-[#070910] text-slate-100">
@@ -46,22 +48,22 @@ export function HomePage() {
       <div aria-hidden="true" className="pointer-events-none absolute -left-56 top-[26rem] -z-10 h-[32rem] w-[32rem] rounded-full bg-cyan-500/[0.08] blur-[140px]" />
       <div aria-hidden="true" className="pointer-events-none absolute -right-56 top-[56rem] -z-10 h-[34rem] w-[34rem] rounded-full bg-violet-500/[0.09] blur-[150px]" />
 
-      <section className="relative px-4 pb-28 pt-20 sm:px-6 sm:pb-36 sm:pt-28 lg:pt-32">
+      <section className="relative px-4 pb-16 pt-12 sm:px-6 sm:pb-24 sm:pt-20 lg:pt-24">
         <div className="mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
           <div className="relative">
             <div aria-hidden="true" className="pointer-events-none absolute -left-16 -top-20 h-56 w-56 rounded-full bg-indigo-500/15 blur-[90px]" />
             <div className="relative inline-flex items-center gap-2.5 rounded-full border border-white/[0.12] bg-white/[0.055] px-4 py-2.5 text-xs font-semibold tracking-[0.12em] text-indigo-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_8px_32px_rgba(0,0,0,0.18)] backdrop-blur-xl">
               <Sparkles className="h-4 w-4 text-cyan-200" aria-hidden="true" />
-              YOUR EVERYDAY DIGITAL TOOLBOX
+              AI DISCOVERY & EVERYDAY UTILITIES
             </div>
             <h1 className="mt-8 max-w-3xl text-[3.4rem] font-semibold leading-[0.99] tracking-[-0.065em] text-white sm:text-7xl lg:text-[5.5rem]">
-              Less busywork.
+              Find the right tool.
               <span className="mt-3 block bg-gradient-to-r from-cyan-100 via-indigo-200 to-fuchsia-200 bg-clip-text pb-2 text-transparent">
-                More done.
+                Do more with AI.
               </span>
             </h1>
             <p className="mt-7 max-w-xl text-base leading-8 text-slate-300/80 sm:text-lg sm:leading-8">
-              Thoughtful, free tools for the little tasks that fill your day. Calculate, convert, write and plan — all in one beautifully simple place.
+              Explore independent AI service guides and free browser-based utilities for writing, research, coding, calculations and everyday tasks. External services may require an account or paid plan.
             </p>
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -69,17 +71,17 @@ export function HomePage() {
                 href="#tools"
                 className="group inline-flex min-h-13 items-center justify-center gap-2 rounded-xl border border-white/20 bg-gradient-to-br from-indigo-400 via-indigo-500 to-violet-600 px-6 py-3.5 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(99,102,241,0.3),inset_0_1px_0_rgba(255,255,255,0.3)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_42px_rgba(99,102,241,0.42),inset_0_1px_0_rgba(255,255,255,0.35)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-300"
               >
-                Explore the tools <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" aria-hidden="true" />
+                Search all tools <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" aria-hidden="true" />
               </a>
               <Link
-                to="/tool-finder"
+                to="/ai-tools"
                 className="inline-flex min-h-13 items-center justify-center rounded-xl border border-white/[0.13] bg-white/[0.045] px-6 py-3.5 text-sm font-semibold text-slate-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl transition duration-300 hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.08]"
               >
-                Help me find a tool
+                Explore AI directory
               </Link>
             </div>
 
-            <ul className="mt-9 flex flex-wrap gap-x-7 gap-y-3" aria-label="HABARI benefits">
+            <ul className="mt-9 flex flex-wrap gap-x-7 gap-y-3" aria-label="Benefits of HABARI browser utilities">
               {TRUST_POINTS.map(({ icon: Icon, label }) => (
                 <li key={label} className="flex items-center gap-2.5 text-sm text-slate-400">
                   <span className="flex h-6 w-6 items-center justify-center rounded-full border border-cyan-200/15 bg-cyan-200/[0.07]">
@@ -165,6 +167,7 @@ export function HomePage() {
                 value={searchQuery}
                 onChange={(event) => {
                   setSearchQuery(event.target.value);
+                  setShowAll(false);
                   setSelectedCategory('all');
                 }}
                 placeholder="Search tools..."
@@ -175,7 +178,7 @@ export function HomePage() {
             <div className="flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Filter tools by category">
               <button
                 type="button"
-                onClick={() => setSelectedCategory('all')}
+                onClick={() => { setSelectedCategory('all'); setShowAll(false); }}
                 aria-pressed={selectedCategory === 'all'}
                 className={`shrink-0 rounded-full border px-4 py-2.5 text-sm font-medium transition ${selectedCategory === 'all' ? 'border-indigo-200/25 bg-gradient-to-r from-indigo-400/20 to-violet-400/15 text-indigo-100 shadow-[0_0_22px_rgba(129,140,248,0.1)]' : 'border-white/[0.08] bg-white/[0.025] text-slate-400 hover:border-white/20 hover:text-white'}`}
               >
@@ -185,7 +188,7 @@ export function HomePage() {
                 <button
                   key={category.id}
                   type="button"
-                  onClick={() => setSelectedCategory(category.id)}
+                  onClick={() => { setSelectedCategory(category.id); setShowAll(false); }}
                   aria-pressed={selectedCategory === category.id}
                   className={`shrink-0 rounded-full border px-4 py-2.5 text-sm font-medium transition ${selectedCategory === category.id ? 'border-indigo-200/25 bg-gradient-to-r from-indigo-400/20 to-violet-400/15 text-indigo-100 shadow-[0_0_22px_rgba(129,140,248,0.1)]' : 'border-white/[0.08] bg-white/[0.025] text-slate-400 hover:border-white/20 hover:text-white'}`}
                 >
@@ -195,10 +198,11 @@ export function HomePage() {
             </div>
           </div>
 
+          <p role="status" className="mt-5 text-sm text-slate-300">{visibleTools.length} matching tools and guides</p>
           <div className="mt-7">
             {visibleTools.length > 0 ? (
               <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {visibleTools.map((tool) => {
+                {displayedTools.map((tool) => {
                   const Icon = tool.icon;
                   return (
                     <li key={tool.slug}>
@@ -215,7 +219,7 @@ export function HomePage() {
                         </span>
                         <span className="relative mt-4 flex-1 text-sm leading-6 text-slate-400">{tool.summary}</span>
                         <span className="relative mt-4 inline-flex items-center gap-2 text-xs font-semibold text-indigo-200 transition group-hover:text-cyan-100">
-                          Open tool <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" aria-hidden="true" />
+                          {tool.category === 'ai' ? 'Read AI guide' : 'Open free tool'} <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" aria-hidden="true" />
                         </span>
                       </Link>
                     </li>
@@ -229,6 +233,13 @@ export function HomePage() {
               </div>
             )}
           </div>
+          {visibleTools.length > 12 && (
+            <div className="mt-8 flex justify-center">
+              <button type="button" onClick={() => setShowAll((value) => !value)} className="rounded-xl border border-indigo-300/30 bg-indigo-400/10 px-6 py-3 text-sm font-semibold text-indigo-100 hover:bg-indigo-400/20">
+                {showAll ? 'Show fewer tools' : `Show all ${visibleTools.length} results`}
+              </button>
+            </div>
+          )}
         </div>
       </section>
 
