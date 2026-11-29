@@ -32,12 +32,11 @@ class PageErrorBoundary extends Component<{ children: ReactNode }, { hasError: b
   render() {
     if (this.state.hasError) {
       return (
-        <main className="mx-auto flex min-h-[60vh] max-w-3xl flex-col items-center justify-center px-6 py-16 text-center">
+        <section className="mx-auto flex min-h-[60vh] max-w-3xl flex-col items-center justify-center px-6 py-16 text-center">
           <h1 className="text-2xl font-extrabold text-slate-900">This page could not be displayed</h1>
-          <p className="mt-3 text-sm leading-6 text-slate-600">A page component failed to render. The technical message below will help us identify the problem.</p>
-          <p className="mt-4 max-w-full break-words rounded-lg bg-slate-100 px-4 py-3 font-mono text-xs text-slate-700">{this.state.errorMessage}</p>
+          <p className="mt-3 text-sm leading-6 text-slate-600">Please reload this page or use the navigation to try another tool.</p>
           <button type="button" onClick={() => window.location.reload()} className="mt-6 rounded-xl bg-primary-700 px-5 py-3 text-sm font-bold text-white hover:bg-primary-800">Reload page</button>
-        </main>
+        </section>
       );
     }
     return this.props.children;
@@ -84,7 +83,7 @@ export default function App() {
   return (
     <Layout>
       <AdSenseAutoAds />
-      <PageErrorBoundary>
+      <PageErrorBoundary key={pathname}>
         <Suspense fallback={<div role="status" className="flex min-h-[60vh] items-center justify-center px-6 text-sm font-semibold text-slate-500">Loading HABARI page…</div>}>
           {renderRoute(pathname)}
         </Suspense>
