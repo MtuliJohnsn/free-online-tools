@@ -1439,14 +1439,15 @@ export function AIToolGuide() {
           <h2 className="font-bold text-slate-900">What is {name} best for?</h2>
           <p className="mt-2 leading-7 text-slate-700">{guide.bestFor}</p>
         </div>
-        {guide.accessNotes && (
+        {(
           <div className="mt-4 rounded-2xl border border-slate-200 bg-slate-50 p-5">
             <h2 className="font-bold text-slate-900">Free access and limitations</h2>
-            <p className="mt-2 leading-7 text-slate-700">{guide.accessNotes}</p>
+            <p className="mt-2 leading-7 text-slate-700">{guide.accessNotes ?? "Check the official provider for current free-tier limits, account requirements, regional availability and paid plans before starting."}</p>
           </div>
         )}
       </section>
 
+      <p className="text-sm leading-6 text-slate-600">Independent educational guide, not an endorsement or a live pricing comparison. Features and terms may change.</p>
       <section>
         <div className="flex items-center gap-2"><ListChecks className="h-5 w-5 text-violet-700" /><h2 className="text-xl font-bold text-slate-900">How to use {name}</h2></div>
         <ol className="mt-4 space-y-3">
