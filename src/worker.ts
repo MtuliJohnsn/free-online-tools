@@ -26,7 +26,7 @@ export default {
     const publicHost = url.hostname === 'habari.uk' || url.hostname === 'www.habari.uk';
     if ((request.method === 'GET' || request.method === 'HEAD') &&
         ((publicHost && (url.protocol !== 'https:' || url.hostname !== 'habari.uk')) ||
-         (Object.hasOwn(routeMeta, normalized) && normalized !== url.pathname))) {
+         (Object.prototype.hasOwnProperty.call(routeMeta, normalized) && normalized !== url.pathname))) {
       const target = new URL(url.href);
       if (publicHost) { target.protocol = 'https:'; target.hostname = 'habari.uk'; target.port = ''; }
       target.pathname = normalized;
@@ -38,7 +38,7 @@ export default {
     if (!response.ok || !contentType.includes('text/html')) return response;
 
     const canonicalUrl = `${ORIGIN}${pathname}`;
-    const meta = Object.hasOwn(routeMeta, pathname) ? routeMeta[pathname] : undefined;
+    const meta = Object.prototype.hasOwnProperty.call(routeMeta, pathname) ? routeMeta[pathname] : undefined;
     let html = await response.text();
     if (meta) {
       html = html.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(meta.title)}</title>`);
