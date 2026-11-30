@@ -20,15 +20,25 @@ function replaceMeta(html: string, attribute: 'name' | 'property', key: string, 
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
+    const url = new URL(request.url);
+    const pathname = url.pathname.replace(/\/+$/, '') || '/';
+    const normalized = pathname === '/index.html' ? '/' : pathname;
+    const publicHost = url.hostname === 'habari.uk' || url.hostname === 'www.habari.uk';
+    if ((request.method === 'GET' || request.method === 'HEAD') &&
+        ((publicHost && (url.protocol !== 'https:' || url.hostname !== 'habari.uk')) ||
+         (Object.hasOwn(routeMeta, normalized) && normalized !== url.pathname))) {
+      const target = new URL(url.href);
+      if (publicHost) { target.protocol = 'https:'; target.hostname = 'habari.uk'; target.port = ''; }
+      target.pathname = normalized;
+      return Response.redirect(target.href, 301);
+    }
     const response = await env.ASSETS.fetch(request);
     const contentType = response.headers.get('content-type') ?? '';
 
     if (!response.ok || !contentType.includes('text/html')) return response;
 
-    const url = new URL(request.url);
-    const pathname = url.pathname === '/' ? '/' : url.pathname.replace(/\/+$/, '') || '/';
     const canonicalUrl = `${ORIGIN}${pathname}`;
-    const meta = routeMeta[pathname];
+    const meta = Object.hasOwn(routeMeta, pathname) ? routeMeta[pathname] : undefined;
     let html = await response.text();
     if (meta) {
       html = html.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(meta.title)}</title>`);
@@ -53,11 +63,12 @@ export default {
     html = replaceMeta(html, 'name', 'twitter:image', imageUrl);
 
     const headers = new Headers(response.headers);
+    if (!meta) headers.set('X-Robots-Tag', 'noindex, follow');
     headers.delete('content-length');
     headers.delete('content-encoding');
     headers.delete('etag');
     // Avoid disabling all browser caching for every HTML page.
     headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
-    return new Response(html, { status: response.status, statusText: response.statusText, headers });
+    return new Response(request.method === 'HEAD' ? null : html, { status: meta ? response.status : 404, headers });
   },
 };
