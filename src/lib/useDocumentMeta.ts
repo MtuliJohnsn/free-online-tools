@@ -25,7 +25,7 @@ export function useDocumentMeta({ title, description }: DocumentMeta): void {
 
   useEffect(() => {
     const path = pathname.replace(/\/+$/, '') || '/';
-    const meta = Object.hasOwn(routeMeta, path) ? routeMeta[path] : undefined;
+    const meta = Object.prototype.hasOwnProperty.call(routeMeta, path) ? routeMeta[path] : undefined;
     const fullTitle = meta?.title ?? (title === SITE_NAME ? title : `${title} | ${SITE_NAME}`);
     const pageDescription = meta?.description ?? description;
     setMetaContent('meta[name="robots"]', 'name', 'robots', meta ? 'index, follow' : 'noindex, follow');
@@ -39,7 +39,7 @@ export function useDocumentMeta({ title, description }: DocumentMeta): void {
     const canonicalUrl = new URL(canonicalPath || '/', CANONICAL_ORIGIN).toString();
     setMetaContent('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
 
-    const image = `${CANONICAL_ORIGIN}/share/${meta && path !== '/' ? path.slice(1).replaceAll('/', '--') : 'home'}.png`;
+    const image = `${CANONICAL_ORIGIN}/share/${meta && path !== '/' ? path.slice(1).replace(/\//g, '--') : 'home'}.png`;
     setMetaContent('meta[property="og:image"]', 'property', 'og:image', image);
     setMetaContent('meta[name="twitter:image"]', 'name', 'twitter:image', image);
     setMetaContent('meta[name="twitter:title"]', 'name', 'twitter:title', fullTitle);
