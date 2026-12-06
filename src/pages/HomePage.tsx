@@ -36,6 +36,12 @@ export function HomePage() {
       'Use free browser-based calculators, text and developer tools, or compare 100 AI services through practical guides, workflows and official links.',
   });
 
+  const [price, setPrice] = useState('80');
+  const [discount, setDiscount] = useState('25');
+  const [shipping, setShipping] = useState('5');
+  const validBudget = [price, discount, shipping].every(value => value.trim() !== '' && Number.isFinite(Number(value)) && Number(value) >= 0) && Number(discount) <= 100;
+  const total = Number(price) * (1 - Number(discount) / 100) + Number(shipping);
+  const money = (value: number) => value.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<'all' | CategoryId>('all');
   const [showAll, setShowAll] = useState(false);
@@ -143,6 +149,24 @@ export function HomePage() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6" aria-labelledby="quick-budget">
+        <div className="rounded-2xl border border-white/15 bg-white/[0.045] p-6 sm:p-8">
+          <h2 id="quick-budget" className="text-2xl font-semibold text-white">Is that sale really a better deal?</h2>
+          <p className="mt-3 text-sm leading-7 text-slate-300">Try a quick price check including shipping. Change the sample amounts to compare an offer with your budget. Results exclude taxes and other fees.</p>
+          <div className="mt-5 grid gap-4 sm:grid-cols-3">
+            {[{label:'Original price ($)', value:price, change:setPrice}, {label:'Discount (%)', value:discount, change:setDiscount}, {label:'Shipping ($)', value:shipping, change:setShipping}].map(field => (
+              <label key={field.label} className="block text-sm text-slate-200">{field.label}
+                <input type="number" min="0" max={field.label === 'Discount (%)' ? 100 : undefined} step="any" value={field.value} onChange={event => field.change(event.target.value)} className="mt-2 block w-full rounded-xl border border-white/20 bg-[#111522] p-3 text-white" />
+              </label>
+            ))}
+          </div>
+          <div className="mt-5 rounded-xl bg-black/25 p-4" role="status">
+            {validBudget && Number.isFinite(total) ? <><p className="text-sm text-slate-300">Estimated total before tax</p><p className="mt-1 text-3xl font-semibold text-white">{money(total)}</p><p className="mt-2 text-sm text-slate-300">Item discount: {money(Number(price) * Number(discount) / 100)}. Shipping is added after the discount.</p></> : <p className="text-sm text-slate-200">Enter nonnegative amounts and a discount from 0 to 100%.</p>}
+          </div>
+          <Link to="/tools/discount-calculator" className="mt-5 inline-block text-sm font-semibold text-cyan-200">Explore the full discount calculator</Link>
         </div>
       </section>
 
