@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense, useEffect, type ErrorInfo, type ReactNode } from 'react';
+import { Component, lazy, Suspense, useEffect, useState, type ErrorInfo, type ReactNode } from 'react';
 import { Layout } from '@/components/layout/Layout';
 import { findTool } from '@/data/tools';
 import { useLocation } from '@/lib/router';
@@ -104,6 +104,26 @@ function prefetchPage(path: string) {
   if (load) void load().catch(() => { /* Navigation retains its normal error handling. */ });
 }
 
+function BackToTop() {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const update = () => setVisible(window.scrollY > 500);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, []);
+  if (!visible) return null;
+  return (
+    <button type="button" aria-label="Back to top" title="Back to top"
+      onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}
+      className="group fixed right-4 z-40 flex h-12 w-12 items-center justify-center gap-2 rounded-full border border-white/30 bg-gradient-to-br from-indigo-600 to-violet-700 text-white shadow-lg shadow-indigo-950/25 transition duration-200 hover:from-indigo-500 hover:to-violet-600 active:scale-95 motion-safe:hover:-translate-y-1 motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600 sm:w-auto sm:px-4"
+      style={{ bottom: 'calc(1rem + env(safe-area-inset-bottom, 0px))' }}>
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 19V5m-7 7 7-7 7 7" /></svg>
+      <span className="hidden text-sm font-semibold sm:inline">Back to top</span>
+    </button>
+  );
+}
+
 export default function App() {
   const { pathname } = useLocation();
   useEffect(() => {
@@ -125,6 +145,7 @@ export default function App() {
   return (
     <Layout>
       <AdSenseAutoAds />
+      <BackToTop />
       <PageErrorBoundary key={pathname}>
         <Suspense fallback={<div role="status" className="flex min-h-[60vh] items-center justify-center px-6 text-sm font-semibold text-slate-500">Loading HABARI page…</div>}>
           {renderRoute(pathname)}
