@@ -288,6 +288,33 @@ export function HomePage() {
         </div>
       </section>
 
+      <section className="px-4 py-12 sm:px-6" aria-labelledby="workflows-heading">
+        <div className="mx-auto max-w-7xl">
+          <h2 id="workflows-heading" className="text-2xl font-semibold text-white">Learn by doing: practical tool workflows</h2>
+          <p className="mt-3 text-slate-300">Try these sample tasks and compare your results with the worked answers before using your own data.</p>
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            <article className="rounded-2xl border border-white/10 p-5 text-slate-300">
+              <h3 className="font-semibold text-white">Compare two sale prices</h3>
+              <p className="mt-3 text-sm leading-7">A $80 item with 25% off costs $60. A $75 item with 15% off costs $63.75. Compare the final prices rather than the discount labels. The first saves another $3.75 before tax or shipping.</p>
+              <p className="mt-3 text-sm leading-7">If the first shop charges $5 shipping and the second offers free shipping, the totals become $65 and $63.75. The second is now cheaper.</p>
+              <Link to="/tools/discount-calculator" className="mt-4 inline-block text-sm font-semibold text-cyan-200">Try the discount calculator</Link>
+            </article>
+            <article className="rounded-2xl border border-white/10 p-5 text-slate-300">
+              <h3 className="font-semibold text-white">Prepare a short presentation</h3>
+              <p className="mt-3 text-sm leading-7">For a three-minute talk at 130 words per minute, start with a budget of 390 words. Reserve 30 seconds for pauses and transitions: that leaves about 325 spoken words.</p>
+              <p className="mt-3 text-sm leading-7">Paste your draft into the word counter, shorten repeated ideas, then rehearse aloud with a timer. Reading estimates cannot account for every pause or audience question.</p>
+              <Link to="/tools/word-counter" className="mt-4 inline-block text-sm font-semibold text-cyan-200">Check your draft length</Link>
+            </article>
+            <article className="rounded-2xl border border-white/10 p-5 text-slate-300">
+              <h3 className="font-semibold text-white">Inspect structured data</h3>
+              <p className="mt-3 text-sm leading-7">In JSON, a quantity of 2 is a number, while a quantity of "2" is a string. Formatting makes indentation clearer but should not change those types. A trailing comma after the final property is invalid in standard JSON.</p>
+              <p className="mt-3 text-sm leading-7">Try a small sample with a product name, numeric quantity and boolean availability. Check syntax, then confirm that the receiving application accepts those fields and types. Never paste credentials.</p>
+              <Link to="/tools/json-formatter" className="mt-4 inline-block text-sm font-semibold text-cyan-200">Try the JSON formatter</Link>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <section className="relative border-y border-white/[0.07] bg-gradient-to-r from-indigo-400/[0.035] via-white/[0.018] to-cyan-300/[0.035] px-4 py-20 sm:px-6 sm:py-24" aria-labelledby="why-heading">
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-1/4 top-0 h-px bg-gradient-to-r from-transparent via-indigo-200/25 to-transparent" />
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-16">
