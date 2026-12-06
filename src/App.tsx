@@ -1,22 +1,34 @@
-import { Component, lazy, Suspense, type ErrorInfo, type ReactNode } from 'react';
+import { Component, lazy, Suspense, useEffect, type ErrorInfo, type ReactNode } from 'react';
 import { Layout } from '@/components/layout/Layout';
 import { findTool } from '@/data/tools';
 import { useLocation } from '@/lib/router';
 import { HomePage } from '@/pages/HomePage';
 import { AdSenseAutoAds } from '@/components/AdSenseAutoAds';
 
-const AboutPage = lazy(() => import('@/pages/AboutPage').then((m) => ({ default: m.AboutPage })));
-const AIToolsPage = lazy(() => import('@/pages/AIToolsPage').then((m) => ({ default: m.AIToolsPage })));
-const AICreativeToolsPage = lazy(() => import('@/pages/AICreativeToolsPage').then((m) => ({ default: m.AICreativeToolsPage })));
-const AIToolGuide = lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide })));
-const AllToolsPage = lazy(() => import('@/pages/UnifiedToolsPage').then((m) => ({ default: m.UnifiedToolsPage })));
-const ContactPage = lazy(() => import('@/pages/ContactPage').then((m) => ({ default: m.ContactPage })));
-const FreeMoviesPage = lazy(() => import('@/pages/FreeMoviesPage').then((m) => ({ default: m.FreeMoviesPage })));
-const NotFoundPage = lazy(() => import('@/pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
-const PrivacyPage = lazy(() => import('@/pages/PrivacyPage').then((m) => ({ default: m.PrivacyPage })));
-const TermsPage = lazy(() => import('@/pages/TermsPage').then((m) => ({ default: m.TermsPage })));
-const ToolPage = lazy(() => import('@/pages/ToolPage').then((m) => ({ default: m.ToolPage })));
-const ToolFinderPage = lazy(() => import('@/pages/ToolFinderPage').then((m) => ({ default: m.ToolFinderPage })));
+const loadAboutPage = () => import('@/pages/AboutPage').then((m) => ({ default: m.AboutPage }));
+const AboutPage = lazy(loadAboutPage);
+const loadAIToolsPage = () => import('@/pages/AIToolsPage').then((m) => ({ default: m.AIToolsPage }));
+const AIToolsPage = lazy(loadAIToolsPage);
+const loadAICreativeToolsPage = () => import('@/pages/AICreativeToolsPage').then((m) => ({ default: m.AICreativeToolsPage }));
+const AICreativeToolsPage = lazy(loadAICreativeToolsPage);
+const loadAIToolGuide = () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }));
+const AIToolGuide = lazy(loadAIToolGuide);
+const loadAllToolsPage = () => import('@/pages/UnifiedToolsPage').then((m) => ({ default: m.UnifiedToolsPage }));
+const AllToolsPage = lazy(loadAllToolsPage);
+const loadContactPage = () => import('@/pages/ContactPage').then((m) => ({ default: m.ContactPage }));
+const ContactPage = lazy(loadContactPage);
+const loadFreeMoviesPage = () => import('@/pages/FreeMoviesPage').then((m) => ({ default: m.FreeMoviesPage }));
+const FreeMoviesPage = lazy(loadFreeMoviesPage);
+const loadNotFoundPage = () => import('@/pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }));
+const NotFoundPage = lazy(loadNotFoundPage);
+const loadPrivacyPage = () => import('@/pages/PrivacyPage').then((m) => ({ default: m.PrivacyPage }));
+const PrivacyPage = lazy(loadPrivacyPage);
+const loadTermsPage = () => import('@/pages/TermsPage').then((m) => ({ default: m.TermsPage }));
+const TermsPage = lazy(loadTermsPage);
+const loadToolPage = () => import('@/pages/ToolPage').then((m) => ({ default: m.ToolPage }));
+const ToolPage = lazy(loadToolPage);
+const loadToolFinderPage = () => import('@/pages/ToolFinderPage').then((m) => ({ default: m.ToolFinderPage }));
+const ToolFinderPage = lazy(loadToolFinderPage);
 
 class PageErrorBoundary extends Component<{ children: ReactNode }, { hasError: boolean; errorMessage: string }> {
   state = { hasError: false, errorMessage: '' };
@@ -78,8 +90,38 @@ function renderRoute(pathname: string) {
   return <NotFoundPage />;
 }
 
+function prefetchPage(path: string) {
+  const routes: Record<string, () => Promise<unknown>> = {
+    '/tools': loadAllToolsPage, '/about': loadAboutPage, '/ai-tools': loadAIToolsPage,
+    '/ai-creative-tools': loadAICreativeToolsPage, '/contact': loadContactPage,
+    '/free-movies': loadFreeMoviesPage, '/privacy': loadPrivacyPage,
+    '/terms': loadTermsPage, '/tool-finder': loadToolFinderPage,
+  };
+  const slug = /^\/tools\/([^/]+)\/?$/.exec(path)?.[1];
+  const tool = slug ? findTool(slug) : undefined;
+  const load = tool ? (tool.category === 'ai' ? loadAIToolGuide : loadToolPage) : routes[path.replace(/\/$/, '')];
+  if (load) void load().catch(() => { /* Navigation retains its normal error handling. */ });
+}
+
 export default function App() {
   const { pathname } = useLocation();
+  useEffect(() => {
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    if (connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType ?? '')) return;
+    const warm = (event: Event) => {
+      const anchor = event.target instanceof Element ? event.target.closest('a[href]') : null;
+      if (!(anchor instanceof HTMLAnchorElement) || anchor.origin !== location.origin || anchor.target === '_blank' || anchor.hasAttribute('download')) return;
+      prefetchPage(anchor.pathname);
+    };
+    document.addEventListener('pointerover', warm, { passive: true });
+    document.addEventListener('focusin', warm);
+    document.addEventListener('touchstart', warm, { passive: true });
+    return () => {
+      document.removeEventListener('pointerover', warm);
+      document.removeEventListener('focusin', warm);
+      document.removeEventListener('touchstart', warm);
+    };
+  }, []);
   return (
     <Layout>
       <AdSenseAutoAds />
