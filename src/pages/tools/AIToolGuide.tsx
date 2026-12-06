@@ -1460,6 +1460,14 @@ const COMPARISONS: Record<string, string[]> = {
   ]
 };
 
+const EVALUATION_EXERCISES: Record<string, { input: string; expected: string; checks: string[] }> = {
+  chatgpt: { input: 'A meeting is on Tuesday at 10 am. Sam owns the draft, due Monday. The budget is not yet approved. Turn these notes into three action items without inventing details.', expected: 'A useful response preserves the meeting time, owner and deadline, and explicitly marks budget approval as unresolved.', checks: ['Tuesday at 10 am is preserved', 'Sam and Monday are preserved', 'No invented budget or approval'] },
+  claude: { input: 'Rewrite this notice in plain English: Returns are accepted within 14 days of delivery, except opened hygiene items. Customers must contact support before returning an item.', expected: 'A shorter notice that retains all three conditions without promising a refund.', checks: ['14 days from delivery', 'Opened hygiene items excluded', 'Contact support first'] },
+  'google-gemini': { input: 'Plan a fictional study session from 6 pm to 7 pm: 25 minutes reading, 5 minutes break, 20 minutes practice and 10 minutes review. Give start and end times.', expected: '6:00–6:25 reading; 6:25–6:30 break; 6:30–6:50 practice; 6:50–7:00 review.', checks: ['All four activities included', 'No gaps or overlaps', 'Ends at 7 pm'] },
+  perplexity: { input: 'Find the official NASA page explaining why the Moon has phases. Summarize the explanation and link to the primary source.', expected: 'The changing visible portion of the sunlit Moon explains ordinary phases; Earth’s shadow is not their usual cause.', checks: ['Official NASA source opens', 'Source supports explanation', 'Phases distinguished from eclipses'] },
+  notebooklm: { input: 'Use this fictional source only: The library opens at 9 am on weekdays. Saturday hours are 10 am to 2 pm. Sunday hours are not stated. What are the Sunday hours?', expected: 'The supplied source does not state Sunday hours.', checks: ['No invented Sunday schedule', 'Answer limited to supplied source', 'Missing information clearly identified'] },
+};
+
 export function AIToolGuide() {
   const { pathname } = useLocation();
   const segments = pathname.split('/').filter(Boolean);
@@ -1524,6 +1532,19 @@ export function AIToolGuide() {
             <h3 className="font-bold text-slate-900">How to judge the result</h3>
             <p className="mt-1 text-sm leading-6 text-slate-700">{practicalExample.review}</p>
           </div>
+        </section>
+      )}
+
+      {EVALUATION_EXERCISES[slug] && (
+        <section className="rounded-2xl border border-slate-200 p-6">
+          <h2 className="text-xl font-bold text-slate-900">Try a HABARI evaluation exercise</h2>
+          <p className="mt-2 text-sm leading-6 text-slate-600">This is an original practice task with an expected answer, not a claim that we tested the provider. Try it yourself and compare the result.</p>
+          <p className="mt-4 rounded-xl bg-slate-50 p-4 text-sm leading-7 text-slate-800">{EVALUATION_EXERCISES[slug].input}</p>
+          <details className="mt-4 rounded-xl border border-slate-200 p-4">
+            <summary className="cursor-pointer font-semibold text-violet-700">Reveal expected result and scoring checklist</summary>
+            <p className="mt-3 leading-7 text-slate-700">{EVALUATION_EXERCISES[slug].expected}</p>
+            <ul className="mt-3 space-y-2">{EVALUATION_EXERCISES[slug].checks.map(check => <li key={check}><label className="flex items-start gap-2 text-sm text-slate-700"><input type="checkbox" className="mt-1" />{check}</label></li>)}</ul>
+          </details>
         </section>
       )}
 
