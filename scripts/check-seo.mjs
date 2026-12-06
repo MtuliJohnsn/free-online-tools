@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 const source=readFileSync('src/generated/routeMeta.ts','utf8');
 const routes=JSON.parse(source.slice(source.indexOf('= {')+2).trim().replace(/;$/,''));
 const origin='https://habari.uk';
@@ -29,4 +29,23 @@ for(const [path,data] of Object.entries(routes)){
  assert.ok(existsSync('dist/share/'+(path==='/'?'home':path.slice(1).replaceAll('/','--'))+'.png'),path);
 }
 assert.match(readFileSync('dist/robots.txt','utf8'),/Sitemap: https:\/\/habari\.uk\/sitemap\.xml/);
+// Check literal internal navigation targets in source and generated fallback HTML.
+function walk(dir) {
+ return readdirSync(dir,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?walk(dir+'/'+entry.name):[dir+'/'+entry.name]);
+}
+function checkTarget(target,file) {
+ const path=target.split(/[?#]/)[0].replace(/\/$/,'')||'/';
+ if (!/^\/(?:[a-z0-9-]+(?:\/[a-z0-9-]+)*)?$/.test(path)) return;
+ if (/^\/(?:assets|share|images|icons)(?:\/|$)/.test(path)) return;
+ assert.ok(Object.hasOwn(routes,path)||existsSync('public'+path),'Unknown internal route '+target+' in '+file);
+}
+for(const file of walk('src').filter(f=>/\.tsx?$/.test(f))){
+ const content=readFileSync(file,'utf8');
+ for(const [,target] of content.matchAll(/\b(?:to|href)\s*=\s*["'](\/(?!\/)[^"'\s]+)["']/g)) checkTarget(target,file);
+}
+for(const path of Object.keys(routes)){
+ const file=path==='/'?'dist/index.html':'dist'+path+'.html';
+ const content=readFileSync(file,'utf8');
+ for(const [,target] of content.matchAll(/<a\b[^>]*\bhref=["'](\/(?!\/)[^"'\s]+)["']/gi)) checkTarget(target,file);
+}
 console.log('SEO checks passed for '+expected.length+' routes');
