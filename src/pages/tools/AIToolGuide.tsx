@@ -1405,6 +1405,61 @@ function getPracticalExample(slug: string): PracticalExample {
   return { task: 'Test the tool on one real, low-risk task', prompt: 'I want to use this tool for [specific task]. Explain a practical first attempt, what information you need, what output I should expect and how I can check the result. Ask questions instead of guessing.', review: 'Compare the result with your original requirements, verify important details and check privacy, export and usage limits before relying on it.' };
 }
 
+const COMPARISONS: Record<string, string[]> = {
+  "chatgpt": [
+    "perplexity",
+    "notebooklm"
+  ],
+  "claude": [
+    "grammarly",
+    "deepl-write"
+  ],
+  "google-gemini": [
+    "chatgpt",
+    "claude"
+  ],
+  "perplexity": [
+    "notebooklm",
+    "chatgpt"
+  ],
+  "notebooklm": [
+    "perplexity",
+    "chatgpt"
+  ],
+  "canva": [
+    "adobe-firefly",
+    "leonardo-ai"
+  ],
+  "adobe-firefly": [
+    "canva",
+    "leonardo-ai"
+  ],
+  "leonardo-ai": [
+    "canva",
+    "adobe-firefly"
+  ],
+  "capcut": [
+    "runway",
+    "elevenlabs"
+  ],
+  "runway": [
+    "capcut",
+    "elevenlabs"
+  ],
+  "elevenlabs": [
+    "capcut",
+    "runway"
+  ],
+  "grammarly": [
+    "deepl-write",
+    "claude"
+  ],
+  "deepl-write": [
+    "grammarly",
+    "claude"
+  ]
+};
+
 export function AIToolGuide() {
   const { pathname } = useLocation();
   const segments = pathname.split('/').filter(Boolean);
@@ -1468,6 +1523,21 @@ export function AIToolGuide() {
           <div className="mt-4">
             <h3 className="font-bold text-slate-900">How to judge the result</h3>
             <p className="mt-1 text-sm leading-6 text-slate-700">{practicalExample.review}</p>
+          </div>
+        </section>
+      )}
+
+      {COMPARISONS[slug] && (
+        <section className="rounded-2xl border border-slate-200 p-6">
+          <h2 className="text-xl font-bold text-slate-900">Compare alternatives before choosing</h2>
+          <p className="mt-3 text-sm leading-7 text-slate-600">Use the same small, non-sensitive task with each relevant service. Compare accuracy, time spent correcting the output, export options and actual cost. These are starting points, not tested rankings.</p>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            {COMPARISONS[slug].filter(key => GUIDES[key]).map(key => (
+              <article key={key} className="rounded-xl bg-slate-50 p-4">
+                <Link to={`/tools/${key}`} className="font-bold text-violet-700 hover:underline">{GUIDES[key].name ?? key.split('-').map(part => part.charAt(0).toUpperCase() + part.slice(1)).join(' ')}</Link>
+                <p className="mt-2 text-sm leading-6 text-slate-700">{GUIDES[key].bestFor}</p>
+              </article>
+            ))}
           </div>
         </section>
       )}
