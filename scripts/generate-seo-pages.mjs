@@ -1,5 +1,9 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
+import ts from 'typescript';
+const guideSource = readFileSync('src/data/toolGuideDetails.ts', 'utf8');
+const guideModule = ts.transpileModule(guideSource, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
+const { TOOL_GUIDE_DETAILS: guides } = await import('data:text/javascript;base64,' + Buffer.from(guideModule).toString('base64'));
 const source = readFileSync('src/generated/routeMeta.ts', 'utf8');
 const routes = JSON.parse(source.slice(source.indexOf('= {') + 2).trim().replace(/;$/, ''));
 const origin = 'https://habari.uk';
@@ -22,6 +26,12 @@ for (const [path, data] of Object.entries(routes)) {
     ['property','og:url',url],['property','og:image',image],
     ['name','twitter:title',data.title],['name','twitter:description',data.description],['name','twitter:image',image]
   ]) html = meta(html,attr,key,value);
+  const guide = path.startsWith('/tools/') ? guides[path.slice(7)] : undefined;
+  if (guide) {
+    const fallback = '<noscript><main><h1>'+escape(data.title.split(' — ')[0])+'</h1><p>'+escape(guide.overview)+'</p><h2>Practical example</h2><p>'+escape(guide.example)+'</p><h2>Important limitations</h2><p>'+escape(guide.check)+'</p><h2>Frequently asked questions</h2>'+guide.faqs.map(f=>'<h3>'+escape(f.question)+'</h3><p>'+escape(f.answer)+'</p>').join('')+'<p>Enable JavaScript to use the interactive tool.</p><p><a href="/tools">Browse all tools</a> · <a href="/about">About HABARI</a></p></main></noscript>';
+    if (!html.includes('</body>')) throw Error('Missing body for '+path);
+    html = html.replace('</body>', () => fallback+'\n</body>');
+  }
   const file = path==='/'?'dist/index.html':'dist'+path+'.html';
   mkdirSync(dirname(file),{recursive:true});
   writeFileSync(file,html);
