@@ -1,4 +1,4 @@
-export type MovieSiteAccess = 'Free to watch' | 'Free with account' | 'Ad-supported';
+export type MovieSiteAccess = 'Free to watch' | 'Free with account' | 'Ad-supported' | 'Library card';
 
 export type MovieSite = {
   name: string;
@@ -37,5 +37,35 @@ export const MOVIE_SITES: MovieSite[] = [
     url: 'https://www.plex.tv',
     description: 'Free movies and channels through the Plex app, which you can also use to organize your own media library.',
     access: 'Free with account',
+  },
+  {
+    name: 'The Roku Channel',
+    url: 'https://therokuchannel.roku.com/',
+    description: 'Explore free ad-supported movies and shows where available. Some separately labeled premium content costs extra.',
+    access: 'Ad-supported',
+  },
+  {
+    name: 'Xumo Play',
+    url: 'https://play.xumo.com/',
+    description: 'Browse free ad-supported live channels and on-demand movies in supported regions.',
+    access: 'Ad-supported',
+  },
+  {
+    name: 'Sling Freestream',
+    url: 'https://www.sling.com/freestream',
+    description: 'Explore free live channels and on-demand entertainment. Paid Sling packages are separate.',
+    access: 'Ad-supported',
+  },
+  {
+    name: 'Kanopy',
+    url: 'https://www.kanopy.com/',
+    description: 'Watch films and documentaries through participating libraries or educational institutions. Eligibility and viewing limits vary.',
+    access: 'Library card',
+  },
+  {
+    name: 'Hoopla',
+    url: 'https://www.hoopladigital.com/',
+    description: 'Borrow movies and other digital media through participating libraries. A valid library account and borrowing limits may apply.',
+    access: 'Library card',
   },
 ];
