@@ -2,9 +2,10 @@ import { Component, lazy, Suspense, useEffect, type ErrorInfo, type ReactNode } 
 import { Layout } from '@/components/layout/Layout';
 import { findTool } from '@/data/tools';
 import { useLocation } from '@/lib/router';
-import { HomePage } from '@/pages/HomePage';
+
 import { AdSenseAutoAds } from '@/components/AdSenseAutoAds';
 
+const HomePage = lazy(() => import('@/pages/HomePage').then((m) => ({ default: m.HomePage })));
 const loadAboutPage = () => import('@/pages/AboutPage').then((m) => ({ default: m.AboutPage }));
 const AboutPage = lazy(loadAboutPage);
 const loadAIToolsPage = () => import('@/pages/AIToolsPage').then((m) => ({ default: m.AIToolsPage }));
@@ -107,19 +108,18 @@ export default function App() {
   const { pathname } = useLocation();
   useEffect(() => {
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-    if (connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType ?? '')) return;
+    if (connection?.saveData || /(^|-)2g$|^3g$/.test(connection?.effectiveType ?? '')) return;
     const warm = (event: Event) => {
+      if (event instanceof PointerEvent && event.pointerType !== 'mouse') return;
       const anchor = event.target instanceof Element ? event.target.closest('a[href]') : null;
       if (!(anchor instanceof HTMLAnchorElement) || anchor.origin !== location.origin || anchor.target === '_blank' || anchor.hasAttribute('download')) return;
       prefetchPage(anchor.pathname);
     };
     document.addEventListener('pointerover', warm, { passive: true });
     document.addEventListener('focusin', warm);
-    document.addEventListener('touchstart', warm, { passive: true });
     return () => {
       document.removeEventListener('pointerover', warm);
       document.removeEventListener('focusin', warm);
-      document.removeEventListener('touchstart', warm);
     };
   }, []);
   return (
