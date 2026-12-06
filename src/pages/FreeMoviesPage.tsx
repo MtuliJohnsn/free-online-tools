@@ -7,9 +7,10 @@ import { AdSlot } from '@/components/AdSlot';
 
 type Filter = 'All services' | MovieSiteAccess;
 
-const FILTERS: Filter[] = ['All services', 'Free to watch', 'Ad-supported', 'Free with account'];
+const FILTERS: Filter[] = ['All services', 'Free to watch', 'Ad-supported', 'Free with account', 'Library card'];
 
 const ACCESS_STYLES: Record<MovieSiteAccess, string> = {
+  'Library card': 'border-violet-200 bg-violet-50 text-violet-700',
   'Free to watch': 'border-emerald-200 bg-emerald-50 text-emerald-700',
   'Free with account': 'border-blue-200 bg-blue-50 text-blue-700',
   'Ad-supported': 'border-amber-200 bg-amber-50 text-amber-700',
@@ -97,7 +98,7 @@ export function FreeMoviesPage() {
         <ol className="mt-4 list-decimal space-y-3 pl-6 leading-7 text-slate-700">
           <li>Choose an official service below and check whether it operates in your country.</li>
           <li>Search for the film by title and release year on that service. A listing elsewhere does not establish streaming availability.</li>
-          <li>Check whether the title is included free with ads, requires an account, or requires a rental or subscription.</li>
+          <li>Check whether the title is included free with ads, requires an account or participating library card, or requires a rental or subscription.</li>
           <li>For archive uploads, check the rights statement for the individual film. Age alone does not establish public-domain status.</li>
         </ol>
         <p className="mt-4 text-slate-600">HABARI does not host movies or verify the current availability of individual titles. Avoid unofficial mirrors and unexpected download prompts.</p>
@@ -124,7 +125,7 @@ export function FreeMoviesPage() {
               type="search"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search Tubi, Plex, free with account..."
+              placeholder="Search Tubi, Kanopy, library card..."
               className="w-full rounded-xl border border-slate-300 bg-white py-3.5 pl-12 pr-4 text-slate-900 shadow-sm outline-none transition focus:border-primary-500 focus:ring-4 focus:ring-primary-100"
             />
           </div>
