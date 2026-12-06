@@ -24,14 +24,6 @@ const CARD_ACCENTS = [
   'from-emerald-950 via-slate-900 to-teal-950',
 ];
 
-const FEATURED_MOVIES = [
-  { title: 'The Dark Knight', year: '2008', poster: 'https://image.tmdb.org/t/p/w342/qJ2tW6WMUDux911r6m7haRef0WH.jpg' },
-  { title: 'Pulp Fiction', year: '1994', poster: 'https://image.tmdb.org/t/p/w342/d5iIlFn5s0ImszYzBPb8JPIfbXD.jpg' },
-  { title: 'The Matrix', year: '1999', poster: 'https://image.tmdb.org/t/p/w342/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg' },
-  { title: 'Gladiator', year: '2000', poster: 'https://image.tmdb.org/t/p/w342/ty8TGRuvJLPUmAR1H1nRIsgwvim.jpg' },
-  { title: 'Parasite', year: '2019', poster: 'https://image.tmdb.org/t/p/w342/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg' },
-  { title: 'The Godfather', year: '1972', poster: 'https://image.tmdb.org/t/p/w342/3bhkrj58Vtu7enYsRolD1fZdja1.jpg' },
-];
 
 export function FreeMoviesPage() {
   const [search, setSearch] = useState('');
@@ -100,39 +92,15 @@ export function FreeMoviesPage() {
         </div>
       </section>
 
-      <section className="bg-slate-900">
-        <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">Movie inspiration</p>
-              <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">Fresh movie picks</h2>
-            </div>
-            <p className="text-sm text-slate-400">Six film suggestions; free streaming availability is not verified</p>
-          </div>
-          <ul className="mt-7 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-6">
-            {FEATURED_MOVIES.map((movie) => (
-              <li key={movie.title} className="group">
-                <div className="overflow-hidden rounded-xl bg-slate-800 shadow-lg ring-1 ring-white/10">
-                  <img
-                    src={movie.poster}
-                    alt={`${movie.title} movie poster`}
-                    width="342"
-                    height="513"
-                    loading="lazy"
-                    decoding="async"
-                    referrerPolicy="no-referrer"
-                    className="aspect-[2/3] w-full object-cover transition duration-300 group-hover:scale-105"
-                  />
-                </div>
-                <h3 className="mt-3 text-sm font-semibold leading-snug text-white">{movie.title}</h3>
-                <p className="mt-1 text-xs text-slate-400">{movie.year}</p>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-6 text-xs text-slate-400">
-            Movie poster images are provided by The Movie Database (TMDB). HABARI is not endorsed or certified by TMDB.
-          </p>
-        </div>
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+        <h2 className="text-2xl font-bold text-navy-900">How to find a legally available film</h2>
+        <ol className="mt-4 list-decimal space-y-3 pl-6 leading-7 text-slate-700">
+          <li>Choose an official service below and check whether it operates in your country.</li>
+          <li>Search for the film by title and release year on that service. A listing elsewhere does not establish streaming availability.</li>
+          <li>Check whether the title is included free with ads, requires an account, or requires a rental or subscription.</li>
+          <li>For archive uploads, check the rights statement for the individual film. Age alone does not establish public-domain status.</li>
+        </ol>
+        <p className="mt-4 text-slate-600">HABARI does not host movies or verify the current availability of individual titles. Avoid unofficial mirrors and unexpected download prompts.</p>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-16">

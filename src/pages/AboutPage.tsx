@@ -72,6 +72,10 @@ export function AboutPage() {
             Results depend on the information and settings supplied. Calculators provide estimates, converters transform data according to their supported formats, and AI services can produce inaccurate or incomplete responses. HABARI's tools and guides are for general informational and practical use; they do not replace professional, legal, medical, financial or other authoritative advice.
           </p>
 
+          <h2 className="pt-3 text-2xl font-bold text-navy-900">Editorial and correction standards</h2>
+          <p>Our standard for a useful guide is a clear task, an explanation of the inputs, a reproducible example and an honest account of limitations. For example, a percentage calculation should distinguish a percentage of a value from a percentage change: 20% of 80 is 16, while an increase from 80 to 100 is 25%.</p>
+          <p>When reporting an error, include the tool URL, non-sensitive sample inputs, the expected result and the actual result. Use our <Link to="/contact" className="underline text-primary-700">contact page</Link> to send a correction. Do not include passwords or private records.</p>
+          <p>Third-party guides should distinguish provider claims from independently established facts. Advertising should not determine our tool calculations or be presented as a tool control.</p>
           <h2 className="pt-3 text-2xl font-bold text-navy-900">Keeping the information useful</h2>
           <p>
             Online services can change their features, prices, availability and account requirements. We aim to keep descriptions and instructions clear and useful, but details on third-party services may change after a guide is published. Check the provider's official website for current terms and pricing, and contact HABARI if you find a broken tool, outdated detail or an explanation that needs correction.
