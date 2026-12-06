@@ -1,12 +1,13 @@
 import { useDocumentMeta } from '@/lib/useDocumentMeta';
+import { Link } from '@/lib/router';
 import { PageHeader } from '@/components/PageHeader';
 
-const LAST_UPDATED = 'November 28, 2026';
+const LAST_UPDATED = 'December 6, 2026';
 
 export function PrivacyPage() {
   useDocumentMeta({
     title: 'Privacy Policy | HABARI',
-    description: 'How HABARI handles your information, including browser-based tools, contact form submissions and future advertising.',
+    description: 'How HABARI handles your information, including browser-based tools, contact form submissions and advertising choices.',
   });
 
   return (
@@ -38,14 +39,20 @@ export function PrivacyPage() {
         <section className="space-y-4">
           <h2 className="text-2xl font-bold text-navy-900">Cookies and advertising</h2>
           <p>
-            Advertising through Google AdSense is currently disabled on HABARI, and the website does not load the AdSense advertising script while this setting remains off. If advertising is enabled in the future, Google and its advertising partners may use cookies, device identifiers or similar technologies to deliver ads, limit repeated ads and measure performance. Personalised advertising and related data processing will depend on applicable law and the choices visitors make through the consent controls provided on the site. We will configure the required consent-management controls and update this policy before enabling advertising. Visitors can also review Google’s advertising settings and privacy information for additional choices.
+            HABARI uses Google AdSense technology when advertising is enabled. Google and third-party vendors may use cookies, web beacons, IP addresses, device identifiers and similar technologies to serve and measure ads. Google and its partners may use cookies to serve ads based on previous visits to HABARI or other websites. Advertising availability and personalization depend on the site's configuration, applicable law and your consent choices.
           </p>
+        </section>
+
+        <section className="space-y-4">
+          <h2 className="text-2xl font-bold text-navy-900">Google advertising choices</h2>
+          <p>Learn <a className="underline" href="https://policies.google.com/technologies/partner-sites">how Google uses information from sites or apps that use its services</a>. You can manage personalized advertising through <a className="underline" href="https://myadcenter.google.com/">Google My Ad Center</a> and review participating vendors' opt-out choices at <a className="underline" href="https://www.aboutads.info/choices/">AboutAds</a>. Where consent controls are available, use them to manage or withdraw your choices.</p>
+          <p>For privacy questions or requests, use our <Link to="/contact" className="underline">contact page</Link>.</p>
         </section>
 
         <section className="space-y-4">
           <h2 className="text-2xl font-bold text-navy-900">Third-party services</h2>
           <p>
-            We rely on service providers to host and deliver HABARI, process contact form submissions through Web3Forms and load web fonts and movie poster images from TMDB. When a page loads third-party content or you follow an external link, that provider may receive technical information such as your IP address, browser type, device details and the page or resource requested. Third-party services operate under their own privacy notices and terms.
+            We rely on service providers to host and deliver HABARI, process contact form submissions through Web3Forms and load external resources where used. When a page loads third-party content or you follow an external link, that provider may receive technical information such as your IP address, browser type, device details and the page or resource requested. Third-party services operate under their own privacy notices and terms.
           </p>
         </section>
 
