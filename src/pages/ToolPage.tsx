@@ -219,12 +219,22 @@ function getFallbackFaqs(tool: ToolDefinition): GuideFaq[] {
   return byCategory[tool.category];
 }
 
+const PRACTICE: Record<string, { task: string; input: string; expected: string; next: string; nextLabel: string }> = {
+  'word-counter': { task: 'Check a short announcement against a five-word limit.', input: 'Bring your notebook on Monday.', expected: 'Five words. Adding “please” makes six, so revise before submitting.', next: 'text-diff-checker', nextLabel: 'Compare your original and revised announcement' },
+  'text-diff-checker': { task: 'Review a change to an appointment before sending it.', input: 'Original: Meet on Tuesday at 9.\nRevised: Meet on Thursday at 10.', expected: 'The day and hour both changed. Verify both against the calendar; highlighting alone cannot confirm which version is correct.', next: 'word-counter', nextLabel: 'Check the length of your final message' },
+  'random-number-generator': { task: 'Assign one of six numbered discussion topics.', input: 'Minimum: 1; maximum: 6; quantity: 1.', expected: 'Every result must be an integer from 1 through 6. Repeated results across separate runs are normal.', next: 'percentage-calculator', nextLabel: 'Calculate the share of topics selected' },
+  'percentage-calculator': { task: 'Check a change in a weekly budget.', input: 'Original: 80; new: 100.', expected: '25% increase. Reversing the inputs gives a 20% decrease, because the baseline changes.', next: 'discount-calculator', nextLabel: 'Compare a sale price' },
+  'json-formatter': { task: 'Find a syntax error in a sample configuration.', input: '{"enabled":true,"count":3,}', expected: 'Invalid JSON because of the trailing comma. Remove it and format again; the boolean and number should retain their types.', next: 'text-diff-checker', nextLabel: 'Compare the corrected configuration' },
+  'discount-calculator': { task: 'Compare a sale with a fixed spending limit.', input: 'Original price: 80; discount: 25%.', expected: 'Savings: 20; sale price: 60 before taxes and shipping. A budget of 60 may still be insufficient at checkout.', next: 'percentage-calculator', nextLabel: 'Check the percentage savings independently' },
+};
+
 export function ToolPage({ tool }: ToolPageProps) {
   useDocumentMeta({
     title: `${tool.name} — Free Online Tool | HABARI`,
     description: `${tool.description} Read the step-by-step instructions, practical example, limitations and answers to common questions.`,
   });
 
+  const practice = PRACTICE[tool.slug];
   const Icon = tool.icon;
   const Tool = tool.component;
   const categoryLabel = CATEGORIES.find((category) => category.id === tool.category)?.name ?? '';
@@ -266,6 +276,20 @@ export function ToolPage({ tool }: ToolPageProps) {
         <div className="rounded-3xl border border-white bg-white p-6 shadow-xl shadow-slate-200/60 ring-1 ring-slate-200/70 sm:p-8 animate-fade-in-up">
           <Tool />
         </div>
+
+        {practice && (
+          <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8" aria-labelledby="practice-title">
+            <h2 id="practice-title" className="text-xl font-bold text-navy-900">Try a worked exercise</h2>
+            <p className="mt-3 text-slate-700">{practice.task}</p>
+            <pre className="mt-4 whitespace-pre-wrap break-words rounded-xl bg-slate-100 p-4 text-sm text-slate-800">{practice.input}</pre>
+            <p className="mt-3 text-sm text-slate-600">Enter the sample in the tool above, then check your result.</p>
+            <details className="mt-4 rounded-xl border border-slate-200 p-4">
+              <summary className="cursor-pointer font-semibold text-navy-900">Reveal expected result</summary>
+              <p className="mt-3 leading-relaxed text-slate-700">{practice.expected}</p>
+            </details>
+            <Link to={`/tools/${practice.next}`} className="mt-5 inline-block font-semibold text-primary-700 hover:underline">{practice.nextLabel}</Link>
+          </section>
+        )}
 
         <AdSlot className="mt-12" />
 
