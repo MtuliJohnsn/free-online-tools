@@ -2,7 +2,7 @@ import { useDocumentMeta } from '@/lib/useDocumentMeta';
 import { Link } from '@/lib/router';
 import { PageHeader } from '@/components/PageHeader';
 
-const LAST_UPDATED = 'December 6, 2026';
+const LAST_UPDATED = 'December 8, 2026';
 
 export function PrivacyPage() {
   useDocumentMeta({
@@ -46,13 +46,13 @@ export function PrivacyPage() {
         <section className="space-y-4">
           <h2 className="text-2xl font-bold text-navy-900">Google advertising choices</h2>
           <p>Learn <a className="underline" href="https://policies.google.com/technologies/partner-sites">how Google uses information from sites or apps that use its services</a>. You can manage personalized advertising through <a className="underline" href="https://myadcenter.google.com/">Google My Ad Center</a> and review participating vendors' opt-out choices at <a className="underline" href="https://www.aboutads.info/choices/">AboutAds</a>. Where consent controls are available, use them to manage or withdraw your choices.</p>
-          <p>For privacy questions or requests, use our <Link to="/contact" className="underline">contact page</Link>.</p>
+          <p>For privacy questions or requests, email <a className="underline" href="mailto:support@habari.uk">support@habari.uk</a> or use our <Link to="/contact" className="underline">contact page</Link>.</p>
         </section>
 
         <section className="space-y-4">
           <h2 className="text-2xl font-bold text-navy-900">Third-party services</h2>
           <p>
-            We rely on service providers to host and deliver HABARI, process contact form submissions through Web3Forms and load external resources where used. When a page loads third-party content or you follow an external link, that provider may receive technical information such as your IP address, browser type, device details and the page or resource requested. Third-party services operate under their own privacy notices and terms.
+            We rely on service providers to host and deliver HABARI, route support emails through Cloudflare Email Routing, process contact form submissions through Web3Forms and load external resources where used. When a page loads third-party content or you follow an external link, that provider may receive technical information such as your IP address, browser type, device details and the page or resource requested. Third-party services operate under their own privacy notices and terms.
           </p>
         </section>
 
@@ -66,7 +66,7 @@ export function PrivacyPage() {
         <section className="space-y-4">
           <h2 className="text-2xl font-bold text-navy-900">Data security and retention</h2>
           <p>
-            We use reasonable measures intended to protect information handled through the website. No internet transmission or storage system can be guaranteed to be completely secure. Contact-form messages may be retained for as long as reasonably needed to respond, maintain business records or address follow-up questions, subject to applicable requirements. Technical logs may be retained by the relevant service providers under their own policies.
+            We use reasonable measures intended to protect information handled through the website. No internet transmission or storage system can be guaranteed to be completely secure. Contact-form messages and support emails may be retained for as long as reasonably needed to respond, maintain business records or address follow-up questions, subject to applicable requirements. Technical logs may be retained by the relevant service providers under their own policies.
           </p>
         </section>
 

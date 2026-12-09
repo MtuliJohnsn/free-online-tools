@@ -73,7 +73,7 @@ export function TermsPage() {
         <section className="space-y-4">
           <h2 className="text-2xl font-bold text-navy-900">Contact</h2>
           <p>
-            If you have questions about these terms, please reach out through our Contact Us page.
+            If you have questions about these terms, email <a className="underline" href="mailto:support@habari.uk">support@habari.uk</a> or use our Contact Us page.
           </p>
         </section>
       </article>
