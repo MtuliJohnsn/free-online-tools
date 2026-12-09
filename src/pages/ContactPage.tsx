@@ -121,6 +121,7 @@ export function ContactPage() {
         </aside>
 
         <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+          <p className="mb-6 text-sm text-slate-700">Email us directly at <a className="font-semibold underline" href="mailto:support@habari.uk">support@habari.uk</a> or use the form below.</p>
           {status === 'success' ? (
             <div role="status" className="flex flex-col items-start gap-4 animate-fade-in-up">
               <CheckCircle2 className="h-12 w-12 text-success-600" aria-hidden="true" />
