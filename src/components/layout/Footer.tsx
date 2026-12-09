@@ -36,6 +36,7 @@ export function Footer() {
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">
             Useful tools, inspiring discoveries and helpful resources — all in one place.
           </p>
+          <a href="mailto:support@habari.uk" className="mt-4 inline-block text-sm text-cyan-200 hover:underline">support@habari.uk</a>
         </div>
 
         <div>
