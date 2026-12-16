@@ -12,8 +12,12 @@ try {
  const compile=(path,filename)=>writeFileSync(resolve(temp,filename),ts.transpileModule(readFileSync(path,'utf8'), {compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2020}}).outputText.replace("from './practicalTools'","from './practicalTools.mjs'"));
  compile('src/lib/practicalTools.ts','practicalTools.mjs');
  compile('src/lib/pdfTools.ts','pdfTools.mjs');
+ compile('src/lib/expandedTools.ts','expandedTools.mjs');
+ compile('src/lib/imagePdf.ts','imagePdf.mjs');
  const f=await import(pathToFileURL(resolve(temp,'practicalTools.mjs')).href);
  const {processPdfs}=await import(pathToFileURL(resolve(temp,'pdfTools.mjs')).href);
+ const x=await import(pathToFileURL(resolve(temp,'expandedTools.mjs')).href);
+ const {imagesToPdf,imagePageLayout}=await import(pathToFileURL(resolve(temp,'imagePdf.mjs')).href);
  const approx=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,a+' should equal '+b);
  // Invoices: discount is applied before tax.
  assert.deepEqual(f.calculateInvoice([{quantity:2,rate:50}],10,5),{amounts:[100],subtotal:100,discountAmount:10,taxable:90,taxAmount:4.5,total:94.5});
@@ -68,5 +72,38 @@ try {
  const rotated=await processPdfs([bytes],'rotate','2',90);const rotatedDoc=await PDFDocument.load(rotated.bytes);assert.equal(rotatedDoc.getPage(1).getRotation().angle,90);assert.equal(rotatedDoc.getPage(0).getRotation().angle,0);
  await assert.rejects(()=>processPdfs([bytes],'extract','4'),/range/);
  assert.deepEqual(f.parsePdfPages('3,1-2,3',3),[2,0,1]);
- console.log('Practical utilities tests passed: invoice, expense, pay, prompt, token cost, masking, units, CSV, image sizing, QR and PDF operations');
+ // Date ranges count UTC civil dates; start is included, end usually excluded.
+ assert.deepEqual(x.dateDifference('2026-01-05','2026-01-12',false),{days:7,weekdays:5,weekendDays:2,weeks:1,remainingDays:0});
+ assert.equal(x.dateDifference('2026-01-05','2026-01-12',true).weekdays,6);
+ assert.equal(x.dateDifference('2024-02-28','2024-03-01',false).days,2);
+ assert.equal(x.dateDifference('2026-02-30','2026-03-01',false),null);
+ assert.equal(x.dateDifference('2026-03-01','2026-02-28',false),null);
+ // UTM encoding and preservation of query and fragment.
+ const url=new URL(x.buildUtmLink('https://example.com/p?color=red&utm_term=old#details',{source:'social media',medium:'email',campaign:'a&b',term:'',content:'link 1'}));
+ assert.equal(url.searchParams.get('utm_source'),'social media');assert.equal(url.searchParams.get('utm_campaign'),'a&b');assert.equal(url.searchParams.get('color'),'red');assert.equal(url.searchParams.has('utm_term'),false);assert.equal(url.hash,'#details');
+ assert.throws(()=>x.buildUtmLink('javascript:alert(1)',{source:'a',medium:'b',campaign:'c',term:'',content:''}),/HTTP/);
+ // Line cleanup respects first occurrence and case.
+ const clean=x.cleanLines('  Tea  \r\nCoffee\n\nTEA\nCoffee',{trim:true,blanks:true,duplicates:true,ignoreCase:true,sort:false});
+ assert.deepEqual(clean,{text:'Tea\nCoffee',before:5,after:2});
+ // JSON to table: quoted commas, sparse rows, formulas and nested values.
+ const table=x.jsonToCsv('[{"sku":"001","name":"Coffee, ground"},{"sku":"002","quantity":5,"name":"=1+1"}]');
+ assert.equal(table.rows,2);assert.equal(table.columns,3);assert.equal(table.output,'"sku","name","quantity"\r\n"001","Coffee, ground",""\r\n"002","\'=1+1","5"');
+ assert.throws(()=>x.jsonToCsv('{"a":1}'),/array/);
+ assert.equal(x.jsonToCsv('[{"a":{"b":1}}]',';').output,'"a"\r\n"{""b"":1}"');
+ // JSONL syntax and basic chat validation, exact error line numbers.
+ const good='{"messages":[{"role":"user","content":"Hi"},{"role":"assistant","content":"Hello"}]}';
+ assert.equal(x.validateJsonl(good+'\n',true).valid,1);assert.equal(x.validateJsonl(good+'\n\n{"a":1}',true).issues[0].line,2);
+ assert.equal(x.validateJsonl('{"a":1}\n{"b":2}',false).valid,2);
+ assert.equal(x.validateJsonl('{"messages":[{"role":"user","content":"Hi"}]}',true).issues.length,1);
+ // Subtitle extraction handles SRT and WebVTT and rejects missing timings.
+ const srt='1\n00:00:00,000 --> 00:00:01,000\n<i>Hello</i>\n\n2\n00:00:01,000 --> 00:00:02,000\nHello\n\n3\n00:00:02,000 --> 00:00:03,000\nGoodbye';
+ assert.deepEqual(x.subtitleTranscript(srt,true),{text:'Hello\nGoodbye',cues:3,lines:2});
+ assert.equal(x.subtitleTranscript('WEBVTT\n\nNOTE sample\nignore\n\n00:00.000 --> 00:01.000 align:start\n<v Speaker>Hello &amp; welcome</v>',true).text,'Hello & welcome');
+ assert.throws(()=>x.subtitleTranscript('not a subtitle',false),/timing/);
+ // Image-to-PDF: fit and actual two-page PDF document.
+ const layout=imagePageLayout(1200,1800,'a4','auto',24);approx(layout.width/layout.height,2/3);assert.ok(layout.x>=24&&layout.y>=24-1e-6);
+ const pixel=Uint8Array.from(Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=','base64'));
+ const built=await imagesToPdf([{bytes:pixel,type:'image/png'},{bytes:pixel,type:'image/png'}],'letter','landscape',24);
+ const imageDoc=await PDFDocument.load(built);assert.equal(imageDoc.getPageCount(),2);assert.equal(imageDoc.getPage(0).getWidth(),792);
+ console.log('Practical utilities tests passed, including date, UTM, text cleanup, JSON/JSONL, subtitle, and image to PDF operations');
 } finally { rmSync(temp,{recursive:true,force:true}); }

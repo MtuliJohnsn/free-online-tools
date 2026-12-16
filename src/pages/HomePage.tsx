@@ -271,9 +271,9 @@ export function HomePage() {
       <section className="border-y border-white/[0.07] bg-[#101425] px-4 py-12 sm:px-6" aria-labelledby="ai-workbench-title">
         <div className="mx-auto max-w-7xl">
           <h2 id="ai-workbench-title" className="text-2xl font-semibold text-white sm:text-3xl">AI workflow tools</h2>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300">Prepare clearer prompts, model API costs, and review text for common private details. These utilities work locally without sending requests to an AI model.</p>
-          <div className="mt-6 grid gap-3 sm:grid-cols-3">
-            {['ai-prompt-builder','ai-token-cost-estimator','ai-text-redactor'].map(slug => {
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300">Prepare clearer prompts, estimate API costs, review text for common private details, and validate JSONL datasets. These utilities work locally without sending requests to an AI model.</p>
+          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {['ai-prompt-builder','ai-token-cost-estimator','ai-text-redactor','ai-jsonl-validator'].map(slug => {
               const tool = findTool(slug);
               if (!tool) return null;
               const Icon = tool.icon;

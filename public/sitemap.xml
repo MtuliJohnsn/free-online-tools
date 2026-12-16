@@ -402,4 +402,28 @@
   <url><loc>https://habari.uk/tools/ai-text-redactor</loc></url>
   <url><loc>https://habari.uk/tools/unit-converter</loc></url>
   <url><loc>https://habari.uk/tools/csv-to-json-converter</loc></url>
+  <url>
+    <loc>https://habari.uk/tools/image-to-pdf</loc>
+  </url>
+  <url>
+    <loc>https://habari.uk/tools/text-to-speech</loc>
+  </url>
+  <url>
+    <loc>https://habari.uk/tools/subtitle-to-transcript</loc>
+  </url>
+  <url>
+    <loc>https://habari.uk/tools/date-difference-calculator</loc>
+  </url>
+  <url>
+    <loc>https://habari.uk/tools/utm-link-builder</loc>
+  </url>
+  <url>
+    <loc>https://habari.uk/tools/text-cleaner</loc>
+  </url>
+  <url>
+    <loc>https://habari.uk/tools/json-to-csv-converter</loc>
+  </url>
+  <url>
+    <loc>https://habari.uk/tools/ai-jsonl-validator</loc>
+  </url>
 </urlset>
