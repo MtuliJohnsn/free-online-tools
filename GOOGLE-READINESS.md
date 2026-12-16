@@ -40,3 +40,5 @@ A further expansion includes image-to-PDF, on-device speech playback, subtitle-t
 ## Source-backed guide review (December 16)
 
 Nine selected provider guides (ChatGPT, Claude, Google Gemini, Perplexity, NotebookLM, Canva, Adobe Firefly, GitHub Copilot and DeepL Write) now link to specific official help articles supporting the documented workflow. Each contains a distinct original practice task, expected behavior and a self-scoring checklist. Guide prompts and exercises can be copied; the site does not send them to a provider. The documentation review is not hands-on testing. Other provider guides still require ongoing editorial review.
+
+A second review batch adds ten documented workflows for Cursor, Replit, Bolt, Zapier, n8n, Ollama, Runway, CapCut, Descript and ElevenLabs. The AI directory has a combined documentation/exercise filter with 19 eligible guides. The label distinguishes these editorially checked sources from unreviewed guides without claiming a provider benchmark or feature test.

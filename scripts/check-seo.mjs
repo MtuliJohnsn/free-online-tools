@@ -39,7 +39,10 @@ for(const [path,data] of Object.entries(routes)){
 }
 const reviewedGuideSource=readFileSync('src/data/reviewedAIWorkflows.ts','utf8');
 const reviewedGuideSlugs=[...reviewedGuideSource.matchAll(/^  ['"]?([a-z0-9-]+)['"]?: \{$/gm)].map(match=>match[1]);
-assert.equal(reviewedGuideSlugs.length,9,'Expected nine documentation-reviewed AI guides');
+assert.equal(reviewedGuideSlugs.length,19,'Expected nineteen documentation-reviewed AI guides');
+const directoryHtml=readFileSync('dist/ai-tools.html','utf8');
+assert.match(directoryHtml,/Guides with reviewed documentation and exercises \(<!-- -->19<!-- -->\)/);
+assert.equal((directoryHtml.match(/Official sources and practice exercise/g)||[]).length,19,'Reviewed guide directory labels');
 for(const slug of reviewedGuideSlugs){
  const path='/tools/'+slug;
  assert.ok(routes[path],path);

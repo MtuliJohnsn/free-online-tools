@@ -19,6 +19,7 @@ import {
 import { useDocumentMeta } from '@/lib/useDocumentMeta';
 import { Link } from '@/lib/router';
 import { AI_TOOL_DIRECTORY } from '@/data/aiTools';
+import { REVIEWED_WORKFLOWS } from '@/data/reviewedAIWorkflows';
 
 type Category =
   | 'All tools'
@@ -88,6 +89,7 @@ const CATEGORY_DESCRIPTIONS: Record<Exclude<Category, 'All tools'>, string> = {
 };
 
 const TOOLS: AITool[] = AI_TOOL_DIRECTORY;
+const REVIEWED_COUNT = TOOLS.filter(tool => Object.prototype.hasOwnProperty.call(REVIEWED_WORKFLOWS, tool.slug)).length;
 
 export function AIToolsPage() {
   useDocumentMeta({
@@ -97,14 +99,15 @@ export function AIToolsPage() {
 
   const [category, setCategory] = useState<Category>('All tools');
   const [query, setQuery] = useState('');
+  const [reviewedOnly, setReviewedOnly] = useState(false);
   const filtered = useMemo(() => {
     const term = query.trim().toLowerCase();
     return TOOLS.filter((tool) => {
       const matchesCategory = category === 'All tools' || tool.category === category;
       const matchesSearch = !term || [tool.name, tool.category, tool.description, tool.bestFor].join(' ').toLowerCase().includes(term);
-      return matchesCategory && matchesSearch;
+      return matchesCategory && matchesSearch && (!reviewedOnly || Object.prototype.hasOwnProperty.call(REVIEWED_WORKFLOWS, tool.slug));
     });
-  }, [category, query]);
+  }, [category, query, reviewedOnly]);
 
   return (
     <div className="min-h-screen bg-[#f5f6ff]">
@@ -258,9 +261,17 @@ export function AIToolsPage() {
           )}
         </div>
 
+        <label className="mt-5 flex cursor-pointer items-start gap-3 rounded-xl border border-violet-100 bg-white p-4">
+          <input type="checkbox" checked={reviewedOnly} onChange={event => setReviewedOnly(event.target.checked)} className="mt-1 h-4 w-4 accent-violet-700" />
+          <span>
+            <span className="block font-semibold text-slate-900">Guides with reviewed documentation and exercises ({REVIEWED_COUNT})</span>
+            <span className="mt-1 block text-sm text-slate-600">Find guides with official help links and a practice task you can score yourself.</span>
+          </span>
+        </label>
+
         <div className="mt-7 flex items-center justify-between gap-3">
           <p className="text-sm font-semibold text-slate-600" aria-live="polite">{filtered.length} {filtered.length === 1 ? 'tool' : 'tools'} found</p>
-          {(query || category !== 'All tools') && <button type="button" onClick={() => { setQuery(''); setCategory('All tools'); }} className="text-sm font-bold text-primary-700 hover:text-primary-900">Clear filters</button>}
+          {(query || category !== 'All tools' || reviewedOnly) && <button type="button" onClick={() => { setQuery(''); setCategory('All tools'); setReviewedOnly(false); }} className="text-sm font-bold text-primary-700 hover:text-primary-900">Clear filters</button>}
         </div>
 
         {filtered.length ? (
@@ -284,6 +295,7 @@ export function AIToolsPage() {
                 <div className="mt-4 flex items-center gap-2 text-xs font-semibold text-emerald-700">
                   <Check className="h-4 w-4" /> {tool.access}
                 </div>
+                {Object.prototype.hasOwnProperty.call(REVIEWED_WORKFLOWS, tool.slug) && <p className="mt-3 flex items-center gap-2 text-xs font-semibold text-violet-700"><BookOpen className="h-4 w-4" aria-hidden="true" /> Official sources and practice exercise</p>}
                 <Link to={tool.guideUrl} className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-slate-950 to-violet-950 px-4 py-3 text-sm font-bold text-white shadow-md shadow-violet-200/60 transition hover:from-violet-700 hover:to-indigo-700 focus:outline-none focus:ring-4 focus:ring-violet-200">
                   Read {tool.name} guide <ArrowRight className="h-4 w-4" />
                 </Link>
@@ -294,7 +306,7 @@ export function AIToolsPage() {
           <div className="mt-6 rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center">
             <Search className="mx-auto h-8 w-8 text-slate-400" />
             <h3 className="mt-3 text-lg font-bold text-slate-900">No matching AI tools</h3>
-            <p className="mt-1 text-sm text-slate-600">Try another search or choose a different category.</p>
+            <p className="mt-1 text-sm text-slate-600">Try another search or change the category or documentation filter.</p>
           </div>
         )}
       </section>

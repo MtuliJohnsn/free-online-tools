@@ -170,4 +170,167 @@ export const REVIEWED_WORKFLOWS: Record<string, ReviewedWorkflow> = {
       checks: ['12 sample packs retained', 'Friday shipping remains conditional on Wednesday labels', 'Address confirmation is still requested by tomorrow'],
     },
   },
+  cursor: {
+    title: 'Review an AI-generated change to an existing project',
+    context: 'Cursor’s published agent guidance emphasizes inspecting changes and running a review rather than trusting generated code automatically. Interface names may differ across releases.',
+    steps: [
+      'Create a disposable Git branch in a small project. Ask the coding agent to explain the target function before editing it.',
+      'Provide the exercise requirements and request a minimal patch plus tests. Inspect the diff for unrelated changes.',
+      'Run the tests yourself and review the changed files before committing; use the agent review feature if available as a second pass.',
+    ],
+    caution: 'Do not let a coding agent modify production data, credentials, or unrelated files. A suggested review is not an independent security assessment.',
+    sources: [{ label: 'Cursor: Agent coding and review best practices', url: 'https://prod.cursor.com/blog/agent-best-practices' }],
+    exercise: {
+      input: 'Add a function normalizeTags(text) to a small JavaScript project. Split on commas, trim spaces, lowercase, remove empty items and keep the first occurrence of each unique tag. Input: "News, Tech, news, , DESIGN". Add tests without changing unrelated files.',
+      expected: 'The result is ["news", "tech", "design"]; an empty input returns an empty array.',
+      checks: ['Output order and case correct', 'Duplicates and blank tags removed', 'Empty-input test passes', 'No unrelated files changed'],
+    },
+  },
+  replit: {
+    title: 'Build and manually verify a tiny web app',
+    context: 'Replit Agent can help produce project code and, in supported modes, perform app testing. A minimal client-side app makes it easy to independently check the results.',
+    steps: [
+      'Create a separate project for the exercise and ask for an app that performs a single calculation without authentication, storage or external APIs.',
+      'Run the preview and enter the sample values. Test a quantity of zero and invalid or blank inputs as well as the ordinary case.',
+      'Review the calculation code and responsive layout; use Agent’s app testing if your plan supports it, but verify the outputs yourself.',
+    ],
+    caution: 'Keep this prototype private and check the provider’s usage or deployment charges before enabling hosting or extra services.',
+    sources: [{ label: 'Replit: Agent app testing', url: 'https://docs.replit.com/features/agent/app-testing' }],
+    exercise: {
+      input: 'Create a small cart total calculator with price $12.50, quantity 3 and a 10% discount. Display subtotal, discount and final total. Reject negative quantities and prices. No API, database or sign-in.',
+      expected: 'Subtotal $37.50; discount $3.75; final total $33.75. Zero quantity produces $0.00.',
+      checks: ['Displayed values match all three amounts', 'Zero quantity returns zero', 'Negative inputs rejected', 'Preview remains usable on a narrow screen'],
+    },
+  },
+  'bolt-new': {
+    title: 'Prototype one browser feature without a backend',
+    context: 'Bolt’s QuickStart shows how a written project description leads to a generated app and interactive preview. A small client-only prototype is a sensible first test.',
+    steps: [
+      'Enter the exercise scope and specify that all calculations happen in the browser with no database or login.',
+      'Wait for the preview, then try the preset case, a second case, and the reset control.',
+      'Inspect the generated code and check the arithmetic, mobile layout and empty input handling before exporting or deploying.',
+    ],
+    caution: 'Do not request unnecessary third-party integrations. Confirm usage limits or charges before increasing project scope.',
+    sources: [{ label: 'Bolt: Getting started and trying the preview', url: 'https://support.bolt.new/building/quickstart' }],
+    exercise: {
+      input: 'Create a simple split-bill calculator: bill amount, number of people, and tip percentage. Start with $48, 4 people and 20% tip. Show total and per-person cost; validate positive integer guest counts and add a reset button.',
+      expected: 'Total $57.60; $14.40 each. With zero tip, the result is $12.00 each.',
+      checks: ['Default total and per-person amount correct', 'Zero-tip calculation correct', 'Zero or fractional guest count rejected', 'Reset restores documented defaults'],
+    },
+  },
+  zapier: {
+    title: 'Test a workflow before connecting production data',
+    context: 'Classic Zap testing creates representative records for individual steps. Action tests can have real effects in connected apps, so use only a disposable destination and fictional data.',
+    steps: [
+      'Create a test-only source and destination table with the fields order_id, item and quantity. Do not connect an active customer or order system.',
+      'Configure a Classic Zap to read a new test row and write the selected fields to the destination. Test each step and inspect the sample record.',
+      'Run the exercise twice in an isolated test. Examine whether duplicate IDs become duplicate records and plan an explicit prevention rule before enabling real data.',
+    ],
+    caution: 'Tests can create or modify records. Keep real accounts, customer data and messages out of the trial. Newer workflow types may use a different testing interface.',
+    sources: [{ label: 'Zapier: Test Classic Zap steps', url: 'https://help.zapier.com/hc/en-us/articles/18811411817741-Test-Classic-Zap-steps' }],
+    exercise: {
+      input: 'Use a fictional row: order_id=DEMO-104, item=Notebook, quantity=2. Map those three fields into a disposable destination table. Repeat the same ID and check whether the row is duplicated.',
+      expected: 'A destination record with exactly the specified values. A repeated ID should be identified as a duplicate risk, not silently assumed safe.',
+      checks: ['All three fields mapped accurately', 'Only disposable test records used', 'Duplicate behavior observed and documented'],
+    },
+  },
+  n8n: {
+    title: 'Test data transformations without activating a workflow',
+    context: 'n8n distinguishes manually running a workflow for testing from automatic execution after publication. Use manual execution to inspect sample inputs and outputs first.',
+    steps: [
+      'Create a new unpublished workflow with a manual trigger and a node that produces the fictional input below.',
+      'Add a transformation that calculates quantity multiplied by unit cost for each record. Run manually and inspect the node output.',
+      'Add a test for an invalid quantity, then inspect execution results. Do not publish until validation and error behavior are understood.',
+    ],
+    caution: 'Even a manual execution may perform real actions if connected to external systems. This exercise needs no external credentials or live integrations.',
+    sources: [{ label: 'n8n: Manual, partial and automatic executions', url: 'https://docs.n8n.io/build/understand-workflows/understand-executions/types-of-executions' }],
+    exercise: {
+      input: 'Create two fictional items: {"sku":"A","quantity":3,"unitCost":4.5} and {"sku":"B","quantity":2,"unitCost":7}. Add a lineTotal field to each; also test a record with quantity=-1.',
+      expected: 'Line totals 13.50 and 14.00. The negative-quantity record should be rejected or clearly flagged.',
+      checks: ['Both line totals correct', 'Original SKU fields preserved', 'Invalid quantity does not silently pass'],
+    },
+  },
+  ollama: {
+    title: 'Evaluate a small model on your own device',
+    context: 'Ollama’s official quickstart describes choosing a local model or signing in for cloud models. For a local trial, verify the selected model and hardware requirements before downloading.',
+    steps: [
+      'Install from the official provider if appropriate and inspect available local models. Choose one that fits your disk space and memory, including the model’s license.',
+      'Run the exercise in a local model session, without external connectors or private documents. Record the model name and version.',
+      'Compare the output with the expected answer and repeat with the same input if needed; note any invalid format or incorrect arithmetic.',
+    ],
+    caution: 'Choosing Ollama does not guarantee that every model or integration runs locally. Cloud models, connected applications and logs may have separate data handling.',
+    sources: [{ label: 'Ollama: Official quickstart', url: 'https://github.com/ollama/ollama/blob/main/docs/quickstart.mdx' }],
+    exercise: {
+      input: 'Classify these fictional tickets: "Cannot sign in", "Wrong item arrived", "Invoice copy please". Use only categories account, delivery, and billing. Return a JSON array with id (1, 2, 3) and category. No other text.',
+      expected: 'Valid JSON: [{"id":1,"category":"account"},{"id":2,"category":"delivery"},{"id":3,"category":"billing"}].',
+      checks: ['Output parses as JSON', 'All three labels correct', 'No added records or commentary'],
+    },
+  },
+  runway: {
+    title: 'Animate a still image with a controlled camera move',
+    context: 'Runway’s image-to-video guidance explains that the starting image sets the visual scene while the text request mainly specifies movement and camera behavior.',
+    steps: [
+      'Use a still photograph you own, such as an object on a table with a simple background.',
+      'Write a brief movement instruction. Generate a short preview with an available image-to-video model and inspect the full result.',
+      'Change only one motion instruction at a time, then compare the new draft with the previous one.',
+    ],
+    caution: 'Watch for bending objects, new text, unexpected movements and visual flicker. Check the model’s available generation credits and usage terms.',
+    sources: [{ label: 'Runway: Image-to-video prompting guide', url: 'https://help.runwayml.com/hc/en-us/articles/48324313115155-Image-to-Video-Prompting-Guide' }],
+    exercise: {
+      input: 'Source image: your own photograph of a plain ceramic mug on a table. Motion request: slow, smooth camera push toward the mug; soft steam drifts upward while the mug and table remain still.',
+      expected: 'A coherent short clip with gentle movement, stable object geometry and no unnecessary scene changes.',
+      checks: ['Camera movement is smooth', 'Mug stays recognizable and stable', 'Background shows no distracting new objects or flicker'],
+    },
+  },
+  capcut: {
+    title: 'Check captions against the original spoken audio',
+    context: 'CapCut offers ways to generate, edit and export captions. The provider’s instructions describe different options depending on the editor and available plan.',
+    steps: [
+      'Record the exercise script in your own voice and import the short clip into the editor.',
+      'Use an available caption-recognition option or enter the captions manually. Correct transcription mistakes while checking timing against the recording.',
+      'Preview at phone size and export an available video or caption file. Open the exported result to check readability and synchronization.',
+    ],
+    caution: 'Some recognition or export options may require a paid plan. Use media you have rights to and review names and numbers manually.',
+    sources: [{ label: 'CapCut: Transcript editing and captions', url: 'https://www.capcut.com/resource/tools-to-edit-a-video-by-editing-its-transcript-what-actually-cuts-the-clip' }],
+    exercise: {
+      input: 'Record: "Today we packed twelve notebooks. The first box has seven. The second has five. Our pickup is at four thirty." Create accurate captions for the recording.',
+      expected: 'All four sentences and numbers retained in correctly timed, readable captions.',
+      checks: ['Twelve, seven, five and four thirty preserved', 'Captions match speech timing', 'Exported captions or video open correctly'],
+    },
+  },
+  descript: {
+    title: 'Correct a transcript without cutting the recording',
+    context: 'Descript distinguishes text correction from other editing actions that can alter media. Correct mode is intended to fix transcription text while preserving the underlying recording.',
+    steps: [
+      'Import a short recording you own and review the transcript for misspellings and missing words.',
+      'Use transcript correction, not deletion of spoken content, to update any incorrectly transcribed words.',
+      'Listen again, then export an SRT or VTT subtitle file where available. Check timing and text against the recording.',
+    ],
+    caution: 'Embedded captions and separate subtitle files are different deliverables. Check the export format needed by your video platform.',
+    sources: [
+      { label: 'Descript: Correct a transcript', url: 'https://help.descript.com/script-editing/correct-your-transcript' },
+      { label: 'Descript: Export subtitle files', url: 'https://help.descript.com/export-and-share/subtitles' },
+    ],
+    exercise: {
+      input: 'Record this sentence: "Mina will deliver the blue folders at 2 pm on Tuesday." Inspect the transcript, correct any spelling or punctuation errors, and export subtitles.',
+      expected: 'Subtitles preserve Mina, blue folders, 2 pm and Tuesday, with the original audio unchanged.',
+      checks: ['Name, item and schedule match audio', 'No spoken phrase removed', 'Subtitle file contains readable timed lines'],
+    },
+  },
+  elevenlabs: {
+    title: 'Create and review a short narration sample',
+    context: 'ElevenLabs’ text-to-speech documentation describes voice and model choices for generating narration from written text. A short script is a manageable way to evaluate clarity.',
+    steps: [
+      'Choose an available authorized synthetic voice without imitating an identifiable person, then paste the exercise script.',
+      'Listen to the preview for omissions, clear numbers, natural pauses and pronunciation. Adjust punctuation or appropriate settings and compare versions.',
+      'Check the export and intended commercial-use permissions before using the narration in a published video.',
+    ],
+    caution: 'Do not clone a voice without permission. Model capabilities, credits and language or export support can vary.',
+    sources: [{ label: 'ElevenLabs: Text-to-speech overview', url: 'https://elevenlabs.io/docs/overview/capabilities/text-to-speech' }],
+    exercise: {
+      input: 'Narrate: "Welcome to the workshop. We will begin at nine fifteen. Bring two sheets of paper and one pencil. After a short break, we will return at ten thirty." Use a calm instructional delivery.',
+      expected: 'An intelligible short recording with all numbers and instructions present, natural phrasing and no added claims.',
+      checks: ['Nine fifteen and ten thirty pronounced clearly', 'Two sheets and one pencil retained', 'No missing or invented sentences'],
+    },
+  },
 };
