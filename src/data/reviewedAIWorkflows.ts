@@ -333,4 +333,229 @@ export const REVIEWED_WORKFLOWS: Record<string, ReviewedWorkflow> = {
       checks: ['Nine fifteen and ten thirty pronounced clearly', 'Two sheets and one pencil retained', 'No missing or invented sentences'],
     },
   },
+  grammarly: {
+    "title": "Proofread a product note without changing the facts",
+    "context": "Grammarly’s editing interface lets you consider individual suggestions and either keep or reject them. A short product note helps separate genuine corrections from unnecessary changes to factual details.",
+    "steps": [
+      "Open a supported Grammarly editing surface and paste the sample note. Make a copy before editing.",
+      "Review the subject–verb agreement and spelling suggestions first. Consider optional style changes separately and reject any edit that changes a product attribute or a promise.",
+      "Compare the final note with the original. Check every numeric detail and read it aloud for clarity."
+    ],
+    "caution": "Suggestions are not fact checks. Access to more extensive rewrites can depend on your account, and confidential copy should not be uploaded without permission.",
+    "sources": [
+      {
+        "label": "Grammarly: Editor user guide",
+        "url": "https://support.grammarly.com/hc/en-us/articles/360003474732-Grammarly-Editor-user-guide"
+      }
+    ],
+    "exercise": {
+      "input": "Proofread this fictional product note: The travel pouch have three compartments and comes in two colors. Each order includes one pouch. We usualy dispatch within two business days.",
+      "expected": "The travel pouch has three compartments and comes in two colors. Each order includes one pouch. We usually dispatch within two business days.",
+      "checks": [
+        "Agreement and spelling corrected",
+        "Three compartments, two colors and one pouch retained",
+        "Dispatch estimate still says usually and two business days"
+      ]
+    }
+  },
+  'notion-ai': {
+    "title": "Turn a project page into a status brief",
+    "context": "Notion documents an AI block that can generate content from selected context and can be refreshed later. Use a separate fictional project page to see whether a summary distinguishes completed work from pending tasks.",
+    "steps": [
+      "Create a scratch Notion page and enter the fictional project notes below. Do not connect any real workspace or private sources for this exercise.",
+      "Where available, add an AI block with a custom request for a three-part summary: completed, outstanding and blockers. Limit the context to the sample page and disable additional sources where possible.",
+      "Check the summary against the notes. Change the sample status of the photos to complete, regenerate if available, and confirm the updated summary no longer lists them as outstanding."
+    ],
+    "caution": "Review the context and permissions for each request. Refreshing a summary may use AI capacity and may not automatically happen when the source changes.",
+    "sources": [
+      {
+        "label": "Notion: AI features and AI blocks",
+        "url": "https://www.notion.com/help/notion-ai-faqs"
+      }
+    ],
+    "exercise": {
+      "input": "Project: fictional craft fair. Booth reserved and deposit paid. Product photos due Wednesday, assigned to Jo. Price labels cannot be printed until the price list is approved. Create a short summary of completed work, next tasks and blockers using only these notes.",
+      "expected": "Booth and deposit complete; Jo’s photos due Wednesday; label printing blocked by price approval. No approval date is given.",
+      "checks": [
+        "Completed and outstanding work clearly separated",
+        "Jo and Wednesday retained",
+        "Label printing dependency retained",
+        "No invented price approval or date"
+      ]
+    }
+  },
+  'lm-studio': {
+    "title": "Evaluate a downloaded model without an internet connection",
+    "context": "LM Studio supports running downloaded compatible model files on your own machine; discovering and downloading new models and runtimes requires a connection. A tiny structured-data task is useful for comparing the output and resource needs of a local model.",
+    "steps": [
+      "Consult the system requirements and model license. In LM Studio, select and download a compatible model that your hardware can accommodate; avoid starting with an oversized model.",
+      "Load that model in the chat workspace. After downloads and setup are complete, disconnect from the internet if convenient and safe, then run the sample using a new chat.",
+      "Inspect the response, confirm it is valid JSON and compare each value with the input. Record the model name and whether loading, speed and memory use were acceptable for your machine."
+    ],
+    "caution": "A model running locally can still make mistakes. Check any other connected services, plugins or network settings separately before using private information.",
+    "sources": [
+      {
+        "label": "LM Studio: Getting started and loading models",
+        "url": "https://lmstudio.ai/docs/app/basics"
+      },
+      {
+        "label": "LM Studio: Which functions work offline",
+        "url": "https://lmstudio.ai/docs/app/offline"
+      }
+    ],
+    "exercise": {
+      "input": "Return only a JSON object with keys item, quantity and available. Inventory note: blue notebook, 7 units, in stock. Use a number for quantity and a boolean for available.",
+      "expected": "A valid JSON object with item equal to blue notebook, quantity 7 (number), and available true (boolean).",
+      "checks": [
+        "Output parses as JSON without extra prose",
+        "All three values and data types are correct",
+        "Model responds offline after setup"
+      ]
+    }
+  },
+  midjourney: {
+    "title": "Compare landscape and portrait compositions",
+    "context": "Midjourney’s aspect-ratio setting controls the relationship between an image’s width and height rather than guaranteeing a particular pixel resolution. Generating the same subject in two formats reveals whether a composition survives a change in shape.",
+    "steps": [
+      "Use the sample description in a new generation, with the landscape ratio parameter at the end. Save a candidate if your plan allows it.",
+      "Generate again using the same description and the portrait ratio. Keep other settings as consistent as possible; the generated image will not necessarily be identical.",
+      "Compare both results at the sizes where they will be used. Inspect their width-to-height proportions, object placement, background space and any visual defects."
+    ],
+    "caution": "Generation access and output dimensions vary by model, settings and plan. Check the intended usage rights before exporting or publishing.",
+    "sources": [
+      {
+        "label": "Midjourney: Aspect ratio and parameter syntax",
+        "url": "https://docs.midjourney.com/hc/en-us/articles/31894244298125-Aspect-Ratio"
+      }
+    ],
+    "exercise": {
+      "input": "A single orange ceramic vase on a pale stone shelf, soft window light, understated editorial photography, uncluttered background, no lettering. First use --ar 16:9, then replace it with --ar 9:16.",
+      "expected": "Two usable compositions in opposite orientations, with one recognizable vase and room around it; exact pixel sizes may differ.",
+      "checks": [
+        "Landscape is wider than tall and portrait taller than wide",
+        "Both keep the subject recognizable",
+        "No unintended text or severe visual defect"
+      ]
+    }
+  },
+  make: {
+    "title": "Test a filter with a boundary value",
+    "context": "Make’s scenario filters examine data between modules and send matching bundles onward. A small test with a boundary value can reveal a comparison error before a workflow acts on production data.",
+    "steps": [
+      "Create a disposable scenario using test data only. Configure a source containing three fictional records; use a non-destructive test output or inspect execution results instead of sending messages.",
+      "Add a filter between modules. Configure the quantity field as a number and choose a condition of quantity greater than or equal to 10.",
+      "Run the scenario manually with the sample records. Inspect which bundles reach the downstream module and which are stopped. Leave scheduling off and do not connect production accounts."
+    ],
+    "caution": "A filter is not authorization or validation for consequential actions. Check duplicates, missing values and data types before connecting a real service.",
+    "sources": [
+      {
+        "label": "Make: Filtering data between modules",
+        "url": "https://help.make.com/filtering"
+      },
+      {
+        "label": "Make: Testing a scenario",
+        "url": "https://help.make.com/step-5-test-your-scenario"
+      }
+    ],
+    "exercise": {
+      "input": "Use three fictional records: A, quantity 9; B, quantity 10; C, quantity 11. Pass records whose numeric quantity is at least 10. Keep the scenario in a test-only state.",
+      "expected": "B and C pass. A is stopped. Exactly two records reach the downstream test module.",
+      "checks": [
+        "Quantity 9 does not pass",
+        "Quantity 10 passes",
+        "Quantity 11 passes",
+        "Only test output used"
+      ]
+    }
+  },
+  'figma-ai': {
+    "title": "Generate an editable mobile checkout wireframe",
+    "context": "Figma describes generating editable interface drafts from written design briefs, with the agent becoming the entry point in its newer rollout. This exercise focuses on requirements and editable design layers, not a working payment system.",
+    "steps": [
+      "Open a disposable Figma Design file for which you have editing access. Find the available AI draft-generation or agent interface, if supported on your account.",
+      "Use the fictional checkout brief. Review the proposed screen before spending additional credits on changes; manually edit the text and layout where necessary.",
+      "At mobile width, inspect the order of information, readability and ability to select and edit components. Annotate what would still need to be implemented and tested in a real application."
+    ],
+    "caution": "A design draft does not process payments or validate input. Never use real card details or customer information in a mockup.",
+    "sources": [
+      {
+        "label": "Figma: Generating editable drafts",
+        "url": "https://help.figma.com/hc/en-us/articles/23955143044247-Use-First-Draft-with-Figma-AI"
+      },
+      {
+        "label": "Figma: Writing a scoped agent brief",
+        "url": "https://help.figma.com/hc/en-us/articles/43707097479575-Best-practices-for-optimizing-AI-credits-with-the-Figma-agent"
+      }
+    ],
+    "exercise": {
+      "input": "Design one editable 390 px-wide mobile checkout wireframe for a fictional bookstore. Show two books at $12 each, $5 shipping, $0 estimated tax, total $29, and a clearly labeled review order button. Include an edit-cart link. Use placeholder payment text only.",
+      "expected": "A readable editable wireframe with the correct subtotal and total, explicit shipping and tax assumptions, and clear review and edit controls.",
+      "checks": [
+        "Total is $29 and all charges visible",
+        "Review and edit controls distinct",
+        "Key elements can be edited",
+        "No real payment information requested"
+      ]
+    }
+  },
+  'hugging-face': {
+    "title": "Inspect a model card before downloading a model",
+    "context": "Hugging Face model cards can describe intended uses, evaluation information, known constraints and model metadata. The contents depend on what the publisher provides, so a missing detail must not be interpreted as permission or proof.",
+    "steps": [
+      "Find a candidate model in the Hub for the example task. Open its model card and note its exact repository name and revision or date when available.",
+      "Record where the card describes the intended task, supported languages or inputs, limitations, and license. Write not stated for any item you cannot verify instead of filling the gap from memory.",
+      "Assess whether the card supports your proposed use. Compare a second candidate if key information is missing; check the actual license and model requirements before downloading or deployment."
+    ],
+    "caution": "A model card is a starting point, not a security audit. Do not run untrusted custom code or assume that a downloadable model has unrestricted commercial rights.",
+    "sources": [
+      {
+        "label": "Hugging Face: Model cards",
+        "url": "https://huggingface.co/docs/hub/main/en/model-cards"
+      },
+      {
+        "label": "Hugging Face: Model card template and limitations",
+        "url": "https://huggingface.co/docs/hub/en/model-card-annotated"
+      }
+    ],
+    "exercise": {
+      "input": "Find a candidate model for classifying short English support messages into delivery, returns and other. Record its repository name, supported task/language, license, one limitation and what test you would run. Mark any unverified fields as not stated.",
+      "expected": "A short evidence-based suitability note that separates what the publisher documents from what still needs testing. A general sentiment model is not automatically suitable for those three labels.",
+      "checks": [
+        "Exact model repository recorded",
+        "Task, language and license checked",
+        "Missing limitations acknowledged",
+        "Proposed three-label evaluation is relevant"
+      ]
+    }
+  },
+  'semantic-scholar': {
+    "title": "Compare citation counts with actual relevance",
+    "context": "Semantic Scholar can rank literature using several sort options, and its citation counts reflect the material indexed in its corpus. A highly cited paper may be foundational but may not directly answer a narrow question.",
+    "steps": [
+      "Search for the topic in the exercise and collect two relevant-looking records using the default or relevance ordering.",
+      "Switch the search sorting to citation count if available and note whether the leading records change. Open their abstracts or publisher pages, then identify which paper actually addresses the specific question.",
+      "For one relevant record, record its title, authors, publication year and DOI or stable link. Write what the evidence does and does not establish; do not use citation count as a quality score."
+    ],
+    "caution": "Coverage and citation counts can differ across databases. Check publication type and read the actual work before repeating its findings.",
+    "sources": [
+      {
+        "label": "Semantic Scholar: Search ranking and sorting",
+        "url": "https://webflow.semanticscholar.org/faq/ranking-function"
+      },
+      {
+        "label": "Semantic Scholar: Where citation counts come from",
+        "url": "https://webflow.semanticscholar.org/faq/estimated-citations"
+      }
+    ],
+    "exercise": {
+      "input": "Search for research on retrieval practice and vocabulary learning. Compare one relevant result with a highly cited result. Record the exact paper details, what population or task it studies, and why citation count alone cannot answer the question.",
+      "expected": "A traceable comparison showing how directly each article addresses vocabulary learning. The most cited record need not be the most relevant.",
+      "checks": [
+        "Two identifiable records compared",
+        "Study scope supported by the abstract or original paper",
+        "Citation count not treated as proof",
+        "Unclear details marked as unknown"
+      ]
+    }
+  },
 };
