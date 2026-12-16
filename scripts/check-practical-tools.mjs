@@ -36,6 +36,13 @@ try {
  const redacted=f.redactText('Email sample@example.com; URL https://example.com; IP 192.0.2.1; Project A+B',{email:true,url:true,ipv4:true,phone:false,custom:'A+B'});
  assert.equal(redacted.output,'Email [EMAIL]; URL [URL] IP [IP]; Project [CUSTOM]');
  assert.equal(redacted.counts.CUSTOM,1);
+ const phoneOptions={email:true,url:true,ipv4:true,phone:true,custom:''};
+ for(const phone of ['+1 (555) 123-4567','(555) 123-4567','555-123-4567','5551234567','+44 20 7946 0958']){
+   const result=f.redactText('Call '+phone+'.',phoneOptions);
+   assert.equal(result.output,'Call [PHONE].',phone);
+   assert.equal(result.counts.PHONE,1);
+ }
+ assert.equal(f.redactText('Contact sample@example.com or +1 (555) 123-4567. Visit https://example.com for the sample project. Server: 192.0.2.1.',phoneOptions).output,'Contact [EMAIL] or [PHONE]. Visit [URL] for the sample project. Server: [IP].');
  // Unit conversions and quoted CSV.
  approx(f.convertUnit(5,'length','km','mi'),5000/1609.344);approx(f.convertUnit(32,'temperature','F','C'),0);
  assert.equal(f.convertUnit(-274,'temperature','C','F'),null);

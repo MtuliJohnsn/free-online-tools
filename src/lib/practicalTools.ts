@@ -57,7 +57,10 @@ export function redactText(text:string, options:RedactionSettings) {
   if(options.url) replace('URL', /\b(?:https?:\/\/|www\.)[^\s<>"']+/gi);
   if(options.email) replace('EMAIL', /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi);
   if(options.ipv4) replace('IP', /\b(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\b/g);
-  if(options.phone) replace('PHONE', /(?<![\w.])(?:\+?\d[\d ()-]{7,}\d)(?![\w.])/g);
+  // Allow sentence-ending punctuation without truncating the final group.
+  // Also include a leading parenthesized area code and avoid partial matches
+  // before another digit group, word character, or dotted number.
+  if(options.phone) replace('PHONE', /(?<![\w.])(?:\+?\d|\(\d{2,4}\))[\d ()-]{6,}\d(?!\w|\.\d|[ ()-]+\d)/g);
   for(const term of options.custom.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,50)){
     // Literal matching only. Never execute user-supplied regex patterns.
     const escaped=term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
