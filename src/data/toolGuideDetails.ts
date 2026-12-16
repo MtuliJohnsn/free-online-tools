@@ -8,6 +8,86 @@ export interface ToolGuideDetail {
 // Written for the actual task each HABARI guide supports. Review provider features and
 // calculator behavior whenever the underlying tool changes.
 export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
+  'image-to-pdf': {
+    overview: "Combine photographs of notes or receipts into a single document with one image on each page without uploading files.",
+    example: "For a portrait photo of 1200 × 1800 pixels, choose A4 portrait and a 24-point margin. The image is centered and scaled to fit without stretching.",
+    check: "Images are embedded rather than recognized as searchable text. JPEG orientation metadata may not be applied. Maximum 15 files, 40 MB combined, 40 megapixels per image. Do not rely on this to remove metadata.",
+    faqs: [
+      { question: "Can I combine several pictures?", answer: "Yes. There is one PDF page per image, including the exact order you arrange." },
+      { question: "Can I search text in the resulting PDF?", answer: "No. The pages contain embedded pictures; the tool does not perform optical character recognition." },
+      { question: "Can I use the original image size?", answer: "Choose Fit page to image; it preserves the aspect ratio and sizes the page using a bounded pixel-to-point scale." },
+    ],
+  },
+  'text-to-speech': {
+    overview: "Preview the sound and pacing of a short script using speech synthesis supplied by your browser and installed device voices.",
+    example: "Paste a three-sentence introduction to a video. Compare normal speed with 0.9× speed and listen for difficult phrases or long sentences.",
+    check: "Playback depends on browser and installed voices. Only voices marked local are offered; a device may expose none. There is no audio file export, model-based voice generation, or voice cloning.",
+    faqs: [
+      { question: "Can I download an MP3?", answer: "No. This tool previews spoken text; it does not produce downloadable audio files." },
+      { question: "Why are no voices listed?", answer: "Your browser may not expose any voices marked local. Check installed speech or accessibility voices on your device." },
+      { question: "Can I use another language?", answer: "Select a local voice with the matching language. Available languages depend on the device." },
+    ],
+  },
+  'subtitle-to-transcript': {
+    overview: "Extract dialogue or narration from an existing caption file for script review, note taking or editing without altering the original timing file.",
+    example: "Two SRT cues with timing lines followed by “Welcome to our lesson.” and “Today we will learn something new.” become two lines of plain text, with timing lines omitted.",
+    check: "Works with common SRT/WebVTT cues, not audio, video or every subtitle dialect. Formatting tags and line breaks may change. Preserve timestamps in the original caption file.",
+    faqs: [
+      { question: "Can this transcribe a video?", answer: "No. It reads an existing subtitle file; it cannot recognize speech in audio or video." },
+      { question: "Will timestamps remain in the output?", answer: "No. The result contains caption text in cue order." },
+      { question: "Does it remove repeated phrases?", answer: "Only adjacent, exactly identical cleaned cue text when the option is selected." },
+    ],
+  },
+  'date-difference-calculator': {
+    overview: "Compare a planned schedule, waiting period or deadline using date-only arithmetic rather than elapsed hours.",
+    example: "From Monday 5 January 2026 through the start of Monday 12 January 2026 is seven days: five weekdays and two weekend days. Including the second Monday counts eight days.",
+    check: "Monday–Friday are counted as weekdays. Public holidays and business-specific work schedules are not subtracted. It is not a legal deadline calculator.",
+    faqs: [
+      { question: "Does it count the start date?", answer: "Yes, for a nonzero range the start is included. The end is excluded by default and can be included using the option." },
+      { question: "Are public holidays removed?", answer: "No. Weekdays are Monday through Friday regardless of holidays." },
+      { question: "Why use calendar days rather than hours?", answer: "Calendar-date arithmetic avoids daylight-saving changes to elapsed hours." },
+    ],
+  },
+  'utm-link-builder': {
+    overview: "Create consistently labeled links for a marketing campaign while preserving the destination page and existing non-UTM query parameters.",
+    example: "For https://habari.uk/ with source newsletter, medium email and campaign winter-update, the result includes utm_source=newsletter, utm_medium=email and utm_campaign=winter-update.",
+    check: "The builder generates URL parameters only. It does not install analytics or verify destination availability. Marketing links can be logged or shared; avoid personal data and secrets.",
+    faqs: [
+      { question: "Do existing query parameters remain?", answer: "Yes, non-UTM parameters and the fragment remain in the generated URL." },
+      { question: "What happens to an old campaign parameter?", answer: "An entered value replaces the matching parameter. Blank optional fields remove their UTM parameter." },
+      { question: "Does the tool collect clicks?", answer: "No. An analytics system must interpret the parameters separately." },
+    ],
+  },
+  'text-cleaner': {
+    overview: "Prepare a pasted list for a spreadsheet, inventory worksheet or research checklist by controlling whitespace and repeated entries.",
+    example: "The lines “  Coffee  ”, “Tea”, a blank line and “Coffee” become Coffee and Tea when trimming, removing blanks and removing duplicates are enabled.",
+    check: "Text is processed in order: trim, blanks, duplicates, sort. Duplicate comparison can ignore case, but retained entries preserve their original capitalization. Review meaningful indentation and line order.",
+    faqs: [
+      { question: "Which duplicate is kept?", answer: "The first occurrence is retained before optional sorting." },
+      { question: "Can I keep empty lines?", answer: "Yes, disable Remove blank lines; if duplicate removal is enabled, repeated empty lines can still collapse." },
+      { question: "Does it change spelling or grammar?", answer: "No. The tool performs only the selected line transformations." },
+    ],
+  },
+  'json-to-csv-converter': {
+    overview: "Convert a small structured export to a tabular file for inspection or spreadsheet import, including records with different keys.",
+    example: "The records {\"sku\":\"001\",\"quantity\":3} and {\"sku\":\"002\",\"quantity\":5} produce two data rows with sku and quantity columns. Import sku as text to keep leading zeros.",
+    check: "Missing and null values become empty cells. Nested objects or arrays become JSON text. Formula-like text is prefixed with an apostrophe; this reduces risk but does not guarantee spreadsheet safety.",
+    faqs: [
+      { question: "How are different object keys handled?", answer: "Every distinct key becomes a column, in first-seen order." },
+      { question: "Does it keep numeric types?", answer: "CSV stores textual cells. Your spreadsheet or application decides how to interpret types." },
+      { question: "Can it process nested records?", answer: "Nested values are serialized inside a cell rather than expanded into multiple columns." },
+    ],
+  },
+  'ai-jsonl-validator': {
+    overview: "Inspect small text-only dataset files for syntax and basic structure before using them in an AI workflow.",
+    example: "A single line containing {\"messages\":[{\"role\":\"user\",\"content\":\"What is 2 + 2?\"},{\"role\":\"assistant\",\"content\":\"4\"}]} passes basic chat checks. An empty line or an incomplete JSON object is reported with its line number.",
+    check: "This checks JSON object syntax and an optional general text-chat shape, not any provider’s complete dataset requirements, order rules, data rights, privacy, token limits or response quality.",
+    faqs: [
+      { question: "What is JSONL?", answer: "It is a text format with one JSON value on each line; this checker expects one object per line." },
+      { question: "Does basic chat validation establish fine-tuning readiness?", answer: "No. It only checks three common roles, nonempty string content and the presence of user and assistant messages." },
+      { question: "Is the dataset sent to an AI provider?", answer: "No. Validation and normalized output stay in the browser; no model is called." },
+    ],
+  },
   'invoice-generator': {
     overview: "Turn a list of delivered goods or services into an itemized invoice without sending customer details to a web server.",
     example: "Two services at $50 each produce a $100 subtotal. A 10% discount reduces it to $90, and an illustrative 5% tax adds $4.50 for a total of $94.50.",

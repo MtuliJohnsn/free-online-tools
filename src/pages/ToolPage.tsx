@@ -23,6 +23,54 @@ const CATEGORY_HERO: Record<ToolDefinition['category'], { background: string; ic
 type ToolGuide = { intro: string; steps: string[]; example: string; note: string };
 
 const TOOL_GUIDES: Record<string, ToolGuide> = {
+  'image-to-pdf': {
+    intro: "Combine photographs of notes or receipts into a single document with one image on each page without uploading files.",
+    steps: ["Select up to 15 JPEG or PNG images.", "Arrange the file list in the desired page order.", "Choose page size, orientation and margins, then create and download the PDF.", "Open the saved document and inspect every page."],
+    example: "For a portrait photo of 1200 × 1800 pixels, choose A4 portrait and a 24-point margin. The image is centered and scaled to fit without stretching.",
+    note: "Images are embedded rather than recognized as searchable text. JPEG orientation metadata may not be applied. Maximum 15 files, 40 MB combined, 40 megapixels per image. Do not rely on this to remove metadata.",
+  },
+  'text-to-speech': {
+    intro: "Preview the sound and pacing of a short script using speech synthesis supplied by your browser and installed device voices.",
+    steps: ["Enter up to 3,000 characters of text.", "Select an available local voice and adjust speed and pitch.", "Press Read aloud to listen and use Stop to end playback.", "Revise awkward sentences and try again."],
+    example: "Paste a three-sentence introduction to a video. Compare normal speed with 0.9× speed and listen for difficult phrases or long sentences.",
+    note: "Playback depends on browser and installed voices. Only voices marked local are offered; a device may expose none. There is no audio file export, model-based voice generation, or voice cloning.",
+  },
+  'subtitle-to-transcript': {
+    intro: "Extract dialogue or narration from an existing caption file for script review, note taking or editing without altering the original timing file.",
+    steps: ["Paste subtitle content or open an SRT or VTT file.", "Choose whether to remove identical consecutive captions.", "Extract the transcript and check caption order and speaker wording.", "Copy or download the text file."],
+    example: "Two SRT cues with timing lines followed by “Welcome to our lesson.” and “Today we will learn something new.” become two lines of plain text, with timing lines omitted.",
+    note: "Works with common SRT/WebVTT cues, not audio, video or every subtitle dialect. Formatting tags and line breaks may change. Preserve timestamps in the original caption file.",
+  },
+  'date-difference-calculator': {
+    intro: "Compare a planned schedule, waiting period or deadline using date-only arithmetic rather than elapsed hours.",
+    steps: ["Enter the start and end dates in chronological order.", "Choose whether to include the end date.", "Read total calendar days, weekdays and weekend days.", "Confirm holidays and work schedules separately for deadlines."],
+    example: "From Monday 5 January 2026 through the start of Monday 12 January 2026 is seven days: five weekdays and two weekend days. Including the second Monday counts eight days.",
+    note: "Monday–Friday are counted as weekdays. Public holidays and business-specific work schedules are not subtracted. It is not a legal deadline calculator.",
+  },
+  'utm-link-builder': {
+    intro: "Create consistently labeled links for a marketing campaign while preserving the destination page and existing non-UTM query parameters.",
+    steps: ["Enter a full HTTP or HTTPS destination URL.", "Enter source, medium and campaign labels; add term or content if needed.", "Build the link and inspect the encoded URL.", "Copy the result into your campaign after testing the destination."],
+    example: "For https://habari.uk/ with source newsletter, medium email and campaign winter-update, the result includes utm_source=newsletter, utm_medium=email and utm_campaign=winter-update.",
+    note: "The builder generates URL parameters only. It does not install analytics or verify destination availability. Marketing links can be logged or shared; avoid personal data and secrets.",
+  },
+  'text-cleaner': {
+    intro: "Prepare a pasted list for a spreadsheet, inventory worksheet or research checklist by controlling whitespace and repeated entries.",
+    steps: ["Paste the list, one entry per line.", "Select the cleanup operations to apply.", "Compare input and output line counts; inspect the cleaned result.", "Copy or download the cleaned list."],
+    example: "The lines “  Coffee  ”, “Tea”, a blank line and “Coffee” become Coffee and Tea when trimming, removing blanks and removing duplicates are enabled.",
+    note: "Text is processed in order: trim, blanks, duplicates, sort. Duplicate comparison can ignore case, but retained entries preserve their original capitalization. Review meaningful indentation and line order.",
+  },
+  'json-to-csv-converter': {
+    intro: "Convert a small structured export to a tabular file for inspection or spreadsheet import, including records with different keys.",
+    steps: ["Open or paste a nonempty JSON array of objects.", "Select comma, semicolon or tab as the separator.", "Convert and inspect the row and column counts.", "Download the result and choose correct types when importing into a spreadsheet."],
+    example: "The records {\"sku\":\"001\",\"quantity\":3} and {\"sku\":\"002\",\"quantity\":5} produce two data rows with sku and quantity columns. Import sku as text to keep leading zeros.",
+    note: "Missing and null values become empty cells. Nested objects or arrays become JSON text. Formula-like text is prefixed with an apostrophe; this reduces risk but does not guarantee spreadsheet safety.",
+  },
+  'ai-jsonl-validator': {
+    intro: "Inspect small text-only dataset files for syntax and basic structure before using them in an AI workflow.",
+    steps: ["Paste JSONL or open a small dataset file.", "Choose object-only or basic text-chat message validation.", "Check any reported line numbers and errors.", "Fix records, validate again and download normalized JSONL only when all lines are valid."],
+    example: "A single line containing {\"messages\":[{\"role\":\"user\",\"content\":\"What is 2 + 2?\"},{\"role\":\"assistant\",\"content\":\"4\"}]} passes basic chat checks. An empty line or an incomplete JSON object is reported with its line number.",
+    note: "This checks JSON object syntax and an optional general text-chat shape, not any provider’s complete dataset requirements, order rules, data rights, privacy, token limits or response quality.",
+  },
   'invoice-generator': {
     intro: "Turn a list of delivered goods or services into an itemized invoice without sending customer details to a web server.",
     steps: ["Fill in the seller, customer, invoice number and dates.", "Add a description, quantity and agreed unit price for each line.", "Choose a currency and enter any applicable discount and tax percentages.", "Check the preview and use Print or save as PDF; your browser provides the print dialog."],

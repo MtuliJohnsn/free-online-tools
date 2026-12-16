@@ -1,6 +1,39 @@
 /** HTML metadata for public routes listed in sitemap.xml. Keep in sync when routes change. */
 export interface RouteMetadata { title: string; description: string }
 export const routeMeta: Record<string, RouteMetadata> = {
+  "/tools/image-to-pdf": {
+    "title": "Image to PDF Converter — Free Online Tool | HABARI",
+    "description": "Combine JPEG and PNG pictures into a printable PDF with adjustable paper size, order and margins. Includes instructions and a practical example."
+  },
+  "/tools/text-to-speech": {
+    "title": "Text to Speech Reader — Free Online Tool | HABARI",
+    "description": "Read a script aloud using installed local device voices with adjustable speaking speed and pitch. Includes instructions and a practical example."
+  },
+  "/tools/subtitle-to-transcript": {
+    "title": "Subtitle to Transcript Converter — Free Online Tool | HABARI",
+    "description": "Convert standard SRT or WebVTT subtitle text into a plain-text transcript without timestamps. Includes instructions and a practical example."
+  },
+  "/tools/date-difference-calculator": {
+    "title": "Date Difference & Weekday Calculator — Free Online Tool | HABARI",
+    "description": "Count calendar days, weekdays, weekend days and weeks between two dates with optional inclusive counting. Includes instructions and a practical example."
+  },
+  "/tools/utm-link-builder": {
+    "title": "UTM Campaign Link Builder — Free Online Tool | HABARI",
+    "description": "Build a campaign URL with encoded source, medium, campaign, term and content parameters. Includes instructions and a practical example."
+  },
+  "/tools/text-cleaner": {
+    "title": "Text Cleaner & Duplicate Line Remover — Free Online Tool | HABARI",
+    "description": "Trim spaces, remove empty or duplicate lines, and optionally sort text without changing letter casing. Includes instructions and a practical example."
+  },
+  "/tools/json-to-csv-converter": {
+    "title": "JSON to CSV Converter — Free Online Tool | HABARI",
+    "description": "Convert a JSON array of objects into CSV or TSV using the combined object keys as columns. Includes instructions and a practical example."
+  },
+  "/tools/ai-jsonl-validator": {
+    "title": "AI Dataset JSONL Validator — Free Online Tool | HABARI",
+    "description": "Check JSON Lines object syntax and optional basic text-chat message structure before dataset preparation. Includes instructions and a practical example."
+  },
+
   "/": {
     "title": "Free Online Tools, Calculators & AI Guides | HABARI",
     "description": "Use HABARI’s browser-based seller pricing, discount, percentage, text and developer tools with worked examples, plus separate guides to third-party AI services."

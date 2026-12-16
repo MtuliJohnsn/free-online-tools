@@ -34,3 +34,5 @@ Run `npm ci`, `npm run typecheck`, `npm run lint`, `npm run build`. The build in
 ## Limits
 
 A successful build is not a policy determination. It does not establish whether Google accepts the site's overall content quality, traffic or commercial value. The site continues to require genuine maintenance and an independent editorial review of external-provider guides.
+
+A further expansion includes image-to-PDF, on-device speech playback, subtitle-to-text conversion, date/weekday counts, UTM campaign links, text line cleanup, JSON-to-CSV and a JSONL syntax/basic chat-structure checker. These are original browser utilities, not hosted AI generation; speech is available only when the browser exposes a local voice. Each added route includes task-specific examples, instructions and FAQs.
