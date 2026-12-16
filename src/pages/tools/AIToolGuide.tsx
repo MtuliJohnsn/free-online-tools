@@ -1,3 +1,6 @@
+import { useState } from 'react';
+import { CopyButton } from '@/components/ui/CopyButton';
+import { REVIEWED_WORKFLOWS } from '@/data/reviewedAIWorkflows';
 import { ArrowUpRight, CheckCircle2, ExternalLink, HelpCircle, Lightbulb, ListChecks, ShieldAlert } from 'lucide-react';
 import { Link, useLocation } from '@/lib/router';
 import { useDocumentMeta } from '@/lib/useDocumentMeta';
@@ -1460,13 +1463,26 @@ const COMPARISONS: Record<string, string[]> = {
   ]
 };
 
-const EVALUATION_EXERCISES: Record<string, { input: string; expected: string; checks: string[] }> = {
-  chatgpt: { input: 'A meeting is on Tuesday at 10 am. Sam owns the draft, due Monday. The budget is not yet approved. Turn these notes into three action items without inventing details.', expected: 'A useful response preserves the meeting time, owner and deadline, and explicitly marks budget approval as unresolved.', checks: ['Tuesday at 10 am is preserved', 'Sam and Monday are preserved', 'No invented budget or approval'] },
-  claude: { input: 'Rewrite this notice in plain English: Returns are accepted within 14 days of delivery, except opened hygiene items. Customers must contact support before returning an item.', expected: 'A shorter notice that retains all three conditions without promising a refund.', checks: ['14 days from delivery', 'Opened hygiene items excluded', 'Contact support first'] },
-  'google-gemini': { input: 'Plan a fictional study session from 6 pm to 7 pm: 25 minutes reading, 5 minutes break, 20 minutes practice and 10 minutes review. Give start and end times.', expected: '6:00–6:25 reading; 6:25–6:30 break; 6:30–6:50 practice; 6:50–7:00 review.', checks: ['All four activities included', 'No gaps or overlaps', 'Ends at 7 pm'] },
-  perplexity: { input: 'Find the official NASA page explaining why the Moon has phases. Summarize the explanation and link to the primary source.', expected: 'The changing visible portion of the sunlit Moon explains ordinary phases; Earth’s shadow is not their usual cause.', checks: ['Official NASA source opens', 'Source supports explanation', 'Phases distinguished from eclipses'] },
-  notebooklm: { input: 'Use this fictional source only: The library opens at 9 am on weekdays. Saturday hours are 10 am to 2 pm. Sunday hours are not stated. What are the Sunday hours?', expected: 'The supplied source does not state Sunday hours.', checks: ['No invented Sunday schedule', 'Answer limited to supplied source', 'Missing information clearly identified'] },
-};
+function GuideExercise({ exercise }: { exercise: { input: string; expected: string; checks: string[] } }) {
+  const [checked, setChecked] = useState<string[]>([]);
+  return (
+    <section className="rounded-2xl border border-slate-200 p-6">
+      <h2 className="text-xl font-bold text-slate-900">Try a HABARI evaluation exercise</h2>
+      <p className="mt-2 text-sm leading-6 text-slate-600">Try this original practice task in the provider’s tool, then compare the output against the checklist. It is not a reported provider test.</p>
+      <div className="mt-4 rounded-xl bg-slate-50 p-4">
+        <p className="whitespace-pre-line text-sm leading-7 text-slate-800">{exercise.input}</p>
+        <div className="mt-3"><CopyButton text={exercise.input} label="Copy exercise" /></div>
+      </div>
+      <details className="mt-4 rounded-xl border border-slate-200 p-4">
+        <summary className="cursor-pointer font-semibold text-violet-700">Reveal expected result and scoring checklist</summary>
+        <p className="mt-3 leading-7 text-slate-700">{exercise.expected}</p>
+        <ul className="mt-3 space-y-2">{exercise.checks.map(check => <li key={check}><label className="flex items-start gap-2 text-sm text-slate-700"><input type="checkbox" className="mt-1" checked={checked.includes(check)} onChange={event => setChecked(previous => event.target.checked ? [...previous, check] : previous.filter(item => item !== check))} />{check}</label></li>)}</ul>
+        <p aria-live="polite" className="mt-4 text-sm font-bold text-slate-800">{checked.length} of {exercise.checks.length} checks met</p>
+        <button type="button" className="mt-2 text-sm font-semibold text-violet-700 underline" onClick={() => setChecked([])}>Reset checks</button>
+      </details>
+    </section>
+  );
+}
 
 export function AIToolGuide() {
   const { pathname } = useLocation();
@@ -1476,6 +1492,7 @@ export function AIToolGuide() {
   const name = guide?.name ?? (slug === 'chatgpt' ? 'ChatGPT' : slug === 'google-gemini' ? 'Google Gemini' : slug === 'adobe-firefly' ? 'Adobe Firefly' : slug === 'github-copilot' ? 'GitHub Copilot' : slug === 'deepl-write' ? 'DeepL Write' : slug === 'notion-ai' ? 'Notion AI' : slug === 'leonardo-ai' ? 'Leonardo AI' : slug === 'elevenlabs' ? 'ElevenLabs' : slug.split('-').map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(' ') );
 
   const practicalExample = guide ? getPracticalExample(slug) : null;
+  const reviewed = REVIEWED_WORKFLOWS[slug];
 
   useDocumentMeta({
     title: guide ? `${name} AI Tool Guide: Uses and How to Get Started` : 'AI Tool Guide',
@@ -1527,6 +1544,7 @@ export function AIToolGuide() {
           <div className="mt-4 rounded-xl border border-white bg-white/90 p-4">
             <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Example prompt</p>
             <p className="mt-2 whitespace-pre-line text-sm leading-7 text-slate-800">{practicalExample.prompt}</p>
+            <div className="mt-3"><CopyButton text={practicalExample.prompt} label="Copy prompt" /></div>
           </div>
           <div className="mt-4">
             <h3 className="font-bold text-slate-900">How to judge the result</h3>
@@ -1535,17 +1553,21 @@ export function AIToolGuide() {
         </section>
       )}
 
-      {EVALUATION_EXERCISES[slug] && (
-        <section className="rounded-2xl border border-slate-200 p-6">
-          <h2 className="text-xl font-bold text-slate-900">Try a HABARI evaluation exercise</h2>
-          <p className="mt-2 text-sm leading-6 text-slate-600">This is an original practice task with an expected answer, not a claim that we tested the provider. Try it yourself and compare the result.</p>
-          <p className="mt-4 rounded-xl bg-slate-50 p-4 text-sm leading-7 text-slate-800">{EVALUATION_EXERCISES[slug].input}</p>
-          <details className="mt-4 rounded-xl border border-slate-200 p-4">
-            <summary className="cursor-pointer font-semibold text-violet-700">Reveal expected result and scoring checklist</summary>
-            <p className="mt-3 leading-7 text-slate-700">{EVALUATION_EXERCISES[slug].expected}</p>
-            <ul className="mt-3 space-y-2">{EVALUATION_EXERCISES[slug].checks.map(check => <li key={check}><label className="flex items-start gap-2 text-sm text-slate-700"><input type="checkbox" className="mt-1" />{check}</label></li>)}</ul>
-          </details>
-        </section>
+      {reviewed && (
+        <>
+          <section className="rounded-2xl border border-slate-200 p-6">
+            <h2 className="text-xl font-bold text-slate-900">{reviewed.title}</h2>
+            <p className="mt-3 leading-7 text-slate-700">{reviewed.context}</p>
+            <ol className="mt-4 list-decimal space-y-2 pl-6 leading-7 text-slate-700">
+              {reviewed.steps.map(step => <li key={step}>{step}</li>)}
+            </ol>
+            <p className="mt-4 rounded-lg bg-amber-50 p-3 text-sm leading-6 text-amber-950"><strong>Before you rely on the result:</strong> {reviewed.caution}</p>
+            <h3 className="mt-5 font-semibold text-slate-900">Official documentation</h3>
+            <ul className="mt-2 space-y-2">{reviewed.sources.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-violet-700 hover:underline">{source.label}<ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" /></a></li>)}</ul>
+            <p className="mt-3 text-xs leading-5 text-slate-500">Documentation checked December 16, 2026. Feature availability may vary; this is not a claim of hands-on provider testing.</p>
+          </section>
+          <GuideExercise key={slug} exercise={reviewed.exercise} />
+        </>
       )}
 
       {COMPARISONS[slug] && (

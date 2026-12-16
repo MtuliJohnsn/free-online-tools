@@ -37,6 +37,19 @@ for(const [path,data] of Object.entries(routes)){
  }
  assert.ok(existsSync('dist/share/'+(path==='/'?'home':path.slice(1).replaceAll('/','--'))+'.png'),path);
 }
+const reviewedGuideSource=readFileSync('src/data/reviewedAIWorkflows.ts','utf8');
+const reviewedGuideSlugs=[...reviewedGuideSource.matchAll(/^  ['"]?([a-z0-9-]+)['"]?: \{$/gm)].map(match=>match[1]);
+assert.equal(reviewedGuideSlugs.length,9,'Expected nine documentation-reviewed AI guides');
+for(const slug of reviewedGuideSlugs){
+ const path='/tools/'+slug;
+ assert.ok(routes[path],path);
+ const html=readFileSync('dist'+path+'.html','utf8');
+ assert.match(html,/Official documentation<\/h3>/,path);
+ assert.match(html,/Documentation checked December 16, 2026/,path);
+ assert.match(html,/Try a HABARI evaluation exercise/,path);
+ assert.match(html,/0<!-- --> of <!-- -->[34]<!-- --> checks met/,path);
+ assert.match(html,/Copy exercise/,path);
+}
 assert.match(readFileSync('dist/robots.txt','utf8'),/Sitemap: https:\/\/habari\.uk\/sitemap\.xml/);
 // Check literal internal navigation targets in source and generated fallback HTML.
 function walk(dir) {

@@ -36,3 +36,7 @@ Run `npm ci`, `npm run typecheck`, `npm run lint`, `npm run build`. The build in
 A successful build is not a policy determination. It does not establish whether Google accepts the site's overall content quality, traffic or commercial value. The site continues to require genuine maintenance and an independent editorial review of external-provider guides.
 
 A further expansion includes image-to-PDF, on-device speech playback, subtitle-to-text conversion, date/weekday counts, UTM campaign links, text line cleanup, JSON-to-CSV and a JSONL syntax/basic chat-structure checker. These are original browser utilities, not hosted AI generation; speech is available only when the browser exposes a local voice. Each added route includes task-specific examples, instructions and FAQs.
+
+## Source-backed guide review (December 16)
+
+Nine selected provider guides (ChatGPT, Claude, Google Gemini, Perplexity, NotebookLM, Canva, Adobe Firefly, GitHub Copilot and DeepL Write) now link to specific official help articles supporting the documented workflow. Each contains a distinct original practice task, expected behavior and a self-scoring checklist. Guide prompts and exercises can be copied; the site does not send them to a provider. The documentation review is not hands-on testing. Other provider guides still require ongoing editorial review.
