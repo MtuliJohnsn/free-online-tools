@@ -14,6 +14,7 @@ import { Link } from '@/lib/router';
 import { useDocumentMeta } from '@/lib/useDocumentMeta';
 
 const QUICK_TOOL_SLUGS = [
+  'seller-profit-calculator',
   'word-counter',
   'password-generator',
   'loan-calculator',
@@ -45,7 +46,7 @@ export function HomePage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<'all' | CategoryId>('all');
   const [showAll, setShowAll] = useState(false);
-  const visibleTools = searchTools(searchQuery, selectedCategory === 'all' ? undefined : selectedCategory);
+  const visibleTools = searchTools(searchQuery, selectedCategory === 'all' ? undefined : selectedCategory).filter(tool => tool.category !== 'ai');
   const displayedTools = showAll ? visibleTools : visibleTools.slice(0, 12);
 
   return (
@@ -60,16 +61,16 @@ export function HomePage() {
             <div aria-hidden="true" className="pointer-events-none absolute -left-16 -top-20 h-56 w-56 rounded-full bg-indigo-500/15 blur-[90px]" />
             <div className="relative inline-flex items-center gap-2.5 rounded-full border border-white/[0.12] bg-white/[0.055] px-4 py-2.5 text-xs font-semibold tracking-[0.12em] text-indigo-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_8px_32px_rgba(0,0,0,0.18)] backdrop-blur-xl">
               <Sparkles className="h-4 w-4 text-cyan-200" aria-hidden="true" />
-              AI DISCOVERY & EVERYDAY UTILITIES
+              BROWSER-BASED UTILITIES
             </div>
             <h1 className="mt-8 max-w-3xl text-[3.4rem] font-semibold leading-[0.99] tracking-[-0.065em] text-white sm:text-7xl lg:text-[5.5rem]">
-              Find the right tool.
+              Practical tools.
               <span className="mt-3 block bg-gradient-to-r from-cyan-100 via-indigo-200 to-fuchsia-200 bg-clip-text pb-2 text-transparent">
-                Do more with AI.
+                Real answers.
               </span>
             </h1>
             <p className="mt-7 max-w-xl text-base leading-8 text-slate-300/80 sm:text-lg sm:leading-8">
-              Explore independent AI service guides and free browser-based utilities for writing, research, coding, calculations and everyday tasks. External services may require an account or paid plan.
+              Calculate selling prices, check everyday expenses, edit text and work with data using free tools built into HABARI. Each tool includes a worked example and explains its limitations. Explore third-party AI guides separately.
             </p>
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -208,7 +209,7 @@ export function HomePage() {
               >
                 All tools
               </button>
-              {CATEGORIES.map((category) => (
+              {CATEGORIES.filter(category => category.id !== 'ai').map((category) => (
                 <button
                   key={category.id}
                   type="button"
@@ -222,7 +223,7 @@ export function HomePage() {
             </div>
           </div>
 
-          <p role="status" className="mt-5 text-sm text-slate-300">{visibleTools.length} matching tools and guides</p>
+          <p role="status" className="mt-5 text-sm text-slate-300">{visibleTools.length} matching browser tools</p>
           <div className="mt-7">
             {visibleTools.length > 0 ? (
               <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -243,7 +244,7 @@ export function HomePage() {
                         </span>
                         <span className="relative mt-4 flex-1 text-sm leading-6 text-slate-400">{tool.summary}</span>
                         <span className="relative mt-4 inline-flex items-center gap-2 text-xs font-semibold text-indigo-200 transition group-hover:text-cyan-100">
-                          {tool.category === 'ai' ? 'Read AI guide' : 'Open free tool'} <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" aria-hidden="true" />
+                          Open free tool <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" aria-hidden="true" />
                         </span>
                       </Link>
                     </li>
@@ -253,7 +254,7 @@ export function HomePage() {
             ) : (
               <div className="rounded-2xl border border-dashed border-white/15 bg-white/[0.02] px-5 py-14 text-center">
                 <p className="font-semibold text-white">No tools found</p>
-                <p className="mt-2 text-sm text-slate-400">Try another search or choose a different category.</p>
+                <p className="mt-2 text-sm text-slate-400">Try another search or choose a different category. For third-party AI services, browse our AI directory.</p>
               </div>
             )}
           </div>
@@ -377,7 +378,7 @@ export function HomePage() {
               <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-300">Start with these selected services. Each HABARI guide explains what the tool does, when it is useful, a practical workflow, access considerations and questions to check before using it.</p>
             </div>
             <Link to="/ai-tools" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-violet-200/20 bg-violet-300/10 px-4 py-3 text-sm font-semibold text-violet-100 transition hover:bg-violet-300/15">
-              Browse all 100 AI tools <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              Browse all {AI_TOOL_DIRECTORY.length} AI guides <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
 

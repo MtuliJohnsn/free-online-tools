@@ -3,7 +3,7 @@ export interface RouteMetadata { title: string; description: string }
 export const routeMeta: Record<string, RouteMetadata> = {
   "/": {
     "title": "Free Online Tools, Calculators & AI Guides | HABARI",
-    "description": "Use free browser-based calculators, text and developer tools, and discover independent practical guides to popular AI services."
+    "description": "Use HABARI’s browser-based seller pricing, discount, percentage, text and developer tools with worked examples, plus separate guides to third-party AI services."
   },
   "/tools": {
     "title": "Free Online Tools and AI Service Guides | HABARI",
@@ -40,6 +40,10 @@ export const routeMeta: Record<string, RouteMetadata> = {
   "/free-movies": {
     "title": "Legal Free Movie Streaming Guide | HABARI",
     "description": "Discover independent information about legal free movie streaming services and the availability considerations to check."
+  },
+  "/tools/seller-profit-calculator": {
+    "title": "Seller Profit Calculator – Break-Even and Target Margin | HABARI",
+    "description": "Estimate per-order contribution, break-even and target margin using selling price, supplier costs, shipping, fees, ads and a loss allowance."
   },
   "/tools/word-counter": {
     "title": "Word Counter — Free Online Tool | HABARI",

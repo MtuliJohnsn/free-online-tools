@@ -1,6 +1,6 @@
 /* This module intentionally exports the navigation hook/helper alongside the Link component. */
 /* eslint-disable react-refresh/only-export-components */
-import { useEffect, useState, type AnchorHTMLAttributes, type MouseEvent, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useState, type AnchorHTMLAttributes, type MouseEvent, type ReactNode } from 'react';
 
 const NAVIGATE_EVENT = 'habari:navigate';
 
@@ -10,12 +10,19 @@ export interface CurrentLocation {
   hash: string;
 }
 
+const StaticLocation = createContext<CurrentLocation | null>(null);
+
+export function StaticLocationProvider({ pathname, children }: { pathname: string; children: ReactNode }) {
+  return <StaticLocation.Provider value={{ pathname, search: '', hash: '' }}>{children}</StaticLocation.Provider>;
+}
+
 function readLocation(): CurrentLocation {
   return { pathname: window.location.pathname, search: window.location.search, hash: window.location.hash };
 }
 
 export function useLocation(): CurrentLocation {
-  const [location, setLocation] = useState<CurrentLocation>(readLocation);
+  const staticLocation = useContext(StaticLocation);
+  const [location, setLocation] = useState<CurrentLocation>(() => staticLocation ?? readLocation());
 
   useEffect(() => {
     const update = () => setLocation(readLocation());
@@ -29,7 +36,7 @@ export function useLocation(): CurrentLocation {
     };
   }, []);
 
-  return location;
+  return staticLocation ?? location;
 }
 
 export function navigate(to: string): void {

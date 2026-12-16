@@ -89,6 +89,8 @@ export function ContactPage() {
   }
 
   const submitting = status === 'submitting';
+  const formAvailable = Boolean(import.meta.env.VITE_WEB3FORMS_ACCESS_KEY);
+  const staticPage = typeof window === 'undefined';
 
   return (
     <div>
@@ -115,13 +117,20 @@ export function ContactPage() {
             <Mail className="h-6 w-6 text-primary-700" aria-hidden="true" />
             <p className="mt-3 font-semibold text-navy-900">Send us a message</p>
             <p className="mt-1 text-sm leading-relaxed text-slate-600">
-              Use the form to reach our team directly. Please do not include passwords or other sensitive personal details in your message.
+              Email us directly at the address below, or use the form if available. Include the tool URL and a non-sensitive example when reporting a problem. Do not include passwords or payment details.
             </p>
+            <a href="mailto:support@habari.uk" className="mt-3 inline-block font-semibold text-primary-700 underline break-all">support@habari.uk</a>
           </div>
         </aside>
 
         <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-          {status === 'success' ? (
+          {(!formAvailable || staticPage) ? (
+            <div className="space-y-4">
+              <h2 className="text-xl font-bold text-navy-900">Contact by email</h2>
+              <p className="text-slate-600">{formAvailable ? 'You can send your question or report by email. Enable JavaScript to use the online form.' : 'Online form submission is not configured. Send your question or report by email instead.'}</p>
+              <a href="mailto:support@habari.uk" className="inline-flex rounded-lg bg-primary-700 px-5 py-3 font-semibold text-white">Email HABARI</a>
+            </div>
+          ) : status === 'success' ? (
             <div role="status" className="flex flex-col items-start gap-4 animate-fade-in-up">
               <CheckCircle2 className="h-12 w-12 text-success-600" aria-hidden="true" />
               <h2 className="text-2xl font-bold text-navy-900">Thank you for your message</h2>
@@ -175,7 +184,7 @@ export function ContactPage() {
               {status === 'error' ? (
                 <p role="alert" className="flex items-start gap-2 rounded-lg bg-error-50 px-4 py-3 text-sm font-medium text-error-700">
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                  We could not send your message just now. Please check your connection and try again.
+                  We could not send your message just now. Try again or email support@habari.uk.
                 </p>
               ) : null}
 

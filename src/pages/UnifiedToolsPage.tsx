@@ -47,7 +47,7 @@ export function UnifiedToolsPage() {
     return () => { active = false; };
   }, []);
 
-  const habariTools = useMemo(() => searchTools(query, (category as CategoryId | null) ?? null), [query, category]);
+  const habariTools = useMemo(() => searchTools(query, (category as CategoryId | null) ?? null).filter(tool => tool.category !== 'ai'), [query, category]);
   const aiTools = useMemo(() => {
     const term = query.trim().toLowerCase();
     return AI_TOOL_DIRECTORY.filter((tool) => (!category || tool.category === category) && (!term || [tool.name, tool.category, tool.description, tool.bestFor].join(' ').toLowerCase().includes(term)));
@@ -58,12 +58,12 @@ export function UnifiedToolsPage() {
   }, [creativeTools, query, category]);
 
   const categories = tab === 'habari'
-    ? CATEGORIES.map((item) => ({ name: item.name, count: searchTools('', item.id).length, value: item.id }))
+    ? CATEGORIES.filter(item => item.id !== 'ai').map((item) => ({ name: item.name, count: searchTools('', item.id).length, value: item.id }))
     : tab === 'ai'
       ? [...new Set(AI_TOOL_DIRECTORY.map((tool) => tool.category))].map((name) => ({ name, count: AI_TOOL_DIRECTORY.filter((tool) => tool.category === name).length, value: name }))
       : [...new Set(creativeTools.map((tool) => tool.category))].map((name) => ({ name, count: creativeTools.filter((tool) => tool.category === name).length, value: name }));
 
-  const total = tab === 'habari' ? searchTools('').length : tab === 'ai' ? AI_TOOL_DIRECTORY.length : creativeTools.length || 98;
+  const total = tab === 'habari' ? searchTools('').filter(tool => tool.category !== 'ai').length : tab === 'ai' ? AI_TOOL_DIRECTORY.length : creativeTools.length || 98;
   const count = tab === 'habari' ? habariTools.length : tab === 'ai' ? aiTools.length : creativeResults.length;
 
   function selectTab(nextTab: DirectoryTab) {
@@ -94,19 +94,19 @@ export function UnifiedToolsPage() {
               <h1 className="mt-6 max-w-4xl text-5xl font-black leading-[0.96] tracking-[-0.055em] sm:text-6xl lg:text-7xl">
                 Discover tools.<br /><span className="bg-gradient-to-r from-cyan-200 via-violet-300 to-fuchsia-300 bg-clip-text text-transparent transition-[filter] duration-500 hover:brightness-125">Create what’s next.</span>
               </h1>
-              <p className="mt-6 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">A curated universe of practical tools, intelligent services and next-generation creative AI—designed for faster discovery.</p>
+              <p className="mt-6 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">Use HABARI’s browser-based calculators, text and developer utilities. The AI guides and creative directories describe separate third-party services.</p>
             </div>
 
             <div className="grid grid-cols-3 gap-3">
-              <Stat value={searchTools('').length} label="Free tools" />
+              <Stat value={searchTools('').filter(tool => tool.category !== 'ai').length} label="Free tools" />
               <Stat value={AI_TOOL_DIRECTORY.length} label="AI guides" />
-              <Stat value={total} label="Creative picks" />
+              <Stat value={creativeTools.length || 98} label="Creative listings" />
             </div>
           </div>
         </div>
       </header>
 
-      <main className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
+      <div className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
         <div aria-hidden="true" className="pointer-events-none absolute left-[-18rem] top-40 h-80 w-80 rounded-full bg-violet-600/10 blur-[100px] transition-colors duration-500" />
 
         <section aria-label="Browse directories" className="relative">
@@ -114,7 +114,7 @@ export function UnifiedToolsPage() {
             <div className="grid gap-2 sm:grid-cols-3" role="tablist" aria-label="Choose a tools directory">
               {TABS.map(({ id, label, icon: Icon, note }) => {
                 const selected = tab === id;
-                const itemCount = id === 'habari' ? searchTools('').length : id === 'ai' ? AI_TOOL_DIRECTORY.length : creativeTools.length || 98;
+                const itemCount = id === 'habari' ? searchTools('').filter(tool => tool.category !== 'ai').length : id === 'ai' ? AI_TOOL_DIRECTORY.length : creativeTools.length || 98;
                 return (
                   <button key={id} type="button" role="tab" aria-selected={selected} onClick={() => selectTab(id)} className={`group relative flex min-h-24 cursor-pointer overflow-hidden rounded-2xl border px-4 py-4 text-left transition-all duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 sm:px-5 ${selected ? 'border-violet-300/40 bg-gradient-to-br from-violet-500/30 via-indigo-500/20 to-cyan-400/10 shadow-[inset_0_1px_rgba(255,255,255,.12),0_16px_40px_rgba(99,102,241,.18)]' : 'border-white/[0.06] bg-white/[0.025] hover:border-cyan-300/20 hover:bg-white/[0.055] hover:shadow-[0_16px_40px_rgba(34,211,238,.08)]'}`}>
                     {selected ? <span aria-hidden="true" className="absolute inset-x-5 bottom-0 h-px bg-gradient-to-r from-transparent via-cyan-300 to-transparent shadow-[0_0_16px_#67e8f9]" /> : null}
@@ -147,7 +147,7 @@ export function UnifiedToolsPage() {
         </section>
 
         <aside className="mt-10 cursor-default rounded-3xl border border-white/[0.07] bg-gradient-to-r from-white/[0.04] to-violet-400/[0.04] p-5 text-sm leading-6 text-slate-400 backdrop-blur-xl transition duration-300 hover:border-violet-300/20 hover:from-violet-400/[0.07] hover:to-cyan-400/[0.05] hover:text-slate-300 sm:p-6"><strong className="text-white">About these services:</strong> Availability, free limits and pricing can change. Always review the provider’s official terms before signing up or relying on a tool.</aside>
-      </main>
+      </div>
     </div>
   );
 }

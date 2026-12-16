@@ -1,32 +1,32 @@
 # HABARI — Google Search and AdSense readiness
 
-This document describes improvements made for search engine visibility and editorial review. **No implementation can guarantee Google indexing, rankings or AdSense approval.**
+Google previously rejected HABARI for low-value content. No code, SEO check, publication date, number of words, or traffic goal can guarantee approval.
 
-## What this branch improves
+## December 16 update
 
-- The navigation distinguishes HABARI's browser utilities from third-party AI service guides.
-- Search crawlers receive route-specific titles, descriptions and canonical URLs in the HTML response for known routes, without relying only on JavaScript.
-- Unknown paths receive a `noindex, follow` hint rather than being described as the homepage.
-- Route metadata is generated from the site's own tool and AI-service listings so it stays aligned with existing content.
-- AdSense remains disabled in application code until the actual account, domain review and compliant consent flow are confirmed.
+- The production build renders the real React page content for every published route, including the home, contact, policy, movie guide and individual AI and utility guide pages. The initial HTML contains visible content rather than only metadata and a JavaScript application shell. The client application still provides the interactive tools. Browser-dependent tools are intentionally not executed at build time; otherwise password/UUID generators and clocks could publish incorrect or sensitive-looking static outputs.
+- Tool search and the HABARI utility directory now distinguish built-in tools from third-party AI services. Provider guides remain available in their own directories, without implying they are apps built by HABARI.
+- Seller Profit Calculator is an original browser-based order contribution model with a worked example, a shipping stress test, explicit fee and allowance assumptions, limitations, and automated formula tests.
+- Contact now provides support@habari.uk directly. The form is available only when its public Web3Forms configuration is present. Privacy language includes email contact.
+- Free Movies remains a guide linking directly to providers. It does not host films. Rights and regional availability of individual third-party titles are not guaranteed by HABARI.
+- Generated route checks verify titles, canonicals, sitemap and social images, visible page content, one main landmark and H1 per route, known internal links, contact and 404 handling. They do not verify the current claims or availability of every external provider.
 
-## Before submitting to AdSense
+## Verify production before requesting another AdSense review
 
-1. Review every public page for unique, accurate explanations, functioning tools and meaningful original value.
-2. Test the contact form end-to-end in production; configure `VITE_WEB3FORMS_ACCESS_KEY` if that service is used. Do not publish private server credentials in the client bundle.
-3. Confirm About, Contact, Privacy and Terms content is accurate, including real business/operator contact information and how third parties handle data.
-4. Verify the `ads.txt` publisher ID is yours, and check the associated AdSense site/account status directly.
-5. Set up an appropriate certified consent management platform where required. Leave `ADSENSE_ENABLED` false until compliance is established.
-6. Inspect `/robots.txt`, `/sitemap.xml`, response codes, canonical URLs, mobile layout and Core Web Vitals after deployment.
-7. Verify `https://habari.uk` in Google Search Console and submit the sitemap. Request indexing only after content and technical checks.
-8. Check that each AI guide clearly identifies outside providers, official links, access limitations and independent editorial stance.
-9. Review the Free Movies section and any linked services for legality, working links, misleading claims and overall site relevance.
-10. Test whether your hosting/CDN deployment uses the Worker: the server-rendered metadata improvement depends on `src/worker.ts` being deployed.
+1. Confirm the GitHub checks and Cloudflare production deployment succeeded. Open the homepage, seller profit calculator, contact page, Free Movies, a calculator, a password generator and a third-party guide on mobile and desktop.
+2. Confirm that the deployed pages have their own visible initial HTML (View Page Source), including the correct canonical and page-specific H1. Request indexing through Search Console when appropriate and monitor indexing.
+3. Send a test to support@habari.uk from an independent address; if the optional form is configured, test form delivery independently.
+4. Review third-party AI guides against current official sources. Add genuinely useful examples, record meaningful corrections and consolidate overlapping guides where appropriate. Do not claim personal testing or first-hand experience that has not happened.
+5. Check official streaming links and regional/access limitations periodically; for archive uploads, check individual rights statements. Only link to lawful sources.
+6. Keep the real operator/contact details and policy disclosures accurate. Verify the publisher ID, AdSense account status and consent management requirements. AdSense ads remain disabled until site approval and applicable consent requirements are verified.
+7. Focus on useful features, real visitor feedback and natural engagement, not artificial traffic or arbitrary page counts. Request another review after the production fixes and editorial review are complete.
 
-## Build checks
+Official Google reference: https://support.google.com/adsense/answer/81904
 
-Run `npm ci`, `npm run typecheck`, `npm run lint`, and `npm run build` before deployment.
+## Local checks
 
-## Limitations
+Run `npm ci`, `npm run typecheck`, `npm run lint`, `npm run build`. The build includes seller pricing unit tests and page/content/link verification.
 
-The app uses client-side React rendering, so route-specific HTML metadata is **not full server-side rendering**. Google's rendering systems can execute JavaScript, but other crawlers and previews may have limited support. The Worker metadata is a first step, not a replacement for server-rendered page content or pre-rendering when necessary.
+## Limits
+
+A successful build is not a policy determination. It does not establish whether Google accepts the site's overall content quality, traffic or commercial value. The site continues to require genuine maintenance and an independent editorial review of external-provider guides.

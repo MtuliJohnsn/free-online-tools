@@ -2,7 +2,7 @@ import { useDocumentMeta } from '@/lib/useDocumentMeta';
 import { Link } from '@/lib/router';
 import { PageHeader } from '@/components/PageHeader';
 
-const LAST_UPDATED = 'December 6, 2026';
+const LAST_UPDATED = 'December 16, 2026';
 
 export function PrivacyPage() {
   useDocumentMeta({
@@ -25,7 +25,7 @@ export function PrivacyPage() {
         <section className="space-y-4">
           <h2 className="text-2xl font-bold text-navy-900">Information you give us</h2>
           <p>
-            If you contact us using the Contact Us form, we collect the name, email address, subject and message you enter. The form is delivered through Web3Forms so that we can receive and respond to your enquiry. We do not add you to a marketing list without your consent.
+            If you contact us by email or through the Contact Us form when available, we receive your contact details and the message you provide. The form, when configured, is delivered through Web3Forms; email is handled by our email service. We use this information to receive and respond to enquiries. We do not add you to a marketing list without your consent.
           </p>
         </section>
 

@@ -1,4 +1,5 @@
 import { ChevronRight } from 'lucide-react';
+import { Suspense } from 'react';
 import { CATEGORIES, categoryName, searchTools, type ToolDefinition } from '@/data/tools';
 import { Link } from '@/lib/router';
 import { useDocumentMeta } from '@/lib/useDocumentMeta';
@@ -22,6 +23,12 @@ const CATEGORY_HERO: Record<ToolDefinition['category'], { background: string; ic
 type ToolGuide = { intro: string; steps: string[]; example: string; note: string };
 
 const TOOL_GUIDES: Record<string, ToolGuide> = {
+  'seller-profit-calculator': {
+    intro: 'A sale can look profitable until shipping, advertising, payment fees and a refund allowance are included. Use this single-order contribution model to compare selling prices before committing to a listing.',
+    steps: ['Enter the total pre-tax revenue you expect to collect on one order.', 'Enter your per-order supplier and delivery costs, fixed fee and advertising cost. Include any packaging or handling charges in shipping.', 'Enter the percentage payment or marketplace fee, a separate loss allowance and your optional target contribution margin.', 'Read the estimated contribution and break-even price. Change shipping or selling price to stress-test a less favorable order.'],
+    example: 'At $20 of revenue, $5.50 product cost, $6 shipping, $2 advertising, a $0.30 fixed fee, 3% percentage fee and 5% allowance, fixed costs are $13.80 and percentage costs are $1.60. Contribution is $4.60 (23%). Break-even is $15; a 30% margin requires at least $22.26 with these assumptions.',
+    note: 'Contribution is not accounting profit. This model uses one fee and one allowance based on pre-tax revenue; actual processing fees, refunds, taxes, subscriptions and business expenses can differ. Use supplier quotes and actual fee schedules.',
+  },
   'word-counter': {
     intro: 'Count words, characters and other text measures to check length limits for documents, applications, posts and writing assignments.',
     steps: ['Paste or type your text into the editor.', 'Review the live word and character counts shown by the tool.', 'Edit the text and watch the counts update; copy the text when it meets your required length.'],
@@ -220,6 +227,7 @@ function getFallbackFaqs(tool: ToolDefinition): GuideFaq[] {
 }
 
 const PRACTICE: Record<string, { task: string; input: string; expected: string; next: string; nextLabel: string }> = {
+  'seller-profit-calculator': { task: 'Check the impact of an unexpected shipping increase.', input: 'Selling price: $20; product: $5.50; shipping: $6; ads: $2; fixed fee: $0.30; percentage fee: 3%; allowance: 5%. Then increase shipping to $9.', expected: 'Contribution drops from $4.60 (23%) to $1.60 (8%). The price is unchanged, but the extra $3 shipping is deducted from every order.', next: 'percentage-calculator', nextLabel: 'Check the change in margin' },
   'word-counter': { task: 'Check a short announcement against a five-word limit.', input: 'Bring your notebook on Monday.', expected: 'Five words. Adding “please” makes six, so revise before submitting.', next: 'text-diff-checker', nextLabel: 'Compare your original and revised announcement' },
   'text-diff-checker': { task: 'Review a change to an appointment before sending it.', input: 'Original: Meet on Tuesday at 9.\nRevised: Meet on Thursday at 10.', expected: 'The day and hour both changed. Verify both against the calendar; highlighting alone cannot confirm which version is correct.', next: 'word-counter', nextLabel: 'Check the length of your final message' },
   'random-number-generator': { task: 'Assign one of six numbered discussion topics.', input: 'Minimum: 1; maximum: 6; quantity: 1.', expected: 'Every result must be an integer from 1 through 6. Repeated results across separate runs are normal.', next: 'percentage-calculator', nextLabel: 'Calculate the share of topics selected' },
@@ -274,7 +282,9 @@ export function ToolPage({ tool }: ToolPageProps) {
 
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="rounded-3xl border border-white bg-white p-6 shadow-xl shadow-slate-200/60 ring-1 ring-slate-200/70 sm:p-8 animate-fade-in-up">
-          <Tool />
+          {typeof window === 'undefined' ? (
+            <p className="text-slate-600">Read the instructions and worked example below. Enable JavaScript to use the interactive tool; calculations and generated values run on your device.</p>
+           ) : <Suspense fallback={<p role="status" className="text-slate-600">Loading interactive tool…</p>}><Tool /></Suspense>}
         </div>
 
         {practice && (
