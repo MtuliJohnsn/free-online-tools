@@ -41,6 +41,50 @@ export const routeMeta: Record<string, RouteMetadata> = {
     "title": "Legal Free Movie Streaming Guide | HABARI",
     "description": "Discover independent information about legal free movie streaming services and the availability considerations to check."
   },
+  "/tools/invoice-generator": {
+    "title": "Invoice Generator — Free Online Tool | HABARI",
+    "description": "Create a professional invoice with line items, discounts and tax, then print or save a PDF. Includes instructions and a practical example."
+  },
+  "/tools/qr-code-generator": {
+    "title": "QR Code Generator — Free Online Tool | HABARI",
+    "description": "Generate a scannable QR PNG from a URL or plain text without tracking links. Includes instructions and a practical example."
+  },
+  "/tools/image-compressor": {
+    "title": "Image Compressor & Resizer — Free Online Tool | HABARI",
+    "description": "Reduce image dimensions and adjust output quality for JPEG, PNG or WebP locally. Includes instructions and a practical example."
+  },
+  "/tools/pdf-tools": {
+    "title": "PDF Merge, Extract & Rotate — Free Online Tool | HABARI",
+    "description": "Merge PDF documents, extract chosen pages or rotate pages directly in your browser. Includes instructions and a practical example."
+  },
+  "/tools/business-expense-calculator": {
+    "title": "Business Expense Calculator — Free Online Tool | HABARI",
+    "description": "Record expenses, compare a budget, review category totals and export a CSV worksheet. Includes instructions and a practical example."
+  },
+  "/tools/salary-overtime-calculator": {
+    "title": "Salary & Overtime Calculator — Free Online Tool | HABARI",
+    "description": "Estimate weekly gross hourly pay with an editable overtime assumption or convert annual salary into equivalents. Includes instructions and a practical example."
+  },
+  "/tools/ai-prompt-builder": {
+    "title": "AI Prompt Builder — Free Online Tool | HABARI",
+    "description": "Build structured prompts with purpose, context, constraints, output format and verification checks. Includes instructions and a practical example."
+  },
+  "/tools/ai-token-cost-estimator": {
+    "title": "AI Token & Cost Estimator — Free Online Tool | HABARI",
+    "description": "Estimate token usage and API costs using your own input/output rates and request counts. Includes instructions and a practical example."
+  },
+  "/tools/ai-text-redactor": {
+    "title": "AI Text Redactor — Free Online Tool | HABARI",
+    "description": "Mask common email, phone-like, URL and IPv4 patterns and custom terms before manually reviewing a prompt. Includes instructions and a practical example."
+  },
+  "/tools/unit-converter": {
+    "title": "Unit Converter — Free Online Tool | HABARI",
+    "description": "Convert length, mass, US liquid volume, speed and temperature using fixed conversion factors. Includes instructions and a practical example."
+  },
+  "/tools/csv-to-json-converter": {
+    "title": "CSV to JSON Converter — Free Online Tool | HABARI",
+    "description": "Convert comma-, semicolon- or tab-delimited data with headers into JSON while preserving strings. Includes instructions and a practical example."
+  },
   "/tools/seller-profit-calculator": {
     "title": "Seller Profit Calculator – Break-Even and Target Margin | HABARI",
     "description": "Estimate per-order contribution, break-even and target margin using selling price, supplier costs, shipping, fees, ads and a loss allowance."

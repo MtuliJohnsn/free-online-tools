@@ -8,6 +8,116 @@ export interface ToolGuideDetail {
 // Written for the actual task each HABARI guide supports. Review provider features and
 // calculator behavior whenever the underlying tool changes.
 export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
+  'invoice-generator': {
+    overview: "Turn a list of delivered goods or services into an itemized invoice without sending customer details to a web server.",
+    example: "Two services at $50 each produce a $100 subtotal. A 10% discount reduces it to $90, and an illustrative 5% tax adds $4.50 for a total of $94.50.",
+    check: "The discount applies before tax, and line totals are rounded to cents. Check local invoice and tax requirements; this generator does not collect payments or issue legally certified tax documents.",
+    faqs: [
+      { question: "Can I save it as a PDF?", answer: "Yes. Use the Print or save as PDF button and choose Save as PDF in the browser print dialog. The invoice alone is printed." },
+      { question: "Do invoice details get stored online?", answer: "No account or server upload is used. Refreshing or leaving the page may discard the current invoice." },
+      { question: "How do discounts and taxes work?", answer: "The percentage discount is applied to the subtotal, then tax is calculated on that discounted amount. Confirm whether that treatment matches the actual transaction." },
+    ],
+  },
+  'qr-code-generator': {
+    overview: "Use a QR code on a handout, product insert or event sign to let a scanner read the exact link or short text you specify.",
+    example: "Enter https://habari.uk to generate a QR code that opens the HABARI homepage in a compatible phone camera or scanner.",
+    check: "These codes are static; the destination cannot be edited after printing without making a new code. Higher correction levels can make a code denser. Do not encode passwords or private credentials.",
+    faqs: [
+      { question: "Do the codes expire?", answer: "The image does not depend on a tracking or redirect service. A linked page may still move or become unavailable." },
+      { question: "Why does a QR code fail to scan?", answer: "Small print, poor contrast, a missing white border, too much content, or a damaged code can make scanning difficult. Test the actual printed size." },
+      { question: "Can I download the image?", answer: "Yes. Use Download QR PNG to save the generated image at the selected pixel dimensions." },
+    ],
+  },
+  'image-compressor': {
+    overview: "Large photographs can slow a page or exceed an attachment limit. Resize the longest edge and choose an output format before comparing the original and new file sizes.",
+    example: "A 3200 × 2400 photograph resized to a 1600 pixel longest edge becomes 1600 × 1200, retaining its 4:3 aspect ratio. Actual file-size savings depend on the image and format.",
+    check: "JPEG replaces transparent areas with white; PNG is lossless and may produce a larger file. The tool processes still images and does not preserve animation or guarantee removal of all sensitive information.",
+    faqs: [
+      { question: "Does the tool enlarge small pictures?", answer: "No. The longest-side value sets a maximum, so smaller images retain their dimensions." },
+      { question: "Will the file always be smaller?", answer: "No. A change of format or encoding settings may make the file larger. Compare the displayed file sizes." },
+      { question: "Are photos uploaded?", answer: "The selected image is decoded and encoded using your browser. The tool does not upload it to a HABARI server." },
+    ],
+  },
+  'pdf-tools': {
+    overview: "Reorganize ordinary PDF files to combine documents, keep only relevant pages or correct page orientation without a hosted file conversion service.",
+    example: "Extract pages 1, 3-5 from a six-page PDF to create a four-page document in that specified order. Rotate page 2 by 90 degrees to change only its orientation.",
+    check: "Limits are 10 files, 50 MB total, and 500 pages. Forms, bookmarks and signatures may not be preserved. Page extraction is not secure redaction, and encrypted PDFs are not supported.",
+    faqs: [
+      { question: "Can I extract one page?", answer: "Yes. Choose Extract and enter a single page number such as 3." },
+      { question: "Does merge retain my selected file order?", answer: "Yes. Reorder the list before merging; pages within each source document retain their sequence." },
+      { question: "Does rotation permanently change the original?", answer: "No. The tool creates a new downloadable PDF. Your original file stays unchanged." },
+    ],
+  },
+  'business-expense-calculator': {
+    overview: "Small recurring charges, advertising and delivery expenses can accumulate quickly. A category worksheet helps you compare the total with a budget for one consistent reporting period.",
+    example: "Packaging costs $45, software $25 and advertising $80. Total expenses are $150, leaving $50 from a $200 budget.",
+    check: "The period selection labels the worksheet; it does not automatically multiply weekly or monthly costs. Use a single currency and consistent period. This is not an accounting or tax-filing system.",
+    faqs: [
+      { question: "How can I include several expenses in one category?", answer: "Create a separate row for each expense and choose the same category. The breakdown adds them together." },
+      { question: "Can I export the amounts?", answer: "Yes. Download CSV exports the period, currency, descriptions, categories and amounts." },
+      { question: "Does this calculate deductible costs?", answer: "No. It summarizes amounts you enter; eligibility and accounting treatment depend on the actual expense and applicable rules." },
+    ],
+  },
+  'salary-overtime-calculator': {
+    overview: "Compare hourly earnings across work schedules or understand an annual gross salary as weekly, monthly and effective hourly figures.",
+    example: "With an illustrative $20 hourly rate, 45 weekly hours, a 40-hour threshold and 1.5× overtime, regular pay is $800 and overtime pay is $150, for $950 gross weekly.",
+    check: "The threshold and multiplier are adjustable examples, not legal advice or a determination of overtime eligibility. This model omits deductions, holiday pay and special rules.",
+    faqs: [
+      { question: "Does the tool calculate take-home pay?", answer: "No. All values are gross before deductions or taxes." },
+      { question: "Can I change the overtime multiplier?", answer: "Yes. Enter the multiplier and threshold appropriate to the scenario; they are not enforced legal defaults." },
+      { question: "Does salary conversion establish an hourly wage?", answer: "No. Effective hourly equivalent divides gross annual salary by entered hours and paid weeks; it does not establish actual compensation rights." },
+    ],
+  },
+  'ai-prompt-builder': {
+    overview: "A prompt is easier to reuse when it includes the goal, background information, expected output and ways to check the answer. This browser tool assembles those pieces without calling an AI model.",
+    example: "For a research brief, ask for a table with claim, primary source, source date and uncertainty. Add a requirement to flag missing evidence instead of inventing citations.",
+    check: "This is a deterministic prompt writing helper, not a chatbot or generative AI model. It cannot guarantee that another service follows instructions or produces accurate information.",
+    faqs: [
+      { question: "Does HABARI send my prompt to AI?", answer: "No. The prompt is assembled locally and is sent nowhere unless you copy it into another service." },
+      { question: "Can I edit templates?", answer: "Yes. All prompt fields are editable; loading another template requires pressing Load template." },
+      { question: "Is the prompt optimized for a specific AI model?", answer: "No. It uses a general task structure. Review model-specific features and data handling separately." },
+    ],
+  },
+  'ai-token-cost-estimator': {
+    overview: "An AI API may charge different amounts for input and output tokens. Use an approximate text-length estimate or known token counts to explore a workload before committing to it.",
+    example: "At illustrative prices of $1 per million input tokens and $3 per million output tokens, a request with 1,000 input and 500 output tokens costs $0.0025. A hundred such requests cost $0.25.",
+    check: "Text-length estimates are not exact model tokenization. Real billing can include system instructions, reasoning, images, caching, tools, retries or other fees. Enter provider rates yourself; none are live prices.",
+    faqs: [
+      { question: "Are the sample prices current API rates?", answer: "No. They are illustrative figures and fully editable." },
+      { question: "How do the calculations work?", answer: "Multiply input tokens by input rate and output tokens by output rate, divide each by one million, then multiply combined cost by request count." },
+      { question: "Why might token counts differ from a provider?", answer: "Tokenizers divide languages, punctuation and code differently. Use known billable token counts where available." },
+    ],
+  },
+  'ai-text-redactor': {
+    overview: "Before reusing text in an external AI service, create a copy where recognizable contact details and selected literal terms are masked. This tool uses browser-based pattern matching, not an AI model.",
+    example: "The sentence “Email sample@example.com for details” becomes “Email [EMAIL] for details” with email masking enabled.",
+    check: "Pattern matching can miss sensitive identifiers, secrets or contextual clues and can over-mask numbers. It is not secure anonymization or a guarantee that a prompt is safe to share.",
+    faqs: [
+      { question: "Can I mask a specific project name?", answer: "Enter the literal name as a custom term on its own line. Matching is case insensitive." },
+      { question: "Does the tool recognize every phone number or personal name?", answer: "No. It detects selected common patterns and explicitly entered custom terms. Other sensitive material may remain." },
+      { question: "Does the redactor send text outside the page?", answer: "No model or external redaction service is called. The result remains in your browser until you choose to copy it." },
+    ],
+  },
+  'unit-converter': {
+    overview: "Compare measurements expressed in different unit systems without manually rearranging conversion formulas. Choose a category so only compatible units are offered.",
+    example: "Five kilometres is approximately 3.10686 miles. A temperature of 32°F is 0°C. The temperature calculation uses both offsets and scale factors.",
+    check: "US liquid volume is different from UK Imperial and dry volume. Displayed values are rounded to ten significant digits; verify units and precision for professional work.",
+    faqs: [
+      { question: "Does volume mean US or UK gallons?", answer: "The US gal and US cup options explicitly use US liquid customary definitions." },
+      { question: "How does Celsius convert to Fahrenheit?", answer: "Multiply Celsius by 9/5 and add 32. The tool handles the offset automatically." },
+      { question: "Can I enter a negative temperature?", answer: "Yes, if it is not below absolute zero." },
+    ],
+  },
+  'csv-to-json-converter': {
+    overview: "Transform a delimited data export into a JSON array, preserving leading zeros and correctly reading fields that contain separators inside quotes.",
+    example: "A header sku,name followed by 001,\"Coffee, ground\" yields a JSON record with sku as the string \"001\" and name as the string \"Coffee, ground\".",
+    check: "Every field remains a string by design. Rows with mismatched column counts, missing closing quotes or duplicate headers are rejected. Files up to 1 MB and text up to one million characters are supported.",
+    faqs: [
+      { question: "Why do numbers appear in quotes?", answer: "Preserving strings prevents values such as ZIP codes and product IDs from losing leading zeros. Convert numbers intentionally in the receiving application." },
+      { question: "Can I use a tab-separated spreadsheet export?", answer: "Yes. Choose Tab in the delimiter menu and include a header row." },
+      { question: "How are commas inside quoted cells handled?", answer: "The parser treats a quoted comma as part of the same field, and supports escaped double quotes and quoted newlines." },
+    ],
+  },
   'seller-profit-calculator': {
     overview: 'Estimate how much of a selling price remains after a supplier charge, delivery, advertising, fees and a loss allowance. Compare your current price with break-even and target-margin prices.',
     example: 'A $20 order with $13.80 fixed costs and an 8% combined rate leaves $4.60 of contribution.',

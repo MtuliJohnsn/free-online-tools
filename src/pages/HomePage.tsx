@@ -268,6 +268,21 @@ export function HomePage() {
         </div>
       </section>
 
+      <section className="border-y border-white/[0.07] bg-[#101425] px-4 py-12 sm:px-6" aria-labelledby="ai-workbench-title">
+        <div className="mx-auto max-w-7xl">
+          <h2 id="ai-workbench-title" className="text-2xl font-semibold text-white sm:text-3xl">AI workflow tools</h2>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300">Prepare clearer prompts, model API costs, and review text for common private details. These utilities work locally without sending requests to an AI model.</p>
+          <div className="mt-6 grid gap-3 sm:grid-cols-3">
+            {['ai-prompt-builder','ai-token-cost-estimator','ai-text-redactor'].map(slug => {
+              const tool = findTool(slug);
+              if (!tool) return null;
+              const Icon = tool.icon;
+              return <Link key={slug} to={'/tools/'+slug} className="group rounded-xl border border-white/10 bg-white/[0.045] p-5 transition hover:border-indigo-300/50"><Icon className="mb-3 h-6 w-6 text-indigo-200" aria-hidden="true"/><h3 className="font-semibold text-white">{tool.name}</h3><p className="mt-2 text-sm leading-6 text-slate-300">{tool.summary}</p><span className="mt-4 inline-flex gap-2 text-sm font-semibold text-indigo-200">Open tool <ArrowRight className="h-4 w-4" aria-hidden="true"/></span></Link>;
+            })}
+          </div>
+        </div>
+      </section>
+
       <section className="border-y border-white/[0.07] bg-[#0b1019] px-4 py-16 sm:px-6 sm:py-20" aria-labelledby="using-tools-heading">
         <div className="mx-auto max-w-7xl">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-cyan-200">A practical starting point</p>
