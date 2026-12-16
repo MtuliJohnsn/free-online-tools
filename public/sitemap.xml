@@ -391,4 +391,15 @@
     <loc>https://habari.uk/tools/photoroom</loc>
   </url>
   <url><loc>https://habari.uk/tools/seller-profit-calculator</loc></url>
+  <url><loc>https://habari.uk/tools/invoice-generator</loc></url>
+  <url><loc>https://habari.uk/tools/qr-code-generator</loc></url>
+  <url><loc>https://habari.uk/tools/image-compressor</loc></url>
+  <url><loc>https://habari.uk/tools/pdf-tools</loc></url>
+  <url><loc>https://habari.uk/tools/business-expense-calculator</loc></url>
+  <url><loc>https://habari.uk/tools/salary-overtime-calculator</loc></url>
+  <url><loc>https://habari.uk/tools/ai-prompt-builder</loc></url>
+  <url><loc>https://habari.uk/tools/ai-token-cost-estimator</loc></url>
+  <url><loc>https://habari.uk/tools/ai-text-redactor</loc></url>
+  <url><loc>https://habari.uk/tools/unit-converter</loc></url>
+  <url><loc>https://habari.uk/tools/csv-to-json-converter</loc></url>
 </urlset>

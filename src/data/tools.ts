@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react';
 import { lazy } from 'react';
-import { Briefcase, CalendarClock, Cake, CaseSensitive, Calculator, Clock, FileText, Globe, KeyRound, Landmark, Percent, Dices, Tag, Type, Code2, Binary, Fingerprint, Link2, Regex, FileJson, GitCompare, Timer, Palette, FileCode, Bot, BrainCircuit, Image, Video, Mic, Sparkles, Search } from 'lucide-react';
+import { Briefcase, CalendarClock, Cake, CaseSensitive, Calculator, Clock, FileText, Globe, KeyRound, Landmark, Percent, Dices, Tag, Type, Code2, Binary, Fingerprint, Link2, Regex, FileJson, GitCompare, Timer, Palette, FileCode, Bot, BrainCircuit, Image, Video, Mic, Sparkles, Search, QrCode, ShieldCheck } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 export type CategoryId = 'calculators' | 'text' | 'datetime' | 'productivity' | 'developer' | 'ai';
@@ -24,15 +24,125 @@ export interface ToolDefinition {
 }
 
 export const CATEGORIES: ToolCategory[] = [
-  { id: 'calculators', name: 'Calculators', description: 'Selling prices, age, percentages, loans and discounts', icon: Calculator },
+  { id: 'calculators', name: 'Calculators', description: 'Business, pay, unit conversions, percentages, loans and discounts', icon: Calculator },
   { id: 'text', name: 'Text Tools', description: 'Count, format and transform your writing', icon: Type },
   { id: 'datetime', name: 'Date & Time', description: 'Live clocks and world time conversion', icon: CalendarClock },
-  { id: 'productivity', name: 'Productivity', description: 'Generators for numbers and passwords', icon: Briefcase },
+  { id: 'productivity', name: 'Productivity', description: 'Invoices, documents, images, QR codes, prompts and generators', icon: Briefcase },
   { id: 'developer', name: 'Developer Tools', description: 'JSON, Base64, regex, UUIDs and more code utilities', icon: Code2 },
   { id: 'ai', name: 'AI Tools', description: 'AI assistants, research, image, video, writing and coding tools', icon: Sparkles },
 ];
 
 const TOOLS: ToolDefinition[] = [
+  {
+    slug: 'invoice-generator',
+    name: "Invoice Generator",
+    summary: "Create a professional invoice with line items, discounts and tax, then print or save a PDF.",
+    description: "Create a professional invoice with line items, discounts and tax, then print or save a PDF. Includes a worked example, instructions and limitations.",
+    category: 'productivity',
+    icon: FileText,
+    keywords: ["invoice", "bill", "freelance", "receipt", "print", "pdf", "business"],
+    component: lazy(() => import('@/pages/tools/InvoiceGenerator').then(m => ({ default: m.InvoiceGenerator }))),
+  },
+  {
+    slug: 'qr-code-generator',
+    name: "QR Code Generator",
+    summary: "Generate a scannable QR PNG from a URL or plain text without tracking links.",
+    description: "Generate a scannable QR PNG from a URL or plain text without tracking links. Includes a worked example, instructions and limitations.",
+    category: 'productivity',
+    icon: QrCode,
+    keywords: ["qr", "barcode", "scan", "link", "url", "png", "poster"],
+    component: lazy(() => import('@/pages/tools/QrCodeGenerator').then(m => ({ default: m.QrCodeGenerator }))),
+  },
+  {
+    slug: 'image-compressor',
+    name: "Image Compressor & Resizer",
+    summary: "Reduce image dimensions and adjust output quality for JPEG, PNG or WebP locally.",
+    description: "Reduce image dimensions and adjust output quality for JPEG, PNG or WebP locally. Includes a worked example, instructions and limitations.",
+    category: 'productivity',
+    icon: Image,
+    keywords: ["image", "resize", "compress", "webp", "jpeg", "jpg", "png", "photo", "pixels"],
+    component: lazy(() => import('@/pages/tools/ImageCompressor').then(m => ({ default: m.ImageCompressor }))),
+  },
+  {
+    slug: 'pdf-tools',
+    name: "PDF Merge, Extract & Rotate",
+    summary: "Merge PDF documents, extract chosen pages or rotate pages directly in your browser.",
+    description: "Merge PDF documents, extract chosen pages or rotate pages directly in your browser. Includes a worked example, instructions and limitations.",
+    category: 'productivity',
+    icon: FileCode,
+    keywords: ["pdf", "merge", "split", "extract", "rotate", "pages", "document", "files"],
+    component: lazy(() => import('@/pages/tools/PdfTools').then(m => ({ default: m.PdfTools }))),
+  },
+  {
+    slug: 'business-expense-calculator',
+    name: "Business Expense Calculator",
+    summary: "Record expenses, compare a budget, review category totals and export a CSV worksheet.",
+    description: "Record expenses, compare a budget, review category totals and export a CSV worksheet. Includes a worked example, instructions and limitations.",
+    category: 'calculators',
+    icon: Briefcase,
+    keywords: ["expense", "budget", "business", "spending", "cost", "csv", "category", "monthly"],
+    component: lazy(() => import('@/pages/tools/BusinessExpenseCalculator').then(m => ({ default: m.BusinessExpenseCalculator }))),
+  },
+  {
+    slug: 'salary-overtime-calculator',
+    name: "Salary & Overtime Calculator",
+    summary: "Estimate weekly gross hourly pay with an editable overtime assumption or convert annual salary into equivalents.",
+    description: "Estimate weekly gross hourly pay with an editable overtime assumption or convert annual salary into equivalents. Includes a worked example, instructions and limitations.",
+    category: 'calculators',
+    icon: Clock,
+    keywords: ["salary", "overtime", "pay", "hourly", "wage", "gross", "weekly", "annual"],
+    component: lazy(() => import('@/pages/tools/SalaryOvertimeCalculator').then(m => ({ default: m.SalaryOvertimeCalculator }))),
+  },
+  {
+    slug: 'ai-prompt-builder',
+    name: "AI Prompt Builder",
+    summary: "Build structured prompts with purpose, context, constraints, output format and verification checks.",
+    description: "Build structured prompts with purpose, context, constraints, output format and verification checks. Includes a worked example, instructions and limitations.",
+    category: 'productivity',
+    icon: Sparkles,
+    keywords: ["ai", "prompt", "chatgpt", "claude", "gemini", "template", "instructions", "writing", "research"],
+    component: lazy(() => import('@/pages/tools/AiPromptBuilder').then(m => ({ default: m.AiPromptBuilder }))),
+  },
+  {
+    slug: 'ai-token-cost-estimator',
+    name: "AI Token & Cost Estimator",
+    summary: "Estimate token usage and API costs using your own input/output rates and request counts.",
+    description: "Estimate token usage and API costs using your own input/output rates and request counts. Includes a worked example, instructions and limitations.",
+    category: 'calculators',
+    icon: Calculator,
+    keywords: ["ai", "token", "cost", "budget", "api", "pricing", "model", "estimate", "requests"],
+    component: lazy(() => import('@/pages/tools/AiCostEstimator').then(m => ({ default: m.AiCostEstimator }))),
+  },
+  {
+    slug: 'ai-text-redactor',
+    name: "AI Text Redactor",
+    summary: "Mask common email, phone-like, URL and IPv4 patterns and custom terms before manually reviewing a prompt.",
+    description: "Mask common email, phone-like, URL and IPv4 patterns and custom terms before manually reviewing a prompt. Includes a worked example, instructions and limitations.",
+    category: 'text',
+    icon: ShieldCheck,
+    keywords: ["ai", "privacy", "redact", "mask", "email", "phone", "sensitive", "prompt", "personal"],
+    component: lazy(() => import('@/pages/tools/AiTextRedactor').then(m => ({ default: m.AiTextRedactor }))),
+  },
+  {
+    slug: 'unit-converter',
+    name: "Unit Converter",
+    summary: "Convert length, mass, US liquid volume, speed and temperature using fixed conversion factors.",
+    description: "Convert length, mass, US liquid volume, speed and temperature using fixed conversion factors. Includes a worked example, instructions and limitations.",
+    category: 'calculators',
+    icon: Calculator,
+    keywords: ["unit", "convert", "length", "distance", "weight", "mass", "temperature", "volume", "speed", "metric", "imperial"],
+    component: lazy(() => import('@/pages/tools/UnitConverter').then(m => ({ default: m.UnitConverter }))),
+  },
+  {
+    slug: 'csv-to-json-converter',
+    name: "CSV to JSON Converter",
+    summary: "Convert comma-, semicolon- or tab-delimited data with headers into JSON while preserving strings.",
+    description: "Convert comma-, semicolon- or tab-delimited data with headers into JSON while preserving strings. Includes a worked example, instructions and limitations.",
+    category: 'developer',
+    icon: FileJson,
+    keywords: ["csv", "json", "tsv", "spreadsheet", "data", "convert", "quoted", "developer"],
+    component: lazy(() => import('@/pages/tools/CsvToJsonConverter').then(m => ({ default: m.CsvToJsonConverter }))),
+  },
   {
     slug: 'seller-profit-calculator',
     name: 'Seller Profit Calculator',

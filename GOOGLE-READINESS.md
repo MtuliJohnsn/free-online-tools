@@ -11,6 +11,10 @@ Google previously rejected HABARI for low-value content. No code, SEO check, pub
 - Free Movies remains a guide linking directly to providers. It does not host films. Rights and regional availability of individual third-party titles are not guaranteed by HABARI.
 - Generated route checks verify titles, canonicals, sitemap and social images, visible page content, one main landmark and H1 per route, known internal links, contact and 404 handling. They do not verify the current claims or availability of every external provider.
 
+## Additional local utilities
+
+The site includes an invoice worksheet, QR generator, image resize/compression, PDF page operations, expense worksheet, salary/overtime model, AI prompt builder, AI token cost estimate, AI text masking, unit conversion and CSV-to-JSON conversion. These tools process inputs locally; the AI workflow utilities do not call an AI model. PDF merging/extraction is not secure redaction; image compression is not guaranteed to reduce bytes; wage and billing models use user-supplied assumptions. Retain original files and check outputs. Each tool has original instructions and worked examples.
+
 ## Verify production before requesting another AdSense review
 
 1. Confirm the GitHub checks and Cloudflare production deployment succeeded. Open the homepage, seller profit calculator, contact page, Free Movies, a calculator, a password generator and a third-party guide on mobile and desktop.

@@ -65,3 +65,14 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Print only the invoice document, not the website or the editing form. */
+.habari-invoice-print { display: none; }
+@media print {
+  body:has(> .habari-invoice-print) { background: white !important; margin: 0; }
+  body:has(> .habari-invoice-print) > :not(.habari-invoice-print) { display: none !important; }
+  body > .habari-invoice-print { display: block !important; padding: 0.35in; color: #111827; }
+  .habari-invoice-print tr { break-inside: avoid; }
+  .habari-invoice-print thead { display: table-header-group; }
+  .habari-invoice-print article { font-size: 11pt; }
+}

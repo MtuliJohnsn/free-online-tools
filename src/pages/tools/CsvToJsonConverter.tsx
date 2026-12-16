@@ -1,0 +1,14 @@
+import { useState } from 'react';
+import { Button } from '@/components/ui/Button';
+import { CopyButton } from '@/components/ui/CopyButton';
+import { Select,Textarea } from '@/components/ui/FormControls';
+import { ToolNotice } from '@/components/ui/ToolOutput';
+import { csvToJson } from '@/lib/practicalTools';
+import { downloadText } from '@/lib/download';
+export function CsvToJsonConverter(){
+ const [source,setSource]=useState('sku,name,quantity\n001,"Coffee, ground",3\n002,Tea,5'),[delimiter,setDelimiter]=useState(','),[compact,setCompact]=useState(false),[output,setOutput]=useState(''),[error,setError]=useState(''),[count,setCount]=useState(0);
+ const clear=()=>{setOutput('');setError('');setCount(0)};
+ function convert(){clear();try{const data=csvToJson(source,delimiter);setCount(data.length);setOutput(JSON.stringify(data,null,compact?0:2))}catch(e){setError(e instanceof Error?e.message:'Invalid CSV. Check the format.')}}
+ async function read(file:File|undefined){if(!file)return;clear();if(file.size>1_000_000){setError('Select a CSV under 1 MB.');return}try{setSource(await file.text())}catch{setError('Could not read this file.')}}
+ return <div className="space-y-6"><label className="block text-sm font-semibold">Open a CSV or TSV file (optional)<input className="mt-2 block w-full" type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values,text/plain" onChange={e=>void read(e.target.files?.[0])}/></label><Textarea id="csv-input" label="CSV with header row" rows={8} maxLength={1000000} value={source} onChange={e=>{clear();setSource(e.target.value)}}/><div className="flex flex-wrap items-end gap-4"><div className="min-w-48 flex-1"><Select id="csv-delimiter" label="Delimiter" value={delimiter} onChange={e=>{clear();setDelimiter(e.target.value)}}><option value=",">Comma</option><option value=";">Semicolon</option><option value={'\t'}>Tab</option></Select></div><label className="flex items-center gap-2 pb-3 text-sm"><input type="checkbox" checked={compact} onChange={e=>{clear();setCompact(e.target.checked)}}/>Compact JSON</label><Button disabled={!source.trim()} onClick={convert}>Convert to JSON</Button></div>{error&&<ToolNotice error>{error}</ToolNotice>}{output&&<div className="rounded-xl border border-slate-200 bg-slate-50 p-4"><h2 className="mb-3 font-bold">JSON result · {count} records</h2><pre className="max-h-96 overflow-auto whitespace-pre-wrap break-words rounded-lg bg-white p-4 text-sm">{output}</pre><div className="mt-4 flex gap-2"><CopyButton text={output}/><Button onClick={()=>downloadText(output,'habari-data.json','application/json;charset=utf-8')}>Download JSON</Button></div></div>}<ToolNotice>The first row supplies field names. Every value remains a string, preserving leading zeros and identifiers; convert numeric types intentionally in your application. All processing occurs locally.</ToolNotice></div>;
+}

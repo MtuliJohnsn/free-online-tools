@@ -23,6 +23,72 @@ const CATEGORY_HERO: Record<ToolDefinition['category'], { background: string; ic
 type ToolGuide = { intro: string; steps: string[]; example: string; note: string };
 
 const TOOL_GUIDES: Record<string, ToolGuide> = {
+  'invoice-generator': {
+    intro: "Turn a list of delivered goods or services into an itemized invoice without sending customer details to a web server.",
+    steps: ["Fill in the seller, customer, invoice number and dates.", "Add a description, quantity and agreed unit price for each line.", "Choose a currency and enter any applicable discount and tax percentages.", "Check the preview and use Print or save as PDF; your browser provides the print dialog."],
+    example: "Two services at $50 each produce a $100 subtotal. A 10% discount reduces it to $90, and an illustrative 5% tax adds $4.50 for a total of $94.50.",
+    note: "The discount applies before tax, and line totals are rounded to cents. Check local invoice and tax requirements; this generator does not collect payments or issue legally certified tax documents.",
+  },
+  'qr-code-generator': {
+    intro: "Use a QR code on a handout, product insert or event sign to let a scanner read the exact link or short text you specify.",
+    steps: ["Enter the complete URL or short text that should be encoded.", "Choose a PNG resolution and error correction level.", "Download the black-and-white code and scan it from another device before printing."],
+    example: "Enter https://habari.uk to generate a QR code that opens the HABARI homepage in a compatible phone camera or scanner.",
+    note: "These codes are static; the destination cannot be edited after printing without making a new code. Higher correction levels can make a code denser. Do not encode passwords or private credentials.",
+  },
+  'image-compressor': {
+    intro: "Large photographs can slow a page or exceed an attachment limit. Resize the longest edge and choose an output format before comparing the original and new file sizes.",
+    steps: ["Select a supported JPEG, PNG or WebP image up to 20 MB.", "Choose the export format and longest-side pixel limit; adjust quality for JPEG or WebP.", "Run the compressor, inspect the preview and compare the actual file sizes.", "Download the smaller image if it meets your needs and keep the original."],
+    example: "A 3200 × 2400 photograph resized to a 1600 pixel longest edge becomes 1600 × 1200, retaining its 4:3 aspect ratio. Actual file-size savings depend on the image and format.",
+    note: "JPEG replaces transparent areas with white; PNG is lossless and may produce a larger file. The tool processes still images and does not preserve animation or guarantee removal of all sensitive information.",
+  },
+  'pdf-tools': {
+    intro: "Reorganize ordinary PDF files to combine documents, keep only relevant pages or correct page orientation without a hosted file conversion service.",
+    steps: ["Select Merge, Extract or Rotate, then choose compatible unencrypted PDF files.", "For merging, use the up and down buttons to arrange documents. For extracting or rotating, enter a page range.", "Run the operation, verify the output page count and download the resulting PDF."],
+    example: "Extract pages 1, 3-5 from a six-page PDF to create a four-page document in that specified order. Rotate page 2 by 90 degrees to change only its orientation.",
+    note: "Limits are 10 files, 50 MB total, and 500 pages. Forms, bookmarks and signatures may not be preserved. Page extraction is not secure redaction, and encrypted PDFs are not supported.",
+  },
+  'business-expense-calculator': {
+    intro: "Small recurring charges, advertising and delivery expenses can accumulate quickly. A category worksheet helps you compare the total with a budget for one consistent reporting period.",
+    steps: ["Choose the currency and label the reporting period.", "Enter the budget for that period and add actual or estimated expense rows.", "Assign each expense a category and review the total, remaining budget and category breakdown.", "Export the individual rows as CSV if you need to keep or share your worksheet."],
+    example: "Packaging costs $45, software $25 and advertising $80. Total expenses are $150, leaving $50 from a $200 budget.",
+    note: "The period selection labels the worksheet; it does not automatically multiply weekly or monthly costs. Use a single currency and consistent period. This is not an accounting or tax-filing system.",
+  },
+  'salary-overtime-calculator': {
+    intro: "Compare hourly earnings across work schedules or understand an annual gross salary as weekly, monthly and effective hourly figures.",
+    steps: ["Choose the hourly-pay model or the annual-salary model.", "Enter work hours and paid weeks, plus hourly rate or gross annual salary.", "For hourly pay, enter the overtime threshold and multiplier that apply to your scenario.", "Compare gross amounts before taxes or deductions; confirm actual pay rules separately."],
+    example: "With an illustrative $20 hourly rate, 45 weekly hours, a 40-hour threshold and 1.5× overtime, regular pay is $800 and overtime pay is $150, for $950 gross weekly.",
+    note: "The threshold and multiplier are adjustable examples, not legal advice or a determination of overtime eligibility. This model omits deductions, holiday pay and special rules.",
+  },
+  'ai-prompt-builder': {
+    intro: "A prompt is easier to reuse when it includes the goal, background information, expected output and ways to check the answer. This browser tool assembles those pieces without calling an AI model.",
+    steps: ["Choose and load an example template, or start with a blank form.", "Describe the role, exact task, relevant context and desired output.", "Add constraints and verification checks that prevent unwanted assumptions.", "Copy the completed prompt and review it before using an AI service."],
+    example: "For a research brief, ask for a table with claim, primary source, source date and uncertainty. Add a requirement to flag missing evidence instead of inventing citations.",
+    note: "This is a deterministic prompt writing helper, not a chatbot or generative AI model. It cannot guarantee that another service follows instructions or produces accurate information.",
+  },
+  'ai-token-cost-estimator': {
+    intro: "An AI API may charge different amounts for input and output tokens. Use an approximate text-length estimate or known token counts to explore a workload before committing to it.",
+    steps: ["Choose estimated text tokens or manually enter a known input token count.", "Enter the expected output token count and number of requests.", "Use the provider’s actual input and output costs per million tokens as inputs.", "Read per-request and total estimates, then compare with real usage information."],
+    example: "At illustrative prices of $1 per million input tokens and $3 per million output tokens, a request with 1,000 input and 500 output tokens costs $0.0025. A hundred such requests cost $0.25.",
+    note: "Text-length estimates are not exact model tokenization. Real billing can include system instructions, reasoning, images, caching, tools, retries or other fees. Enter provider rates yourself; none are live prices.",
+  },
+  'ai-text-redactor': {
+    intro: "Before reusing text in an external AI service, create a copy where recognizable contact details and selected literal terms are masked. This tool uses browser-based pattern matching, not an AI model.",
+    steps: ["Paste a non-sensitive sample or text you are permitted to process.", "Choose which common patterns should be replaced and add optional custom terms.", "Run the redactor and inspect every replacement, including text that was not matched.", "Copy the result only after a manual privacy review."],
+    example: "The sentence “Email sample@example.com for details” becomes “Email [EMAIL] for details” with email masking enabled.",
+    note: "Pattern matching can miss sensitive identifiers, secrets or contextual clues and can over-mask numbers. It is not secure anonymization or a guarantee that a prompt is safe to share.",
+  },
+  'unit-converter': {
+    intro: "Compare measurements expressed in different unit systems without manually rearranging conversion formulas. Choose a category so only compatible units are offered.",
+    steps: ["Select measurement type, such as length, mass or temperature.", "Enter the numeric measurement and choose its source unit.", "Choose the target unit and inspect the converted result.", "Use Swap to reverse the conversion and retain relevant precision when copying."],
+    example: "Five kilometres is approximately 3.10686 miles. A temperature of 32°F is 0°C. The temperature calculation uses both offsets and scale factors.",
+    note: "US liquid volume is different from UK Imperial and dry volume. Displayed values are rounded to ten significant digits; verify units and precision for professional work.",
+  },
+  'csv-to-json-converter': {
+    intro: "Transform a delimited data export into a JSON array, preserving leading zeros and correctly reading fields that contain separators inside quotes.",
+    steps: ["Paste delimited data or select a small CSV or TSV file.", "Ensure the first row contains unique, non-empty field names and choose the actual delimiter.", "Convert and review the record count and resulting JSON.", "Copy the output or download the JSON file, then validate your application’s expected field types."],
+    example: "A header sku,name followed by 001,\"Coffee, ground\" yields a JSON record with sku as the string \"001\" and name as the string \"Coffee, ground\".",
+    note: "Every field remains a string by design. Rows with mismatched column counts, missing closing quotes or duplicate headers are rejected. Files up to 1 MB and text up to one million characters are supported.",
+  },
   'seller-profit-calculator': {
     intro: 'A sale can look profitable until shipping, advertising, payment fees and a refund allowance are included. Use this single-order contribution model to compare selling prices before committing to a listing.',
     steps: ['Enter the total pre-tax revenue you expect to collect on one order.', 'Enter your per-order supplier and delivery costs, fixed fee and advertising cost. Include any packaging or handling charges in shipping.', 'Enter the percentage payment or marketplace fee, a separate loss allowance and your optional target contribution margin.', 'Read the estimated contribution and break-even price. Change shipping or selling price to stress-test a less favorable order.'],
