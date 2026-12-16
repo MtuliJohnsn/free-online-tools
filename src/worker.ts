@@ -35,6 +35,15 @@ export default {
     const response = await env.ASSETS.fetch(request);
     const contentType = response.headers.get('content-type') ?? '';
 
+    // Vite's content-hashed assets must never fall back to an HTML SPA page.
+    // Keep successful assets' native caching; failed asset requests are not cacheable.
+    if (pathname.startsWith('/assets/') && (contentType.includes('text/html') || response.status >= 400)) {
+      const status = response.status >= 400 ? response.status : 404;
+      return new Response(request.method === 'HEAD' ? null : 'Asset unavailable', {
+        status,
+        headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' },
+      });
+    }
     if (!response.ok || !contentType.includes('text/html')) return response;
 
     const canonicalUrl = `${ORIGIN}${pathname}`;
@@ -72,8 +81,9 @@ export default {
     headers.delete('content-length');
     headers.delete('content-encoding');
     headers.delete('etag');
-    // Avoid disabling all browser caching for every HTML page.
-    headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
+    // HTML must reference the current build. The versioned JS/CSS assets
+    // above retain their normal caching, so this does not disable asset caching.
+    headers.set('Cache-Control', 'no-store');
     return new Response(request.method === 'HEAD' ? null : html, { status: meta ? response.status : 404, headers });
   },
 };

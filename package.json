@@ -5,13 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && vite build --ssr src/prerender.tsx --outDir .prerender && node scripts/generate-share-images.mjs && node scripts/generate-seo-pages.mjs && node scripts/check-seo.mjs && node scripts/check-seller-pricing.mjs && npm run test:utilities",
+    "build": "vite build && vite build --ssr src/prerender.tsx --outDir .prerender && node scripts/generate-share-images.mjs && node scripts/generate-seo-pages.mjs && node scripts/check-seo.mjs && node scripts/check-seller-pricing.mjs && npm run test:utilities && npm run test:deployment",
     "lint": "eslint .",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
     "check:seo": "node scripts/check-seo.mjs",
     "test:pricing": "node scripts/check-seller-pricing.mjs",
-    "test:utilities": "node scripts/check-practical-tools.mjs"
+    "test:utilities": "node scripts/check-practical-tools.mjs",
+    "test:deployment": "node scripts/check-deployment-recovery.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.57.4",

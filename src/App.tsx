@@ -2,6 +2,7 @@ import { Component, lazy, Suspense, useEffect, useState, type ErrorInfo, type Re
 import { Layout } from '@/components/layout/Layout';
 import { findTool } from '@/data/tools';
 import { useLocation } from '@/lib/router';
+import { claimChunkReload, isChunkLoadError } from '@/lib/deploymentRecovery';
 
 import { AdSenseAutoAds } from '@/components/AdSenseAutoAds';
 
@@ -40,6 +41,15 @@ class PageErrorBoundary extends Component<{ children: ReactNode }, { hasError: b
 
   componentDidCatch(error: Error, _info: ErrorInfo) {
     console.error('HABARI page failed to render:', error, _info);
+    // The boundary receives real page failures, unlike hover prefetch failures.
+    // Browsers may deny sessionStorage access; in that case leave the manual retry visible.
+    try {
+      if (claimChunkReload(error, window.sessionStorage, navigator.onLine)) {
+        window.location.reload();
+      }
+    } catch {
+      // Manual reload is always available.
+    }
   }
 
   render() {
@@ -47,7 +57,9 @@ class PageErrorBoundary extends Component<{ children: ReactNode }, { hasError: b
       return (
         <section className="mx-auto flex min-h-[60vh] max-w-3xl flex-col items-center justify-center px-6 py-16 text-center">
           <h1 className="text-2xl font-extrabold text-slate-900">This page could not be displayed</h1>
-          <p className="mt-3 text-sm leading-6 text-slate-600">Please reload this page or use the navigation to try another tool.</p>
+          <p className="mt-3 text-sm leading-6 text-slate-600">{isChunkLoadError(this.state.errorMessage)
+            ? 'This page may need the latest files. Check your connection and reload to try again.'
+            : 'Please reload this page or use the navigation to try another tool.'}</p>
           <button type="button" onClick={() => window.location.reload()} className="mt-6 rounded-xl bg-primary-700 px-5 py-3 text-sm font-bold text-white hover:bg-primary-800">Reload page</button>
         </section>
       );
