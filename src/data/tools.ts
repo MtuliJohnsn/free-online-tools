@@ -24,7 +24,7 @@ export interface ToolDefinition {
 }
 
 export const CATEGORIES: ToolCategory[] = [
-  { id: 'calculators', name: 'Calculators', description: 'Age, percentages, loans and discounts', icon: Calculator },
+  { id: 'calculators', name: 'Calculators', description: 'Selling prices, age, percentages, loans and discounts', icon: Calculator },
   { id: 'text', name: 'Text Tools', description: 'Count, format and transform your writing', icon: Type },
   { id: 'datetime', name: 'Date & Time', description: 'Live clocks and world time conversion', icon: CalendarClock },
   { id: 'productivity', name: 'Productivity', description: 'Generators for numbers and passwords', icon: Briefcase },
@@ -33,6 +33,16 @@ export const CATEGORIES: ToolCategory[] = [
 ];
 
 const TOOLS: ToolDefinition[] = [
+  {
+    slug: 'seller-profit-calculator',
+    name: 'Seller Profit Calculator',
+    summary: 'Estimate per-order contribution, break-even and target-margin selling prices after costs, fees and allowances.',
+    description: 'Model product cost, shipping, advertising, payment fees and a loss allowance. Estimate order contribution and the price needed for a target margin.',
+    category: 'calculators',
+    icon: Tag,
+    keywords: ['seller', 'profit', 'margin', 'break even', 'ecommerce', 'dropshipping', 'price', 'fees', 'shipping'],
+    component: lazy(() => import('@/pages/tools/SellerProfitCalculator').then(m => ({ default: m.SellerProfitCalculator }))),
+  },
   {
     slug: 'word-counter',
     name: 'Word Counter',

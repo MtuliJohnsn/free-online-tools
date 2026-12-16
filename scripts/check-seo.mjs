@@ -19,12 +19,21 @@ for(const [path,data] of Object.entries(routes)){
  assert.equal(canonical.length,1,path);
  assert.equal(canonical[0][1],origin+path,path);
  assert.ok(data.description.trim().length>40,path);
+ const root = html.slice(html.indexOf('<div id="root">'));
+ assert.match(root, /<main\b[^>]*id="main"/,path);
+ assert.equal((root.match(/<h1\b/g)||[]).length,1,path+' must contain exactly one H1');
+ assert.equal((root.match(/<main\b/g)||[]).length,1,path+' must contain exactly one main landmark');
+ assert.ok(!root.includes('Loading HABARI page'),path+' rendered a loading fallback');
+ assert.ok(!root.includes('This guide could not be found'),path);
+ assert.ok(!root.includes('This page could not be displayed'),path);
+ assert.ok(!root.includes('data-testid="generated-password"'), 'Never publish a generated password in static HTML');
+
  assert.ok(!titles.has(data.title),'Duplicate title '+data.title); titles.add(data.title);
  assert.ok(html.includes('<meta name="robots" content="index, follow" />'),path);
- if (guideSlugs.includes(path.slice(7)) && path.startsWith('/tools/')) {
-  assert.match(html, /<noscript><main><h1>/, path);
-  assert.ok(html.includes('<h2>Practical example</h2>'),path);
-  assert.ok(html.includes('<h2>Frequently asked questions</h2>'),path);
+ if (guideSlugs.includes(path.slice(7)) && path.startsWith('/tools/') && data.title.includes('Free Online Tool')) {
+  assert.match(html, /<div id="root">[\s\S]*<h1\b/, path);
+  assert.ok(html.includes('>Practical example</h3>'),path);
+  assert.ok(html.includes('>Frequently asked questions</h3>'),path);
  }
  assert.ok(existsSync('dist/share/'+(path==='/'?'home':path.slice(1).replaceAll('/','--'))+'.png'),path);
 }
@@ -48,4 +57,7 @@ for(const path of Object.keys(routes)){
  const content=readFileSync(file,'utf8');
  for(const [,target] of content.matchAll(/<a\b[^>]*\bhref=["'](\/(?!\/)[^"'\s]+)["']/gi)) checkTarget(target,file);
 }
+assert.match(readFileSync('dist/404.html','utf8'), /name="robots" content="noindex, follow"/);
+assert.match(readFileSync('dist/contact.html','utf8'), /mailto:support@habari.uk/);
+assert.match(readFileSync('dist/tools/seller-profit-calculator.html','utf8'), /22\.26/);
 console.log('SEO checks passed for '+expected.length+' routes');

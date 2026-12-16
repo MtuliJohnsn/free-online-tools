@@ -8,6 +8,18 @@ export interface ToolGuideDetail {
 // Written for the actual task each HABARI guide supports. Review provider features and
 // calculator behavior whenever the underlying tool changes.
 export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
+  'seller-profit-calculator': {
+    overview: 'Estimate how much of a selling price remains after a supplier charge, delivery, advertising, fees and a loss allowance. Compare your current price with break-even and target-margin prices.',
+    example: 'A $20 order with $13.80 fixed costs and an 8% combined rate leaves $4.60 of contribution.',
+    check: 'This model cannot establish actual taxes, refunds, fees or total business profit. Use actual supplier and payment statements.',
+    faqs: [
+      { question: 'What is contribution margin versus markup?', answer: 'Contribution margin is the contribution divided by selling price. Markup compares a price increase with cost. If revenue is $20 and modeled total costs are $15.40, contribution is $4.60 and margin is 23%.' },
+      { question: 'How is the minimum selling price calculated?', answer: 'Divide fixed per-order costs by one minus the combined percentage fee, allowance and target margin, using decimal rates. A $13.80 fixed cost with rates of 3%, 5% and 30% requires $13.80 / 0.62 = $22.258..., rounded up to $22.26.' },
+      { question: 'Does free shipping mean entering zero shipping cost?', answer: 'Only if you actually pay nothing for delivery and packaging. If you absorb a $6 shipping bill, enter $6 even when the customer sees free shipping.' },
+      { question: 'What is the allowance for?', answer: 'It reduces your modeled contribution by a chosen share of revenue to account for estimated losses. It is not a refund forecast; use your own historical data when available.' },
+      { question: 'Does HABARI connect to my store?', answer: 'No. You enter sample or actual order figures directly in this browser-based calculator. No store credentials or customer data are needed.' },
+    ],
+  },
   'word-counter': {
     overview: 'A word counter measures the length and basic structure of text. It can help students check assignment limits, writers monitor drafts and publishers prepare copy for a specified format. Word-count rules can differ between applications, especially for hyphenated terms, contractions and numbers.',
     example: 'Paste a 500-word draft and compare the result with a 600-word assignment limit. If the limit applies to the main body only, remove headings, references or captions before treating the count as final.',

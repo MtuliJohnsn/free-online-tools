@@ -40,6 +40,11 @@ export default {
     const canonicalUrl = `${ORIGIN}${pathname}`;
     const meta = Object.prototype.hasOwnProperty.call(routeMeta, pathname) ? routeMeta[pathname] : undefined;
     let html = await response.text();
+    if (!meta && pathname !== '/404.html') {
+      const fallbackUrl = new URL('/404.html', url);
+      const fallback = await env.ASSETS.fetch(new Request(fallbackUrl, { method: 'GET' }));
+      if (fallback.headers.get('content-type')?.includes('text/html')) html = await fallback.text();
+    }
     if (meta) {
       html = html.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(meta.title)}</title>`);
       html = replaceMeta(html, 'name', 'description', meta.description);
