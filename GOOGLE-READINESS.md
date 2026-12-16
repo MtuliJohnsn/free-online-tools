@@ -46,3 +46,7 @@ A second review batch adds ten documented workflows for Cursor, Replit, Bolt, Za
 ## Deployment reliability
 
 A production smoke test exposed an intermittent stale dynamic-import error immediately after an update. The page error boundary now allows one guarded automatic reload for recognized chunk-loading errors within a two-minute window per tab; offline, ordinary runtime errors, unavailable storage, and speculative link prefetches do not initiate a reload. HTML is sent with no-store; successful versioned assets retain native caching. Missing bundle requests receive a non-cacheable plain-text error rather than HTML. Automated tests exercise these behaviors with mocked assets and storage, but a real mid-deployment race cannot be guaranteed to disappear.
+
+## Third guide review batch (December 16)
+
+Eight additional provider guides—Grammarly, Notion AI, LM Studio, Midjourney, Make, Figma AI, Hugging Face and Semantic Scholar—include specific official documentation, original evaluation exercises and expected results. The AI directory's documentation-and-exercise filter now covers 27 of 100 guides. These editorial checks are not hands-on provider tests. Prioritize substantive improvements and visitor feedback over adding more pages; remaining guides still require review. Google's guidance on original content and clear navigation is at https://support.google.com/adsense/answer/7299563.
