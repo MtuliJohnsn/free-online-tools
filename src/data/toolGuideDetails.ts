@@ -8,6 +8,96 @@ export interface ToolGuideDetail {
 // Written for the actual task each HABARI guide supports. Review provider features and
 // calculator behavior whenever the underlying tool changes.
 export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
+  'pdf-to-image-converter': {
+    overview: "Turn one selected PDF page into an image for a presentation, reference or other workflow. PDF.js reads and renders the document in the browser, and you can choose the image format and render scale.",
+    example: "Open a two-page PDF and select page 2, PNG and standard scale. Convert the page and compare the visible layout with the original document before downloading.",
+    check: "One page at a time, with a maximum output edge of 4096 pixels and approximately 16 million pixels. Protected, damaged or complex PDFs and very large images may not render completely or may fail. No upload; PDF.js assets are hosted on HABARI. Converting to an image removes selectable text.",
+    faqs: [{"question":"Can I convert every page?","answer":"You can select and convert each page separately."},{"question":"Which formats are supported?","answer":"PNG and JPEG image output."},{"question":"Does HABARI upload my PDF?","answer":"No. The PDF is read and rendered in your browser."}],
+  },
+  'word-to-pdf-converter': {
+    overview: "Use this simplified Word-text converter to extract text from a modern DOCX file and prepare it for printing or saving as a PDF. The editable preview is intended for content rather than faithful document layout.",
+    example: "Choose a DOCX containing a simple heading and a paragraph, such as a short meeting note. The text appears in the editor. Open the print view to make a text-based PDF.",
+    check: "This is text extraction and browser printing, not a faithful Word rendering engine. Images, exact pagination, formatting, fonts, and table structures are not preserved. Legacy .doc and protected files are unsupported. Output requires browser print-to-PDF support; download text as an alternative. Files remain local.",
+    faqs: [{"question":"Does it preserve the original Word layout?","answer":"No. It extracts editable plain text and creates a simple print view."},{"question":"Does it accept .doc files?","answer":"Only modern .docx files."},{"question":"How do I get a PDF?","answer":"Open the print view, then choose Save as PDF in your browser or device's print options, if available."}],
+  },
+  'photo-collage-maker': {
+    overview: "Combine photos into a shareable image by choosing a grid or horizontal strip, border spacing and background. The collage uses center cropping to fill each image cell.",
+    example: "Choose four landscape photos, the two-column grid, medium spacing and a white background. The resulting 1200×1200 PNG contains the four center-cropped photos.",
+    check: "Maximum six files, 15 MB and 40 megapixels each. Extremely large or unsupported images may fail. Result is center-cropped and does not adjust individual cell positions. Photos are processed locally without uploads.",
+    faqs: [{"question":"How many photos can I include?","answer":"Two to six images."},{"question":"Can I change the background?","answer":"Yes, select a background color and spacing."},{"question":"Does the tool modify my photos?","answer":"No. It produces a separate PNG file."}],
+  },
+  'gpa-calculator': {
+    overview: "Use the displayed letter-grade values to estimate a credit-weighted grade point average. Multiply each course's credits by its grade points and divide the total by the total credits.",
+    example: "One three-credit course with A (4.0) and one three-credit course with B (3.0) give 21 grade points across six credits, or 3.50 GPA.",
+    check: "A single illustrative 4.0 scale is used, including plus/minus grades and A+ capped at 4.0. Schools differ in grading, repeated course and pass/fail policies. Not an official transcript calculation.",
+    faqs: [{"question":"Does it weight by credits?","answer":"Yes. A larger-credit course contributes more to the GPA."},{"question":"Does it support plus and minus grades?","answer":"Yes, using the displayed example 4.0 scale."},{"question":"Will it match every school?","answer":"No. Confirm your school's official grade scale and exclusions."}],
+  },
+  'english-vocabulary-quiz': {
+    overview: "Review common English words and practical meanings using a mix of sentence-completion and definition questions. Each answer provides a short explanation to reinforce understanding.",
+    example: "For the question “Which word means very small?”, choose “tiny.” The explanation clarifies the meaning; your correct-answer score increases by one.",
+    check: "Twenty original built-in questions are sampled into ten-question rounds. Repeated questions are normal. No AI generation or language proficiency certification; scores are not saved.",
+    faqs: [{"question":"Does it require an AI API?","answer":"No. The questions are included in the tool."},{"question":"Do I see the correct answer?","answer":"Yes, after choosing an option."},{"question":"Is the quiz graded officially?","answer":"No. It is informal vocabulary practice."}],
+  },
+  'sudoku': {
+    overview: "Solve a classic 9×9 number puzzle by filling blank squares so each row, column and 3×3 box contains the numbers 1 through 9 exactly once. Each generated board is checked for a unique solution.",
+    example: "If a row contains all digits from 1–9 except 7, enter 7 into the missing cell only after checking the intersecting column and box.",
+    check: "Locally generated puzzle, not a replica of published puzzle levels. Difficulty labels reflect a target number of removed clues, not a certified solving rating. Hints reveal solution cells. Progress is temporary.",
+    faqs: [{"question":"Are puzzles unique?","answer":"Each generated puzzle is checked for one solution."},{"question":"Can I get a hint?","answer":"Yes, the hint fills the first missing or incorrect cell."},{"question":"Does it save my progress?","answer":"No. Refreshing or leaving starts a new puzzle."}],
+  },
+  'memory-game': {
+    overview: "Practice visual recall by revealing pairs of symbol cards. Remember each card's position so you can match it later in the game.",
+    example: "If card 2 reveals a moon and card 5 reveals a lemon, hide those cards. If you later reveal another moon, return to card 2 to match it.",
+    check: "A randomized browser-based matching game, not a cognitive diagnosis or formal test. Moves count attempts at pairs. Progress and scores are not saved.",
+    faqs: [{"question":"How many pairs can I play?","answer":"Six or eight."},{"question":"What happens if the cards don't match?","answer":"They stay visible until you choose Hide cards."},{"question":"Does the game track my scores?","answer":"It displays moves and pairs for the current round only."}],
+  },
+  'online-notepad': {
+    overview: "Use an uncluttered plain-text editor for quick notes, drafts and lists. Count words, characters and lines, then choose whether to keep a text file or save the note in the current browser.",
+    example: "Enter “Meet at noon” on one line. The counter shows three words, 12 characters and one line. Add a second line to see the counts change.",
+    check: "One plain-text note up to 200,000 characters. No formatting or cloud sync. A saved note remains in browser storage until removed or site data is cleared. Avoid confidential content on shared devices.",
+    faqs: [{"question":"Can I download a note?","answer":"Yes, as a UTF-8 text file."},{"question":"Does the note save automatically?","answer":"No. Choose Save note on this device explicitly."},{"question":"Can I remove saved text?","answer":"Yes. Remove saved note deletes the stored copy; the open draft stays until cleared."}],
+  },
+  'calendar-generator': {
+    overview: "Choose a month and year to generate a Gregorian calendar for printing or reference. Select whether your calendar starts on Sunday or Monday.",
+    example: "Generate February 2028, a leap year, with a Monday start. The calendar has 29 numbered days and aligns the first day with Tuesday.",
+    check: "Gregorian calendar dates only. It does not fetch public holidays, events or reminders, and no personal calendar account is connected. PDF output uses browser printing.",
+    faqs: [{"question":"Can I change the week start?","answer":"Yes, choose Sunday or Monday."},{"question":"Does it handle leap years?","answer":"Yes, using Gregorian calendar month lengths."},{"question":"Can I include holidays?","answer":"No. This generates a blank monthly calendar."}],
+  },
+  'signature-maker': {
+    overview: "Create a reusable signature image by drawing with a mouse, touch screen or stylus, or typing your own text in the browser. Export the image with a transparent background.",
+    example: "Choose Draw signature, select medium-width dark ink and draw a small sample line on the canvas. Download the PNG and inspect it before use.",
+    check: "An image creation utility only. It does not verify identity, certify a document, sign a contract or provide legal advice on electronic signatures. Use only your own authorized signature, and avoid storing signature images on shared devices.",
+    faqs: [{"question":"Can I draw on a phone?","answer":"Yes, the canvas accepts touch, pointer and stylus input."},{"question":"Can I type my name instead?","answer":"Yes. Type mode renders text using the browser's cursive font."},{"question":"Is it a verified electronic signing service?","answer":"No. It creates a standalone transparent PNG image."}],
+  },
+  'mortgage-calculator': {
+    overview: "Compare a fixed-rate home loan using your own purchase price, down payment, interest rate and recurring housing costs. Separating the principal-and-interest payment from other expenses makes the modeled monthly cost easier to understand.",
+    example: "For a $300,000 home with $60,000 down, a $240,000 fixed loan at 6% for 30 years has an estimated principal-and-interest payment of $1,438.92. If annual taxes are $3,000, annual insurance $1,200 and monthly HOA dues $50, the modeled total is $1,838.92 per month.",
+    check: "Estimates a standard fixed-rate monthly amortizing loan with user-entered costs. Interest rate is not a fee-inclusive APR. Additional expenses may change over time; closing costs, utilities, repairs, qualification, actual lender fees and loan availability are not calculated.",
+    faqs: [{"question":"Does it include property taxes and insurance?","answer":"Yes, using your entered annual estimates. HOA and mortgage insurance are monthly inputs."},{"question":"Does it know the current interest rate?","answer":"No. Enter the interest rate from your own scenario or lender quote."},{"question":"Is this a lender quote or approval?","answer":"No. Consult an actual Loan Estimate and verify the costs."}],
+  },
+  'savings-goal-calculator': {
+    overview: "Set a target, a timeline and your current balance to calculate the monthly deposit needed to reach the target. Compare the result with your planned contribution. A no-interest scenario is a useful baseline, and an optional nominal interest assumption can illustrate how a constant rate affects the arithmetic.",
+    example: "To reach $10,000 in 24 months starting with $1,000 and assuming zero interest, you need $375 per month. Saving $300 per month instead produces $8,200, an estimated $1,800 shortfall.",
+    check: "Assumes constant nominal interest compounded monthly and deposits at the end of each month, with no fees, taxes or withdrawals. The interest field is hypothetical and limited to 20%; the default is 0%. This is not an investment forecast or recommendation.",
+    faqs: [{"question":"Can I ignore interest?","answer":"Yes. Set the rate to zero."},{"question":"What if I already have enough saved?","answer":"The required monthly deposit is zero if the starting balance and modeled growth already meet your goal."},{"question":"Does the calculator move money?","answer":"No. It calculates a scenario without any bank connection or account."}],
+  },
+  'debt-payoff-calculator': {
+    overview: "Compare two repayment scenarios for one debt balance. The calculator models fixed interest and recurring payments month by month, including a smaller final payment when necessary.",
+    example: "A $1,200 balance at 0% interest with a $100 monthly payment takes 12 months. An extra $20 per month reduces the modeled payoff time to 10 months, without interest in either scenario.",
+    check: "This is one fixed-rate debt model with no new charges or fees. Interest accrues and rounds monthly; actual credit cards may compound daily or have variable rates, fees and different payment rules. The calculator does not know your required minimum or negotiate debt. Meet contractual obligations and contact your creditor for help if needed.",
+    faqs: [{"question":"Can I model a zero-interest balance?","answer":"Yes. Enter 0% and a positive monthly payment."},{"question":"What if the payment is smaller than the interest?","answer":"The tool warns when the entered payment does not reduce the modeled balance."},{"question":"Can this calculate multiple debts?","answer":"No. It compares two payments for one balance at a fixed rate."}],
+  },
+  'fuel-cost-calculator': {
+    overview: "Enter your expected driving distance, measured or estimated fuel efficiency and fuel price to work out a trip budget. Select the measurement system you use, and optionally include a return trip, repeated journeys and other costs.",
+    example: "A 300-mile one-way trip in a car averaging 30 MPG uses about 10 US gallons. At $3.50 per gallon, fuel costs $35; adding a return trip doubles estimated fuel cost to $70 before tolls or parking.",
+    check: "Fuel efficiency and actual distance vary. The tool does not use GPS, route planning, current fuel prices or vehicle data. The displayed currency is USD; prices must use the chosen unit and consistent currency. Switching units resets the example values instead of converting previous inputs.",
+    faqs: [{"question":"Can I use kilometres and litres?","answer":"Yes. Select metric units and enter litres per 100 km."},{"question":"Does it calculate round trips?","answer":"Yes. Select the return journey option to double the one-way distance."},{"question":"Are fuel prices live?","answer":"No. Enter the price you expect to pay."}],
+  },
+  'car-payment-calculator': {
+    overview: "Compare estimated vehicle loan payments using a complete financing scenario. Include fees you intend to finance and account for the difference between your trade-in value and any outstanding payoff.",
+    example: "A $30,000 car with $2,500 financed taxes and fees, $5,000 cash down, $4,000 trade-in value and $1,000 existing payoff has an estimated financed amount of $24,500. At zero interest over 60 months, the modeled loan payment is about $408.33 per month.",
+    check: "Assumes a fixed-rate loan amortized monthly, not a lender quote. Actual tax and fees, interest timing, APR and loan eligibility vary. Insurance, fuel, maintenance and cash-only fees are excluded. Trade-in equity is not counted as a cash payment.",
+    faqs: [{"question":"How does the trade-in field work?","answer":"Net trade equity is trade-in value less outstanding payoff. Negative equity increases the modeled amount financed."},{"question":"Can I include sales tax?","answer":"Yes. Enter the dollar amount of taxes and fees you expect to finance, rather than a percentage."},{"question":"Does the estimate include insurance?","answer":"No. It estimates the loan payment only; other vehicle ownership expenses are separate."}],
+  },
   'wholesale-deal-calculator': {
     overview: "Screen a potential property assignment by comparing your estimated after-repair value (ARV), repairs, desired fee and proposed seller offer with an adjustable investor purchase rule. The starting 70% rule is a rough screening heuristic, not a valuation.",
     example: "With a $250,000 ARV, $40,000 repairs, 70% rule, $10,000 desired fee and $120,000 proposed offer, the estimated investor ceiling is $135,000. The target-fee seller limit is $125,000. Gross headroom at that ceiling is $15,000; if your own costs were $2,000, conditional net at the ceiling would be $13,000 before income taxes.",

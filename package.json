@@ -4,8 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build && vite build --ssr src/prerender.tsx --outDir .prerender && node scripts/generate-share-images.mjs && node scripts/generate-seo-pages.mjs && node scripts/check-seo.mjs && node scripts/check-seller-pricing.mjs && npm run test:utilities && npm run test:deployment",
+    "dev": "node scripts/copy-pdf-assets.mjs && vite",
+    "build": "node scripts/copy-pdf-assets.mjs && vite build && vite build --ssr src/prerender.tsx --outDir .prerender && node scripts/generate-share-images.mjs && node scripts/generate-seo-pages.mjs && node scripts/check-seo.mjs && node scripts/check-seller-pricing.mjs && npm run test:utilities && npm run test:deployment",
     "lint": "eslint .",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
@@ -17,7 +17,9 @@
   "dependencies": {
     "@supabase/supabase-js": "^2.57.4",
     "lucide-react": "^0.446.0",
+    "mammoth": "1.13.1",
     "pdf-lib": "1.17.1",
+    "pdfjs-dist": "6.5.438",
     "qrcode": "1.5.4",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

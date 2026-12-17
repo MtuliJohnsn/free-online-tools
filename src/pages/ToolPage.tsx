@@ -23,6 +23,96 @@ const CATEGORY_HERO: Record<ToolDefinition['category'], { background: string; ic
 type ToolGuide = { intro: string; steps: string[]; example: string; note: string };
 
 const TOOL_GUIDES: Record<string, ToolGuide> = {
+  'pdf-to-image-converter': {
+    intro: "Turn one selected PDF page into an image for a presentation, reference or other workflow. PDF.js reads and renders the document in the browser, and you can choose the image format and render scale.",
+    steps: ["Select a PDF file up to 25 MB and 200 pages.","Choose the page number, output format and render scale.","Convert the selected page and check the preview.","Download the PNG or JPEG; repeat with another page if needed."],
+    example: "Open a two-page PDF and select page 2, PNG and standard scale. Convert the page and compare the visible layout with the original document before downloading.",
+    note: "One page at a time, with a maximum output edge of 4096 pixels and approximately 16 million pixels. Protected, damaged or complex PDFs and very large images may not render completely or may fail. No upload; PDF.js assets are hosted on HABARI. Converting to an image removes selectable text.",
+  },
+  'word-to-pdf-converter': {
+    intro: "Use this simplified Word-text converter to extract text from a modern DOCX file and prepare it for printing or saving as a PDF. The editable preview is intended for content rather than faithful document layout.",
+    steps: ["Choose a supported non-password-protected .docx file up to 15 MB.","Review the extracted plain text and make any desired corrections.","Open the print / PDF view in a new tab and choose your browser's Save as PDF destination, if available.","Alternatively download the plain-text file."],
+    example: "Choose a DOCX containing a simple heading and a paragraph, such as a short meeting note. The text appears in the editor. Open the print view to make a text-based PDF.",
+    note: "This is text extraction and browser printing, not a faithful Word rendering engine. Images, exact pagination, formatting, fonts, and table structures are not preserved. Legacy .doc and protected files are unsupported. Output requires browser print-to-PDF support; download text as an alternative. Files remain local.",
+  },
+  'photo-collage-maker': {
+    intro: "Combine photos into a shareable image by choosing a grid or horizontal strip, border spacing and background. The collage uses center cropping to fill each image cell.",
+    steps: ["Select two to six JPG, PNG or WebP photos.","Choose a grid or horizontal strip, spacing and a background color.","Create the collage, then inspect the preview to check the composition and cropping.","Download the PNG; your original files are unchanged."],
+    example: "Choose four landscape photos, the two-column grid, medium spacing and a white background. The resulting 1200×1200 PNG contains the four center-cropped photos.",
+    note: "Maximum six files, 15 MB and 40 megapixels each. Extremely large or unsupported images may fail. Result is center-cropped and does not adjust individual cell positions. Photos are processed locally without uploads.",
+  },
+  'gpa-calculator': {
+    intro: "Use the displayed letter-grade values to estimate a credit-weighted grade point average. Multiply each course's credits by its grade points and divide the total by the total credits.",
+    steps: ["Add each graded course with a label if desired.","Select the course's letter grade and enter positive credit hours.","Review the total credits, total weighted grade points and the calculated GPA.","Compare the displayed grading scale with your institution's official policy."],
+    example: "One three-credit course with A (4.0) and one three-credit course with B (3.0) give 21 grade points across six credits, or 3.50 GPA.",
+    note: "A single illustrative 4.0 scale is used, including plus/minus grades and A+ capped at 4.0. Schools differ in grading, repeated course and pass/fail policies. Not an official transcript calculation.",
+  },
+  'english-vocabulary-quiz': {
+    intro: "Review common English words and practical meanings using a mix of sentence-completion and definition questions. Each answer provides a short explanation to reinforce understanding.",
+    steps: ["Read the question and consider the meaning or sentence context.","Select one answer from the four options.","Review the immediate feedback and explanation.","Continue through ten questions and start another round to practice again."],
+    example: "For the question “Which word means very small?”, choose “tiny.” The explanation clarifies the meaning; your correct-answer score increases by one.",
+    note: "Twenty original built-in questions are sampled into ten-question rounds. Repeated questions are normal. No AI generation or language proficiency certification; scores are not saved.",
+  },
+  'sudoku': {
+    intro: "Solve a classic 9×9 number puzzle by filling blank squares so each row, column and 3×3 box contains the numbers 1 through 9 exactly once. Each generated board is checked for a unique solution.",
+    steps: ["Start an easy or challenge puzzle.","Fill the blank squares with digits 1–9 while respecting rows, columns and 3×3 boxes.","Use Check board to identify incorrect entered digits, or Hint to fill one missing or incorrect cell.","Continue until the puzzle is solved, or start a new board."],
+    example: "If a row contains all digits from 1–9 except 7, enter 7 into the missing cell only after checking the intersecting column and box.",
+    note: "Locally generated puzzle, not a replica of published puzzle levels. Difficulty labels reflect a target number of removed clues, not a certified solving rating. Hints reveal solution cells. Progress is temporary.",
+  },
+  'memory-game': {
+    intro: "Practice visual recall by revealing pairs of symbol cards. Remember each card's position so you can match it later in the game.",
+    steps: ["Choose six or eight pairs and reveal a hidden card.","Reveal a second card. Matching symbols remain visible; otherwise remember the symbols.","Choose Hide cards after a mismatch and continue matching.","Find all pairs and compare your move count with another round."],
+    example: "If card 2 reveals a moon and card 5 reveals a lemon, hide those cards. If you later reveal another moon, return to card 2 to match it.",
+    note: "A randomized browser-based matching game, not a cognitive diagnosis or formal test. Moves count attempts at pairs. Progress and scores are not saved.",
+  },
+  'online-notepad': {
+    intro: "Use an uncluttered plain-text editor for quick notes, drafts and lists. Count words, characters and lines, then choose whether to keep a text file or save the note in the current browser.",
+    steps: ["Type or paste text into the editor.","Review the live word, character and line counts.","Download a text file or explicitly save the note to this device.","Clear the open draft or remove the saved note when finished."],
+    example: "Enter “Meet at noon” on one line. The counter shows three words, 12 characters and one line. Add a second line to see the counts change.",
+    note: "One plain-text note up to 200,000 characters. No formatting or cloud sync. A saved note remains in browser storage until removed or site data is cleared. Avoid confidential content on shared devices.",
+  },
+  'calendar-generator': {
+    intro: "Choose a month and year to generate a Gregorian calendar for printing or reference. Select whether your calendar starts on Sunday or Monday.",
+    steps: ["Select the month and a year from 1900 to 2100.","Select the first day of the week.","Check that the month and dates match your intended period.","Open the print view and print it, or choose Save as PDF if your browser offers that destination."],
+    example: "Generate February 2028, a leap year, with a Monday start. The calendar has 29 numbered days and aligns the first day with Tuesday.",
+    note: "Gregorian calendar dates only. It does not fetch public holidays, events or reminders, and no personal calendar account is connected. PDF output uses browser printing.",
+  },
+  'signature-maker': {
+    intro: "Create a reusable signature image by drawing with a mouse, touch screen or stylus, or typing your own text in the browser. Export the image with a transparent background.",
+    steps: ["Choose Draw signature or Type text.","Draw your own authorized signature, or enter your own text. Choose an ink color and stroke width for drawing.","Undo a stroke or clear the image if needed.","Download the transparent PNG file."],
+    example: "Choose Draw signature, select medium-width dark ink and draw a small sample line on the canvas. Download the PNG and inspect it before use.",
+    note: "An image creation utility only. It does not verify identity, certify a document, sign a contract or provide legal advice on electronic signatures. Use only your own authorized signature, and avoid storing signature images on shared devices.",
+  },
+  'mortgage-calculator': {
+    intro: "Compare a fixed-rate home loan using your own purchase price, down payment, interest rate and recurring housing costs. Separating the principal-and-interest payment from other expenses makes the modeled monthly cost easier to understand.",
+    steps: ["Enter the home price and cash down payment.","Enter the loan's nominal annual interest rate and term in whole years.","Enter annual property taxes and homeowners insurance, plus monthly HOA dues and mortgage insurance if applicable.","Compare the monthly principal and interest, estimated monthly total and lifetime loan interest against actual lender disclosures."],
+    example: "For a $300,000 home with $60,000 down, a $240,000 fixed loan at 6% for 30 years has an estimated principal-and-interest payment of $1,438.92. If annual taxes are $3,000, annual insurance $1,200 and monthly HOA dues $50, the modeled total is $1,838.92 per month.",
+    note: "Estimates a standard fixed-rate monthly amortizing loan with user-entered costs. Interest rate is not a fee-inclusive APR. Additional expenses may change over time; closing costs, utilities, repairs, qualification, actual lender fees and loan availability are not calculated.",
+  },
+  'savings-goal-calculator': {
+    intro: "Set a target, a timeline and your current balance to calculate the monthly deposit needed to reach the target. Compare the result with your planned contribution. A no-interest scenario is a useful baseline, and an optional nominal interest assumption can illustrate how a constant rate affects the arithmetic.",
+    steps: ["Enter your target savings amount and how much you have already saved.","Enter your planned monthly deposit and the number of months available.","Choose a constant nominal annual savings interest rate, or leave it at zero.","Review the required monthly deposit, projected balance, estimated interest and possible shortfall."],
+    example: "To reach $10,000 in 24 months starting with $1,000 and assuming zero interest, you need $375 per month. Saving $300 per month instead produces $8,200, an estimated $1,800 shortfall.",
+    note: "Assumes constant nominal interest compounded monthly and deposits at the end of each month, with no fees, taxes or withdrawals. The interest field is hypothetical and limited to 20%; the default is 0%. This is not an investment forecast or recommendation.",
+  },
+  'debt-payoff-calculator': {
+    intro: "Compare two repayment scenarios for one debt balance. The calculator models fixed interest and recurring payments month by month, including a smaller final payment when necessary.",
+    steps: ["Enter the current debt balance and approximate nominal annual interest rate.","Enter your planned monthly payment, which should meet the required minimum under your agreement.","Enter any optional extra monthly amount.","Compare modeled payoff time and interest, and inspect warnings if a payment does not reduce the balance."],
+    example: "A $1,200 balance at 0% interest with a $100 monthly payment takes 12 months. An extra $20 per month reduces the modeled payoff time to 10 months, without interest in either scenario.",
+    note: "This is one fixed-rate debt model with no new charges or fees. Interest accrues and rounds monthly; actual credit cards may compound daily or have variable rates, fees and different payment rules. The calculator does not know your required minimum or negotiate debt. Meet contractual obligations and contact your creditor for help if needed.",
+  },
+  'fuel-cost-calculator': {
+    intro: "Enter your expected driving distance, measured or estimated fuel efficiency and fuel price to work out a trip budget. Select the measurement system you use, and optionally include a return trip, repeated journeys and other costs.",
+    steps: ["Choose miles and US gallons, or kilometres and litres.","Enter one-way distance, fuel economy or consumption, and price per gallon or litre.","Choose whether to include a return journey and enter the number of identical trips.","Enter total additional costs and the number of people sharing, then review estimated fuel needed and travel expense."],
+    example: "A 300-mile one-way trip in a car averaging 30 MPG uses about 10 US gallons. At $3.50 per gallon, fuel costs $35; adding a return trip doubles estimated fuel cost to $70 before tolls or parking.",
+    note: "Fuel efficiency and actual distance vary. The tool does not use GPS, route planning, current fuel prices or vehicle data. The displayed currency is USD; prices must use the chosen unit and consistent currency. Switching units resets the example values instead of converting previous inputs.",
+  },
+  'car-payment-calculator': {
+    intro: "Compare estimated vehicle loan payments using a complete financing scenario. Include fees you intend to finance and account for the difference between your trade-in value and any outstanding payoff.",
+    steps: ["Enter the purchase price and actual sales tax and fees to finance.","Enter the down payment, trade-in value and any loan payoff on the trade-in vehicle.","Enter the loan's nominal annual interest rate and term in months.","Review the loan amount, monthly payment, total interest and total loan payments; compare actual offers."],
+    example: "A $30,000 car with $2,500 financed taxes and fees, $5,000 cash down, $4,000 trade-in value and $1,000 existing payoff has an estimated financed amount of $24,500. At zero interest over 60 months, the modeled loan payment is about $408.33 per month.",
+    note: "Assumes a fixed-rate loan amortized monthly, not a lender quote. Actual tax and fees, interest timing, APR and loan eligibility vary. Insurance, fuel, maintenance and cash-only fees are excluded. Trade-in equity is not counted as a cash payment.",
+  },
   'wholesale-deal-calculator': {
     intro: "Screen a potential property assignment by comparing your estimated after-repair value (ARV), repairs, desired fee and proposed seller offer with an adjustable investor purchase rule. The starting 70% rule is a rough screening heuristic, not a valuation.",
     steps: ["Enter a defensible estimated ARV and anticipated repairs using actual comparable sales and reliable estimates.","Enter the desired assignment fee, investor purchase percentage and proposed offer to the seller.","Add your own estimated transaction costs if you want a conditional net-fee estimate.","Review the estimated investor ceiling, maximum seller offer and potential gross spread. Verify the actual investor bid and other deal requirements independently."],
@@ -419,6 +509,21 @@ function getFallbackFaqs(tool: ToolDefinition): GuideFaq[] {
 }
 
 const PRACTICE: Record<string, { task: string; input: string; expected: string; next: string; nextLabel: string }> = {
+  'pdf-to-image-converter': {"task":"Convert one page of a non-confidential PDF.","input":"A two-page sample PDF; page 2; PNG; standard scale.","expected":"A preview for the selected page and a downloadable PNG appear, or a clear message explains why the document could not render.","next":"image-to-pdf","nextLabel":"Combine images into a PDF"},
+  'word-to-pdf-converter': {"task":"Test with a small text-only Word document.","input":"A DOCX containing “Meeting notes” and a short paragraph.","expected":"The text appears and can be edited. The print view includes that text without the original styling.","next":"online-notepad","nextLabel":"Edit plain-text notes"},
+  'photo-collage-maker': {"task":"Create a simple grid with four photos.","input":"Four photos; two-column grid; medium spacing; white background.","expected":"A 1200×1200 collage preview and a PNG download are created.","next":"image-to-pdf","nextLabel":"Create a photo PDF"},
+  'gpa-calculator': {"task":"Compare two three-credit courses.","input":"Course 1: A, 3 credits. Course 2: B, 3 credits.","expected":"6 credits, 21 grade points, GPA 3.50.","next":"flashcard-study","nextLabel":"Review course concepts"},
+  'english-vocabulary-quiz': {"task":"Complete a ten-question practice round.","input":"Answer each question using its definition or context.","expected":"Each selection shows an explanation, and the round ends with a score out of ten.","next":"flashcard-study","nextLabel":"Create vocabulary flashcards"},
+  'sudoku': {"task":"Start an easy puzzle and practice one logical placement.","input":"Inspect a row, column and 3×3 box; enter one candidate.","expected":"Given cells remain locked, and Check board tells you whether any entered values differ from the solution.","next":"memory-game","nextLabel":"Play a memory matching game"},
+  'memory-game': {"task":"Reveal a pair and observe the move count.","input":"Choose six pairs, then select two different hidden cards.","expected":"The move count increases by one. A match remains visible; a mismatch can be hidden.","next":"sudoku","nextLabel":"Try a number puzzle"},
+  'online-notepad': {"task":"Type a three-word note.","input":"Meet at noon","expected":"Three words, twelve characters, one line.","next":"word-counter","nextLabel":"Check text statistics"},
+  'calendar-generator': {"task":"Check a leap-year calendar.","input":"February 2028; Monday start.","expected":"29 days, with February 1 in the Tuesday column.","next":"daily-task-planner","nextLabel":"Make a daily task list"},
+  'signature-maker': {"task":"Create a test image from your own sample marks.","input":"Draw a small test mark; choose dark ink and medium width.","expected":"The mark appears, and Download transparent PNG becomes available.","next":"image-to-pdf","nextLabel":"Convert your images to PDF"},
+  'mortgage-calculator': {"task":"Compare two fixed-rate loan terms with the same property and expenses.","input":"Home 300000; down 60000; rate 6%; 30 years; annual taxes 3000; insurance 1200; HOA 50; mortgage insurance 0.","expected":"Principal and interest about $1,438.92 per month; combined estimated monthly total about $1,838.92.","next":"rental-cash-flow-calculator","nextLabel":"Model rental income and expenses"},
+  'savings-goal-calculator': {"task":"Work out the deposit for the sample goal.","input":"Goal 10000; current balance 1000; monthly deposit 300; months 24; rate 0.","expected":"Required monthly deposit $375; projected balance $8,200; shortfall $1,800.","next":"daily-task-planner","nextLabel":"Plan regular budget tasks"},
+  'debt-payoff-calculator': {"task":"Compare a no-interest debt with an optional extra payment.","input":"Balance 1200; interest 0%; monthly payment 100; extra 20.","expected":"Base payoff 12 months; extra-payment payoff 10 months; time saved 2 months and interest saved $0.","next":"savings-goal-calculator","nextLabel":"Make a savings plan"},
+  'fuel-cost-calculator': {"task":"Calculate fuel cost for a return journey.","input":"Miles / US gallons; 300 miles; 30 MPG; $3.50 per gallon; one trip; select return journey.","expected":"600 miles, 20 US gallons and $70.00 in fuel costs before other expenses.","next":"car-payment-calculator","nextLabel":"Estimate vehicle financing"},
+  'car-payment-calculator': {"task":"Check a zero-interest financing scenario with trade-in equity.","input":"Price 30000; taxes and fees 2500; cash down 5000; trade-in 4000; payoff 1000; rate 0%; months 60.","expected":"Amount financed $24,500; estimated monthly payment $408.33 with no interest, subject to final payment rounding.","next":"fuel-cost-calculator","nextLabel":"Estimate fuel expense"},
   'wholesale-deal-calculator': {"task":"Evaluate the sample property and then include your costs.","input":"ARV 250000; repairs 40000; fee 10000; rule 70%; proposed offer 120000; own costs 2000.","expected":"Investor ceiling $135,000; maximum seller offer $125,000; gross spread $15,000; conditional net at ceiling $13,000, assuming a transaction at that price.","next":"renovation-budget-planner","nextLabel":"Build an itemized repair budget"},
   'house-flip-profit-calculator': {"task":"Recreate the initial example and lengthen the project.","input":"Resale 250000; purchase 120000; repairs 40000; closing 5000; holding 1200 per month; 6 months; sale cost 6%; other 3000. Then change months to 9.","expected":"Initial projected profit $59,800. Adding three months incurs $3,600 more modeled costs, reducing the projected profit to $56,200.","next":"wholesale-deal-calculator","nextLabel":"Compare a wholesale offer scenario"},
   'rental-cash-flow-calculator': {"task":"Check how an additional vacancy allowance changes the cash-flow estimate.","input":"Rent 1800; vacancy 5%; loan 900; operating expenses 400; reserve 150; cash invested 40000. Change vacancy to 10%.","expected":"At 5%, monthly cash flow is $260. At 10%, it is $170. These are modeled amounts, not a forecast.","next":"house-flip-profit-calculator","nextLabel":"Compare a resale project instead"},

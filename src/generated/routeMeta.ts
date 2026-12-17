@@ -1,6 +1,66 @@
 /** HTML metadata for public routes listed in sitemap.xml. Keep in sync when routes change. */
 export interface RouteMetadata { title: string; description: string }
 export const routeMeta: Record<string, RouteMetadata> = {
+  "/tools/pdf-to-image-converter": {
+    "title": "PDF to Image Converter — Free Online Tool | HABARI",
+    "description": "Convert a selected PDF page into a downloadable PNG or JPEG image directly in your browser. Free, no account needed."
+  },
+  "/tools/word-to-pdf-converter": {
+    "title": "Word to PDF Converter — Free Online Tool | HABARI",
+    "description": "Extract and edit text from a .docx document, then create a simple printable PDF view or download plain text. Free, no account needed."
+  },
+  "/tools/photo-collage-maker": {
+    "title": "Photo Collage Maker — Free Online Tool | HABARI",
+    "description": "Combine two to six photos into a grid or horizontal strip with adjustable spacing and background, then download a PNG. Free, no account needed."
+  },
+  "/tools/gpa-calculator": {
+    "title": "GPA Calculator — Free Online Tool | HABARI",
+    "description": "Calculate a credit-weighted grade point average with a displayed 4.0 letter-grade scale. Free, no account needed."
+  },
+  "/tools/english-vocabulary-quiz": {
+    "title": "English Vocabulary Quiz — Free Online Tool | HABARI",
+    "description": "Practice English word meanings and contextual usage with original ten-question multiple-choice rounds. Free, no account needed."
+  },
+  "/tools/sudoku": {
+    "title": "Sudoku — Free Online Tool | HABARI",
+    "description": "Play locally generated 9×9 Sudoku puzzles with easy or challenge boards, hints and answer checking. Free, no account needed."
+  },
+  "/tools/memory-game": {
+    "title": "Memory Game — Free Online Tool | HABARI",
+    "description": "Match six or eight pairs of hidden original symbol cards and track your moves. Free, no account needed."
+  },
+  "/tools/online-notepad": {
+    "title": "Online Notepad — Free Online Tool | HABARI",
+    "description": "Write plain-text notes, view word and character counts, download a text file and optionally save locally. Free, no account needed."
+  },
+  "/tools/calendar-generator": {
+    "title": "Calendar Generator — Free Online Tool | HABARI",
+    "description": "Generate a printable monthly calendar for years 1900–2100 with a Sunday or Monday start. Free, no account needed."
+  },
+  "/tools/signature-maker": {
+    "title": "Signature Maker — Free Online Tool | HABARI",
+    "description": "Draw your own signature or type your own name, choose an ink color and download a transparent PNG image. Free, no account needed."
+  },
+  "/tools/mortgage-calculator": {
+    "title": "Mortgage Calculator — Free Online Tool | HABARI",
+    "description": "Estimate fixed-rate mortgage principal and interest, property taxes, insurance, HOA costs and the combined monthly payment. Free, no account needed."
+  },
+  "/tools/savings-goal-calculator": {
+    "title": "Savings Goal Calculator — Free Online Tool | HABARI",
+    "description": "Calculate the monthly deposit needed for a savings goal and compare your planned deposits and optional interest. Free, no account needed."
+  },
+  "/tools/debt-payoff-calculator": {
+    "title": "Debt Payoff Calculator — Free Online Tool | HABARI",
+    "description": "Compare a single debt balance with a fixed monthly payment versus an extra payment and estimate payoff time and interest. Free, no account needed."
+  },
+  "/tools/fuel-cost-calculator": {
+    "title": "Fuel Cost Calculator — Free Online Tool | HABARI",
+    "description": "Estimate trip distance, fuel needed, total fuel expense and shared travel costs in US or metric units. Free, no account needed."
+  },
+  "/tools/car-payment-calculator": {
+    "title": "Car Payment Calculator — Free Online Tool | HABARI",
+    "description": "Estimate fixed-rate auto loan payments including financed taxes and fees, trade-in equity and down payment. Free, no account needed."
+  },
   "/tools/wholesale-deal-calculator": {
     "title": "Wholesale Deal Calculator — Free Online Tool | HABARI",
     "description": "Calculate an estimated investor purchase ceiling, maximum seller offer and conditional assignment spread using your own property assumptions. Free, no account needed."
