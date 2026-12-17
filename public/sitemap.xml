@@ -615,4 +615,19 @@
   <url>
     <loc>https://habari.uk/guides/evaluate-ai-answers-against-source-material</loc>
   </url>
+  <url>
+    <loc>https://habari.uk/guides/organize-groceries-and-compare-unit-costs</loc>
+  </url>
+  <url>
+    <loc>https://habari.uk/guides/evaluate-gpa-scenarios-with-credit-weights</loc>
+  </url>
+  <url>
+    <loc>https://habari.uk/guides/calculate-net-shift-hours-across-midnight</loc>
+  </url>
+  <url>
+    <loc>https://habari.uk/guides/remove-sensitive-details-before-ai-requests</loc>
+  </url>
+  <url>
+    <loc>https://habari.uk/guides/estimate-ai-api-costs-with-your-own-rates</loc>
+  </url>
 </urlset>

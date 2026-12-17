@@ -1159,4 +1159,128 @@ export const REVIEWED_WORKFLOWS: Record<string, ReviewedWorkflow> = {
       ]
     }
   },
+  "julius-ai": {
+    "title": "Reconcile two fictional inventory rows before charting",
+    "checked": "December 17, 2026",
+    "context": "Julius documents uploading supported files or attaching an existing source to a conversation, then asking questions about that source. Its guide also explains exporting transformed data. Try a deliberately small invented CSV, where every expected figure can be independently checked, before trusting any summary or chart from a larger data set. Use a clean scratch file, not a shared internal spreadsheet containing private information.",
+    "steps": [
+      "Save the exercise below as a CSV with the exact header and four data rows. Upload it through Julius's file feature if your plan permits, select the file as the active source, and start a new conversation. Ask which rows match received minus used equals closing, listing mismatches individually.",
+      "Request a corrected worksheet that preserves the original closing column and adds calculated_closing and difference. Define difference as recorded closing minus calculated closing, and do not allow any input value to be overwritten. Ask for the total calculated and total recorded quantities and compare these against the expected numbers.",
+      "If you choose to export transformed data, verify the filename, row count, column names and each original identifier after downloading. Do not accept a flag-only summary in place of the corrected worksheet. A chart should distinguish recorded and calculated values and not imply that mismatches have already been resolved."
+    ],
+    "caution": "This is a source-based practice exercise, not a provider benchmark or verification of real inventory. Do not connect private workbooks or accounts without permission. A correct total can hide two opposing mistakes, so inspect rows as well as totals; never treat AI-generated conclusions as audited accounting or data-quality results.",
+    "sources": [
+      {
+        "label": "Julius: Start guide",
+        "url": "https://julius.ai/faq/chat-start-guide"
+      },
+      {
+        "label": "Julius: Download transformed data",
+        "url": "https://julius.ai/faq/how-to/guides/download-data"
+      }
+    ],
+    "exercise": {
+      "input": "item,received,used,closing\nBX-01,18,7,11\nBX-02,12,5,8\nBX-03,9,3,5\nBX-04,15,4,11\nFlag mismatches. Keep original values and add calculated_closing and difference. Reconcile the aggregate.",
+      "expected": "Calculated closing values are 11, 7, 6 and 11. Recorded minus calculated differences are 0, +1, -1 and 0. Both closing totals equal 35, but BX-02 and BX-03 disagree at row level. The two errors cancel in the aggregate.",
+      "checks": [
+        "Four input rows and exact item identifiers retained",
+        "Calculated closings 11, 7, 6, 11",
+        "Two mismatches, offsetting +1 and -1",
+        "Both totals 35; no unsupported correction to the source"
+      ]
+    }
+  },
+  "soundraw": {
+    "title": "Plan background music against a fictional tutorial edit",
+    "checked": "December 17, 2026",
+    "context": "SOUNDRAW offers music customization for creative projects. Its official plan and license information distinguish background use in media from making and distributing standalone songs; rights depend on the applicable plan and use. They are not interchangeable. A first exercise should focus on the editorial function of an instrumental background for a short fictional tutorial, rather than asking for a soundalike of a recognizable artist or recording.",
+    "steps": [
+      "Write a timeline before choosing music: 0–6 seconds title; 6–36 seconds spoken demonstration; 36–48 seconds recap; 48–54 seconds closing card. Set the target duration at 54 seconds. In available generation or customization controls, select a restrained instrumental mood and avoid asking for a specific copyrighted composition.",
+      "Compare a subdued option and a more energetic option using the same timing requirements. During the narration portion, check whether loud or busy musical elements would make spoken instructions harder to follow. Make an editing note for each marked time rather than deciding based only on whether the beginning sounds good.",
+      "Before using a downloaded track, read the current license and selected plan for your specific medium, intended monetization, client use if relevant, and distribution. Save the applicable license evidence with the project. Keep the tutorial timing notes separately so that you can replace the track if the license or listening check is unsuitable."
+    ],
+    "caution": "This exercise describes a planned review, not tracks actually generated or listened to. A vendor's licensing language should not be interpreted as an unconditional guarantee against rights claims or permission for unrelated distribution. Check current terms and only download or publish when authorized. Do not use a creator-background license as though it necessarily grants rights for an unchanged standalone recording.",
+    "sources": [
+      {
+        "label": "SOUNDRAW: License information",
+        "url": "https://soundraw.io/license"
+      },
+      {
+        "label": "SOUNDRAW: Creator plan",
+        "url": "https://soundraw.io/blog/lp/creator-plan"
+      }
+    ],
+    "exercise": {
+      "input": "Fictional 54-second browser tutorial: 6 seconds title, 30 seconds narration, 12 seconds recap, 6 seconds closing card. Desired sound: understated instrumental, no imitation of an existing track. Write notes for the four transitions and compare two options.",
+      "expected": "A timing worksheet covers 0–6, 6–36, 36–48, and 48–54 seconds. It prioritizes narration clarity, flags a distracting transition if heard, and distinguishes the creative selection from license verification.",
+      "checks": [
+        "Four contiguous timing intervals sum to 54 seconds",
+        "Narration remains the priority",
+        "No artist imitation instruction",
+        "Plan and intended project rights verified before publication"
+      ]
+    }
+  },
+  "uizard": {
+    "title": "Check a two-screen prototype against a task checklist",
+    "checked": "December 17, 2026",
+    "context": "Uizard's help resources describe sharing and exporting projects, and explain that Handoff Mode offers component-level code information on certain paid plans. They also distinguish that feature from exporting an entire working project as code. A screen mockup should therefore be reviewed for task completion and clarity rather than portrayed as a functioning website. This practice starts with a two-screen fictional community workshop registration and no personal data.",
+    "steps": [
+      "Create or sketch a sign-up screen titled Workshop Reservation, with a session selector, anonymous participant count, reserve button and clear return control. Create a separate confirmation screen with the chosen session, participant count and an edit or back action. Use fictional data only and check any available prototype-link controls in your account.",
+      "Ask a reviewer to follow the sample flow using the prototype preview. Check whether they can distinguish morning from afternoon, change the count from one to two, and return to correct the selection. A static mockup may only represent these states; label simulated transitions or non-functional elements so nobody assumes the prototype stores data.",
+      "Export or share the available prototype only after checking the intended visibility. If a developer needs to implement it, include a list of interactive behavior and validation rules in a handoff note. Do not mistake component CSS or React snippets for complete application logic, backend registration, access controls, or an end-to-end production export."
+    ],
+    "caution": "The workflow is a design exercise based on documentation, not a live functioning reservation system. Feature access and export options vary by plan, so review the provider's current help and sharing settings. Do not upload actual participant names or records or expose a private prototype publicly without authorization.",
+    "sources": [
+      {
+        "label": "Uizard: Exporting projects",
+        "url": "https://support.uizard.io/en/articles/6380330-exporting-projects"
+      },
+      {
+        "label": "Uizard: Sharing projects",
+        "url": "https://support.uizard.io/en/articles/6380408-sharing-projects"
+      }
+    ],
+    "exercise": {
+      "input": "Prototype two screens. Select ‘Afternoon’, change participant count from 1 to 2, review the confirmation, then return and switch to ‘Morning’. No real registration or persistence is required.",
+      "expected": "The design includes clear selection states, a confirmation showing Afternoon and count 2, and an edit/return path. A separate note specifies that submitted data, validation and persistence would require actual application implementation.",
+      "checks": [
+        "Two distinct screens",
+        "Session and count represented accurately",
+        "Return/edit interaction visible or clearly annotated",
+        "No claim of production functionality or full code export"
+      ]
+    }
+  },
+  "beatoven-ai": {
+    "title": "Create a cue sheet for a fictional narration",
+    "checked": "December 17, 2026",
+    "context": "Beatoven.ai describes generating background music using prompts and providing usage rights for downloaded music subject to its license. Its FAQ also distinguishes using music in content from directly distributing tracks to a streaming platform. Start with a fictional brief, identify which parts of the narration need space, and check current license terms before deciding whether a resulting cue is suitable for a real project.",
+    "steps": [
+      "Write a 70-second fictional audio segment: 0–10 seconds introduction, 10–45 seconds detailed spoken explanation, 45–58 seconds pause and example, and 58–70 seconds closing. Request a restrained instrumental sound that leaves room for speech. Use only your own brief and avoid requesting a copy of particular songs or performers.",
+      "Compare two candidate cues, if available in your account. During an authorized listen, mark when changes in rhythm, intensity, or arrangement might compete with spoken words. Document whether the music ends cleanly at the target or needs permitted editing. Keep creative preferences separate from the timing and dialogue-intelligibility checklist.",
+      "Before exporting and publishing a cue, confirm the license covers your specific project, check relevant download and distribution terms, and save the license and track identifier with the cue sheet. A vendor may provide a way to address rights claims, but that is different from an unconditional guarantee of no claims. If you need a standalone song distribution license, investigate that separately."
+    ],
+    "caution": "The example is a proposed workflow, not an actual audio generation or listening test. Beatoven's public FAQ states that downloaded music is licensed non-exclusively and that direct distribution to streaming services is restricted. Verify the current license governing your track; do not interpret a music generation feature as ownership of every underlying right.",
+    "sources": [
+      {
+        "label": "Beatoven.ai: Product and licensing FAQ",
+        "url": "https://www.beatoven.ai/"
+      },
+      {
+        "label": "Beatoven.ai: Terms of use",
+        "url": "https://www.beatoven.ai/tos"
+      }
+    ],
+    "exercise": {
+      "input": "Create a cue plan for an original 70-second explainer. 10 seconds intro, 35 seconds speech, 13 seconds example, 12 seconds closing. Music supports rather than dominates narration. Record timing and license checks.",
+      "expected": "A complete plan lists 0–10, 10–45, 45–58 and 58–70 seconds, considers music under speech, identifies a real listen-and-review step, and postpones publication pending license confirmation.",
+      "checks": [
+        "70 seconds in total",
+        "Dialogue clarity checked during an actual authorized listening session",
+        "No imitation or invented listening result",
+        "Rights checked for the actual distribution use"
+      ]
+    }
+  },
 };

@@ -852,5 +852,25 @@ export const routeMeta: Record<string, RouteMetadata> = {
   "/guides/evaluate-ai-answers-against-source-material": {
     "title": "Evaluate AI answers against source material | HABARI",
     "description": "Audit a fictional AI-generated summary claim by claim, use a reproducible evidence rubric, and correct assertions that are contradicted or unsupported."
+  },
+  "/guides/organize-groceries-and-compare-unit-costs": {
+    "title": "Organize a grocery list and compare unit costs | HABARI",
+    "description": "Build a reusable grocery checklist, calculate comparable package prices and reconcile a fictional shopping trip without confusing unit savings with checkout savings."
+  },
+  "/guides/evaluate-gpa-scenarios-with-credit-weights": {
+    "title": "Evaluate a GPA scenario with credit weights | HABARI",
+    "description": "Calculate a fictional semester GPA, understand credit weighting and test improvement scenarios without confusing an unofficial estimate with an academic record."
+  },
+  "/guides/calculate-net-shift-hours-across-midnight": {
+    "title": "Calculate net shift hours across midnight | HABARI",
+    "description": "Reconstruct fictional time cards using clock times, break minutes and a weekly cross-check; understand why payroll and daylight-saving rules require separate verification."
+  },
+  "/guides/remove-sensitive-details-before-ai-requests": {
+    "title": "Remove sensitive details before using an AI service | HABARI",
+    "description": "Use a synthetic prompt to practice data minimization, browser-based pattern masking and a manual review for identifiers that automated redaction cannot detect."
+  },
+  "/guides/estimate-ai-api-costs-with-your-own-rates": {
+    "title": "Estimate an AI API budget with your own token rates | HABARI",
+    "description": "Calculate a fictional API workload from input/output token counts, distinguish estimate from billed usage and model retries, longer prompts and parallel request variants."
   }
 };

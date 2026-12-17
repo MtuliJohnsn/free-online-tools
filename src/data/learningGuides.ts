@@ -1640,5 +1640,405 @@ export const LEARNING_GUIDES: LearningGuide[] = [
         "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
       ]
     ]
+  },
+  {
+    "slug": "organize-groceries-and-compare-unit-costs",
+    "category": "Everyday calculations",
+    "title": "Organize a grocery list and compare unit costs",
+    "description": "Build a reusable grocery checklist, calculate comparable package prices and reconcile a fictional shopping trip without confusing unit savings with checkout savings.",
+    "tools": [
+      [
+        "grocery-list",
+        "Grocery List"
+      ],
+      [
+        "unit-converter",
+        "Unit Converter"
+      ],
+      [
+        "discount-calculator",
+        "Discount Calculator"
+      ],
+      [
+        "online-notepad",
+        "Online Notepad"
+      ]
+    ],
+    "sources": [
+      [
+        "Connecticut Department of Consumer Protection: Saving money with unit pricing",
+        "https://portal.ct.gov/dcp/common-elements/publications/saving-money-with-unit-pricing"
+      ],
+      [
+        "NIST: 2025 unit pricing guide",
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1181e2025.pdf"
+      ]
+    ],
+    "intro": "A useful shopping list does more than remind you to buy things. It connects planned quantities to comparable prices, helps you decide which sizes actually fit your needs, and gives you a way to explain any difference between a budget and a receipt. This guide uses an entirely fictional pantry refill. The numbers are invented for practice, not current store prices or nutritional advice. You can reproduce every calculation with pencil and paper or the linked browser tools. Save the small comparison worksheet separately from the checklist so you can change prices without having to recreate the entire list.",
+    "sections": [
+      {
+        "heading": "Start with a consumption plan, not a promotion",
+        "paragraphs": [
+          "Imagine that a household is preparing three ordinary meals using rice, beans and frozen vegetables, plus household supplies. Before opening a store website, write the intended quantities: 24 ounces of dry rice, three 15-ounce cans of beans, 24 ounces of frozen vegetables, two 12-ounce bottles of cleaning liquid and one roll of kitchen paper. These are illustrative shopping quantities, not a prescribed meal or dietary plan. What matters is that each quantity has a reason. This way, an unexpected sale does not automatically become an extra purchase. The list also provides a way to check whether a substituted package contains enough for the intended task.",
+          "Open HABARI's Grocery List and add each item with a quantity that includes its unit, for example, “dry rice — 24 oz needed.” Group items in a notepad under pantry, frozen and household, if that makes the route through a store easier. Mark each item done only when you actually select or order it. The list tracks completion but does not automatically know your retailer’s prices, taxes or stock. Keep a separate note with package price, net amount, and quantity bought. If you plan to shop at two stores, label those records with the store name rather than duplicating every item as though both purchases were required."
+        ]
+      },
+      {
+        "heading": "Normalize units before comparing prices",
+        "paragraphs": [
+          "Unit cost is the amount paid divided by the quantity in a comparable measurement unit. For rice, suppose small bag A is 16 ounces for $2.40 and large bag B is 32 ounces for $4.00. A costs $0.15 per ounce and B costs $0.125 per ounce. Use the same number of decimal places when displaying both figures; rounding B to $0.13 can obscure a close comparison, so keep the underlying division intact. The 24-ounce target requires two of A, costing $4.80, or one of B, costing $4.00. Both leave eight ounces beyond this trip, assuming the entire package is usable.",
+          "Check the physical quantity on the package, not the number on the price tag alone. Frozen vegetable package C contains 12 ounces for $1.80, whereas package D contains 24 ounces for $3.75. Their costs are $0.15 and $0.15625 per ounce. Buying two smaller packages is $3.60 rather than $3.75, a modest but real difference. A large bag is not always the cheapest. If one label uses pounds and another uses ounces, 1 pound equals 16 ounces; compare both on the same mass basis using the Unit Converter. Fluid ounces measure volume rather than mass, so do not compare a liquid labeled in fluid ounces with a dry item measured in weight ounces.",
+          "For cleaning liquid, compare a 12-fluid-ounce bottle costing $2.10 with a 24-fluid-ounce bottle costing $3.85. Per fluid ounce, those are $0.175 and about $0.1604. If directions differ significantly, raw volume may be the wrong measure of performance; a ready-to-use liquid and a concentrate should instead be compared using their labeled dilution instructions and intended use. Record such differences rather than guessing. Connecticut's consumer protection agency explains how unit prices support comparisons across package sizes, and the NIST guide describes the importance of consistent units. You can apply the arithmetic even when a store provides no unit-price label."
+        ]
+      },
+      {
+        "heading": "Build a fictional basket and reconcile the totals",
+        "paragraphs": [
+          "The third pantry decision is beans: single 15-ounce cans cost $1.10, and a four-pack of the same can size costs $4.20. The four-pack is $1.05 per can, but three individual cans meet the target for $3.30. If the extra can has no planned use, the cheaper unit price has raised today's checkout by $0.90. Suppose kitchen paper is available as a single roll for $1.75 or a two-pack for $3.20. Do not automatically treat roll counts as equal across brands; sheet count and usable sheet size may differ. For this exercise, assume identical rolls and buy the single roll because only one is needed.",
+          "Create a basket using the chosen package size and count: one large rice bag at $4.00, three individual bean cans for $3.30, two smaller vegetable bags for $3.60, one large cleaning bottle for $3.85, and one paper roll for $1.75. The subtotal is $16.50 before any tax, delivery or fee. Check the arithmetic in order: $4.00 plus $3.30 is $7.30; plus $3.60 is $10.90; plus $3.85 is $14.75; plus $1.75 is $16.50. Every quantity meets the initial target, except that rice has eight spare ounces to carry forward. In the Grocery List, mark precisely these five entries complete, not every alternative package considered.",
+          "Write a second basket for comparison, holding the same intended quantities: two small rice bags cost $4.80, three bean cans cost $3.30, one large vegetable bag costs $3.75, two small cleaning bottles cost $4.20, and one paper roll costs $1.75. The subtotal is $17.80. The difference is $1.30. Notice that the vegetable choice goes in the opposite direction from the rice and cleaning choices: smaller packages are better in that case. This is why a written comparison is stronger than a rule such as “always buy bulk.” The $1.30 basket difference is a calculation from the example, not a promise of savings."
+        ]
+      },
+      {
+        "heading": "Treat promotions and extra trips as separate decisions",
+        "paragraphs": [
+          "Assume an online offer gives 10 percent off the $4.00 rice bag only. Enter that price and discount in HABARI's Discount Calculator to obtain $3.60. The basket becomes $16.10 before any other adjustments, not $14.85; applying ten percent to the whole basket would have overstated savings. If the coupon instead requires a $20 minimum basket, neither $16.50 nor $16.10 qualifies under that simplified condition. Adding unplanned items to reach the threshold changes both the expenditure and what you receive. Note which items qualify, minimum spend, expiration and whether discounts combine before counting them.",
+          "Compare checkout totals separately from product unit costs. Suppose shop A requires a $3.00 delivery fee and shop B offers pickup with no added fee. If the first basket comes from shop A, its checkout subtotal plus fee is $19.50. If the second comes from B, it is $17.80. The apparent item-level advantage has reversed, even before any tax differences or travel expenses. If collecting both orders would require a journey you did not otherwise plan, decide whether you want to include that time and expense explicitly. Keep the two comparisons separate so that a friend repeating the worksheet can see exactly what was counted."
+        ]
+      },
+      {
+        "heading": "Make the list reusable without turning it into a surveillance log",
+        "paragraphs": [
+          "After shopping, compare receipt lines to your recorded quantities. For each item copy the actual price and package amount, then note whether the substitution was larger, smaller or simply a different brand. For instance, if the receipt shows the cleaning bottle at $4.15 instead of $3.85, the difference is $0.30, and the planned $16.50 becomes $16.80 before other charges. A store may refund or correct a price; do not erase the original record until you know what happened. Keep the order of the worksheet consistent so you can notice if two cans were scanned instead of three or a discount was not applied.",
+          "A reusable template can hold item, intended amount, chosen package amount, unit, count, package price, extended price and remaining stock. A note such as “8 oz rice remains” changes next week's target instead of forcing you to buy another bag. Avoid storing addresses, payment card numbers, order access links or account details in informal notes. For a shared household, use a copy of the shopping list containing the item names and quantities only. If you use a different browser or device, verify whether the list is available there. Keeping a simple text copy avoids assuming synchronization that may not exist."
+        ]
+      },
+      {
+        "heading": "Test your completed list with a small audit",
+        "paragraphs": [
+          "Try a new fictional item, dish soap. Bottle E contains 18 fluid ounces and costs $3.24. Bottle F contains 30 fluid ounces and costs $5.10. The unit costs are $0.18 and $0.17 respectively. If you need only 18 fluid ounces, the smaller bottle costs $1.86 less at checkout although the larger one wins on unit price. For an exact 36-fluid-ounce target, two E bottles cost $6.48 while two F bottles cost $10.20 and leave 24 fluid ounces beyond your intended amount. Both comparisons are valid, but they answer different questions: unit efficiency and out-of-pocket cost for the task.",
+          "Before finalizing a purchase, review seven checks: the list names the intended item; all comparable prices use matching units; package counts meet the requirement; extras have an identified use; promotions apply to their actual eligible price; checkout fees are counted separately; and the receipt can be reconciled against the plan. If an item has unknown quantity or price, write “unknown” rather than assigning zero. A zero means free; unknown means more information is needed. The completed checklist and comparison sheet will then be useful whether you shop in person, order online or simply want to understand why a weekly total changed. The goal is a repeatable decision process, not an artificially low total."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "evaluate-gpa-scenarios-with-credit-weights",
+    "category": "Study & learning",
+    "title": "Evaluate a GPA scenario with credit weights",
+    "description": "Calculate a fictional semester GPA, understand credit weighting and test improvement scenarios without confusing an unofficial estimate with an academic record.",
+    "tools": [
+      [
+        "gpa-calculator",
+        "GPA Calculator"
+      ],
+      [
+        "math-practice",
+        "Math Practice"
+      ],
+      [
+        "online-notepad",
+        "Online Notepad"
+      ]
+    ],
+    "sources": [
+      [
+        "University of Maryland registrar: GPA calculation",
+        "https://registrar.umd.edu/grades-records/grades/gpa-calculation"
+      ]
+    ],
+    "intro": "A single letter-grade improvement does not always have the same effect on a grade point average. A four-credit course contributes more weight than a one-credit course when the institution includes both, and a cumulative average depends on previously earned GPA credits and quality points. This walkthrough uses fictional courses and HABARI's standard four-point calculator to demonstrate the arithmetic. It is an academic planning exercise, not an official transcript, eligibility determination or prediction of future grades. Check the institution's grading rules before making a course-registration or scholarship decision. The sample records are intentionally small enough to recalculate by hand.",
+    "sections": [
+      {
+        "heading": "Define the unit of calculation",
+        "paragraphs": [
+          "For the examples here, a grade translates to points on a four-point scale: A is 4.0, B is 3.0, C is 2.0, D is 1.0 and F is 0.0. HABARI's calculator also includes common plus and minus grades, including A− at 3.7, B+ at 3.3 and B− at 2.7. Institutions may use different values, special grade categories or rounding policies. The University of Maryland registrar provides an example of multiplying grade values by attempted credits and explains that repeat and other course rules can alter its GPA calculation. Treat the HABARI scale as the rule for the exercise, not a universal mapping.",
+          "Quality points for an individual course equal its grade value times the relevant GPA credit count. A three-credit B contributes nine points; a four-credit B contributes twelve. The same letter does not mean the same number of quality points. Before entering records, separate courses with grades that count in GPA from courses whose status or credits need confirmation. A withdrawal, pass/fail entry, audited class or transfer may be treated differently depending on policy. Do not turn a blank grade into an F merely to make the form accept a row; an incomplete record is not necessarily a failed course. Write unresolved courses on a separate note."
+        ]
+      },
+      {
+        "heading": "Calculate a term and verify the result two ways",
+        "paragraphs": [
+          "Consider the fictional autumn term: writing is three credits at B+, statistics is four credits at A−, studio is two credits at A, and seminar is one credit at C. Open HABARI's GPA Calculator and enter those four grade and credit pairs. The point products are 9.9, 14.8, 8.0 and 2.0. Total credits are 10, and total quality points are 34.7, so the exact mean is 3.47 under the example scale. The unweighted average of the four grade values is (3.3 + 3.7 + 4 + 2) divided by four, which equals 3.25. That is a different statistic: it gives each class equal importance irrespective of credits.",
+          "To check the weighted result independently, show each contribution as a share of the ten credits. Writing contributes 0.3 × 3.3 = 0.99. Statistics contributes 0.4 × 3.7 = 1.48. Studio contributes 0.2 × 4 = 0.80, and seminar contributes 0.1 × 2 = 0.20. The sum is 3.47. The weights should add to one. If they total more or less, check whether a credit count was typed twice or omitted. Confirm that the resulting GPA lies between the lowest and highest included grade values, here 2.0 and 4.0. A result outside that range indicates a calculation or data-entry problem.",
+          "Try entering the credits in another order without changing which grade belongs to which course. The result should remain 3.47 because order is irrelevant to the sum. If you accidentally switch the two-credit studio and four-credit statistics credit counts, the points change: the A now has more weight, and the A− has less. The total is then 35.3 and the GPA 3.53. The calculator can still return a plausible number for an incorrect input. For an important estimate, save a separate fictional or non-sensitive course list with the exact grade-credit pairs so that you can inspect it line by line."
+        ]
+      },
+      {
+        "heading": "Compare proposed improvements fairly",
+        "paragraphs": [
+          "Suppose the same ten-credit semester is not finished. Instead of predicting exact grades, compare two hypothetical revisions. In scenario A the one-credit seminar rises from C to B, adding one quality point; the revised term total is 35.7 and GPA 3.57. In scenario B the four-credit statistics course rises from A− to A, adding 4 × 0.3 = 1.2 quality points; its revised total is 35.9 and GPA 3.59. Both are feasible mathematical scenarios under the mock scale, but neither says how hard the grade change would be or what assignments remain. The second change crosses a smaller grade-point interval but acts on four credits.",
+          "A third scenario changes seminar and statistics together. Add both independent point differences, getting 36.9 quality points over ten credits, or 3.69. A student might consider those improvements when prioritizing revision time, but a GPA calculation cannot measure learning value, practical prerequisites, health constraints or instructor policies. Build a planning note that includes remaining assessments, their verified weights and available study sessions. If there is no way to know how coursework converts to a final letter grade, keep ranges rather than inventing a percentage cutoff. An improvement scenario is valuable precisely because it tests the effect of clearly stated assumptions.",
+          "Make an additional check using the reversed scenario: the statistics grade drops from A− to B+. On this scale the change is −0.4 times four credits, or −1.6 points. Starting at 34.7 points, the new term GPA would be 33.1 divided by ten, or 3.31. Record this as a downside case rather than an expected outcome. A scenario worksheet should allow both improvements and setbacks without deleting the baseline. For repeatable calculations, name the original record “baseline” and note only changed course rows beneath each alternative. Do not add the new row on top of the original course unless it truly represents an additional course."
+        ]
+      },
+      {
+        "heading": "Combine terms by totals, not rounded averages",
+        "paragraphs": [
+          "Imagine a prior academic record with 30 GPA credits and 96 quality points, giving a cumulative GPA of 3.20. The fictional autumn term above contributes ten credits and 34.7 points. Combined, the record has 40 credits and 130.7 quality points; the new cumulative estimate is 3.2675. A display rounded to two decimals would show approximately 3.27. Averaging 3.20 and 3.47 directly gives 3.335, which is wrong because the terms have different credit counts. You can use a notepad to combine cumulative point and credit totals without relying on the display rounding from the GPA tool.",
+          "If the next term has twelve GPA credits and you want to explore a combined target of 3.30 over 52 credits, total required quality points are 52 × 3.30 = 171.60. Subtract the current 130.70 points to find 40.90 points needed across the twelve new credits. The required term average is about 3.4083. That describes a mathematical threshold, not a guaranteed schedule of grades. A target can be unreachable for a specific set of course weights or letter grades even when the average itself is below 4.0. Try different credit-grade combinations in the calculator for the next term, then compare actual quality-point sums to the target.",
+          "If you only know a prior GPA rounded to two decimals, multiplying it by prior credits might not reconstruct exact quality points. For example, 3.20 displayed on a transcript may represent a value slightly above or below 3.20 depending on the institution's convention. Request the official cumulative quality-point and GPA-credit totals or use a clearly marked approximate estimate. The same caution applies to grade replacement rules. If your school removes or retains earlier grades when a course is repeated, the denominator and numerator may change together. Ask the registrar rather than deleting prior records because an internet calculator suggested doing so."
+        ]
+      },
+      {
+        "heading": "Create a compact scenario audit",
+        "paragraphs": [
+          "Make four columns in your notes: course and term, grade, GPA credits, quality points. Add a line for the total of the last two numeric columns. Next create a second small table with scenario label, changed course, point difference, credit difference and revised GPA. For the four-course example, a test using only studio and seminar might incorrectly produce five credits if you accidentally reuse the wrong course row. Check the actual inputs before accepting the result: two studio credits and one seminar credit equal three, not five. Their points are eight plus two, giving 10 divided by three, or approximately 3.3333. This correction is a reminder to validate the denominator instead of merely trusting a neatly formatted table.",
+          "For another test, remove the seminar from the original calculation only as a hypothetical excluded-course example. The points become 32.7 and credits become nine, so the GPA is about 3.6333. It is higher because a lower-than-average grade was excluded, not because the work improved. Whether a real seminar may be excluded is entirely an institutional question. A student who combines an excluded course's credits with the other courses' points will end up with 3.27 instead, which is arithmetically inconsistent. Mark inclusion decisions explicitly so that all included rows contribute to both totals and excluded rows contribute to neither."
+        ]
+      },
+      {
+        "heading": "Check the estimate against the academic record",
+        "paragraphs": [
+          "Before sharing the result with an advisor, inspect the grade point table, attempted GPA credits, treatment of repeats, pass/fail and withdrawal indicators, transfer credits, rounding method, and any academic standing rule relevant to your question. A term GPA is not interchangeable with major GPA, cumulative GPA, or eligibility for a specific award. Use labels that say what population of courses is included. If you have no official data yet, state the estimate as “assuming all four fictional courses count on the stated scale.” Keeping the assumptions with the result prevents a screenshot of the number from being mistaken for a verified academic record.",
+          "You can repeat the exercise at the beginning of each grading period without entering names, student numbers or private transcripts into a public service. Start with the verified totals, calculate the baseline, create one changed-grade scenario at a time and compare the denominator. For the fictional exercise the baseline checks are 34.7 points, ten credits and 3.47 for the term; 130.7 points and 40 credits after combining terms; and roughly 3.4083 for the hypothetical next-term target. The calculations work as independent educational checks. If your institution reports a different result, its official data and grading policies are authoritative. The useful outcome is knowing exactly how to investigate the difference."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "calculate-net-shift-hours-across-midnight",
+    "category": "Everyday calculations",
+    "title": "Calculate net shift hours across midnight",
+    "description": "Reconstruct fictional time cards using clock times, break minutes and a weekly cross-check; understand why payroll and daylight-saving rules require separate verification.",
+    "tools": [
+      [
+        "work-hours-calculator",
+        "Work Hours Calculator"
+      ],
+      [
+        "online-notepad",
+        "Online Notepad"
+      ],
+      [
+        "date-difference-calculator",
+        "Date Difference Calculator"
+      ]
+    ],
+    "sources": [
+      [
+        "U.S. Department of Labor: breaks and meal periods",
+        "https://www.dol.gov/general/topic/workhours/breaks"
+      ],
+      [
+        "U.S. Department of Labor: Fair Labor Standards Act FAQ",
+        "https://www.dol.gov/agencies/whd/flsa/faq"
+      ]
+    ],
+    "intro": "Recording a shift that ends after midnight can be surprisingly error-prone. The subtraction looks negative if you use clock times without dates; subtracting a break twice creates another error; and rounding every shift can change the weekly total. This guide uses fictional shifts to show exactly how HABARI's Work Hours Calculator handles start and end times. It calculates elapsed clock minutes less the unpaid break you enter. It is not a payroll determination, legal advice, or substitute for an official timekeeping system. Where breaks count as working time or the shift crosses a real clock change, you must resolve the applicable rules separately.",
+    "sections": [
+      {
+        "heading": "Convert clock time into an interval",
+        "paragraphs": [
+          "A 24-hour clock begins at 00:00 and runs to 23:59. Convert any time to minutes after midnight by multiplying the hour by sixty and adding the minutes. For example, 21:45 is 21 × 60 + 45 = 1,305 minutes. The next morning's 05:20 is 320 minutes on its own day. The second time is smaller as a number, but the end is not earlier in actual chronology if the recorded shift goes into tomorrow. Add 1,440 minutes, representing a conventional 24-hour clock day, to the end time: 320 + 1,440 = 1,760. Subtract 1,305 to obtain 455 minutes or seven hours and 35 minutes.",
+          "If the elapsed shift includes one unpaid 30-minute break, subtract thirty just once, yielding 425 minutes, or seven hours and five minutes. In the HABARI Work Hours Calculator, enter start 21:45, end 05:20, and unpaid break 30. Its net duration should be 7 h 5 min; its decimal display rounds 425/60 to 7.08 hours. The interface treats an end time earlier than start as crossing midnight and equal start and end as zero. If the actual shift lasts exactly 24 hours or extends over more than one midnight, this two-time interface cannot describe it. Use a dated time record instead.",
+          "The arithmetic can also be split at midnight. From 21:45 to midnight is two hours and fifteen minutes. From midnight to 05:20 is five hours and twenty minutes. Add those intervals to obtain seven hours and 35 minutes before breaks. This separate calculation is useful when a scheduling program assigns the shift to one date while a time card splits it across two. If a break occurs entirely before or after midnight, record the actual interval. Do not arbitrarily subtract the entire break from both days. For the worked example, the net minutes should still sum to 425 even if the reporting system has separate date rows."
+        ]
+      },
+      {
+        "heading": "Build and validate a fictional five-shift record",
+        "paragraphs": [
+          "Use a small fictional schedule with written start dates and end dates. Monday begins 08:10 and ends 16:25 with 35 unpaid minutes. Tuesday begins 21:45 and finishes Wednesday at 05:20 with 30 unpaid minutes. Thursday begins 07:30 and ends 15:45 with 45 unpaid minutes. Friday begins 18:50 and ends Saturday at 01:10 with 20 unpaid minutes. Sunday begins 09:00 and ends 13:15 with zero unpaid minutes. Each interval is independent, and the worksheet does not assume that these dates all belong to the same legally defined workweek. In the exercise, you simply total the five rows.",
+          "For Monday, 495 minutes elapse and 35 are deducted, giving 460 minutes or 7 h 40 min. Tuesday is the 425-minute overnight result from section one. On Thursday, 495 minutes elapse and the unpaid break is 45, leaving 450 minutes or 7 h 30 min. Friday extends six hours and twenty minutes across midnight, or 380 minutes, minus 20 equals 360 minutes or six hours. Sunday spans four hours and fifteen minutes, or 255 minutes. Add the exact net minute totals: 460 + 425 + 450 + 360 + 255 = 1,950 minutes. That is 32 hours and thirty minutes, or 32.50 hours.",
+          "Reproduce each row with the calculator and retain the exact hour-and-minute result. Then write the starting and ending dates separately in your notes, because the calculator only requests clock time. The distinction matters when a shift begins late on a Sunday night but ends on Monday. Depending on the applicable payroll period and timekeeping procedures, a calendar-day split and an employment workweek may not align. Do not interpret the 32.5-hour sum as an overtime eligibility result. It is the total of the five hypothetical intervals after the specified deductions. If a row is changed, update the individual minutes and recompute the sum."
+        ]
+      },
+      {
+        "heading": "Keep decimal hours separate from hours and minutes",
+        "paragraphs": [
+          "The display 7.08 hours is a rounded decimal number, not seven hours and eight minutes. The fraction 0.08 hour is 4.8 minutes, near the original five minutes after rounding. This is a frequent source of errors when a form expects decimal hours but a worker types “7.05” to mean seven hours and five minutes. In decimal form, 0.05 hour is only three minutes. Use exact minutes as your master value and divide by 60 only at the final conversion. For a shift of six hours and 45 minutes, write 405 minutes in the worksheet and 6.75 in a decimal-only field.",
+          "A three-day mini exercise illustrates accumulated rounding. Suppose three short blocks each last 17 minutes. Rounded individually to two decimal hours, each is 0.28, which sums to 0.84 hours. The exact total is 51 minutes, or 0.85 hours. Neither display necessarily represents a payroll policy; the difference appears simply because the rounded representations were summed. Similarly, a time value printed with two decimal places cannot always be converted back to the original whole minute without ambiguity. Preserve source times and exact duration so you can detect why a displayed subtotal differs from a manually reconstructed total. Follow the employer's authorized rounding method if one applies."
+        ]
+      },
+      {
+        "heading": "Audit breaks instead of assuming every pause is unpaid",
+        "paragraphs": [
+          "Imagine a separate 08:00–16:30 shift with a 30-minute meal period and two 10-minute rest breaks. The elapsed duration is 510 minutes. If the applicable rule counts both rest breaks as work and excludes the meal period, the net duration is 480 minutes, or eight hours. Enter thirty minutes, not fifty, as the unpaid break in this arithmetic example. If you deduct all fifty minutes, the result is 460 minutes, or seven hours and forty minutes. The twenty-minute gap comes from the break classification rather than a failure of the calculator.",
+          "The U.S. Department of Labor explains in general federal guidance that short rest periods offered by an employer ordinarily count as compensable time; bona fide meal periods are treated differently. State law, employment coverage, details of the activity and other rules still matter. Being called away to handle a task during a purported meal period is important information to preserve rather than silently treating the full interval as unpaid. If you need to resolve how a real shift should be compensated, consult the relevant current wage-and-hour guidance and a qualified source. The tool follows your input and cannot establish which minutes legally count.",
+          "Write a miniature break record containing each break's start, end, duration and tentative classification. For two unpaid breaks lasting 15 and 25 minutes under the exercise assumptions, total forty minutes before entering the calculator. Check that the break intervals do not overlap, fall inside the recorded shift, and were not already accounted for in the recorded work intervals. A 20-minute shift with a 30-minute unpaid break is inconsistent; the tool rejects a break longer than the elapsed shift. If the employer's record separates working segments instead of one broad start/end interval, sum those segments without subtracting the breaks again."
+        ]
+      },
+      {
+        "heading": "Know when dates, offsets and the clock itself matter",
+        "paragraphs": [
+          "A simple next-day wrap assumes 1,440 clock minutes between consecutive midnights. Actual local dates can contain a clock adjustment, for example when a jurisdiction changes its daylight-saving offset. A shift from 01:30 to 03:30 appears to span two wall-clock hours; if a local clock jumps forward one hour during it, the time actually elapsed would be one hour under those assumed conditions. On a fall-back date, the repeated clock hour can make a time label ambiguous. You cannot fix that ambiguity from a pair of clock labels alone. Record the local date, time zone and offset or use an appropriately configured dated timekeeping system.",
+          "A different limitation appears at equal start and end. If both times are 06:00 and the unpaid break is zero, HABARI reports zero hours rather than inferring a 24-hour shift. This is deliberate. A zero-length and a full-day interval have identical clock labels, so a calculator cannot choose between them without dates. Likewise, a shift with an end earlier than its start may represent a data-entry reversal rather than an overnight session. Before accepting the next-day assumption, compare the actual day fields in your schedule. For a multi-day job, travel across time zones or a clock adjustment, preserve the complete date-time record instead of forcing the task into this simple calculator."
+        ]
+      },
+      {
+        "heading": "Reconcile an actual report without altering evidence",
+        "paragraphs": [
+          "Create a time-card audit table containing a row identifier, start date and time, end date and time, elapsed minutes, recorded unpaid minutes, net minutes, and a note about any correction. Use a synthetic row for practice: start 11:55, end 14:10, unpaid break 15 minutes. The interval is 135 minutes; the net is 120. Another row starts 23:40 and ends 00:25 next day with zero break, giving 45 minutes. Total both rows as 165 minutes, or 2.75 decimal hours. If a portal displays two hours and 45 minutes, it agrees. If a report shows 2.45 decimal hours, investigate rather than concluding the display means the same thing.",
+          "Before sending a real discrepancy to the appropriate person, save the unaltered authorized record, identify the affected row, describe the difference in minutes, and ask which rule or correction explains it. Avoid sharing employee identifiers or other private records in a public browser note; a small fictional calculation can illustrate the issue. Use this guide's five-row exercise as a reproducibility test: the expected values are 460, 425, 450, 360 and 255 minutes, totaling 1,950. If your own records differ, review dates, break classification, rounding and any clock changes in that order. The practical goal is a reliable record of time, not an unsupported conclusion about what someone is owed."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "remove-sensitive-details-before-ai-requests",
+    "category": "Digital workflows",
+    "title": "Remove sensitive details before using an AI service",
+    "description": "Use a synthetic prompt to practice data minimization, browser-based pattern masking and a manual review for identifiers that automated redaction cannot detect.",
+    "tools": [
+      [
+        "ai-text-redactor",
+        "AI Text Redactor"
+      ],
+      [
+        "ai-prompt-builder",
+        "AI Prompt Builder"
+      ],
+      [
+        "text-diff-checker",
+        "Text Diff Checker"
+      ]
+    ],
+    "sources": [
+      [
+        "ICO: data minimisation principle",
+        "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/"
+      ],
+      [
+        "ICO: assessing effective anonymisation",
+        "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-sharing/anonymisation/how-do-we-ensure-anonymisation-is-effective/"
+      ],
+      [
+        "OpenAI: API data controls",
+        "https://developers.openai.com/api/docs/guides/your-data"
+      ]
+    ],
+    "intro": "When people ask an AI assistant to rewrite a message, summarize notes or create a checklist, the source may contain much more information than the task requires. Removing obvious contact details is a helpful first pass, but a masked email address does not make a passage anonymous. This guide presents a fictional event-planning example and a layered review routine: decide what the task needs, rebuild a safe miniature input, inspect automated replacements and check the context before sharing. It does not certify anonymisation or compliance with any law. Never use private information in the exercise; all sample identities and circumstances are fabricated.",
+    "sections": [
+      {
+        "heading": "Decide what the task actually requires",
+        "paragraphs": [
+          "Imagine you are drafting a short reminder from this fictional source: “Pine Lantern Club will hold a kit-sorting session on Thursday. Contact demo@example.com. The project notes are at https://example.com/kit?ref=demo. Server note 192.0.2.18. Coordinator Rowan Example is assigned to move six empty boxes. Three people have offered to help; one more is requested. Registration closes Wednesday at 5 pm. Internal room label STORAGE-17.” The organization and person are invented, the domain is a standard example domain and the address is from a documentation range. The actual task is to create a short public reminder that states the operating day, deadline, and number of extra helpers needed.",
+          "Identify the facts the output needs: kit-sorting session, Thursday, close of registration Wednesday at 5 pm, one more helper requested. The specific coordinator, contact address, internal server note, room label and internal project URL are unnecessary for this task. If a contact route is important to a published notice, the authorized human editor can insert an approved public link afterward. This approach is more useful than submitting every detail and asking the model to omit confidential data. The source has already left your control by the time a third-party service processes it. Remove unnecessary fields before sending anything that is authorized for sharing.",
+          "A concise rewritten input could read: “A fictional community group plans to sort kits on Thursday. Three helpers have offered, one extra helper is requested, and registration closes Wednesday at 5 pm. Draft a 50-word reminder with an action item and do not invent a location or contact link.” This contains the arithmetic and scheduling facts required for the exercise without repeating the organization and individual identifiers. If exact dates or group size are themselves identifying in your real circumstances, generalize or omit those too. The UK Information Commissioner's Office describes minimizing personal data relative to the purpose for which it is needed; the practical question here is whether an AI task can be completed using fewer details."
+        ]
+      },
+      {
+        "heading": "Run a pattern-masking practice on synthetic text",
+        "paragraphs": [
+          "Open HABARI's AI Text Redactor using the fictional source from the first section. Enable the email, website link, phone-like sequence and IPv4 options. In the custom terms box, enter Pine Lantern Club, Rowan Example and STORAGE-17 as separate lines. The tool performs selected replacements in the browser using its defined text patterns and literal, case-insensitive custom terms. The example should contain one [EMAIL], one [URL], one [IP] and three [CUSTOM] replacements. A trailing period immediately following a URL may be included in a pattern match; check the resulting punctuation before using the text. Do not add real email addresses or server information just to test pattern recognition.",
+          "Masking is not the same as deciding what to share. The resulting paragraph still includes a weekday, time, counts, a possibly identifying task and leftover descriptions such as “Internal room label.” Remove the unnecessary sentences entirely when creating the final prompt. Use the tool's counts as an inspection aid, not a privacy score. One replacement might cover a long address while a hundred occurrences of harmless numbers might be detected by a broad phone pattern. In a fictional exercise, include a phrase like “ticket QZ-498 is unresolved” and check that it remains visible unless you manually remove it or add the literal term. The data type of a record matters more than a successful match counter.",
+          "Try a second fictional note: “Contact demo@example.com and visit https://example.com. Reference: case REF-X7. Participant group: the only Tuesday ceramics team.” With all default pattern options, the first two obvious values are masked. The reference and the unique group description are not automatically detected by a named email, URL, IP or telephone rule. If you add REF-X7 as a custom value, it can be masked, but the unusual group description remains. This is an example of why direct identifiers and contextual clues must be reviewed together. A tool that returned two successful replacements has not established that the remaining note is safe."
+        ]
+      },
+      {
+        "heading": "Use a manual three-pass inspection",
+        "paragraphs": [
+          "Pass one is a direct identifier review. Look for names, contact details, user names, membership numbers, case identifiers, links to private documents and account references. Consider alternative spellings, initials and identifiers split across lines. Pattern matching may miss nonstandard address formats and telephone schemes, and the current tool only explicitly targets IPv4 rather than every possible network address representation. Do not enter passwords, API keys, authentication codes or access tokens into text tools or AI services. Remove them at the source, before any copying. If an identifier is needed to track a record internally, use an approved mechanism rather than asking an assistant to retain it.",
+          "Pass two examines meaning. A statement may become identifying when it mixes a rare job title, an exact time, age, event and location, even without a name. Replace irrelevant specifics with a non-identifying category, or transform the problem into a wholly invented scenario while retaining its structure. For instance, “the only technician attending a Thursday morning session” can become “one participant,” if the task only needs a person count. The ICO's anonymisation guidance emphasizes identifiability risk in context. Substituting labels may be pseudonymisation if information remains linkable to someone through other records. Do not describe these changes as guaranteed anonymity.",
+          "Pass three checks the new draft against task requirements. The example reminder must still mention Thursday, Wednesday at 5 pm, and one helper needed. If the prompt loses the deadline during minimization, the response can no longer be verified. Compare the rebuilt synthetic prompt to the required fact list rather than automatically copying the whole original note back into a service. HABARI's Text Diff Checker may help compare two safe fictional drafts to spot missing words; do not paste confidential originals into tools merely because the feature is convenient. Verify the site's settings and your organization's policy before handling any real data."
+        ]
+      },
+      {
+        "heading": "Check service controls separately from the text",
+        "paragraphs": [
+          "A service's training policy, retention policy, connected application permissions and sharing controls are different concepts. A setting that affects one does not necessarily eliminate every other form of storage or processing. Before relying on an external AI service for an authorized workflow, check the current product documentation for the exact product, account type, endpoint or plan you intend to use. For example, OpenAI's API data controls documentation describes settings and limitations associated with particular API uses. Do not translate an API policy into a blanket statement about a consumer chat product or a different vendor. The appropriate policy might also prohibit the workflow regardless of product settings.",
+          "When files are involved, review the attachments separately. A document can include comments, tracked changes, undisplayed spreadsheet sheets, embedded files, image content or metadata beyond the plain text you see. The HABARI text redactor is not a secure PDF redaction application or file sanitizer. Saving a replacement paragraph does not alter the original attachment. Instead, avoid uploading the actual file when a non-sensitive excerpt is enough; create a new approved sample and inspect the final file if permission requires an attachment. Do not assume other recipients cannot retrieve concealed original text simply because it looks covered on a screen.",
+          "If genuine sensitive records are essential, stop and ask the authorized owner or security/privacy contact which environment and procedure are allowed. Do not solve an access problem by swapping identifiers in a record and hoping that no one can reconnect them. For practice, create examples such as a fictional membership group, four fictional attendance counts and an invented event deadline from scratch. An original synthetic dataset often lets you test the format or reasoning without creating the privacy challenge of a real dataset. Save only the test data needed for reproducibility, and distinguish it from actual records in its filename and description."
+        ]
+      },
+      {
+        "heading": "Verify the prepared prompt and response",
+        "paragraphs": [
+          "Use the AI Prompt Builder with these fictional fields: role “event notice editor”; task “write a short reminder”; context “kit sorting Thursday; three helpers offered; one additional helper requested; registration closes Wednesday 5 pm”; output “one short notice”; constraints “no invented location or contact details”; checks “preserve Wednesday at 5 pm and one additional helper.” The assembled prompt makes the instructions visible for review before any copy. If the assistant returns “Registration closes Thursday” or says four extra helpers are needed, the result fails your fact checklist even if it is stylistically excellent. If it invents a registration link, remove the link and revise the instruction before trying again.",
+          "An original scoring exercise uses five items, each scored pass or fail: no contact identifier, no internal reference, correct session day, correct closing deadline, correct helper count. Consider response A: “Kit sorting takes place Thursday. We need one more helper; register before Wednesday at 5 pm.” It meets all five checks under the fictional assumptions. Response B: “Join the team Thursday. Two more helpers are needed by Wednesday at 5 pm, and contact demo@example.com.” It fails the count and contact tests, resulting in three of five. The rubric is not an objective privacy score; it is a test of this particular sample's explicitly required facts and omissions."
+        ]
+      },
+      {
+        "heading": "Keep the review checklist next to the workflow",
+        "paragraphs": [
+          "Finish with a record that contains the intended task, permitted facts, prohibited details, chosen tools, human reviewer and final approved prompt. For the example, mark the input as fictional and retain only the public-facing constraints. If the assistant asks for more context, decide whether that request is genuinely necessary before adding anything. “Cannot verify without additional information” is an acceptable output when the alternative requires sharing details that should not be disclosed. Keep an original workflow separate from an approved AI-ready prompt, and avoid including a lookup key that could reconnect masked terms with a private record.",
+          "The practical gate is simple: is the task authorized, can you replace real data with a synthetic or smaller sample, are unnecessary identifiers gone, have contextual clues been reviewed, are service-specific controls understood, and has the final input been inspected by a responsible person? If any answer is uncertain, do not send the information. Pattern masking can support this routine, but it cannot decide authorization, guarantee anonymity or interpret an organization's policy. The goal of a privacy-conscious digital workflow is not to use every feature available. It is to accomplish the authorized task with the least necessary exposure and preserve enough non-sensitive evidence to check the result."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "estimate-ai-api-costs-with-your-own-rates",
+    "category": "Digital workflows",
+    "title": "Estimate an AI API budget with your own token rates",
+    "description": "Calculate a fictional API workload from input/output token counts, distinguish estimate from billed usage and model retries, longer prompts and parallel request variants.",
+    "tools": [
+      [
+        "ai-token-cost-estimator",
+        "AI Token & Cost Estimator"
+      ],
+      [
+        "ai-prompt-builder",
+        "AI Prompt Builder"
+      ],
+      [
+        "online-notepad",
+        "Online Notepad"
+      ],
+      [
+        "percentage-calculator",
+        "Percentage Calculator"
+      ]
+    ],
+    "sources": [
+      [
+        "OpenAI: API pricing",
+        "https://platform.openai.com/pricing/"
+      ],
+      [
+        "OpenAI: API data controls",
+        "https://developers.openai.com/api/docs/guides/your-data"
+      ]
+    ],
+    "intro": "An AI feature that costs only a fraction of a cent for one example can behave differently when hundreds of records, retries and growing conversation history enter the workflow. A useful estimate starts with an explicit workload rather than guessing a monthly subscription amount. HABARI's AI Token & Cost Estimator multiplies the input and output tokens you supply by your own USD rates per million tokens and expected request count. All prices and workloads in this guide are invented for arithmetic practice, not quotes from a provider or advice to purchase a service. Always check current official pricing for the exact model, modalities and service tier before spending money.",
+    "sections": [
+      {
+        "heading": "Define a request and record the units",
+        "paragraphs": [
+          "Imagine a fictional service that rewrites brief equipment descriptions into a consistent style. Its first workload consists of 800 descriptions, with one API request per description. Each request contains 600 input tokens and is expected to generate 180 output tokens, including the instruction and any context counted in the input. Assume a fictional input rate of $2.00 per million tokens and a fictional output rate of $8.00 per million tokens. Keep these prices in that exact unit. Entering a rate quoted per thousand tokens as though it were per million would underestimate the expense by one thousand times. A model's price page can also distinguish multiple categories of usage rather than one flat rate.",
+          "The cost formula for one request in this simplified two-rate case is input tokens × input rate ÷ 1,000,000 plus output tokens × output rate ÷ 1,000,000. For the example, input costs 600 × 2 ÷ 1,000,000 = $0.0012. Output costs 180 × 8 ÷ 1,000,000 = $0.00144. Per request, the combined estimate is $0.00264. Multiply the unrounded amount by 800 to obtain $2.112, which rounds to $2.11 for a conventional currency display. If your calculator displayed only two decimal places per request, it might look like zero; the actual full-workload estimate is still above zero.",
+          "Open HABARI's cost estimator and choose the known token count option. Enter 600 input tokens, 180 output tokens, 800 requests, 2 as the input rate and 8 as the output rate. The tool displays input and output contributions along with the total. It does not connect to your API account, retrieve pricing automatically or enforce a spending limit. The default example rates are editable and are not a price promise. Keep a record of the provider, exact model identifier, tier, price date and currency separately. If those details are unknown, label the calculation “scenario only” instead of using it as an approved budget."
+        ]
+      },
+      {
+        "heading": "Measure the inputs instead of treating a word count as a bill",
+        "paragraphs": [
+          "HABARI has an alternative estimate-from-text option that divides the character count by a user-selected assumed number of characters per token and rounds up. Use it to explore uncertainty, not to reproduce a specific model's tokenizer. The string “Sort the bins by label.” contains 23 characters including spaces and punctuation; assuming four characters per token gives ceiling(23/4), or six estimated tokens. At an assumed three characters per token the estimate becomes eight. Different model tokenizers, languages, code, punctuation and symbols change token boundaries. The text ratio is an approximation and should never be presented as a measured token count.",
+          "The workload in a provider's request may include instructions, examples, role messages, schema definitions, retrieved text and earlier conversation context. A copied paragraph alone therefore often underrepresents input. Build a sanitized mock request with the actual expected format. Do not paste customer material or API keys into a token estimator. Suppose each request originally contains 180 description tokens, 120 format/example tokens and 300 instruction/context tokens. This adds to 600. If the description length expands by 200 tokens for some records, their requests use 800 input tokens. The extra input cost at the example rate is $0.0004 per affected request. The key is documenting which estimate applies to which record type.",
+          "When a permitted small test is run in an approved environment, examine the provider-reported usage fields and actual billing records rather than only the visible output length. Some services count additional token or compute categories, and pricing may vary with context length, request tier or modality. The official OpenAI pricing page, for example, differentiates input, output and other usage categories. That is evidence for checking the actual pricing structure, not a claim that the example rates match any named model. If your plan has separate cached-input rates, long-context rates or charges for tools, calculate those components using the relevant product-specific billing definitions."
+        ]
+      },
+      {
+        "heading": "Compare how retries and longer responses change the total",
+        "paragraphs": [
+          "Now assume the first workload does not finish in exactly 800 calls. Fifty records require one second pass because the initial result failed a formatting check. A retry could contain extra text, but first model a simple case where these calls have the same 600 input and 180 output token values. Change the request count from 800 to 850. The total is $0.00264 × 850 = $2.244, approximately $2.24. The difference from the baseline is $0.132. A production system may charge differently for requests that fail, time out or are interrupted, so verify actual recorded usage rather than assuming every unsuccessful attempt is free or billed identically.",
+          "The second variant has the same 800 original requests but longer output: 350 tokens instead of 180. Input remains $0.0012 per call. Output is 350 × 8 ÷ 1,000,000 = $0.0028, so cost per request is $0.004 and the total is $3.20. The increase over $2.112 is $1.088. Retain both scenarios; if the goal requires a truly useful answer, reducing output length just to save money can harm the feature. Instead, set a reasonable output format, define what is necessary and check whether the generated answer meets it. A useful cost comparison measures similar quality rather than treating shorter text as inherently better.",
+          "A third case models a combined stress scenario: 850 calls, 900 input tokens and 350 output tokens each. Input cost per call becomes $0.0018, output remains $0.0028, the sum is $0.0046, and 850 calls cost $3.91. Put these totals side by side in a note: baseline $2.112, retry-only $2.244, longer-output-only $3.20, combined stress $3.91. They are alternative workloads, not cumulative charges. Do not add all four together when preparing a budget. If using a contingency buffer, state whether it is applied to the baseline, the stress estimate or separately to each distinct workload."
+        ]
+      },
+      {
+        "heading": "Break mixed workloads into separate rows",
+        "paragraphs": [
+          "Consider an unrelated fictional workload with short and long descriptions. Group S consists of 500 calls with 400 input and 100 output tokens. At the same mock rates, each costs $0.0008 + $0.0008 = $0.0016, totaling $0.80. Group L consists of 100 calls with 1,500 input and 500 output tokens. Each costs $0.003 + $0.004 = $0.007, totaling $0.70. Combined the groups cost $1.50 across 600 calls. Group L accounts for only one-sixth of the calls but almost half of the expense. A single unweighted average of the two group costs would misrepresent the mix.",
+          "You can combine groups using total tokens when the rates match. Group S has 200,000 input and 50,000 output tokens. Group L has 150,000 input and 50,000 output tokens. Across both groups that is 350,000 input tokens and 100,000 output tokens. At $2 and $8 per million respectively, those categories cost $0.70 and $0.80. The total of $1.50 matches the group method. If group L instead uses a different model with a different price, adding its tokens directly to S before multiplying by a single rate would be wrong. Keep separate price rows for each model and usage category.",
+          "A repeatable worksheet contains workload name, request count, input tokens per request, output tokens per request, matching rates, estimated cost and a separate field for measured cost. Add a note for caching, tools or other service charges that are not represented by the simple two-rate estimate. For a request with multiple input categories, compute each category using its own rate and add those components. Do not invent a cache hit rate to reduce the budget; verify it, record a conservative uncached scenario, and compare to actual usage. The HABARI estimator is useful for each simple row, while the note records the assumptions that combine them."
+        ]
+      },
+      {
+        "heading": "Set a spending guardrail without mistaking an estimate for a limit",
+        "paragraphs": [
+          "Suppose a fictional project allocates $5.00 solely to the two-rate model calls. With the baseline cost of $0.00264 per request and no other costs, $5 divided by $0.00264 is approximately 1,893.94, so 1,893 such calls would fit mathematically within the amount. At 1,894 calls the estimated cost becomes $5.00016. This is a calculation on invented assumptions, not an operational spending guarantee. The stress-case rate of $0.0046 instead supports at most 1,086 calls under the same simplified arithmetic; 1,087 would cost $5.0002. A tiny per-call difference can substantially affect the number of requests that fit.",
+          "If you model a 20 percent reserve against the fictional $5 amount, set aside $1 and calculate against $4 for the workload. At $0.00264, the simplified arithmetic allows 1,515 requests, which cost $3.9996. At the stress rate, it allows 869 calls costing $3.9974. The reserve is an explicit planning assumption rather than a recommended universal amount. Check the provider's actual options for alerts, usage limits and account or project controls; a notification is not necessarily a hard stop, and an application-local estimator cannot prevent additional requests. Use authorized test budgets and verify billing before enabling repeated calls.",
+          "Prevent accidental duplicate processing in the design by giving each synthetic record a stable internal identifier and monitoring how many requests are attempted and completed. A loop that submits a previously completed record twice changes the total even when every request is small. Put retries in a separate count and record what triggered them. Avoid placing customer identities, access tokens or other confidential values in a simple budgeting spreadsheet. Use the minimum non-sensitive usage information required for reconciliation and the provider's own records for billing. For data-handling questions, consult the exact product's current documentation and your organization's approved procedure."
+        ]
+      },
+      {
+        "heading": "Reconcile estimated and measured totals after a small test",
+        "paragraphs": [
+          "For the final mock exercise, suppose ten allowed test calls yield aggregate usage of 6,400 input and 2,100 output tokens. At the invented rates, the estimated total using aggregate usage is $0.0128 plus $0.0168, or $0.0296. Under the original 600/180 assumptions, ten calls would have cost $0.0264. The difference is $0.0032, about 12.12 percent above the baseline. If provider billing includes other categories or currency conversion, the bill may be different even after you update token totals. Record both what was measured and what was assumed, and investigate discrepancies rather than changing the actual record to fit the original estimate.",
+          "Before approving a real rollout, check that model and tier match the intended price, units are per million or correctly converted, input includes the complete billed context, output and retries have reasonable bounds, distinct workloads have separate rows, and non-token charges are explicitly considered. Keep a copy of the calculation date, because provider terms change. The fictional baseline check is 800 × $0.00264 = $2.112, the stress check is 850 × $0.0046 = $3.91, and the mixed-workload check is $1.50. These independent expected results tell you whether the worksheet formulas are consistent. They do not decide whether a paid service is worthwhile for your actual task."
+        ]
+      }
+    ]
   }
 ];

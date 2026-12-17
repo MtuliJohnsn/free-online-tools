@@ -490,5 +490,28 @@ try {
  assert.equal(editorialPrompt,['Role:\n'+editorialPromptInputs.role,'Task:\n'+editorialPromptInputs.task,'Context:\n'+editorialPromptInputs.context,'Desired output:\n'+editorialPromptInputs.format,'Constraints:\n'+editorialPromptInputs.constraints,'Review before answering:\n'+editorialPromptInputs.checks].join('\n\n'));
  assert.equal(f.makePrompt({...editorialPromptInputs,task:'  '}),'');
  console.log('Editorial arithmetic, quiz, evidence and prompt-builder fixtures passed');
+
+ // Check the original Phase 6 illustrative worksheets.
+ approx(2.4/16,.15);approx(4/32,.125);approx(3.75/24,.15625);
+ approx(4+3.3+3.6+3.85+1.75,16.5);
+ approx(4.8+3.3+3.75+4.2+1.75,17.8);
+ const gpaGuide=plus.calculateGpa([{grade:'B+',credits:3},{grade:'A-',credits:4},{grade:'A',credits:2},{grade:'C',credits:1}]);
+ assert.equal(gpaGuide.credits,10);approx(gpaGuide.points,34.7);approx(gpaGuide.gpa,3.47);
+ approx((96+34.7)/40,3.2675);approx((52*3.3-130.7)/12,40.9/12);
+ const workedShifts=[['08:10','16:25',35],['21:45','05:20',30],['07:30','15:45',45],['18:50','01:10',20],['09:00','13:15',0]];
+ const workedMinutes=workedShifts.map(args=>extras.workMinutes(...args));
+ assert.deepEqual(workedMinutes,[460,425,450,360,255]);assert.equal(workedMinutes.reduce((a,b)=>a+b,0),1950);
+ assert.equal(extras.workMinutes('06:00','06:00',0),0);
+ const privacySample='Pine Lantern Club will hold a kit-sorting session on Thursday. Contact demo@example.com. The project notes are at https://example.com/kit?ref=demo. Server note 192.0.2.18. Coordinator Rowan Example is assigned to move six empty boxes. Three people have offered to help; one more is requested. Registration closes Wednesday at 5 pm. Internal room label STORAGE-17.';
+ const maskedGuide=f.redactText(privacySample,{email:true,phone:true,url:true,ipv4:true,custom:'Pine Lantern Club\nRowan Example\nSTORAGE-17'});
+ assert.deepEqual({...maskedGuide.counts},{URL:1,EMAIL:1,IP:1,CUSTOM:3});
+ assert.ok(maskedGuide.output.includes('Wednesday at 5 pm')&&maskedGuide.output.includes('one more is requested'));
+ assert.ok(!maskedGuide.output.includes('demo@example.com')&&!maskedGuide.output.includes('Rowan Example'));
+ approx(f.estimateAiCost(600,180,2,8,800).total,2.112);approx(f.estimateAiCost(600,180,2,8,850).total,2.244);
+ approx(f.estimateAiCost(600,350,2,8,800).total,3.20);approx(f.estimateAiCost(900,350,2,8,850).total,3.91);
+ approx(f.estimateAiCost(400,100,2,8,500).total+f.estimateAiCost(1500,500,2,8,100).total,1.50);
+ assert.equal(f.approximateTokens('Sort the bins by label.',4),6);assert.equal(f.approximateTokens('Sort the bins by label.',3),8);
+ assert.deepEqual([18-7,12-5,9-3,15-4],[11,7,6,11]);assert.equal(11+8+5+11,35);
+ console.log('Editorial grocery, GPA, shift, privacy, token-budget and inventory fixtures passed');
  console.log('Practical utilities tests passed, including date, UTM, text cleanup, JSON/JSONL, subtitle, and image to PDF operations');
 } finally { rmSync(temp,{recursive:true,force:true}); }

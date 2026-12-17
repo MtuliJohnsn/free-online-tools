@@ -423,5 +423,113 @@ export const LEARNING_GUIDE_INDEX = [
         "AI Prompt Builder"
       ]
     ]
+  },
+  {
+    "slug": "organize-groceries-and-compare-unit-costs",
+    "category": "Everyday calculations",
+    "title": "Organize a grocery list and compare unit costs",
+    "description": "Build a reusable grocery checklist, calculate comparable package prices and reconcile a fictional shopping trip without confusing unit savings with checkout savings.",
+    "tools": [
+      [
+        "grocery-list",
+        "Grocery List"
+      ],
+      [
+        "unit-converter",
+        "Unit Converter"
+      ],
+      [
+        "discount-calculator",
+        "Discount Calculator"
+      ],
+      [
+        "online-notepad",
+        "Online Notepad"
+      ]
+    ]
+  },
+  {
+    "slug": "evaluate-gpa-scenarios-with-credit-weights",
+    "category": "Study & learning",
+    "title": "Evaluate a GPA scenario with credit weights",
+    "description": "Calculate a fictional semester GPA, understand credit weighting and test improvement scenarios without confusing an unofficial estimate with an academic record.",
+    "tools": [
+      [
+        "gpa-calculator",
+        "GPA Calculator"
+      ],
+      [
+        "math-practice",
+        "Math Practice"
+      ],
+      [
+        "online-notepad",
+        "Online Notepad"
+      ]
+    ]
+  },
+  {
+    "slug": "calculate-net-shift-hours-across-midnight",
+    "category": "Everyday calculations",
+    "title": "Calculate net shift hours across midnight",
+    "description": "Reconstruct fictional time cards using clock times, break minutes and a weekly cross-check; understand why payroll and daylight-saving rules require separate verification.",
+    "tools": [
+      [
+        "work-hours-calculator",
+        "Work Hours Calculator"
+      ],
+      [
+        "online-notepad",
+        "Online Notepad"
+      ],
+      [
+        "date-difference-calculator",
+        "Date Difference Calculator"
+      ]
+    ]
+  },
+  {
+    "slug": "remove-sensitive-details-before-ai-requests",
+    "category": "Digital workflows",
+    "title": "Remove sensitive details before using an AI service",
+    "description": "Use a synthetic prompt to practice data minimization, browser-based pattern masking and a manual review for identifiers that automated redaction cannot detect.",
+    "tools": [
+      [
+        "ai-text-redactor",
+        "AI Text Redactor"
+      ],
+      [
+        "ai-prompt-builder",
+        "AI Prompt Builder"
+      ],
+      [
+        "text-diff-checker",
+        "Text Diff Checker"
+      ]
+    ]
+  },
+  {
+    "slug": "estimate-ai-api-costs-with-your-own-rates",
+    "category": "Digital workflows",
+    "title": "Estimate an AI API budget with your own token rates",
+    "description": "Calculate a fictional API workload from input/output token counts, distinguish estimate from billed usage and model retries, longer prompts and parallel request variants.",
+    "tools": [
+      [
+        "ai-token-cost-estimator",
+        "AI Token & Cost Estimator"
+      ],
+      [
+        "ai-prompt-builder",
+        "AI Prompt Builder"
+      ],
+      [
+        "online-notepad",
+        "Online Notepad"
+      ],
+      [
+        "percentage-calculator",
+        "Percentage Calculator"
+      ]
+    ]
   }
 ] as const;
