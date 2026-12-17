@@ -30,7 +30,7 @@ export function makeQrPayload(mode: QrMode, fields: QrFields): PayloadResult {
   } else if (mode === 'wifi') {
     if (!fields.ssid.trim()) return fail('Enter the Wi-Fi network name (SSID).');
     if (fields.security !== 'nopass' && !fields.wifiPassword) return fail('Enter the Wi-Fi password or select Open network.');
-    if (/[\r\n\u0000]/.test(fields.ssid + fields.wifiPassword)) return fail('Network details cannot contain line breaks or null characters.');
+    if ((/[\r\n]/.test(fields.ssid + fields.wifiPassword) || (fields.ssid + fields.wifiPassword).includes('\0'))) return fail('Network details cannot contain line breaks or null characters.');
     value = 'WIFI:T:'+fields.security+';S:'+wifiEscape(fields.ssid)+';'+(fields.security === 'nopass' ? '' : 'P:'+wifiEscape(fields.wifiPassword)+';')+(fields.hidden ? 'H:true;' : '')+';';
   } else if (mode === 'whatsapp') {
     if (!/^\+?[\d\s()-]+$/.test(fields.whatsappPhone.trim())) return fail('Enter a phone number with its country code.');
@@ -44,7 +44,7 @@ export function makeQrPayload(mode: QrMode, fields: QrFields): PayloadResult {
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('Enter a valid email address or leave it blank.');
     if (phone && !/^[+\d\s().-]+$/.test(phone)) return fail('Enter a phone number or leave it blank.');
     if (website && !safeWebUrl(website)) return fail('Enter a complete HTTP or HTTPS contact website, or leave it blank.');
-    if (/[\u0000\r\n]/.test(phone+email+website)) return fail('Phone, email and website cannot contain line breaks.');
+    if ((/[\r\n]/.test(phone+email+website) || (phone+email+website).includes('\0'))) return fail('Phone, email and website cannot contain line breaks.');
     const lines=['BEGIN:VCARD','VERSION:3.0','N:'+vcardEscape(family)+';'+vcardEscape(given)+';;;','FN:'+vcardEscape([given,family].filter(Boolean).join(' '))];
     if(company) lines.push('ORG:'+vcardEscape(company));
     if(phone) lines.push('TEL;TYPE=CELL:'+phone);
