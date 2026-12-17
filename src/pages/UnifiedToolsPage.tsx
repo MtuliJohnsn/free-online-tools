@@ -7,6 +7,8 @@ import { Link, navigate, useLocation } from '@/lib/router';
 import { TOOL_WORKFLOWS, workflowById, workflowFor } from '@/data/toolWorkflows';
 import { useDocumentMeta } from '@/lib/useDocumentMeta';
 
+const FREE_TOOL_COUNT=searchTools('').filter(tool=>tool.category!=='ai').length;
+
 type DirectoryTab = 'habari' | 'ai' | 'creative';
 
 const TABS: { id: DirectoryTab; label: string; icon: LucideIcon; note: string }[] = [
@@ -102,7 +104,7 @@ export function UnifiedToolsPage() {
             </div>
 
             <div className="grid grid-cols-3 gap-3">
-              <Stat value={68} label="Free tools" />
+              <Stat value={FREE_TOOL_COUNT} label="Free tools" />
               <Stat value={AI_TOOL_DIRECTORY.length} label="AI guides" />
               <Stat value={creativeTools.length || 98} label="Creative listings" />
             </div>
@@ -118,7 +120,7 @@ export function UnifiedToolsPage() {
             <div className="grid gap-2 sm:grid-cols-3" role="tablist" aria-label="Choose a tools directory">
               {TABS.map(({ id, label, icon: Icon, note }) => {
                 const selected = tab === id;
-                const itemCount = id === 'habari' ? 68 : id === 'ai' ? AI_TOOL_DIRECTORY.length : creativeTools.length || 98;
+                const itemCount = id === 'habari' ? FREE_TOOL_COUNT : id === 'ai' ? AI_TOOL_DIRECTORY.length : creativeTools.length || 98;
                 return (
                   <button key={id} type="button" role="tab" aria-selected={selected} onClick={() => selectTab(id)} className={`group relative flex min-h-20 cursor-pointer overflow-hidden rounded-2xl border px-4 py-4 text-left transition-all duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 sm:px-5 ${selected ? 'border-violet-300/40 bg-gradient-to-br from-violet-500/30 via-indigo-500/20 to-cyan-400/10 shadow-[inset_0_1px_rgba(255,255,255,.12),0_16px_40px_rgba(99,102,241,.18)]' : 'border-white/[0.06] bg-white/[0.025] hover:border-cyan-300/20 hover:bg-white/[0.055] hover:shadow-[0_16px_40px_rgba(34,211,238,.08)]'}`}>
                     {selected ? <span aria-hidden="true" className="absolute inset-x-5 bottom-0 h-px bg-gradient-to-r from-transparent via-cyan-300 to-transparent shadow-[0_0_16px_#67e8f9]" /> : null}

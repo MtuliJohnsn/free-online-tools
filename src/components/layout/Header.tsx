@@ -6,6 +6,7 @@ import { Logo } from '@/components/layout/Logo';
 const NAV_ITEMS = [
   { to: '/', label: 'Home' },
   { to: '/tools', label: 'All tools' },
+  { to: '/tools?workflow=games', label: 'Free Games' },
   { to: '/ai-tools', label: 'AI directory' },
   { to: '/ai-creative-tools', label: 'Creative AI' },
   { to: '/tool-finder', label: 'Tool finder' },
@@ -13,13 +14,15 @@ const NAV_ITEMS = [
   { to: '/about', label: 'About' },
 ];
 
-function isActive(pathname: string, to: string): boolean {
+function isActive(pathname: string, to: string, search: string): boolean {
+  if(to==='/tools?workflow=games')return pathname==='/tools'&&new URLSearchParams(search).get('workflow')==='games';
+  if(to==='/tools'&&new URLSearchParams(search).get('workflow')==='games')return false;
   if (to === '/') return pathname === '/';
   return pathname === to || pathname.startsWith(`${to}/`);
 }
 
 export function Header() {
-  const { pathname } = useLocation();
+  const { pathname,search } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const toggleRef=useRef<HTMLButtonElement>(null);
@@ -33,7 +36,7 @@ export function Header() {
 
   useEffect(() => {
     setMenuOpen(false);
-  }, [pathname]);
+  }, [pathname,search]);
 
   useEffect(()=>{
     if(!menuOpen)return;
@@ -49,8 +52,8 @@ export function Header() {
           <ul className="flex items-center gap-1">
             {NAV_ITEMS.map((item) => (
               <li key={item.to}>
-                <Link to={item.to} aria-current={isActive(pathname, item.to) ? 'page' : undefined}
-                  className={`rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors ${isActive(pathname,item.to) ? 'bg-white/10 text-white ring-1 ring-white/10' : 'text-slate-300 hover:bg-white/10 hover:text-white'}`}>
+                <Link to={item.to} aria-current={isActive(pathname, item.to,search) ? 'page' : undefined}
+                  className={`rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors ${isActive(pathname,item.to,search) ? 'bg-white/10 text-white ring-1 ring-white/10' : 'text-slate-300 hover:bg-white/10 hover:text-white'}`}>
                   {item.label}
                 </Link>
               </li>
@@ -70,8 +73,8 @@ export function Header() {
           <ul className="mx-auto flex max-w-7xl flex-col gap-1">
             {[...NAV_ITEMS, { to: '/contact', label: 'Contact us' }].map((item) => (
               <li key={item.to}>
-                <Link to={item.to} aria-current={isActive(pathname,item.to) ? 'page' : undefined} onClick={() => setMenuOpen(false)}
-                  className={`block rounded-xl px-4 py-3 text-base font-medium ${isActive(pathname,item.to) ? 'bg-white/10 text-white ring-1 ring-white/10' : 'text-slate-300 hover:bg-white/10 hover:text-white'}`}>
+                <Link to={item.to} aria-current={isActive(pathname,item.to,search) ? 'page' : undefined} onClick={() => setMenuOpen(false)}
+                  className={`block rounded-xl px-4 py-3 text-base font-medium ${isActive(pathname,item.to,search) ? 'bg-white/10 text-white ring-1 ring-white/10' : 'text-slate-300 hover:bg-white/10 hover:text-white'}`}>
                   {item.label}
                 </Link>
               </li>

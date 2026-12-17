@@ -1,6 +1,48 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://habari.uk/tools/chess</loc>
+  </url>
+  <url>
+    <loc>https://habari.uk/tools/chase-game</loc>
+  </url>
+  <url>
+    <loc>https://habari.uk/tools/tic-tac-toe</loc>
+  </url>
+  <url>
+    <loc>https://habari.uk/tools/four-in-a-row</loc>
+  </url>
+  <url>
+    <loc>https://habari.uk/tools/sliding-puzzle</loc>
+  </url>
+  <url>
+    <loc>https://habari.uk/tools/minefield-puzzle</loc>
+  </url>
+  <url>
+    <loc>https://habari.uk/tools/trail-garden</loc>
+  </url>
+  <url>
+    <loc>https://habari.uk/tools/reaction-test</loc>
+  </url>
+  <url>
+    <loc>https://habari.uk/tools/choice-wheel</loc>
+  </url>
+  <url>
+    <loc>https://habari.uk/tools/stopwatch</loc>
+  </url>
+  <url>
+    <loc>https://habari.uk/tools/countdown-timer</loc>
+  </url>
+  <url>
+    <loc>https://habari.uk/tools/work-hours-calculator</loc>
+  </url>
+  <url>
+    <loc>https://habari.uk/tools/line-sorter</loc>
+  </url>
+  <url>
+    <loc>https://habari.uk/tools/compound-growth-calculator</loc>
+  </url>
+  <url>
     <loc>https://habari.uk/</loc>
   </url>
   <url>

@@ -1,6 +1,62 @@
 /** HTML metadata for public routes listed in sitemap.xml. Keep in sync when routes change. */
 export interface RouteMetadata { title: string; description: string }
 export const routeMeta: Record<string, RouteMetadata> = {
+  "/tools/chess": {
+    "title": "Chess — Free Online Tool | HABARI",
+    "description": "Play classic chess against a lightweight computer opponent or another player on the same device. Free, no account needed."
+  },
+  "/tools/chase-game": {
+    "title": "Crystal Chase — Free Online Tool | HABARI",
+    "description": "Collect crystals and outmaneuver a chaser in an original turn-based maze-free grid. Free, no account needed."
+  },
+  "/tools/tic-tac-toe": {
+    "title": "Tic-Tac-Toe — Free Online Tool | HABARI",
+    "description": "Play noughts and crosses with a computer opponent or two players on one device. Free, no account needed."
+  },
+  "/tools/four-in-a-row": {
+    "title": "Four in a Row — Free Online Tool | HABARI",
+    "description": "Drop amber and blue tokens into a six-by-seven grid and connect four in any direction. Free, no account needed."
+  },
+  "/tools/sliding-puzzle": {
+    "title": "Sliding Tile Puzzle — Free Online Tool | HABARI",
+    "description": "Arrange a shuffled set of fifteen numbered tiles in a four-by-four grid. Free, no account needed."
+  },
+  "/tools/minefield-puzzle": {
+    "title": "Minefield Puzzle — Free Online Tool | HABARI",
+    "description": "Reveal safe cells, mark hidden hazards and solve an eight-by-eight logic puzzle. Free, no account needed."
+  },
+  "/tools/trail-garden": {
+    "title": "Trail Garden — Free Online Tool | HABARI",
+    "description": "Steer a growing garden trail to collect golden orbs while avoiding walls and yourself. Free, no account needed."
+  },
+  "/tools/reaction-test": {
+    "title": "Reaction Time Game — Free Online Tool | HABARI",
+    "description": "Wait for the signal, tap as quickly as possible and compare your recent scores. Free, no account needed."
+  },
+  "/tools/choice-wheel": {
+    "title": "Random Choice Wheel — Free Online Tool | HABARI",
+    "description": "Spin a colorful wheel to pick a random choice from your own list of options. Free, no account needed."
+  },
+  "/tools/stopwatch": {
+    "title": "Online Stopwatch — Free Online Tool | HABARI",
+    "description": "Start, pause and resume an elapsed-time stopwatch with lap recording. Free, no account needed."
+  },
+  "/tools/countdown-timer": {
+    "title": "Countdown Timer — Free Online Tool | HABARI",
+    "description": "Set a countdown from one second to twenty-four hours with pause, resume and reset. Free, no account needed."
+  },
+  "/tools/work-hours-calculator": {
+    "title": "Work Hours Calculator — Free Online Tool | HABARI",
+    "description": "Find net shift hours after unpaid breaks, including shifts that cross midnight. Free, no account needed."
+  },
+  "/tools/line-sorter": {
+    "title": "Text Line Sorter — Free Online Tool | HABARI",
+    "description": "Sort text lines alphabetically, numerically or by length and optionally remove duplicates. Free, no account needed."
+  },
+  "/tools/compound-growth-calculator": {
+    "title": "Compound Growth Calculator — Free Online Tool | HABARI",
+    "description": "Model how a starting balance and monthly contributions could compound at a fixed assumed return. Free, no account needed."
+  },
   "/tools/pdf-to-image-converter": {
     "title": "PDF to Image Converter — Free Online Tool | HABARI",
     "description": "Convert a selected PDF page into a downloadable PNG or JPEG image directly in your browser. Free, no account needed."
@@ -145,7 +201,6 @@ export const routeMeta: Record<string, RouteMetadata> = {
     "title": "AI Dataset JSONL Validator — Free Online Tool | HABARI",
     "description": "Check JSON Lines object syntax and optional basic text-chat message structure before dataset preparation. Includes instructions and a practical example."
   },
-
   "/": {
     "title": "Free Online Tools, Calculators & AI Guides | HABARI",
     "description": "Use HABARI’s browser-based seller pricing, discount, percentage, text and developer tools with worked examples, plus separate guides to third-party AI services."
