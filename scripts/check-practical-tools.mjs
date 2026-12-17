@@ -80,7 +80,7 @@ try {
  assert.equal(q.makeQrPayload('wifi',{...qFields,ssid:'Cafe;East',wifiPassword:'P:a\\ss,word',hidden:true}).value,'WIFI:T:WPA;S:Cafe\\;East;P:P\\:a\\\\ss\\,word;H:true;;');
  assert.equal(q.makeQrPayload('wifi',{...qFields,ssid:'Guest',security:'nopass',wifiPassword:'ignored'}).value,'WIFI:T:nopass;S:Guest;;');
  assert.ok(q.makeQrPayload('wifi',{...qFields,ssid:'Private'}).error);
- assert.equal(q.makeQrPayload('whatsapp',{...qFields,whatsappPhone:'+1 (555) 123-4567',whatsappMessage:'Hi & welcome!'}).value,'https://wa.me/15551234567?text=Hi%20%26%20welcome!');
+ assert.equal(q.makeQrPayload('whatsapp',{...qFields,whatsappPhone:'+1 (555) 123-4567'}).value,'https://wa.me/15551234567');
  assert.ok(q.makeQrPayload('whatsapp',{...qFields,whatsappPhone:'0123456789'}).error);
  const contact=q.makeQrPayload('contact',{...qFields,given:'Jane',family:'Doe',company:'A;B, Co',email:'jane@example.com',phone:'+15551234567'}).value;
  assert.equal(contact,'BEGIN:VCARD\r\nVERSION:3.0\r\nN:Doe;Jane;;;\r\nFN:Jane Doe\r\nORG:A\\;B\\, Co\r\nTEL;TYPE=CELL:+15551234567\r\nEMAIL;TYPE=INTERNET:jane@example.com\r\nEND:VCARD');
@@ -99,7 +99,7 @@ try {
  assert.ok(longCaption.lines.length>1);
  assert.equal(longCaption.lines.join(''),'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.repeat(3));
  for(const line of longCaption.lines) assert.ok(measureCaption(line,longCaption.fontSize)<=256-2*longCaption.padding);
- for(const sample of ['https://habari.uk',contact,'WIFI:T:WPA;S:Guest;P:example;;','https://wa.me/15551234567?text=Hi','longer content '.repeat(30)]) {
+ for(const sample of ['https://habari.uk',contact,'WIFI:T:WPA;S:Guest;P:example;;','https://wa.me/15551234567','longer content '.repeat(30)]) {
    const m=QRCode.create(sample,{errorCorrectionLevel:'H'}).modules;
    const geom=q.qrGeometry(m.size,512);
    assert.ok(geom.offset>=4*geom.cell && 512-geom.offset-geom.span>=4*geom.cell);

@@ -2,12 +2,12 @@ export type QrMode = 'website' | 'text' | 'wifi' | 'whatsapp' | 'contact';
 export type WifiSecurity = 'WPA' | 'WEP' | 'nopass';
 export type QrFields = {
   website: string; text: string; ssid: string; wifiPassword: string; security: WifiSecurity; hidden: boolean;
-  whatsappPhone: string; whatsappMessage: string;
+  whatsappPhone: string;
   given: string; family: string; company: string; phone: string; email: string; contactWebsite: string;
 };
 export const initialQrFields: QrFields = {
   website: 'https://habari.uk', text: '', ssid: '', wifiPassword: '', security: 'WPA', hidden: false,
-  whatsappPhone: '', whatsappMessage: '', given: '', family: '', company: '', phone: '', email: '', contactWebsite: '',
+  whatsappPhone: '', given: '', family: '', company: '', phone: '', email: '', contactWebsite: '',
 };
 type PayloadResult = { value: string; error?: never } | { value?: never; error: string };
 const fail = (error: string): PayloadResult => ({ error });
@@ -36,8 +36,7 @@ export function makeQrPayload(mode: QrMode, fields: QrFields): PayloadResult {
     if (!/^\+?[\d\s()-]+$/.test(fields.whatsappPhone.trim())) return fail('Enter a phone number with its country code.');
     const phone = fields.whatsappPhone.replace(/\D/g,'');
     if (!/^[1-9]\d{6,14}$/.test(phone)) return fail('Use a 7–15 digit international phone number, including country code, without a leading zero.');
-    try { value = 'https://wa.me/'+phone+(fields.whatsappMessage ? '?text='+encodeURIComponent(fields.whatsappMessage) : ''); }
-    catch { return fail('The message contains an invalid character.'); }
+    value = 'https://wa.me/'+phone;
   } else {
     const given=fields.given.trim(), family=fields.family.trim(), company=fields.company.trim(), phone=fields.phone.trim(), email=fields.email.trim(), website=fields.contactWebsite.trim();
     if (!given && !family) return fail('Enter at least a first or last name.');
