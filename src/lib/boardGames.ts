@@ -52,7 +52,7 @@ export type Chase={player:number;hunter:number;gem:number;score:number;steps:num
 export const initialChase=():Chase=>({player:0,hunter:63,gem:27,score:0,steps:0,over:false});
 export function chaseMove(state:Chase,direction:Direction):Chase{
  if(state.over)return state;const t=nextSquare(state.player,...DELTA[direction],8);if(t===null)return state;
- let hunter=state.hunter,gem=state.gem,score=state.score,steps=state.steps+1;
+ let hunter=state.hunter,gem=state.gem,score=state.score;const steps=state.steps+1;
  if(t===hunter)return {...state,player:t,steps,over:true};
  if(t===gem){score++;gem=randomFree(8,[t,hunter])!;}
  if(steps%2===0||score>=5){
