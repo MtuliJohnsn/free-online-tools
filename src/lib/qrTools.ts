@@ -68,27 +68,47 @@ export function qrGeometry(modules: number, size: number) {
   const cell=Math.floor(size/(modules+8)), span=modules*cell;
   return {cell,span,offset:Math.floor((size-span)/2)};
 }
-// A visible caption is separate from the QR payload and starts after its quiet zone.
-// Word wrap first, then split unusually long unbroken names by Unicode codepoint.
+// The centered label stays within a small, module-aligned data-only region.
+// Never overwrite finder, alignment, timing, version, or format information.
 export function normalizeQrCaption(value: string) {
   return Array.from(value.replace(/\s+/gu,' ').trim()).slice(0,80).join('');
 }
-export function qrCaptionLayout(value: string, size: number, measure: (text:string,fontSize:number)=>number) {
-  const caption=normalizeQrCaption(value);
-  if (!caption) return {lines:[] as string[],fontSize:0,lineHeight:0,padding:0,height:0};
-  const fontSize=Math.max(14,Math.round(size*0.055)),padding=Math.max(8,Math.round(size*0.045)),lineHeight=Math.ceil(fontSize*1.35),maxWidth=size-2*padding;
-  const lines:string[]=[];
-  let line='';
-  const push=()=>{if(line) lines.push(line);line='';};
-  for(const word of caption.split(' ')) {
-    const combined=line?line+' '+word:word;
-    if(measure(combined,fontSize)<=maxWidth) {line=combined;continue;}
-    push();
-    for(const character of word) {
-      if(line && measure(line+character,fontSize)>maxWidth) push();
-      line+=character;
+export function qrCenterPatch(modules: number, reserved: ArrayLike<number>) {
+  if (reserved.length !== modules*modules || modules%2!==1) return null;
+  const odd = (n: number) => n % 2 === 0 ? n-1 : n;
+  const maxWidth = odd(Math.floor(modules*0.43)), maxHeight = odd(Math.floor(modules*0.17));
+  let best: {row:number;col:number;wide:number;high:number}|null=null;
+  for(let high=maxHeight;high>=3;high-=2) {
+    for(let wide=maxWidth;wide>=7;wide-=2) {
+      if(best && best.wide*best.high>=wide*high) continue;
+      const row=(modules-high)/2,col=(modules-wide)/2;
+      let clear=true;
+      for(let r=row;r<row+high&&clear;r++) for(let c=col;c<col+wide;c++) if(reserved[r*modules+c]) {clear=false;break;}
+      if(clear) best={row,col,wide,high};
     }
   }
-  push();
-  return {lines,fontSize,lineHeight,padding,height:2*padding+lines.length*lineHeight};
+  return best;
+}
+// Fit the complete visible name onto one or two centered lines; never silently truncate.
+export function qrCenterLabelLayout(value:string,width:number,height:number,measure:(text:string,fontSize:number)=>number) {
+  const caption=normalizeQrCaption(value);
+  if(!caption) return null;
+  const padding=Math.max(2,Math.round(Math.min(width,height)*0.12)),maxWidth=width-2*padding,maxHeight=height-2*padding;
+  for(let fontSize=Math.floor(Math.min(maxHeight*0.78,maxWidth*0.24));fontSize>=9;fontSize--) {
+    const lineHeight=Math.ceil(fontSize*1.15);
+    let line='';const lines:string[]=[];
+    const push=()=>{if(line)lines.push(line);line='';};
+    for(const word of caption.split(' ')) {
+      const combined=line?line+' '+word:word;
+      if(measure(combined,fontSize)<=maxWidth){line=combined;continue;}
+      push();
+      for(const character of word) {
+        if(line&&measure(line+character,fontSize)>maxWidth)push();
+        line+=character;
+      }
+    }
+    push();
+    if(lines.length<=2&&lines.length*lineHeight<=maxHeight&&lines.every(text=>measure(text,fontSize)<=maxWidth))return{lines,fontSize,lineHeight,padding};
+  }
+  return null;
 }

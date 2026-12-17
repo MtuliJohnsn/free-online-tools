@@ -289,8 +289,8 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     faqs: [
       { question: "Do these QR codes expire or require an account?", answer: "No. The PNG contains the data directly and does not require a tracking or redirect service. A linked website, phone number or network may change independently." },
       { question: "Can I make a QR code for Wi-Fi or WhatsApp?", answer: "Yes. Wi-Fi mode encodes the network name and security information for compatible scanners. WhatsApp mode generates a direct chat link from an international phone number. No draft message is included." },
-      { question: "Can I add a company or personal name and brand colors?", answer: "Yes. Enter an optional name to print below the QR square without changing its encoded contents. No photo or PDF upload is needed. Use a dark foreground with a light background and test the exported code." },
-      { question: "How do I save the code?", answer: "Choose a QR width from 256 to 1024 pixels and click Download QR PNG. A caption adds height below the QR square. The QR image is created locally in your browser." },
+      { question: "Can I add a company or personal name and brand colors?", answer: "Yes. Enter an optional name to print in the center of the QR square without changing its encoded contents. A local scan must recover the content before download. No photo or PDF upload is needed. Use a dark foreground with a light background and test the exported code." },
+      { question: "How do I save the code?", answer: "Choose a QR width from 256 to 1024 pixels and click Download QR PNG. The exported PNG stays square, even with a centered name. Shorten the name or choose a larger PNG if the centered text does not fit. The QR image is created locally in your browser." },
     ],
   },
   'image-compressor': {
