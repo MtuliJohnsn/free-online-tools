@@ -246,10 +246,10 @@ const TOOL_GUIDES: Record<string, ToolGuide> = {
     note: "The discount applies before tax, and line totals are rounded to cents. Check local invoice and tax requirements; this generator does not collect payments or issue legally certified tax documents.",
   },
   'qr-code-generator': {
-    intro: "Make a static QR code for a website, plain text, Wi-Fi network, WhatsApp chat or vCard contact. Customize the PNG with your brand colors and an optional small logo, then use it on a business card, handout or sign.",
-    steps: ["Choose the QR code type and fill in the required fields.", "Choose a PNG size and high-contrast colors. Optionally select a PNG, JPEG or WebP logo up to 2 MB; high error correction is applied automatically.", "Review the QR preview. Download the PNG and scan it with another device at the intended print size."],
+    intro: "Make a static QR code for a website, plain text, Wi-Fi network, WhatsApp chat or vCard contact. Customize the PNG with your brand colors, optional small logo and optional company or personal name, then use it on a business card, handout or sign.",
+    steps: ["Choose the QR code type and fill in the required fields.", "Choose a PNG size and high-contrast colors. Optionally enter a company or personal name to print below the code and select a PNG, JPEG or WebP logo up to 2 MB; high error correction is applied when a logo is used.", "Review the QR preview. Download the PNG and scan it with another device at the intended print size."],
     example: "Choose Website URL and enter https://habari.uk, select 512 × 512 pixels and download the PNG. Alternatively, choose Contact card and enter a public business name, phone and email to make a compatible vCard.",
-    note: "These codes are static, and anyone who gets the image can decode its information. Share only guest Wi-Fi or contact details you are authorized to share. Logos may be slightly offset to protect functional patterns. Strong color contrast and sufficient resolution help scanning, but do not guarantee it. Supported QR actions depend on the scanner.",
+    note: "These codes are static, and anyone who gets the image can decode its information. Share only guest Wi-Fi or contact details you are authorized to share. The optional name is printed outside the QR square and does not change the encoded data. Logos may be slightly offset to protect functional patterns. Strong color contrast and sufficient resolution help scanning, but do not guarantee it. Supported QR actions depend on the scanner.",
   },
   'image-compressor': {
     intro: "Large photographs can slow a page or exceed an attachment limit. Resize the longest edge and choose an output format before comparing the original and new file sizes.",
@@ -594,7 +594,7 @@ export function ToolPage({ tool }: ToolPageProps) {
         <div className="rounded-3xl border border-white bg-white p-6 shadow-xl shadow-slate-200/60 ring-1 ring-slate-200/70 sm:p-8 animate-fade-in-up">
           {typeof window === 'undefined' ? (
             <p className="text-slate-600">Read the instructions and worked example below. Enable JavaScript to use the interactive tool; calculations and generated values run on your device.</p>
-           ) : <Suspense fallback={<p role="status" className="text-slate-600">Loading interactive tool…</p>}><Tool /></Suspense>}
+           ) : <Suspense fallback={<p role="status" className="text-slate-600">Loading interactive tool…</p>}><div data-testid="habari-interactive-tool"><Tool /></div></Suspense>}
         </div>
 
         {practice && (

@@ -1,10 +1,10 @@
 import { useEffect } from 'react';
-import { ADSENSE_AD_SLOT, ADSENSE_CLIENT_ID } from '@/lib/ads';
+import { ADSENSE_AD_SLOT, ADSENSE_CLIENT_ID, ADSENSE_ENABLED } from '@/lib/ads';
 
 type AdsWindow = Window & { adsbygoogle?: unknown[] };
 
 export function AdSlot({ className = '' }: { className?: string }) {
-  const enabled = Boolean(ADSENSE_CLIENT_ID && ADSENSE_AD_SLOT);
+  const enabled = Boolean(ADSENSE_ENABLED && ADSENSE_CLIENT_ID && ADSENSE_AD_SLOT);
 
   useEffect(() => {
     if (!enabled) return;

@@ -43,7 +43,7 @@ let assets = {
     }
     if (path === '/assets/rate-limited.js') return new Response('Rate limited', { status: 429 });
     if (path === '/assets/not-modified.js') return new Response(null, { status: 304 });
-    if (path === '/assets/missing-87654321.js' || path === '/ai-tools') {
+    if (path === '/assets/missing-87654321.js' || path === '/pdfjs/wasm/missing.wasm' || path === '/share/missing.png' || path === '/ads.txt' || path === '/ai-tools') {
       return new Response(req.method === 'HEAD' ? null : html, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=3600', 'ETag': 'stale' } });
     }
     return new Response('missing', { status: 404 });
@@ -53,6 +53,8 @@ let response = await worker.fetch(request('/ai-tools'), { ASSETS: assets });
 assert.equal(response.status, 200);
 assert.equal(response.headers.get('cache-control'), 'no-store');
 assert.equal(response.headers.get('etag'), null);
+assert.equal(response.headers.get('x-content-type-options'),'nosniff');
+assert.equal(response.headers.get('referrer-policy'),'strict-origin-when-cross-origin');
 assert.match(await response.text(), /https:\/\/habari\.uk\/ai-tools/);
 response = await worker.fetch(request('/ai-tools', 'HEAD'), { ASSETS: assets });
 assert.equal(response.headers.get('cache-control'), 'no-store');
@@ -69,6 +71,10 @@ assert.equal(await response.text(), 'Asset unavailable');
 response = await worker.fetch(request('/assets/missing-87654321.js', 'HEAD'), { ASSETS: assets });
 assert.equal(response.status, 404);
 assert.equal(await response.text(), '');
+for(const path of ['/pdfjs/wasm/missing.wasm','/share/missing.png','/ads.txt']) {
+ response=await worker.fetch(request(path),{ASSETS:assets});
+ assert.equal(response.status,404,path);assert.match(response.headers.get('content-type'),/text\/plain/,path);assert.equal(response.headers.get('cache-control'),'no-store',path);
+}
 response = await worker.fetch(request('/assets/rate-limited.js'), { ASSETS: assets });
 assert.equal(response.status, 429);
 assert.equal(response.headers.get('cache-control'), 'no-store');

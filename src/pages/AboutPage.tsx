@@ -17,7 +17,7 @@ const VALUES = [
   {
     icon: Zap,
     title: 'Fast and simple',
-    text: 'Each tool opens instantly and does one job well, so you can get your answer in seconds.',
+    text: 'Tools have focused controls and worked examples, so you can check results without installing additional software.',
   },
 ];
 
@@ -32,7 +32,7 @@ export function AboutPage() {
       <PageHeader
         eyebrow="About us"
         title="Simple tools for everyday life"
-        description="HABARI is a free collection of practical online tools. We build the calculators, converters and helpers that people reach for every day, and we keep them fast, accurate and easy to use."
+        description="HABARI is a free collection of practical online tools. We build the calculators, converters and helpers that people reach for every day, and we aim to keep them useful, clearly explained and easy to use."
       />
 
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">

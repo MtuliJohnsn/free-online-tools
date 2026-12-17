@@ -89,6 +89,16 @@ try {
  assert.equal(q.qrColorsReadable('#000000','#ffffff'),true);
  assert.equal(q.qrColorsReadable('#ffffff','#000000'),false);
  assert.equal(q.qrColorsReadable('#999999','#aaaaaa'),false);
+ const measureCaption = (text,fontSize) => Array.from(text).length * fontSize;
+ assert.equal(q.qrCaptionLayout('   ',384,measureCaption).height,0);
+ assert.equal(q.normalizeQrCaption('  Habari   Company  '),'Habari Company');
+ assert.equal(Array.from(q.normalizeQrCaption('🙂'.repeat(100))).length,80);
+ const shortCaption=q.qrCaptionLayout('HABARI',384,measureCaption);
+ assert.deepEqual(shortCaption.lines,['HABARI']);assert.ok(shortCaption.height>0);
+ const longCaption=q.qrCaptionLayout('ABCDEFGHIJKLMNOPQRSTUVWXYZ'.repeat(3),256,measureCaption);
+ assert.ok(longCaption.lines.length>1);
+ assert.equal(longCaption.lines.join(''),'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.repeat(3));
+ for(const line of longCaption.lines) assert.ok(measureCaption(line,longCaption.fontSize)<=256-2*longCaption.padding);
  for(const sample of ['https://habari.uk',contact,'WIFI:T:WPA;S:Guest;P:example;;','https://wa.me/15551234567?text=Hi','longer content '.repeat(30)]) {
    const m=QRCode.create(sample,{errorCorrectionLevel:'H'}).modules;
    const geom=q.qrGeometry(m.size,512);

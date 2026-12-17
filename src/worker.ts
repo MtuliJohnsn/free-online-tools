@@ -15,7 +15,7 @@ function replaceMeta(html: string, attribute: 'name' | 'property', key: string, 
   const escapedKey = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const tagPattern = new RegExp(`<meta\\b(?=[^>]*\\b${attribute}=["']${escapedKey}["'])[^>]*>`, 'i');
   const tag = `<meta ${attribute}="${key}" content="${escapeHtml(value)}" />`;
-  return tagPattern.test(html) ? html.replace(tagPattern, tag) : html.replace('</head>', `  ${tag}\n</head>`);
+  return tagPattern.test(html) ? html.replace(tagPattern, () => tag) : html.replace('</head>', () => `  ${tag}\n</head>`);
 }
 
 export default {
@@ -35,9 +35,9 @@ export default {
     const response = await env.ASSETS.fetch(request);
     const contentType = response.headers.get('content-type') ?? '';
 
-    // Vite's content-hashed assets must never fall back to an HTML SPA page.
+    // Static assets, including PDF resources and Google verification files, must never fall back to an HTML SPA page.
     // Keep successful assets' native caching; failed asset requests are not cacheable.
-    if (pathname.startsWith('/assets/') && (contentType.includes('text/html') || response.status >= 400)) {
+    if ((/^(?:\/(?:assets|pdfjs|share|images|icons)(?:\/|$))/.test(pathname) || ['/ads.txt','/robots.txt','/sitemap.xml','/favicon.svg'].includes(pathname)) && (contentType.includes('text/html') || response.status >= 400)) {
       const status = response.status >= 400 ? response.status : 404;
       return new Response(request.method === 'HEAD' ? null : 'Asset unavailable', {
         status,
@@ -55,7 +55,7 @@ export default {
       if (fallback.headers.get('content-type')?.includes('text/html')) html = await fallback.text();
     }
     if (meta) {
-      html = html.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(meta.title)}</title>`);
+      html = html.replace(/<title>[^<]*<\/title>/i, () => `<title>${escapeHtml(meta.title)}</title>`);
       html = replaceMeta(html, 'name', 'description', meta.description);
       html = replaceMeta(html, 'property', 'og:title', meta.title);
       html = replaceMeta(html, 'property', 'og:description', meta.description);
@@ -64,7 +64,7 @@ export default {
     } else if (pathname !== '/') {
       html = replaceMeta(html, 'name', 'robots', 'noindex, follow');
     }
-    html = html.replace(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/i, `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`);
+    html = html.replace(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/i, () => `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`);
     html = replaceMeta(html, 'property', 'og:url', canonicalUrl);
     const imageKey = meta && pathname !== '/' ? pathname.slice(1).replace(/\//g, '--') : 'home';
     const imageUrl = `${ORIGIN}/share/${imageKey}.png`;
@@ -84,6 +84,8 @@ export default {
     // HTML must reference the current build. The versioned JS/CSS assets
     // above retain their normal caching, so this does not disable asset caching.
     headers.set('Cache-Control', 'no-store');
+    headers.set('X-Content-Type-Options', 'nosniff');
+    headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
     return new Response(request.method === 'HEAD' ? null : html, { status: meta ? response.status : 404, headers });
   },
 };

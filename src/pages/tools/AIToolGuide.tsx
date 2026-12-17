@@ -1564,7 +1564,7 @@ export function AIToolGuide() {
             <p className="mt-4 rounded-lg bg-amber-50 p-3 text-sm leading-6 text-amber-950"><strong>Before you rely on the result:</strong> {reviewed.caution}</p>
             <h3 className="mt-5 font-semibold text-slate-900">Official documentation</h3>
             <ul className="mt-2 space-y-2">{reviewed.sources.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-violet-700 hover:underline">{source.label}<ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" /></a></li>)}</ul>
-            <p className="mt-3 text-xs leading-5 text-slate-500">Documentation checked December 16, 2026. Feature availability may vary; this is not a claim of hands-on provider testing.</p>
+            <p className="mt-3 text-xs leading-5 text-slate-500">Documentation checked {reviewed.checked ?? 'December 16, 2026'}. Feature availability may vary; this is not a claim of hands-on provider testing.</p>
           </section>
           <GuideExercise key={slug} exercise={reviewed.exercise} />
         </>

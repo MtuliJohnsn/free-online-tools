@@ -93,3 +93,28 @@ export function qrLogoPlacement(modules: number, reserved: ArrayLike<number>) {
   }
   return best;
 }
+
+// A visible caption is separate from the QR payload and starts after its quiet zone.
+// Word wrap first, then split unusually long unbroken names by Unicode codepoint.
+export function normalizeQrCaption(value: string) {
+  return Array.from(value.replace(/\s+/gu,' ').trim()).slice(0,80).join('');
+}
+export function qrCaptionLayout(value: string, size: number, measure: (text:string,fontSize:number)=>number) {
+  const caption=normalizeQrCaption(value);
+  if (!caption) return {lines:[] as string[],fontSize:0,lineHeight:0,padding:0,height:0};
+  const fontSize=Math.max(14,Math.round(size*0.055)),padding=Math.max(8,Math.round(size*0.045)),lineHeight=Math.ceil(fontSize*1.35),maxWidth=size-2*padding;
+  const lines:string[]=[];
+  let line='';
+  const push=()=>{if(line) lines.push(line);line='';};
+  for(const word of caption.split(' ')) {
+    const combined=line?line+' '+word:word;
+    if(measure(combined,fontSize)<=maxWidth) {line=combined;continue;}
+    push();
+    for(const character of word) {
+      if(line && measure(line+character,fontSize)>maxWidth) push();
+      line+=character;
+    }
+  }
+  push();
+  return {lines,fontSize,lineHeight,padding,height:2*padding+lines.length*lineHeight};
+}

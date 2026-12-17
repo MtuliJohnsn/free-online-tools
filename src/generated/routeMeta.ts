@@ -192,7 +192,7 @@ export const routeMeta: Record<string, RouteMetadata> = {
   },
   "/tools/qr-code-generator": {
     "title": "QR Code Generator — Free Online Tool | HABARI",
-    "description": "Generate a scannable QR PNG from a URL or plain text without tracking links. Includes instructions and a practical example."
+    "description": "Create free QR codes for websites, text, Wi-Fi, WhatsApp and vCards. Add your company or personal name, logo and colors, then download a PNG."
   },
   "/tools/image-compressor": {
     "title": "Image Compressor & Resizer — Free Online Tool | HABARI",
