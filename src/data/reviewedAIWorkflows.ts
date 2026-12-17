@@ -891,4 +891,140 @@ export const REVIEWED_WORKFLOWS: Record<string, ReviewedWorkflow> = {
       ]
     }
   },
+  "elicit": {
+    "title": "Create a bounded research question and verify extracted evidence",
+    "checked": "December 17, 2026",
+    "context": "Elicit's documentation says that its former standalone Find Papers, Extract Data and Chat with Papers tools were integrated into Research Agent in September 2026. Its guided Systematic Review workflow is a separate option when a more controlled screening and extraction process is required.",
+    "steps": [
+      "Use Research Agent for a small exploratory task. Define the educational question, date range and population in the brief: studies of university students comparing paper and digital note-taking, and reporting an actual learning outcome. Exclude studies that report only user preference.",
+      "Ask for a small candidate-paper table with title, authors, year, learning outcome, whether a comparison group exists and the evidence location. Request that missing information be marked unknown and that the source type be identified. Review the actual paper or publisher record before accepting any data.",
+      "Keep a separate screening note with reasons for including or excluding each candidate. For more rigorous research, review Elicit's separate Systematic Review documentation and the required research methodology rather than calling this exploratory exercise a comprehensive review."
+    ],
+    "caution": "Research Agent can draw from sources beyond scholarly journals. Retrieved papers can be missing, incorrect or irrelevant; automated extraction can misread methods or outcomes. Do not cite a study you have not verified, and do not upload restricted full texts without permission.",
+    "sources": [
+      {
+        "label": "Elicit Help: Research Agent workflow",
+        "url": "https://support.elicit.com/en/articles/14756886-elicit-s-research-agent"
+      },
+      {
+        "label": "Elicit Help: Changes to Find Papers, Extract Data and Chat with Papers",
+        "url": "https://support.elicit.com/en/articles/17220397-where-did-find-papers-extract-data-and-chat-with-papers-go"
+      },
+      {
+        "label": "Elicit Help: Guided systematic reviews and evidence extraction",
+        "url": "https://support.elicit.com/en/articles/14759154-systematic-reviews-in-elicit"
+      }
+    ],
+    "exercise": {
+      "input": "Find up to three candidate studies published 2016–2026 on paper versus digital note-taking by university students with a measured learning outcome. Report title, year, population, comparison, outcome and source location. Mark any unavailable details unknown. Do not infer a population from the title.",
+      "expected": "A candidate table to verify rather than a guaranteed set of three qualifying studies; exclude unsuitable papers or state that adequate evidence was not found.",
+      "checks": [
+        "Population and outcome criteria applied",
+        "Article identity verified against publisher or paper",
+        "Unknown information labeled rather than invented",
+        "Preference not confused with learning outcome"
+      ]
+    }
+  },
+  "researchrabbit": {
+    "title": "Follow a seed paper without mistaking a citation link for agreement",
+    "checked": "December 17, 2026",
+    "context": "ResearchRabbit's documented map can expose citation and reference relationships as well as papers often cited alongside a seed. These are different discovery signals; a paper linked to another is not necessarily making the same argument.",
+    "steps": [
+      "Choose a verified seed paper connected with an educational topic you are researching, such as comparison of study methods. Confirm title, author and publication year using an authoritative record and add that particular paper to the search.",
+      "Inspect the related papers and the Cites and Refs relationships where available. Choose a small sample of candidate papers and record which search relationship surfaced each one. Open the original abstracts or full texts and note whether each paper supports, criticizes or simply mentions the seed's topic.",
+      "Keep only relevant studies in a collection and copy or export citation information if available. Verify authors, year and identifier before reusing citations. Note the initial seed and search method so you can explain how the candidate list was assembled."
+    ],
+    "caution": "A larger node, many citations or a recommended neighbor does not establish study quality, agreement or complete coverage. Discovery depends on the indexed citation network. Do not use this exercise as evidence that a systematic search was exhaustive.",
+    "sources": [
+      {
+        "label": "ResearchRabbit Guides: Read the citation map",
+        "url": "https://learn.researchrabbit.ai/en/articles/17309356-how-to-read-the-citation-map-in-researchrabbit"
+      },
+      {
+        "label": "ResearchRabbit Guides: Discover similar papers",
+        "url": "https://learn.researchrabbit.ai/en/articles/12454538-how-to-find-similar-papers-in-researchrabbit"
+      },
+      {
+        "label": "ResearchRabbit Guides: Explore newer citing studies",
+        "url": "https://learn.researchrabbit.ai/en/articles/12454547-how-to-explore-a-paper-s-citations-later-work-in-researchrabbit"
+      }
+    ],
+    "exercise": {
+      "input": "Choose one verified published study about study techniques. From its citation map, select one reference, one later citing paper and one similar candidate if available. Record their titles, relationship to the seed and your independent relevance judgment.",
+      "expected": "A mini literature-discovery record with verified relationships; if any category is unavailable, record it as unavailable rather than inventing a paper.",
+      "checks": [
+        "Verified seed identity",
+        "Relationship types kept distinct",
+        "Original records inspected",
+        "Citation not equated with endorsement"
+      ]
+    }
+  },
+  "consensus": {
+    "title": "Check the study set behind a research answer",
+    "checked": "December 17, 2026",
+    "context": "Consensus searches an indexed research corpus. Its Consensus Meter, when present, groups a subset of returned studies according to the direction of their findings; this is a query-specific summary, not an automatic scientific verdict.",
+    "steps": [
+      "Ask a specific educational question with population and outcome: in higher-education students, does self-testing improve recall compared with rereading? Record the exact phrasing so you can compare results from alternative searches.",
+      "Inspect the source list and any displayed agreement indicator. Record the number of contributing papers and inspect a small sample of the actual articles to check population, intervention, comparison, outcome and limitations. Watch for studies measuring preference instead of recall.",
+      "Ask a narrower variant that specifies delayed recall rather than immediate performance, and compare the source sets. Summarize only what the verified studies report, distinguishing differences in outcomes or designs instead of combining them into a single unsupported percentage."
+    ],
+    "caution": "An AI-classified subset of articles is not a complete evidence review, meta-analysis or guarantee that the individual studies are high quality. Results can change with query terms and coverage. Consult the original research for any consequential conclusion.",
+    "sources": [
+      {
+        "label": "Consensus Help: How search works",
+        "url": "https://help.consensus.app/en/articles/9922673-how-consensus-works"
+      },
+      {
+        "label": "Consensus Help: What the Consensus Meter summarizes",
+        "url": "https://help.consensus.app/en/articles/10069920-the-consensus-meter"
+      },
+      {
+        "label": "Consensus Help: Query writing and filters",
+        "url": "https://help.consensus.app/en/articles/9922660-how-to-search-best-practices"
+      }
+    ],
+    "exercise": {
+      "input": "Compare the queries 'Does self-testing improve recall compared with rereading in university students?' and 'Does self-testing improve delayed recall compared with rereading in university students?' Review at least one accessible source from each result or record why this is unavailable.",
+      "expected": "A brief, auditable comparison of the two search questions, candidate studies and outcome differences, without a predetermined effect size or invented consensus percentage.",
+      "checks": [
+        "Both actual queries recorded",
+        "Population and recall outcome checked",
+        "Immediate and delayed recall distinguished",
+        "Original article or access limitation recorded"
+      ]
+    }
+  },
+  "adobe-podcast": {
+    "title": "Compare a cleaned voice clip with the original recording",
+    "checked": "December 17, 2026",
+    "context": "Adobe Podcast describes speech enhancement for reducing unwanted noise and echo in recordings. A short, authorized recording with deliberately chosen words and numbers makes it possible to assess whether the processed voice remains intelligible.",
+    "steps": [
+      "Record yourself reading the short fictional announcement below. Keep the original unchanged and make a comparison copy. Include a normal speaking pace and a quiet pause; do not unnecessarily create loud background noise.",
+      "Run the recording through the Enhance Speech feature if available with your account. Download or listen to the processed result and compare the original and processed versions at comparable listening levels. Listen specifically for missing syllables, clipped words, changed-sounding names or distracting artifacts.",
+      "If the enhancement sounds unnatural, adjust the available controls or select another appropriate version, if offered, then compare again. Record which output is easier to understand and verify every number. Preserve the original and check permissions before publishing."
+    ],
+    "caution": "Enhancement can introduce artifacts and does not guarantee intelligibility or accurate transcription. Features, supported uploads and limits depend on account and plan. Do not upload another person's voice or sensitive recordings without appropriate permission.",
+    "sources": [
+      {
+        "label": "Adobe Podcast: Enhance Speech tool and options",
+        "url": "https://podcast.adobe.com/en/enhance-speech"
+      },
+      {
+        "label": "Adobe Podcast: Enhance Speech recording and comparison guidance",
+        "url": "https://podcast.adobe.com/guides/what-is-enhance-speech"
+      }
+    ],
+    "exercise": {
+      "input": "Record yourself saying: The library workshop begins at eleven fifteen. Bring three blue folders, not two. Return the practice sheets to the desk after the last activity.",
+      "expected": "An original and a processed clip that can be assessed by ear. Any processing result is variable; retain the version that preserves the exact intelligible instructions.",
+      "checks": [
+        "11:15 remains intelligible",
+        "Three blue folders rather than two",
+        "Final return instruction intact",
+        "No distracting added artifacts"
+      ]
+    }
+  },
 };

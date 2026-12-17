@@ -805,5 +805,424 @@ export const LEARNING_GUIDES: LearningGuide[] = [
         "https://www.gnu.org/software/diffutils/manual/diffutils.pdf#page=11"
       ]
     ]
+  },
+  {
+    "slug": "plan-a-focused-workday-with-a-daily-task-planner",
+    "category": "Everyday productivity",
+    "title": "Plan a focused workday with a daily task planner",
+    "description": "Work through three competing deadlines, calculate realistic available time, choose priorities, and build a small daily task worksheet that adapts to interruptions.",
+    "intro": "A to-do list can grow much faster than the hours available to finish it. Recording all of your obligations is useful, but a successful daily plan also needs to account for deadlines, estimated effort, dependencies and interruptions. This guide follows a fictional workshop volunteer organizing an afternoon of administrative work. You can reproduce the example with HABARI's Daily Task Planner, a simple note and a clock. The aim is to choose a feasible set of deliverables, not to turn every remaining minute into work or assume that a high completion count means a productive day.",
+    "sections": [
+      {
+        "heading": "Start with deliverables rather than vague activities",
+        "paragraphs": [
+          "Imagine that Mira has a four-hour window from 1 pm until 5 pm to help coordinate a weekend skills workshop. Three obligations have arrived in her inbox: send the approved room schedule by 2:30 pm, share a checked supply list by 4:30 pm, and prepare a short volunteer briefing for the following morning. A colleague may also ask for help with an unexpected delivery. She has already arranged a short break and expects to spend time replying to messages, so four hours of clock time does not equal four hours of focused writing.",
+          "Write each task as a visible result. Replace 'work on schedule' with 'send the checked room schedule to the coordinator.' Replace 'supplies' with 'send the reviewed supply list with outstanding items marked.' Replace 'volunteer briefing' with 'draft the opening, key instructions and question list.' These labels make it possible to decide whether the task is truly complete rather than awarding credit for opening the file. Keep the original deadlines in a separate note so that the labels remain short enough to read on a phone.",
+          "Distinguish deadlines from preferences. The room schedule is needed before a colleague prints it at 2:30. The supply list is needed before the coordinator places an order at 4:30. The briefing is useful today but its deadline is tomorrow morning. Those facts determine the order; the easiest item to complete is not automatically the most urgent. Washington University's Learning Center recommends planning ahead, separating urgency from importance and dividing larger assignments into manageable pieces. The fictional example applies that idea to an actual set of competing deliverables."
+        ]
+      },
+      {
+        "heading": "Calculate the afternoon's available capacity",
+        "paragraphs": [
+          "Write down all 240 minutes in the window. Reserve 15 minutes for opening the source files and checking messages, 15 minutes for a break, 20 minutes for replies and routine administration, and 30 minutes of contingency for the delivery request or overruns. Subtract 80 minutes from 240. The available planned work capacity is 160 minutes. The reserve is not a mysterious productivity bonus; it is time the fictional volunteer has explicitly protected for other activities and uncertainty.",
+          "Now estimate the deliverables. The room schedule needs 20 minutes to verify the room numbers and 15 minutes to send and check the file, for 35 minutes total. The supply list needs 40 minutes to compare counts and 15 minutes to mark missing items, for 55 minutes. The volunteer briefing needs 35 minutes for a usable draft and 25 minutes for a later review, for 60 minutes. Together those estimates are 150 minutes, leaving ten minutes inside the planned capacity. If the estimates had totaled 190 minutes, the original schedule would already be infeasible by 30 minutes, before any unplanned event.",
+          "Do not let the total hide early deadlines. A single 150-minute work block starting at 1 pm would theoretically finish before 5 pm, but it could still miss the 2:30 room-schedule deadline if that work were left until last. Place the deadline-constrained work first and account for dependencies, such as getting confirmation of a room change. Write any estimate that depends on another person as conditional rather than silently treating their response time as guaranteed."
+        ]
+      },
+      {
+        "heading": "Create a working board of six tasks",
+        "paragraphs": [
+          "Open HABARI's Daily Task Planner. Add these six entries: verify room numbers (20 minutes), send checked schedule (15 minutes), compare supply counts (40 minutes), mark and share missing items (15 minutes), draft volunteer briefing (35 minutes), review briefing (25 minutes). Choose High priority for the two room-schedule tasks and the two supply-list tasks, because both deadlines fall within the afternoon. Use Normal for the briefing tasks. In the actual planner the minutes are notes you add to the task names yourself; the priority control does not calculate durations or deadlines.",
+          "The board should show six tasks, zero completed and six remaining. The planner displays High priority tasks before Normal tasks, but it does not resolve dependencies among tasks of the same priority. Use your note to put the six in their intended sequence: verify before sending, compare before reporting. A task can remain open even when a related earlier task is finished. Check only the item whose completion condition has actually been met.",
+          "Create a small schedule outside the board. From 1:00 to 1:15 open files and check messages. From 1:15 to 1:50 verify and send the room schedule. From 1:50 to 2:05 handle the planned break. From 2:05 to 3:00 complete the supply list. From 3:00 to 3:20 answer routine messages. From 3:20 to 4:20 draft and review the briefing. The final 40 minutes comprise your ten-minute capacity margin and the 30-minute contingency. The schedule completes both same-day deliveries before their deadlines, without depending on the final 40 minutes."
+        ]
+      },
+      {
+        "heading": "Replan when an interruption is larger than expected",
+        "paragraphs": [
+          "Suppose the workshop delivery arrives at 2:05 and needs 45 minutes of attention, not the 30 you reserved. In the example it takes time that had been allocated to the supply list. That moves the supply work to 2:50–3:45. It remains within the 4:30 deadline. The routine messages then finish at 4:05, leaving 55 minutes before the end of the window. The planned briefing takes 60 minutes, so the whole original plan no longer fits by five minutes even after using its contingency and spare capacity.",
+          "Do not pretend that the missing five minutes have appeared because the work was important. Complete a 35-minute usable briefing draft by 4:40 and leave the more careful 25-minute review for the next morning, unless the actual deadline requires an earlier solution. The remaining 20 minutes can cover the day-end handoff, a small unresolved detail or additional interruptions. If the morning review is not feasible, contact the person depending on it and agree on a realistic plan, rather than promising an unchecked deliverable.",
+          "In the planner, after the room and supply work are done, four entries are checked and two remain. After the briefing draft is completed, five are checked and the review remains. The result is five of six tasks completed, not a failure by default and not proof that every obligation is finished. The outstanding item has a specific next action, an owner and a planned time. Note the reason for carrying it forward; this is information you can use to improve future estimates."
+        ]
+      },
+      {
+        "heading": "Use the status filters to check the board before saving",
+        "paragraphs": [
+          "Switch to Open to confirm that the review task is still visible. Switch to Done and verify the other five individually. The Count and progress indicator are a simple way to check completion marks, not a measure of time, quality or effort. A one-minute message and a forty-minute review each count as one item. If you split every minor action into its own completed task, the percentage can rise even though the outcome that matters remains unfinished. Define task boundaries consistently enough for the board to remain useful.",
+          "HABARI supports up to 100 tasks, with task titles, High or Normal priority, completion marks and filters. Save planner on this device is an explicit action that uses the current browser's local storage. A later edit is not automatically included in the previously saved version. The tool does not synchronize across devices, integrate with a calendar or create reminders. Use a reliable separate reminder when a deadline requires notification, and avoid storing confidential material on a shared device.",
+          "Before clearing completed items, make a short day-end note: room schedule sent by 1:50; supply list sent by 3:45; briefing draft completed by 4:40; review due tomorrow; interruption took 45 rather than 30 minutes. These are fictional times calculated above. Save the open board if you want to return to it. You can choose to clear completed tasks and save again later, keeping your separate note if you need a record. A browser storage failure or cleared site data can remove a saved planner, so it is not the sole record for an important work commitment."
+        ]
+      },
+      {
+        "heading": "Repeat the worksheet with your own day",
+        "paragraphs": [
+          "Make a five-column note for tomorrow: deliverable, deadline, estimated minutes, dependency and completion evidence. Sum your planned work, subtract the time you know is unavailable, and reserve some uncertainty rather than immediately filling every gap. Identify which deadlines cannot move and which tasks can be reduced, delegated or carried forward with the appropriate person's agreement. Add only the specific work you intend to track to the task planner.",
+          "When you finish, compare estimated and actual time for one or two of your larger tasks. If the same kind of review repeatedly takes longer than expected, revise its next estimate instead of adding pressure to work faster. The purpose of this planning method is to make trade-offs visible, protect essential deadlines and preserve a clear handoff. It does not assume every day will follow the plan. Having a reliable response when the day changes is as important as the original list."
+        ]
+      }
+    ],
+    "tools": [
+      [
+        "daily-task-planner",
+        "Daily Task Planner"
+      ],
+      [
+        "online-notepad",
+        "Online Notepad"
+      ],
+      [
+        "focus-timer",
+        "Focus & Break Timer"
+      ]
+    ],
+    "sources": [
+      [
+        "Washington University Learning Center — time management and productivity strategies",
+        "https://ctl.wustl.edu/learningcenter/resources/time-management-productivity-strategies/"
+      ]
+    ]
+  },
+  {
+    "slug": "build-a-reliable-digital-document-workflow",
+    "category": "Digital files & visuals",
+    "title": "Build a reliable digital document workflow",
+    "description": "Use a reproducible folder scheme, consistent filenames, a source-and-release register, and a recovery drill to keep document versions clear.",
+    "intro": "Digital work often fails at the handoff rather than during writing. Someone sends the wrong version, a downloaded file loses its project context, or a conversion overwrites the only editable original. A reliable workflow does not require an elaborate document management system for every small project. It requires clear naming, separation of source and release copies, explicit checks and a plan for recovering important files. This guide uses a fictional neighborhood reading club preparing a registration notice, a schedule and a handout. You can recreate the workflow with harmless practice documents and HABARI's free file utilities.",
+    "sections": [
+      {
+        "heading": "Identify the files, owners and release destinations",
+        "paragraphs": [
+          "Imagine that the reading club has scattered documents on a laptop: poster-final.pdf, Schedule.docx, schedule-new.docx, IMG_0012.jpg, IMG_0013.jpg and notes.txt. Some were downloaded from an email and some created locally. The names do not reveal which schedule is approved, how the two photographs relate to the handout, or whether poster-final is the finished notice for this month or last month. The organizer plans to send an updated package next Friday. A folder cleanup alone cannot establish which file should be released.",
+          "Start by making an inventory. Create a note with six rows, one per file or source document, and record its current location, what it appears to contain, who created or supplied it, and its approval status if known. If the approval status is unknown, write unknown. For the two fictional schedule files, ask the responsible organizer which one has the correct time rather than selecting the more recently modified file by default. Modification timestamps can be affected by copying and editing; they are not a substitute for an approval record.",
+          "Decide who receives each deliverable. Staff need the original editable schedule and an approved reference copy, whereas participants need only the final handout. The original photographs are useful for making another high-quality output but should not automatically be emailed with the handout. Keep copies separate when audiences differ. The goal is a reliable mapping from approved content to a specific recipient, not one large folder that everybody must search."
+        ]
+      },
+      {
+        "heading": "Create a small, predictable folder structure",
+        "paragraphs": [
+          "Use a single project folder named reading-club-2027-01 for this example. Within it create 01-inbox for received material, 02-source for retained editable or original files, 03-work for changeable drafts, 04-review for candidate copies awaiting approval, and 05-release for approved deliverables. A sixth folder called 06-record can contain your inventory and release log. The numeric prefixes help keep the sequence visible in a normal sorted folder view. You can use fewer folders for a simpler project; the important separation is between originals, work in progress and release copies.",
+          "Copy the six harmless example files into the inbox or recreate dummy files with the same names. Do not delete or overwrite the originals at this stage. When the organizer identifies the approved schedule source, store an unchanged copy in 02-source. Move or copy candidates into 03-work for editing, and keep the source unchanged. A screenshot or photo can be stored alongside the source if it is needed to reproduce a later conversion. Avoid duplicating unrelated personal documents across the whole project.",
+          "The Smithsonian guidance hosted by the US National Archives recommends distinctive, consistent names and suitable folder organization; the National Archives also emphasizes portability across systems. This folder structure is an original applied example, not a mandatory government filing system. If you use it in an organization, adapt it to approved retention rules, permissions and existing shared storage rather than creating conflicting private copies of official records."
+        ]
+      },
+      {
+        "heading": "Use filenames that remain meaningful outside their folders",
+        "paragraphs": [
+          "Choose a pattern consisting of project, content, date and version. The example schedule working file can be readingclub-schedule-20270105-v01.docx, the next working revision readingclub-schedule-20270105-v02.docx, and its reviewed reference export readingclub-schedule-20270105-v02.pdf. The date in this example identifies the scheduled document revision date, not the event date. Decide which meaning your project uses, and write it down. If the date matters for sorting, a four-digit year followed by two-digit month and day avoids the ambiguity of 01-05-27 in different locales.",
+          "Use zero-padded versions so that v02 precedes v10 in a typical alphabetic listing. Keep the extension matching the real file format. Changing a JPEG filename from .jpg to .pdf does not convert the file. Likewise, adding final to the name does not establish approval. The project and content labels help the file make sense if it later appears in another person's Downloads folder. For a very deep shared directory, keep names short enough for the actual systems that will use them.",
+          "Make a small before-and-after register: Schedule.docx becomes a verified source copy named readingclub-schedule-source.docx; schedule-new.docx becomes a candidate with version v01 or v02 after its status is determined; IMG_0012.jpg and IMG_0013.jpg become readingclub-handout-p01.jpg and readingclub-handout-p02.jpg after their page identities are confirmed. If the photographs arrived in the opposite order, assign page numbers according to their content rather than relying on capture times. Record the original filename beside its new name when provenance or easy reconciliation matters."
+        ]
+      },
+      {
+        "heading": "Convert and compare using expendable working copies",
+        "paragraphs": [
+          "Suppose the revised reading schedule needs to be emailed to participants as a PDF. Work on the editable source copy in the working folder. If the text is the essential requirement, HABARI's Word to PDF Converter can extract editable DOCX text and create a browser print view; do not expect it to preserve the exact original layout, images, table structure or typography. For a schedule whose table and layout are essential, use the document editor's native PDF export and inspect its output. Give the converted result a corresponding versioned filename in 04-review rather than overwriting the source.",
+          "Use the two sample photographs to create a separate PDF handout in HABARI Image to PDF. Confirm each photograph's visual order by its page label and use the ordering controls. Download the result into the review folder with a descriptive name rather than leaving it as the generic download filename. Open the resulting file and check that all expected pages are present and legible. If the source photographs are editable or high-resolution originals, preserve them; a generated PDF may not provide the same editing flexibility.",
+          "When updating the notice's wording, compare the old and new text with the HABARI Text Diff Checker and review any change to times, deadlines, prices or instructions against the organizer's approved facts. This plain-text tool does not compare PDF layout or hidden document material. Use an appropriate visual and document review process where those elements matter. Record the checks performed on the candidate, not just that a conversion or download succeeded."
+        ]
+      },
+      {
+        "heading": "Release the exact approved file and record the handoff",
+        "paragraphs": [
+          "Write a three-row release register for the real deliverables in this fictional exercise. Row one: schedule, readingclub-schedule-20270105-v02.pdf, expected one page with all confirmed session times, approval pending. Row two: handout, readingclub-handout-v01.pdf, expected two pages in order, approval pending. Row three: notice, readingclub-notice-v03.pdf, expected single page with the correct registration deadline, approval pending. Page counts are invented examples and should come from the intended source in a real project.",
+          "After the responsible person actually approves each candidate, record the date, reviewer, approved filename and destination, then copy that exact file into 05-release. Do not silently replace a released document with a different version under the same name. If a correction is needed, create the next version, repeat the relevant checks and specify which copy supersedes the previous one. Open the specific attachment you are about to send and compare its name and contents with the release register. This simple check catches many last-minute file-selection errors.",
+          "For sensitive records, obtain permission to process and distribute documents and use the storage and access controls required by your organization. HABARI's local processing does not itself establish that a device or a file is approved for disclosure. Renaming a file is not redaction, and placing it in a release folder does not remove hidden information. Use a dedicated reviewed disclosure process when confidentiality or legal retention requirements apply."
+        ]
+      },
+      {
+        "heading": "Test recovery and maintain the project when it grows",
+        "paragraphs": [
+          "The Library of Congress describes selecting, organizing and retaining digital materials with copies on multiple storage media. Apply that principle with the fictional exercise: create an authorized backup of the project in a separate storage location that is suitable for the data. A single synchronized folder may replicate accidental deletions; check whether the service has actual version history, restore options and retention that meet your needs. Do not assume these are enabled simply because files appear on two devices.",
+          "Run a harmless recovery drill using a dummy document, not a valuable original. Locate readingclub-notice-v03.pdf in your release register, then reproduce a copy from the backup into a new test folder. Open the restored file, verify page count and a distinctive sample heading, and check that the original project is unchanged. If you cannot identify the correct backup copy, improve the naming and inventory before relying on the system. Remove the dummy recovery copy according to your normal storage process when the exercise is complete.",
+          "When you begin the next project, reuse the pattern rather than copying old final files blindly. Review which files you need, which versions are authoritative and which copies can be cleaned up under applicable retention rules. Keep the release log and any required source data in the approved location. The value of the workflow is the ability to answer three questions quickly: where is the original, which version was approved, and can the approved copy be retrieved when needed."
+        ]
+      }
+    ],
+    "tools": [
+      [
+        "online-notepad",
+        "Online Notepad"
+      ],
+      [
+        "word-to-pdf-converter",
+        "Word to PDF Converter"
+      ],
+      [
+        "image-to-pdf",
+        "Image to PDF"
+      ],
+      [
+        "text-diff-checker",
+        "Text Diff Checker"
+      ]
+    ],
+    "sources": [
+      [
+        "Smithsonian file naming guidance hosted by the National Archives",
+        "https://www.archives.gov/files/preservation/formats/pdf/naming-and-organizing-files.pdf"
+      ],
+      [
+        "National Archives — sustainable file and folder naming",
+        "https://www.archives.gov/records-mgmt/bulletins/2015/2015-04-appendix-b.html"
+      ],
+      [
+        "Library of Congress — digital preservation questions",
+        "https://www.loc.gov/preservation/about/faqs/reformatting.html"
+      ]
+    ]
+  },
+  {
+    "slug": "create-a-readable-pdf-from-phone-photos",
+    "category": "Digital files & visuals",
+    "title": "Create a readable PDF from phone photos",
+    "description": "Photograph a three-page practice handout, verify page order and orientation, calculate fitting margins, and inspect the PDF before sharing.",
+    "intro": "Photographing paper pages with a phone can be a convenient way to assemble a reference document, but putting those images in a PDF does not automatically make the result complete, readable or searchable. A single missing corner, an upside-down page or a blurred number can make the whole packet unusable. This guide uses a fictional three-page craft workshop handout to demonstrate HABARI's Image to PDF tool. It includes a reproducible ordering exercise, page-fit calculations and inspection checks. The practice pages contain no personal information, and the sample file sizes are illustrative rather than measured results.",
+    "sections": [
+      {
+        "heading": "Create a harmless three-page document with known features",
+        "paragraphs": [
+          "Prepare three sheets of ordinary paper or create three practice images in a document editor. On the first write Page 1, Materials, followed by Pencil, Ruler, Paper and a small note in one corner: bring two sheets. On the second, draw a landscape-format diagram with three labeled steps: Fold, Mark, Open. On the third write Page 3, finishing instructions, and a short identifier such as K-018 near the bottom edge. Use sufficiently different headings and page identifiers that you can immediately recognize each page in a file preview.",
+          "Your goal is a correct three-page PDF in that exact order, with every heading, small annotation and diagram arrow readable at the recipient's expected viewing size. Keep a separate checklist of the features you intend to verify. A real packet might contain requirements specified by a school or other destination, such as a particular page size, upload limit or searchable text. Confirm those requirements first, because an image-only PDF cannot satisfy every document submission rule.",
+          "Decide whether the images are permitted to be captured, processed and shared. For this practice fixture, no genuine identification documents, customer details or confidential material are necessary. If you later process real records, follow the applicable permission, privacy and storage rules. A successful PDF export is not the same as a reviewed disclosure. It may contain visible material that should not be shared, and the converter does not guarantee removal of photo metadata."
+        ]
+      },
+      {
+        "heading": "Capture and inspect the source images before conversion",
+        "paragraphs": [
+          "Place the first practice sheet on a flat, uncluttered surface and use even lighting that keeps the smallest handwriting visible. Hold the phone so the page appears roughly rectangular instead of slanting sharply. Check that every corner is included, then take the second and third images. If a shadow obscures the bottom identifier or the paper curls, retake that image while the original page is available. An image-to-PDF container cannot reconstruct a detail discarded during photography.",
+          "View the images at a comfortable zoom before naming them. Check that the letters in K-018 are distinguishable: K, a hyphen, zero, one, eight. A blurred zero could look like the letter O and a blurred one could be mistaken for another stroke. Confirm the first annotation and all arrows in the second diagram. If you adjust rotation or crop edges in an image editor, save a separate corrected copy and open that exact copy independently. Do not crop out any content you need.",
+          "Use filenames such as craft-p01-materials.jpg, craft-p02-folding.jpg and craft-p03-finish.jpg after verifying their contents. Phones may use image formats not supported by the converter, such as HEIC. HABARI Image to PDF accepts JPEG and PNG files only, not arbitrary extensions. Use a suitable original-image export or conversion method to create compatible copies, then inspect them. JPEG orientation metadata may not be applied by this PDF tool, so create correctly oriented visible source copies before relying on the page orientation setting."
+        ]
+      },
+      {
+        "heading": "Choose the page layout and predict its effect",
+        "paragraphs": [
+          "HABARI lets you select A4, US Letter or Fit page to image, an orientation option for fixed page sizes and a margin from zero to 72 points. For the exercise, suppose the first and third source images are upright portrait shapes with dimensions of 1200 by 1600 pixels and 900 by 1200 pixels, while the diagram is 1600 by 1200. Choose US Letter, Match each image and a 24-point margin. The expected result is two portrait pages and one landscape page. Page sizes are 612 by 792 points for portrait Letter and the reverse for landscape.",
+          "For the first source, subtract twice the margin from the fixed page dimensions. This leaves 564 points of width and 744 points of height. To fit a 1200 by 1600 image proportionally, calculate the smaller scale of 564 divided by 1200 and 744 divided by 1600. The second factor is 0.465, so the drawn image occupies 558 by 744 points. Because the tool centers it, the horizontal margin is 27 points on either side and the vertical margin is 24 points. There is no crop in this calculation. The third source has the same aspect ratio and therefore fits the same visible rectangle, although the underlying pixel detail is different.",
+          "The landscape diagram in the middle has an available landscape area of 744 by 564 points. Its fit factor is again 0.465, resulting in a 744-by-558-point drawn image with 24-point horizontal and 27-point vertical margins. These are derived values from the actual layout formula, not a claim about the quality of a printed diagram. The Fit page to image option instead builds a page based on each image's scaled dimensions plus the margins. If a submission requires uniform Letter or A4 page sizes, prefer the fixed size and inspect mixed orientation rules specified by the recipient."
+        ]
+      },
+      {
+        "heading": "Build the PDF and deliberately practice correcting page order",
+        "paragraphs": [
+          "Open Image to PDF and select the three JPEG or PNG practice images. The tool supports one image per page, up to 15 images, 40 MB combined input size and 40 megapixels per image. You may see them appear in an order different from the one intended, because your file picker and device can influence selection order. For the exercise try selecting Page 3, then Page 1, then Page 2 if the picker permits it. Inspect the numbered list; use the up and down arrows beside each image to arrange Page 1, Page 2 and Page 3.",
+          "Select the layout above, create the PDF, download it and rename the resulting generic file to craft-handout-v01.pdf. Record the three expected filenames and page identifiers before opening the export. The result card should report three pages, but a count of three is not enough: Page 1 could accidentally be repeated while Page 3 is missing. Open the saved file in a separate PDF viewer and move through each page explicitly.",
+          "Compare the PDF's page order with the checklist. The first page must show Materials and bring two sheets; the second must be landscape and its arrows must make sense; the third must show K-018. Inspect the page orientation as well as the orientation of the visible image inside it. If text appears sideways even on the expected page size, correct the actual image rotation using an appropriate image editor and rebuild. Changing portrait to landscape adjusts page geometry; it is not the same operation as rotating the pixels."
+        ]
+      },
+      {
+        "heading": "Inspect size and readability as two different tests",
+        "paragraphs": [
+          "Suppose the three practice sources occupied 3.5 MB, 4.2 MB and 2.3 MB. The hypothetical combined input is 10 MB, comfortably below the current input limit. That arithmetic does not tell you that the output will also occupy exactly 10 MB. The PDF adds a container, and embedding behavior and image formats can affect the result. Record the actual downloaded PDF size. If the recipient imposes a 5 MB output limit and your export exceeds it, create smaller source copies before making another PDF instead of assuming the tool always compresses.",
+          "For example, try the HABARI Image Compressor & Resizer on your original diagram and make an appropriate JPEG or PNG copy. Keep the original and compare the revised output at the intended viewing size. A diagram with small, high-contrast text may require more detail than a simple photograph. A shorter file is not an improvement if it makes the third identifier unreadable. Use the smallest acceptable candidate only after checking readability and the recipient's format requirements.",
+          "Distinguish an image-only PDF from a searchable or accessible text document. HABARI embeds pictures; it does not perform optical character recognition, correct scanning distortion or create selectable document text from the image. Adobe's documentation distinguishes scanned image data from text recognized by OCR. If your task calls for searchable text, use an appropriate OCR method and review its output for errors. For example, search for the fictional K-018 after recognition, and compare the result with the original. An OCR result can be wrong even if a search appears to work."
+        ]
+      },
+      {
+        "heading": "Finish a release checklist and preserve the originals",
+        "paragraphs": [
+          "Make a small release record with three rows: expected page label, source filename, visual check and pass or fail. For the practice example, include the three distinctive features rather than merely writing all good. Record the page count, final downloaded size, required page dimensions and whether text search is required. If a printed copy matters, inspect an actual print proof with the recipient's intended paper settings. A page can appear acceptable on a bright screen but look too small or low-contrast at print size.",
+          "If you have more than fifteen pages, process suitably sized, ordered batches and merge them using an appropriate PDF utility, then reconcile the full page range and total against the source list. Avoid combining unrelated or unauthorized records just because they are available on your device. Keep the original photos separately from the PDF; the output is a delivery copy, and later improvements may need better source images. The final test is whether the correct person can open the exact file, find every intended page and read every important detail."
+        ]
+      }
+    ],
+    "tools": [
+      [
+        "image-to-pdf",
+        "Image to PDF"
+      ],
+      [
+        "image-compressor",
+        "Image Compressor & Resizer"
+      ],
+      [
+        "pdf-tools",
+        "PDF Tools"
+      ],
+      [
+        "online-notepad",
+        "Online Notepad"
+      ]
+    ],
+    "sources": [
+      [
+        "Adobe Acrobat — recognize text in scanned documents",
+        "https://helpx.adobe.com/acrobat/desktop/create-documents/scan-documents-to-pdfs/recognize-text.html"
+      ],
+      [
+        "Adobe Acrobat — correct recognition errors",
+        "https://helpx.adobe.com/acrobat/desktop/create-documents/scan-documents-to-pdfs/fix-scanned-text.html"
+      ]
+    ]
+  },
+  {
+    "slug": "track-a-recurring-habit-without-misleading-yourself",
+    "category": "Everyday productivity",
+    "title": "Track a recurring habit without misleading yourself",
+    "description": "Use a seven-day practice log, distinguish unfinished from unrecorded days, calculate fair completion rates and redesign the next week's plan.",
+    "intro": "A recurring-task tracker helps you see patterns, but a row of checkmarks can also encourage misleading conclusions. An unchecked day may be a missed task, a day that has not happened yet, or a day on which the task was never planned. A total can rise because you added easy activities rather than because an important one became more consistent. This guide uses a fictional learner maintaining a reading routine, a file-organizing routine and a short self-check quiz. You will reproduce one week in HABARI's Habit Tracker, interpret the results with appropriate denominators, and create an intentional next-week plan.",
+    "sections": [
+      {
+        "heading": "Define a clear condition for each completion mark",
+        "paragraphs": [
+          "Consider a fictional learner named Rowan who wants to make study materials easier to find and retain. For one Monday-to-Sunday week, Rowan plans to read for ten minutes, organize the day's study files and answer three questions about recently learned material. These are ordinary practice tasks, not health or lifestyle prescriptions. Each check should correspond to a specific behavior that has actually happened. 'Study more' is too vague to judge consistently; 'answer three questions without looking at the notes first' gives a clearer completion rule.",
+          "Write the rule for each task before entering it in the tracker. For reading, check the day when ten minutes of the assigned reading are completed. For file organization, check when the day's relevant files are in the intended project folder and a needed document can be found. For the self-check, check when three questions have been attempted and compared with the source, whether or not the initial answers were correct. The self-check measures an activity, not mastery. Record the number of correct answers separately if that learning outcome matters.",
+          "Decide whether you truly intend every habit to occur every day. HABARI's tracker uses a seven-day grid, without separate weekday-only or skipped-day statuses. If your plan calls for file organization only on days you attend class, label that schedule in a separate note and avoid treating all seven squares as seven expected opportunities. For our practice exercise the three tasks are intended for all seven days, so the full-week denominator is twenty-one habit-days."
+        ]
+      },
+      {
+        "heading": "Enter a reproducible seven-day sample",
+        "paragraphs": [
+          "Open the HABARI Habit Tracker. Choose a date in a harmless practice week: August 4, 2027. The tool resolves the chosen date to its Monday, August 2, 2027, and displays the week through Sunday, August 8. If the currently displayed week differs, select Start new week and reset checks. This action preserves existing habit names but clears marks; use a practice browser or make sure any previous data you need is recorded first. Remove sample habits that are not part of the exercise and create the three defined above.",
+          "Mark reading on Monday, Tuesday, Thursday, Friday and Sunday. Leave Wednesday and Saturday unchecked. Mark file organization on Monday, Wednesday, Friday and Saturday. Mark the self-check on Tuesday, Thursday and Sunday. The reading row should report five of seven, file organization four of seven, and self-check three of seven. The aggregate should report twelve of twenty-one habit-days. This is a fictional fixture that lets you check your interpretation of the displayed total without entering private information.",
+          "Calculate the aggregate: twelve divided by twenty-one, multiplied by one hundred, is about 57.1 percent. The individual rates are approximately 71.4 percent for reading, 57.1 percent for organizing files and 42.9 percent for the self-check. Notice that the aggregate conceals variation. If Rowan's most important goal is testing understanding, the self-check row is more relevant than the combined figure. The tracker treats each habit-day equally and does not know which activity affects the learner's objective most."
+        ]
+      },
+      {
+        "heading": "Interpret progress while the week is still underway",
+        "paragraphs": [
+          "Now imagine looking at the same tracker at the end of Wednesday. At that point, the reading row has two marks, the file-organization row has two and the self-check row has one. The five completed habit-days are displayed against the full-week possible total of twenty-one. Five divided by twenty-one is about 23.8 percent. That number answers 'how much of the whole weekly grid is checked so far?' It does not answer 'how often have I completed tasks on days that have already happened?'",
+          "By Wednesday evening, only three days have elapsed. For three daily tasks, there have been nine possible opportunities. Five divided by nine is about 55.6 percent. Both percentages are mathematically correct, but they use different denominators. If you compare Wednesday's 23.8 percent full-week progress with Sunday's 57.1 percent full-week total, the increase mostly reflects that four additional days became available, not necessarily an improvement in consistency.",
+          "Make a working note containing the date of the observation, completed opportunities and elapsed planned opportunities. For a Monday-through-Friday routine, the denominator is not seven by default. If Rowan intended file organizing only on weekdays and marked Monday, Wednesday and Friday, three of five planned opportunities would be 60 percent. The HABARI row still displays three of seven because it models the seven-day grid, so calculate such a customized rate in your own note instead of mislabeling the displayed value."
+        ]
+      },
+      {
+        "heading": "Separate missed activities from missing observations",
+        "paragraphs": [
+          "Suppose Rowan forgot to update the tracker on Saturday but did save the day's files. On Sunday, Rowan can verify the files are in the right folder and update Saturday's mark according to the established condition. But if Rowan cannot recall whether the self-check happened, the absence of a reliable record is not proof that it happened or proof that it did not. Leave the square unchecked and record unknown in a separate note. The check grid is binary, not a three-state record of completion, noncompletion and unknown.",
+          "An honest end-of-week note might say: reading five verified days, Saturday status unknown; file organization four verified days; self-check three verified days. You can report five of seven verified reading opportunities as the lower confirmed count without asserting that the two unchecked days definitely contained no reading. If you would rather report five of six known observations, state that one observation is unknown and that the denominator has changed. Avoid selecting whichever percentage looks most impressive while hiding the missing observation.",
+          "Review reasons at the level of the routine rather than labeling yourself based on a single missed square. An interrupted class schedule might have removed the planned review window. A computer issue may have prevented file organization. No causal conclusion follows automatically from the checkmarks; they indicate when a defined task was recorded. If a categorical reason matters, note it separately with minimal personal information. That note can inform your plan without converting the tracker into an intrusive or overly detailed record."
+        ]
+      },
+      {
+        "heading": "Design a fair comparison for the following week",
+        "paragraphs": [
+          "Suppose in a second fictional week Rowan completes six reading days, five file-organizing days and four self-check days. The new total is fifteen of twenty-one, about 71.4 percent. Compared with the first week's twelve of twenty-one, that is an increase of approximately 14.3 percentage points. It is also a relative increase of 25 percent in the number of checked habit-days, from twelve to fifteen. These are different descriptions of the same synthetic change. Neither figure establishes why the routine improved or whether examination scores will change.",
+          "If Rowan adds an easy fourth task that gets seven checks, the second week's grid would now contain twenty-eight opportunities and twenty-two checked days: about 78.6 percent. It would be misleading to claim that the original three tasks had a 78.6 percent rate. Compare the unchanged three-task subset, fifteen of twenty-one, separately from the new four-task total. Similarly, if you reduce a task's completion rule from ten minutes of reading to opening a document, note the change instead of treating successive rates as directly comparable.",
+          "The US Department of Education's Institute of Education Sciences publishes a practice guide on organizing study and assessing learning through methods such as retrieval and spaced study. For this educational example, keep the self-check activity separate from verified learning. A row of completed quiz attempts may still reveal that an idea needs more explanation. Use the answers to decide which material to revisit rather than rewarding checks regardless of whether the practice was useful."
+        ]
+      },
+      {
+        "heading": "Preserve a minimal history and revise the next plan",
+        "paragraphs": [
+          "HABARI's Habit Tracker supports up to twenty habits for one Monday–Sunday week. It saves only when Save week on this device is pressed and does not maintain a week-by-week history or synchronize between browsers. Starting another week clears the current checkmarks but retains the habit names. Before changing weeks, record the week start date, defined conditions, counts and any relevant missing observations in a suitable note. Save the current browser record if you still need it, and keep any longer-term record separately.",
+          "Decide on one experiment for the next week rather than changing every condition. In the fictional scenario the self-check has the lowest rate. Rowan might place the practice questions adjacent to the reading notes and set aside a suitable time after class. The next week can then be compared using the same three-question completion rule and the same planned opportunities. If the schedule changes, document why. The tracker does not send reminders, create a calendar appointment or guarantee behavior change.",
+          "At the end of the next week, review both activity and evidence: whether the planned tasks happened, whether the records are complete and whether the work supports the original goal. Keep the categories simple and protect personal information when saving in a shared browser. The most valuable part of the tracker is an accurate record that helps you choose a useful next step, not an impressive percentage detached from its denominator."
+        ]
+      }
+    ],
+    "tools": [
+      [
+        "habit-tracker",
+        "Weekly Habit Tracker"
+      ],
+      [
+        "online-notepad",
+        "Online Notepad"
+      ],
+      [
+        "calendar-generator",
+        "Calendar Generator"
+      ],
+      [
+        "flashcard-study",
+        "Flashcard Study Tool"
+      ]
+    ],
+    "sources": [
+      [
+        "IES What Works Clearinghouse — organizing instruction and study to improve student learning",
+        "https://ies.ed.gov/ncee/WWC/PracticeGuide/1/Published"
+      ],
+      [
+        "Washington University Learning Center — study strategies",
+        "https://ctl.wustl.edu/learningcenter/resources/study-strategies-for-success/"
+      ]
+    ]
+  },
+  {
+    "slug": "use-a-focus-timer-for-a-study-block",
+    "category": "Study & learning",
+    "title": "Use a focus timer for a study block",
+    "description": "Work through a timed study session with a short retrieval exercise, an interruption plan, measured completion evidence and a later review.",
+    "intro": "A timer can tell you when a study period ends, but it cannot tell you whether you understood the material. A useful focus block needs an achievable task, a way to check learning and a realistic plan for interruptions and breaks. This guide uses a fictional learner preparing for a short geography lesson and builds a one-hour plan around HABARI's Focus and Break Timer. The times and scores in the worked scenario are examples, not measured results or a promise that a particular timer setting will improve everyone's learning.",
+    "sections": [
+      {
+        "heading": "Define what you should be able to do at the end",
+        "paragraphs": [
+          "Imagine that Noor has sixty minutes before another appointment. The learning material is a small lesson on maps and directions. A vague goal such as 'study geography for one hour' is easy to record but difficult to evaluate. Instead, write three outcomes: explain the difference between a map's scale and its orientation, interpret a fictional route using four directions, and identify one mistake to correct. The study period becomes a specific task with evidence rather than a countdown without a destination.",
+          "Create a harmless reference sheet with two statements. Statement one: a diagram uses a scale in which one centimeter on paper represents two kilometers on the ground. Statement two: the compass arrow points north, so directions are taken relative to that arrow. Draw a simple grid where a library is three squares north of a park and a station is two squares east of the library. Each square in this invented diagram represents two kilometers along the grid. The small example allows you to calculate distances and directions without needing an external map or real address.",
+          "Before starting, note the exact question that will indicate understanding: from the park, describe how to reach the station using the grid paths and calculate the total path length. The correct route is north three squares, then east two squares, for five squares or ten kilometers along that grid path. This is not the straight-line distance, which would be a different calculation. By defining the expected answer in advance, you can check whether the later practice actually addressed the learning goal."
+        ]
+      },
+      {
+        "heading": "Allocate time for different kinds of study",
+        "paragraphs": [
+          "Reserve five minutes to prepare the reference sheet and write the goal, twenty minutes of focused reading and worked examples, five minutes for a break, fifteen minutes of closed-notes retrieval practice, five minutes for a second break, and ten minutes for reviewing mistakes and setting the next step. The sum is sixty minutes. These are selected lengths for this particular task and available time, not a universal study prescription. If the appointment is fixed, finish on time rather than turning the buffer into an unlimited extension.",
+          "The US Department of Education's Institute of Education Sciences identifies spacing, worked examples and quizzing among recommended ways to organize instruction and study. The fictional block applies those principles by including both studying the example and retrieving the answer without immediately consulting the source. A timer by itself is not a validated measure of retention. Scheduling a separate later review is useful for testing whether the material remains accessible after a gap.",
+          "In HABARI Focus and Break Timer, choose Focus and select twenty minutes for the first block. The tool defaults to twenty-five minutes for Focus, five for Short break and fifteen for Long break, but supports selected custom session lengths. After the focus block is over, explicitly choose the break mode, then the fifteen-minute focus session. The tool does not automatically sequence an entire schedule; the user selects the next mode. Prepare the worksheet and place unrelated tasks in a separate note before you begin."
+        ]
+      },
+      {
+        "heading": "Use the first timed block to work, not just watch the clock",
+        "paragraphs": [
+          "Start the twenty-minute Focus session after your five-minute setup. Read the two reference statements and describe them in your own words. Work the example from the park to the library to the station on a fresh piece of paper. Explain that the path length equals the sum of the lengths of the path segments; in the example you travel six kilometers north and four kilometers east. A different route location or a different scale would change the numerical answer, even if the same reasoning applies.",
+          "Now change one feature of the diagram. Imagine each square represents three kilometers rather than two. The same five-square route becomes fifteen kilometers. Write both answers on the worksheet with the correct scale next to each. This is a controlled variation: the geometry and order stay the same while the scale changes. It helps you distinguish recalling a single answer from using the rule on a new example.",
+          "If you become stuck, mark the difficulty and consult the source or a worked example rather than continuing to stare at the timer. For example, if you accidentally answer with five kilometers because you counted squares but forgot the scale, write 'multiply by scale' next to the error. The goal is to understand the cause of the error rather than count minutes of apparent study. After twenty minutes, stop the active work, select the planned five-minute Short break and take the interruption-free break you allocated."
+        ]
+      },
+      {
+        "heading": "Run retrieval practice with a specific scoring rule",
+        "paragraphs": [
+          "During the next fifteen-minute Focus session, cover the reference sheet. Try these four short questions: What does one centimeter represent at a scale of two kilometers per centimeter? Which direction leads from the park to the library? What is the five-square path length at two kilometers per square? What would change if each square represented three kilometers? Write all four answers before uncovering the reference. Score each one as correct only if the units and direction or numerical relationship are clear.",
+          "The expected answers are two kilometers, north, ten kilometers along the path, and fifteen kilometers along the same path. Suppose Noor writes two kilometers, north, five kilometers and fifteen kilometers. The result is three of four correct, or 75 percent. The third item reveals a mismatch between the count of squares and the measured distance; the learner can understand the scale in one example and still forget it in another. Do not treat four questions as a comprehensive assessment of geography or a predictor of a future exam score.",
+          "Keep the result separately from the timer's session count. After the second focus session expires, the HABARI display reports two completed focus sessions on that page if both completed without a reset. It does not record how many questions you attempted, whether the questions were correct or how much time was actually spent thinking about the content. Record the score and error reason yourself. If you use HABARI's Flashcard Study Tool for review, create a card that asks how to calculate a path length from a grid scale rather than just memorizing the ten-kilometer answer."
+        ]
+      },
+      {
+        "heading": "Account for interruptions without inventing elapsed work",
+        "paragraphs": [
+          "Suppose an unrelated conversation interrupts the twenty-minute session after twelve minutes. At that point eight minutes remain. Press Pause if the conversation will prevent studying, and resume when you return. If the conversation takes four minutes, the original twenty-minute focused interval now occupies twenty-four minutes of wall-clock time. With an appointment exactly one hour after setup began, you must still adjust the remaining schedule. Consider shortening a later flexible activity or recording the outstanding review for a later planned session rather than rushing through everything.",
+          "If you leave the timer running while attending to something else, its elapsed wall-clock count still decreases. The display may reach zero when you were not studying, so the session count should not be interpreted as uninterrupted focused effort. HABARI computes remaining time against the wall clock when the page is active or when you return to its tab. It does not promise an alarm in the background. A refresh or closing the page resets the timer and session count. If you need a dependable appointment alert, use a separate appropriate reminder and verify its settings.",
+          "Make a simple planned-versus-observed note: preparation planned five minutes; first focus planned twenty, observed twenty-four elapsed with four minutes interrupted; first break planned five; retrieval planned fifteen; second break planned five; review planned ten. If the final review must move, write the specific activity that remains rather than marking the entire schedule complete. This distinguishes a real interruption from an inaccurate initial estimate."
+        ]
+      },
+      {
+        "heading": "Use the closing minutes to choose tomorrow's review",
+        "paragraphs": [
+          "After the retrieval exercise and the planned second break, compare all four answers with the reference. For the mistaken five-kilometer answer, redo the multiplication and write the unit at each step: five squares times two kilometers per square equals ten kilometers. Then make a different practice question: the grid has four squares along the route, and each square represents three kilometers. The correct path length is twelve kilometers. Explain why before checking it. This small change tests the method instead of repeating the identical original problem.",
+          "Write a later review plan: reattempt the two scale questions without the original notes tomorrow, then check your answers. You can add that item to HABARI's Daily Task Planner, but remember that the planner does not send reminders or integrate with a calendar. Use an appropriate reminder if you need one. At the following review, record whether you solved the changed example independently and which concept remains uncertain.",
+          "A good study block ends with evidence: the completed worksheet, the four-question score with its limitations, one corrected misconception and a defined next step. Use your own schedule and subject to select timer durations and suitable breaks. The key is not accumulating as many completed timers as possible; it is using the available period to practice a real skill, check your understanding and set up a meaningful later review."
+        ]
+      }
+    ],
+    "tools": [
+      [
+        "focus-timer",
+        "Focus & Break Timer"
+      ],
+      [
+        "flashcard-study",
+        "Flashcard Study Tool"
+      ],
+      [
+        "daily-task-planner",
+        "Daily Task Planner"
+      ],
+      [
+        "online-notepad",
+        "Online Notepad"
+      ]
+    ],
+    "sources": [
+      [
+        "IES What Works Clearinghouse — evidence-based study guidance",
+        "https://ies.ed.gov/ncee/WWC/PracticeGuide/1/Published"
+      ],
+      [
+        "Washington University Learning Center — improve your processing and studying",
+        "https://ctl.wustl.edu/learningcenter/resources/improve-your-processing-improve-your-studying/"
+      ]
+    ]
   }
 ];

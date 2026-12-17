@@ -199,5 +199,121 @@ export const LEARNING_GUIDE_INDEX = [
         "Online Notepad"
       ]
     ]
+  },
+  {
+    "slug": "plan-a-focused-workday-with-a-daily-task-planner",
+    "category": "Everyday productivity",
+    "title": "Plan a focused workday with a daily task planner",
+    "description": "Work through three competing deadlines, calculate realistic available time, choose priorities, and build a small daily task worksheet that adapts to interruptions.",
+    "tools": [
+      [
+        "daily-task-planner",
+        "Daily Task Planner"
+      ],
+      [
+        "online-notepad",
+        "Online Notepad"
+      ],
+      [
+        "focus-timer",
+        "Focus & Break Timer"
+      ]
+    ]
+  },
+  {
+    "slug": "build-a-reliable-digital-document-workflow",
+    "category": "Digital files & visuals",
+    "title": "Build a reliable digital document workflow",
+    "description": "Use a reproducible folder scheme, consistent filenames, a source-and-release register, and a recovery drill to keep document versions clear.",
+    "tools": [
+      [
+        "online-notepad",
+        "Online Notepad"
+      ],
+      [
+        "word-to-pdf-converter",
+        "Word to PDF Converter"
+      ],
+      [
+        "image-to-pdf",
+        "Image to PDF"
+      ],
+      [
+        "text-diff-checker",
+        "Text Diff Checker"
+      ]
+    ]
+  },
+  {
+    "slug": "create-a-readable-pdf-from-phone-photos",
+    "category": "Digital files & visuals",
+    "title": "Create a readable PDF from phone photos",
+    "description": "Photograph a three-page practice handout, verify page order and orientation, calculate fitting margins, and inspect the PDF before sharing.",
+    "tools": [
+      [
+        "image-to-pdf",
+        "Image to PDF"
+      ],
+      [
+        "image-compressor",
+        "Image Compressor & Resizer"
+      ],
+      [
+        "pdf-tools",
+        "PDF Tools"
+      ],
+      [
+        "online-notepad",
+        "Online Notepad"
+      ]
+    ]
+  },
+  {
+    "slug": "track-a-recurring-habit-without-misleading-yourself",
+    "category": "Everyday productivity",
+    "title": "Track a recurring habit without misleading yourself",
+    "description": "Use a seven-day practice log, distinguish unfinished from unrecorded days, calculate fair completion rates and redesign the next week's plan.",
+    "tools": [
+      [
+        "habit-tracker",
+        "Weekly Habit Tracker"
+      ],
+      [
+        "online-notepad",
+        "Online Notepad"
+      ],
+      [
+        "calendar-generator",
+        "Calendar Generator"
+      ],
+      [
+        "flashcard-study",
+        "Flashcard Study Tool"
+      ]
+    ]
+  },
+  {
+    "slug": "use-a-focus-timer-for-a-study-block",
+    "category": "Study & learning",
+    "title": "Use a focus timer for a study block",
+    "description": "Work through a timed study session with a short retrieval exercise, an interruption plan, measured completion evidence and a later review.",
+    "tools": [
+      [
+        "focus-timer",
+        "Focus & Break Timer"
+      ],
+      [
+        "flashcard-study",
+        "Flashcard Study Tool"
+      ],
+      [
+        "daily-task-planner",
+        "Daily Task Planner"
+      ],
+      [
+        "online-notepad",
+        "Online Notepad"
+      ]
+    ]
   }
 ] as const;

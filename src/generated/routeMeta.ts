@@ -812,5 +812,25 @@ export const routeMeta: Record<string, RouteMetadata> = {
   "/guides/compare-two-drafts-without-missing-meaningful-changes": {
     "title": "Compare two drafts without missing meaningful changes | HABARI",
     "description": "Review revisions with an original workshop notice, line-level diff, a meaning-change register and a reproducible final approval checklist."
+  },
+  "/guides/plan-a-focused-workday-with-a-daily-task-planner": {
+    "title": "Plan a focused workday with a daily task planner | HABARI",
+    "description": "Work through three competing deadlines, calculate realistic available time, choose priorities, and build a small daily task worksheet that adapts to interruptions."
+  },
+  "/guides/build-a-reliable-digital-document-workflow": {
+    "title": "Build a reliable digital document workflow | HABARI",
+    "description": "Use a reproducible folder scheme, consistent filenames, a source-and-release register, and a recovery drill to keep document versions clear."
+  },
+  "/guides/create-a-readable-pdf-from-phone-photos": {
+    "title": "Create a readable PDF from phone photos | HABARI",
+    "description": "Photograph a three-page practice handout, verify page order and orientation, calculate fitting margins, and inspect the PDF before sharing."
+  },
+  "/guides/track-a-recurring-habit-without-misleading-yourself": {
+    "title": "Track a recurring habit without misleading yourself | HABARI",
+    "description": "Use a seven-day practice log, distinguish unfinished from unrecorded days, calculate fair completion rates and redesign the next week's plan."
+  },
+  "/guides/use-a-focus-timer-for-a-study-block": {
+    "title": "Use a focus timer for a study block | HABARI",
+    "description": "Work through a timed study session with a short retrieval exercise, an interruption plan, measured completion evidence and a later review."
   }
 };

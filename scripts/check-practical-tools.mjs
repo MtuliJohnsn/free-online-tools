@@ -437,5 +437,41 @@ try {
  assert.deepEqual(compareCounts(editorialOriginal,[...editorialOriginal.slice(0,5),editorialRevision[5]]),{equal:5,removed:1,added:1});
  assert.deepEqual(compareCounts(editorialOriginal,[editorialOriginal[0],'See the registration desk for directions.',...editorialRevision.slice(1)]),{equal:2,removed:4,added:5});
  console.log('Editorial CSV, image sizing and draft comparison fixtures passed');
+
+ // Check the original worked examples in the next editorial batch.
+ const plannedTasksFixture=[
+  {id:1,title:'verify room numbers',priority:'High',done:true},
+  {id:2,title:'send checked schedule',priority:'High',done:true},
+  {id:3,title:'compare supply counts',priority:'High',done:true},
+  {id:4,title:'mark and share missing items',priority:'High',done:true},
+  {id:5,title:'draft volunteer briefing',priority:'Normal',done:true},
+  {id:6,title:'review briefing',priority:'Normal',done:false},
+ ];
+ assert.deepEqual(z.summarizeTasks(plannedTasksFixture),{total:6,done:5,remaining:1});
+ assert.equal(240-15-15-20-30,160);
+ assert.equal(20+15+40+15+35+25,150);
+ assert.equal(160-150,10);
+ const habitGuideRows=[
+  {id:1,name:'Reading',days:[true,true,false,true,true,false,true]},
+  {id:2,name:'File organization',days:[true,false,true,false,true,true,false]},
+  {id:3,name:'Self-check',days:[false,true,false,true,false,false,true]},
+ ];
+ assert.equal(y.mondayDate('2027-08-04'),'2027-08-02');
+ assert.equal(y.dateAtOffset('2027-08-02',6),'2027-08-08');
+ assert.deepEqual(y.habitProgress(habitGuideRows),{done:12,total:21});
+ assert.equal(habitGuideRows.reduce((n,h)=>n+h.days.slice(0,3).filter(Boolean).length,0),5);
+ assert.equal(z.timerLabel(z.secondsRemaining(20*60*1000,12*60*1000)),'08:00');
+ assert.equal(5+20+5+15+5+10,60);
+ const fixturePortrait=imagePageLayout(1200,1600,'letter','auto',24);
+ const fixtureLandscape=imagePageLayout(1600,1200,'letter','auto',24);
+ const fixtureThird=imagePageLayout(900,1200,'letter','auto',24);
+ for(const [p,expected] of [
+  [fixturePortrait,[612,792,558,744,27,24]],
+  [fixtureLandscape,[792,612,744,558,24,27]],
+  [fixtureThird,[612,792,558,744,27,24]],
+ ]){
+  [p.pageWidth,p.pageHeight,p.width,p.height,p.x,p.y].forEach((n,i)=>approx(n,expected[i]));
+ }
+ console.log('Editorial planner, habit week, focus interval and image PDF layout fixtures passed');
  console.log('Practical utilities tests passed, including date, UTM, text cleanup, JSON/JSONL, subtitle, and image to PDF operations');
 } finally { rmSync(temp,{recursive:true,force:true}); }
