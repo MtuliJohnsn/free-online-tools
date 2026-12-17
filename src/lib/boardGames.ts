@@ -5,6 +5,7 @@ export function threeWinner(board:(Mark|null)[]):Mark|'draw'|null{
  return board.every(Boolean)?'draw':null;
 }
 export function bestThree(board:(Mark|null)[],side:Mark):number{
+ if(threeWinner(board))return -1;
  function solve(b:(Mark|null)[],turn:Mark,depth:number):number{
  const result=threeWinner(b);if(result)return result==='draw'?0:result===side?10-depth:depth-10;
  const scores=b.flatMap((x,i)=>x?[]:[solve(b.map((v,j)=>i===j?turn:v),turn==='X'?'O':'X',depth+1)]);
@@ -22,6 +23,7 @@ export function fourWinner(board:(Token|null)[]):Token|'draw'|null{
  return board.every(Boolean)?'draw':null;
 }
 export function bestFour(board:(Token|null)[],token:Token):number{
+ if(fourWinner(board))return -1;
  const cols=[3,2,4,1,5,0,6].filter(c=>!board[c]);
  for(const c of cols)if(fourWinner(dropFour(board,c,token)!)===token)return c;
  const other=token===1?2:1;
@@ -36,7 +38,7 @@ export function slideTile(board:number[],i:number):number[]{
  const next=board.slice();[next[blank],next[i]]=[next[i],next[blank]];return next;
 }
 export const solvedTile=()=>[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,0];
-export const isSolvedTile=(b:number[])=>b.every((x,i)=>x===solvedTile()[i]);
+export const isSolvedTile=(b:number[])=>b.length===16&&b.every((x,i)=>x===(i===15?0:i+1));
 export function scrambleTile(steps=100){
  let board=solvedTile(),last=-1;for(let s=0;s<steps;s++){const blank=board.indexOf(0),choices=[[-1,0],[1,0],[0,-1],[0,1]].map(([dr,dc])=>nextSquare(blank,dr,dc,4)).filter((i):i is number=>i!==null&&i!==last);const next=choices[Math.floor(Math.random()*choices.length)];board=slideTile(board,next);last=blank;}return isSolvedTile(board)?slideTile(board,14):board;
 }
@@ -60,6 +62,8 @@ export function chaseMove(state:Chase,direction:Direction):Chase{
  const dr=Math.sign(tr-r),dc=Math.sign(tc-c);
  hunter=nextSquare(hunter,Math.abs(tr-r)>=Math.abs(tc-c)?dr:0,Math.abs(tr-r)>=Math.abs(tc-c)?0:dc,8)??hunter;
  }
+ // Keep every collectible visible and reachable unless the round ended.
+ if(hunter!==t&&gem===hunter)gem=randomFree(8,[t,hunter])!;
  return {player:t,hunter,gem,score,steps,over:hunter===t};
 }
 export type Trail={body:number[];direction:Direction;fruit:number|null;score:number;over:boolean;won:boolean};

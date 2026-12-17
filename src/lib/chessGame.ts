@@ -79,7 +79,8 @@ export function chessStatus(p:Position,history:Position[]=[]):string|null{
  const nonKings=p.board.map((piece,i)=>({piece,i})).filter(x=>x.piece&&x.piece.kind!=='k');
  if(nonKings.length===0||(nonKings.length===1&&['b','n'].includes(nonKings[0].piece!.kind))||(nonKings.length>0&&nonKings.every(x=>x.piece!.kind==='b'&&(row(x.i)+col(x.i))%2===(row(nonKings[0].i)+col(nonKings[0].i))%2)))return 'Draw: insufficient material';
  if(p.halfmove>=100)return 'Draw by fifty-move rule';
- if(history.filter(x=>positionKey(x)===positionKey(p)).length>=3)return 'Draw by threefold repetition';
+ const key=positionKey(p);
+ if(history.filter(x=>x.turn===p.turn&&positionKey(x)===key).length>=3)return 'Draw by threefold repetition';
  return null;
 }
 const values:Record<Kind,number>={p:100,n:320,b:330,r:500,q:900,k:20000};
@@ -91,7 +92,7 @@ export function computerChess(p:Position):Move|undefined{
  let best=moves[0],score=-Infinity;
  for(const move of moves){const next=applyChess(p,move),replies=legalChess(next);let value;
  if(!replies.length)value=inCheck(next)?1e7:0;
- else value=Math.min(...replies.map(reply=>evaluate(applyChess(next,reply),p.turn)));
+ else value=Math.min(...replies.map(reply=>{const after=applyChess(next,reply);if(inCheck(after)&&!legalChess(after).length)return -1e7;return evaluate(after,p.turn);}));
  value+=Math.random()*.2;if(value>score){score=value;best=move;}
  }
  return best;
