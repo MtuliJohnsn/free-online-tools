@@ -27,7 +27,7 @@ function validate(form: LoanForm) {
   const amount = parseNumber(form.amount);
   const rate = parseNumber(form.rate);
   const term = parseNumber(form.term);
-  if (amount === null || amount <= 0) return { error: 'Enter a loan amount greater than zero.' };
+  if (amount === null || amount <= 0 || amount > 1e12) return { error: 'Enter a loan amount greater than zero and no more than 1 trillion.' };
   if (rate === null || rate < 0 || rate > 100) return { error: 'Enter an interest rate between 0% and 100%.' };
   if (term === null || !Number.isInteger(term) || term < 1) return { error: 'Enter a whole number of years or months.' };
   const months = form.unit === 'years' ? term * 12 : term;
@@ -63,7 +63,7 @@ export function LoanCalculator() {
   return (
     <div className="space-y-8">
       <div className="grid gap-6 sm:grid-cols-2">
-        <Input id="loan-amount" label="Loan amount" type="number" min={0} step="any" value={form.amount} onChange={(event) => update('amount', event.target.value)} />
+        <Input id="loan-amount" label="Loan amount" type="number" min={0} max={1e12} step="any" value={form.amount} onChange={(event) => update('amount', event.target.value)} />
         <Input id="loan-rate" label="Annual interest rate (%)" type="number" min={0} max={100} step="any" value={form.rate} onChange={(event) => update('rate', event.target.value)} />
         <div className="grid grid-cols-[1fr_auto] gap-3">
           <Input id="loan-term" label="Loan term" type="number" min={1} step={1} value={form.term} onChange={(event) => update('term', event.target.value)} />

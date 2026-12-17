@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { CopyButton } from '@/components/ui/CopyButton';
 import { Textarea } from '@/components/ui/FormControls';
-import { urlDecode, urlEncode } from '@/lib/devtools';
+import { urlDecode, safeUrlEncode } from '@/lib/devtools';
 
 export function UrlEncoder() {
   const [input, setInput] = useState('');
@@ -10,7 +10,7 @@ export function UrlEncoder() {
 
   const result = useMemo<{ ok: true; output: string } | { ok: false; error: string }>(() => {
     if (!input) return { ok: true, output: '' };
-    if (mode === 'encode') return { ok: true, output: urlEncode(input) };
+    if (mode === 'encode') return safeUrlEncode(input);
     return urlDecode(input);
   }, [input, mode]);
 

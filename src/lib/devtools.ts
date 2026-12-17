@@ -1,7 +1,10 @@
 export function formatJson(input: string, minify: boolean): { ok: true; output: string } | { ok: false; error: string } {
   if (!input.trim()) return { ok: false, error: 'Enter some JSON to format.' };
   try {
-    const parsed: unknown = JSON.parse(input);
+    const parsed: unknown = JSON.parse(input, (_key,value:unknown)=>{
+      if(typeof value==='number'&&(!Number.isFinite(value)||(Number.isInteger(value)&&!Number.isSafeInteger(value))))throw new Error('A JSON number exceeds the safe JavaScript integer or numeric range. Keep the original text or quote identifiers to avoid changing their value.');
+      return value;
+    });
     const output = minify ? JSON.stringify(parsed) : JSON.stringify(parsed, null, 2);
     return { ok: true, output };
   } catch (error) {
@@ -21,7 +24,7 @@ export function decodeBase64(input: string): { ok: true; output: string } | { ok
   try {
     const binary = atob(input.trim());
     const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
-    return { ok: true, output: new TextDecoder().decode(bytes) };
+    try { return { ok: true, output: new TextDecoder('utf-8', { fatal: true }).decode(bytes) }; } catch { return { ok: false, error: 'This Base64 decodes to binary data, not valid UTF-8 text.' }; }
   } catch {
     return { ok: false, error: 'Invalid Base64 input. Check for non-Base64 characters or incorrect padding.' };
   }
@@ -46,6 +49,9 @@ export function generateUuids(count: number): string[] {
 export function urlEncode(input: string): string {
   return encodeURIComponent(input);
 }
+export function safeUrlEncode(input:string):{ok:true;output:string}|{ok:false;error:string}{
+ try{return {ok:true,output:urlEncode(input)}}catch{return {ok:false,error:'Input contains an incomplete Unicode character. Remove it and try again.'};}
+}
 
 export function urlDecode(input: string): { ok: true; output: string } | { ok: false; error: string } {
   try {
@@ -55,28 +61,35 @@ export function urlDecode(input: string): { ok: true; output: string } | { ok: f
   }
 }
 
+export const MAX_REGEX_PATTERN=1000;
+export const MAX_REGEX_TEXT=30000;
+export const MAX_REGEX_MATCHES=500;
 export interface RegexMatch {
   match: string;
   index: number;
-  groups: string[];
+  groups: (string|undefined)[];
 }
 
-export function testRegex(pattern: string, flags: string, text: string): { ok: true; matches: RegexMatch[] } | { ok: false; error: string } {
+export function testRegex(pattern: string, flags: string, text: string): { ok: true; matches: RegexMatch[]; truncated: boolean } | { ok: false; error: string } {
   if (!pattern) return { ok: false, error: 'Enter a regular expression pattern.' };
+  if(pattern.length>MAX_REGEX_PATTERN||text.length>MAX_REGEX_TEXT)return {ok:false,error:'Use at most 1,000 pattern characters and 30,000 text characters.'};
   try {
     const re = new RegExp(pattern, flags);
     const matches: RegexMatch[] = [];
     if (flags.includes('g')) {
       let m: RegExpExecArray | null;
       while ((m = re.exec(text)) !== null) {
+        if(matches.length===MAX_REGEX_MATCHES)return {ok:true,matches,truncated:true};
         matches.push({ match: m[0], index: m.index, groups: m.slice(1) });
-        if (m.index === re.lastIndex) re.lastIndex++;
+        // Advance by a full Unicode code point after an empty match when using u/v.
+        // Otherwise an astral character can cause the engine to revisit the same index indefinitely.
+        if (m[0]==='') { const cp=text.codePointAt(re.lastIndex);re.lastIndex+=((flags.includes('u')||flags.includes('v'))&&cp!==undefined&&cp>0xffff)?2:1; }
       }
     } else {
       const m = re.exec(text);
       if (m) matches.push({ match: m[0], index: m.index, groups: m.slice(1) });
     }
-    return { ok: true, matches };
+    return { ok: true, matches, truncated:false };
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     return { ok: false, error: message };
@@ -209,27 +222,28 @@ export interface DiffLine {
   newNum?: number;
 }
 
-export function computeDiff(textA: string, textB: string): DiffLine[] {
-  const linesA = textA.split('\n');
-  const linesB = textB.split('\n');
-  const result: DiffLine[] = [];
-  const maxLen = Math.max(linesA.length, linesB.length);
-  let oldNum = 1;
-  let newNum = 1;
-
-  for (let i = 0; i < maxLen; i++) {
-    const a = linesA[i];
-    const b = linesB[i];
-    if (a === undefined && b !== undefined) {
-      result.push({ type: 'added', text: b, newNum: newNum++ });
-    } else if (a !== undefined && b === undefined) {
-      result.push({ type: 'removed', text: a, oldNum: oldNum++ });
-    } else if (a === b) {
-      result.push({ type: 'equal', text: a ?? '', oldNum: oldNum++, newNum: newNum++ });
-    } else {
-      result.push({ type: 'removed', text: a ?? '', oldNum: oldNum++ });
-      result.push({ type: 'added', text: b ?? '', newNum: newNum++ });
-    }
-  }
-  return result;
+export const MAX_DIFF_LINES=1200;
+export const MAX_DIFF_CHARS=120000;
+export function splitDiffLines(text:string):string[]{return text===''?[]:text.replace(/\r\n/g,'\n').split('\n');}
+export function validateDiff(textA:string,textB:string):string|null {
+ if(textA.length>MAX_DIFF_CHARS||textB.length>MAX_DIFF_CHARS)return 'Use up to 120,000 characters per text.';
+ if(splitDiffLines(textA).length>MAX_DIFF_LINES||splitDiffLines(textB).length>MAX_DIFF_LINES)return 'Use up to 1,200 lines per text to keep comparison responsive.';
+ return null;
+}
+export function computeDiff(textA:string,textB:string):DiffLine[]{
+ const error=validateDiff(textA,textB);if(error)throw new Error(error);
+ const a=splitDiffLines(textA),b=splitDiffLines(textB),n=a.length,m=b.length;
+ // Bounded longest-common-subsequence table: retains matching lines after insertions
+ // and deletions, unlike comparing lines solely by position.
+ const width=m+1,table=new Uint16Array((n+1)*width);
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--){
+  table[i*width+j]=a[i]===b[j]?1+table[(i+1)*width+j+1]:Math.max(table[(i+1)*width+j],table[i*width+j+1]);
+ }
+ const result:DiffLine[]=[];let i=0,j=0;
+ while(i<n||j<m){
+  if(i<n&&j<m&&a[i]===b[j]){result.push({type:'equal',text:a[i],oldNum:i+1,newNum:j+1});i++;j++;}
+  else if(i<n&&(j===m||table[(i+1)*width+j]>=table[i*width+j+1])){result.push({type:'removed',text:a[i],oldNum:i+1});i++;}
+  else{result.push({type:'added',text:b[j],newNum:j+1});j++;}
+ }
+ return result;
 }

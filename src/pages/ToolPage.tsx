@@ -328,7 +328,7 @@ const TOOL_GUIDES: Record<string, ToolGuide> = {
     intro: 'Calculate a calendar age between a date of birth and a comparison date, including the remaining days until the next birthday.',
     steps: ['Choose the date of birth.', 'Keep today as the comparison date or select another date.', 'Read the years, months, days and additional totals.'],
     example: 'If someone was born on 15 May 2000, choose that date and the date you want to calculate their age on.',
-    note: 'The result uses calendar dates, not an estimate based on 365 days per year. It is for general information and is not an identity or legal age-verification service.'
+    note: 'The result uses calendar dates and clamps shorter months to the last available day, including February 28 for leap-day birthdays in non-leap years. It is not an identity or legal age-verification service.'
   },
   'percentage-calculator': {
     intro: 'Solve three common percentage questions: finding a percentage of a number, finding what percentage one number is of another, and calculating percentage change.',
@@ -400,7 +400,7 @@ const TOOL_GUIDES: Record<string, ToolGuide> = {
     intro: 'Test a regular expression against sample text and inspect which parts of the text match your pattern.',
     steps: ['Enter a regular expression.', 'Paste sample text to test.', 'Adjust the pattern and supported flags until the matches reflect the cases you intend to find.'],
     example: 'The pattern \\d+ matches one or more consecutive digits in a sample string.',
-    note: 'Regular-expression syntax and flags vary between engines. Test both expected matches and edge cases before using a pattern in production.'
+    note: 'Regular-expression syntax and flags vary between engines. This JavaScript tester runs in a local worker, stops slow patterns and displays up to 500 matches. Use at most 1,000 pattern characters and 30,000 test-text characters. Test expected and unexpected matches in your target engine.'
   },
   'yaml-to-json-converter': {
     intro: 'Convert YAML data into JSON when moving configuration or structured data between tools that use different formats.',
@@ -412,7 +412,7 @@ const TOOL_GUIDES: Record<string, ToolGuide> = {
     intro: 'Compare two text versions to identify additions, removals and changed sections during editing or review.',
     steps: ['Paste the original text into the first field.', 'Paste the revised text into the second field.', 'Review the highlighted differences and confirm that each change is intentional.'],
     example: 'Comparing a paragraph before and after editing can reveal a deleted sentence or a changed figure.',
-    note: 'Whitespace and line breaks may affect the comparison. For code or legal text, review the full surrounding context rather than relying only on highlights.'
+    note: 'The checker aligns matching lines after insertions or deletions and treats Windows and Unix line endings alike. Whitespace matters. Each input supports up to 1,200 lines and 120,000 characters. Review the full context for important documents.'
   },
   'unix-timestamp-converter': {
     intro: 'Convert between Unix timestamps and human-readable dates to inspect event times in logs, APIs and datasets.',

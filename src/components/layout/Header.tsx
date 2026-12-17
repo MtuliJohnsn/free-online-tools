@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Menu, X } from 'lucide-react';
 import { Link, useLocation } from '@/lib/router';
 import { Logo } from '@/components/layout/Logo';
@@ -22,6 +22,7 @@ export function Header() {
   const { pathname } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const toggleRef=useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -34,6 +35,12 @@ export function Header() {
     setMenuOpen(false);
   }, [pathname]);
 
+  useEffect(()=>{
+    if(!menuOpen)return;
+    function onKey(event:KeyboardEvent){if(event.key==='Escape'){setMenuOpen(false);toggleRef.current?.focus();}}
+    window.addEventListener('keydown',onKey);
+    return()=>window.removeEventListener('keydown',onKey);
+  },[menuOpen]);
   return (
     <header className={`sticky top-0 z-40 border-b border-indigo-100/10 bg-[#11172b]/95 text-white backdrop-blur-xl transition-shadow ${scrolled ? 'shadow-lg shadow-black/25' : ''}`}>
       <div className="mx-auto flex min-h-[72px] max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
@@ -53,13 +60,13 @@ export function Header() {
         <Link to="/contact" className="hidden min-h-11 items-center gap-2 rounded-xl border border-indigo-300/25 bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-950/30 transition hover:bg-indigo-400 xl:inline-flex">
           Get in touch <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
-        <button type="button" className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white hover:bg-white/10 xl:hidden"
+        <button ref={toggleRef} type="button" className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white hover:bg-white/10 xl:hidden"
           aria-expanded={menuOpen} aria-controls="mobile-nav" aria-label={menuOpen ? 'Close menu' : 'Open menu'} onClick={() => setMenuOpen((open) => !open)}>
           {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
         </button>
       </div>
       {menuOpen ? (
-        <nav id="mobile-nav" aria-label="Mobile navigation" className="border-t border-white/10 bg-[#11172b] px-4 py-3 xl:hidden">
+        <nav id="mobile-nav" aria-label="Mobile navigation" className="max-h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain border-t border-white/10 bg-[#11172b] px-4 py-3 xl:hidden">
           <ul className="mx-auto flex max-w-7xl flex-col gap-1">
             {[...NAV_ITEMS, { to: '/contact', label: 'Contact us' }].map((item) => (
               <li key={item.to}>

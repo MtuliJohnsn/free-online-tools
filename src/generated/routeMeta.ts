@@ -292,7 +292,7 @@ export const routeMeta: Record<string, RouteMetadata> = {
   },
   "/tools/regex-tester": {
     "title": "Regex Tester — Free Online Tool | HABARI",
-    "description": "Free regex tester. Enter a pattern and test text, see matches, capture groups and errors in real time. Includes instructions and practical tips."
+    "description": "Free regex tester with capture groups, live results, bounded matches and timeouts for slow patterns. Includes instructions and practical tips."
   },
   "/tools/yaml-to-json-converter": {
     "title": "YAML to JSON Converter — Free Online Tool | HABARI",

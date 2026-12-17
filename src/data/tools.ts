@@ -661,8 +661,8 @@ const TOOLS: ToolDefinition[] = [
   {
     slug: 'regex-tester',
     name: 'Regex Tester',
-    summary: 'Test regular expressions against text and see all matches with groups.',
-    description: 'Free regex tester. Enter a pattern and test text, see matches, capture groups and errors in real time.',
+    summary: 'Test regular expressions locally with capture groups, match limits and automatic timeouts for slow patterns.',
+    description: 'Free regex tester with capture groups, live results, bounded matches and automatic timeouts for slow patterns.',
     category: 'developer',
     icon: Regex,
     keywords: ['regex', 'regular expression', 'pattern', 'match', 'test'],
@@ -681,7 +681,7 @@ const TOOLS: ToolDefinition[] = [
   {
     slug: 'text-diff-checker',
     name: 'Text Diff Checker',
-    summary: 'Compare two text inputs and highlight added, removed and matching lines.',
+    summary: 'Compare two text inputs and align matching lines after additions or removals.',
     description: 'Free text diff checker. Paste original and changed text to see a line-by-line comparison with additions and removals.',
     category: 'developer',
     icon: GitCompare,

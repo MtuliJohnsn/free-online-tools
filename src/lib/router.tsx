@@ -39,24 +39,26 @@ export function useLocation(): CurrentLocation {
   return staticLocation ?? location;
 }
 
-export function navigate(to: string): void {
+export function navigate(to: string, options:{scroll?:boolean;replace?:boolean}={}): void {
   const target = new URL(to, window.location.origin);
   const current = window.location.pathname + window.location.search;
   if (target.pathname + target.search === current) {
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    if(options.scroll!==false)window.scrollTo({ top: 0, behavior: 'instant' });
     return;
   }
-  window.history.pushState({}, '', target.pathname + target.search);
+  if(options.replace)window.history.replaceState({}, '', target.pathname+target.search);
+  else window.history.pushState({}, '', target.pathname + target.search);
   window.dispatchEvent(new Event(NAVIGATE_EVENT));
-  window.scrollTo({ top: 0, behavior: 'instant' });
+  if(options.scroll!==false)window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 interface LinkProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> {
   to: string;
+  scroll?:boolean;
   children: ReactNode;
 }
 
-export function Link({ to, onClick, children, ...rest }: LinkProps) {
+export function Link({ to, onClick, scroll, children, ...rest }: LinkProps) {
   function handleClick(event: MouseEvent<HTMLAnchorElement>) {
     onClick?.(event);
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
@@ -67,7 +69,7 @@ export function Link({ to, onClick, children, ...rest }: LinkProps) {
     const url=new URL(to,window.location.origin);
     if (url.hash || url.origin!==window.location.origin || rest.target && rest.target!=='_self' || rest.download!==undefined) return;
     event.preventDefault();
-    navigate(to);
+    navigate(to,{scroll});
   }
 
   return (

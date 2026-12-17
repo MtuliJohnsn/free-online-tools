@@ -5,11 +5,13 @@ import { CopyButton } from '@/components/ui/CopyButton';
 import { generateUuids } from '@/lib/devtools';
 
 export function UuidGenerator() {
-  const [count, setCount] = useState(1);
+  const [count, setCount] = useState('1');
   const [uuids, setUuids] = useState<string[]>(() => generateUuids(1));
 
+  const parsed=Number(count);
+  const valid=/^\d+$/.test(count.trim())&&Number.isInteger(parsed)&&parsed>=1&&parsed<=100;
   function generate() {
-    setUuids(generateUuids(count));
+    if(valid)setUuids(generateUuids(parsed));
   }
 
   return (
@@ -24,19 +26,22 @@ export function UuidGenerator() {
           min={1}
           max={100}
           value={count}
-          onChange={(event) => setCount(Math.min(100, Math.max(1, Number(event.target.value) || 1)))}
+          onChange={(event) => {setCount(event.target.value);setUuids([]);}}
+          step={1}
+          aria-invalid={!valid}
           className="w-24 rounded-lg border border-slate-300 px-3 py-2 text-base text-navy-900 focus:border-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-200"
         />
       </div>
 
       <div className="flex flex-wrap gap-3">
-        <Button onClick={generate}>
+        <Button onClick={generate} disabled={!valid}>
           <RefreshCw className="h-4 w-4" aria-hidden="true" />
           Generate
         </Button>
         <CopyButton text={uuids.join('\n')} label="Copy all" />
       </div>
 
+      {!valid&&<p role="alert" className="rounded-xl bg-error-50 p-3 text-error-700">Enter a whole number from 1 to 100.</p>}
       <ul className="space-y-2" aria-live="polite">
         {uuids.map((uuid) => (
           <li key={uuid} className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">

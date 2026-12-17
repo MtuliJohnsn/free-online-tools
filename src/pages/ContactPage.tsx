@@ -46,6 +46,7 @@ export function ContactPage() {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if(status==='submitting')return;
     const validation = validateForm(form);
     setErrors(validation);
     if (Object.values(validation).some(Boolean)) return;
@@ -57,9 +58,12 @@ export function ContactPage() {
     }
 
     setStatus('submitting');
+    const controller=new AbortController();
+    const timeout=window.setTimeout(()=>controller.abort(),15000);
     try {
       const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
+        signal:controller.signal,
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
@@ -85,7 +89,7 @@ export function ContactPage() {
       setStatus('success');
     } catch {
       setStatus('error');
-    }
+    } finally {window.clearTimeout(timeout);}
   }
 
   const submitting = status === 'submitting';

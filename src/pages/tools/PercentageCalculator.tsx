@@ -29,13 +29,14 @@ export function PercentageCalculator() {
 
   const result = useMemo(() => {
     if (a === null || b === null) return { value: null, error: undefined };
-    if (mode === 'percentOf') return { value: calculatePercentOf(a, b), error: undefined };
+    const finiteResult=(value:number)=>Number.isFinite(value)?{value,error:undefined}:{value:null,error:'The result is too large to display. Use smaller values.'};
+    if (mode === 'percentOf') return finiteResult(calculatePercentOf(a, b));
     if (mode === 'whatPercent') {
       const value = calculateWhatPercent(a, b);
-      return value === null ? { value: null, error: 'The whole (Y) cannot be zero.' } : { value, error: undefined };
+      return value === null ? { value: null, error: 'The whole (Y) cannot be zero.' } : finiteResult(value);
     }
     const value = calculatePercentChange(a, b);
-    return value === null ? { value: null, error: 'The starting value (X) cannot be zero.' } : { value, error: undefined };
+    return value === null ? { value: null, error: 'The starting value (X) cannot be zero.' } : finiteResult(value);
   }, [a, b, mode]);
 
   const firstError = first && a === null ? 'Enter a valid number.' : undefined;
