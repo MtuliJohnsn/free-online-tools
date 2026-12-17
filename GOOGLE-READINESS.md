@@ -50,3 +50,7 @@ A production smoke test exposed an intermittent stale dynamic-import error immed
 ## Third guide review batch (December 16)
 
 Eight additional provider guides—Grammarly, Notion AI, LM Studio, Midjourney, Make, Figma AI, Hugging Face and Semantic Scholar—include specific official documentation, original evaluation exercises and expected results. The AI directory's documentation-and-exercise filter now covers 27 of 100 guides. These editorial checks are not hands-on provider tests. Prioritize substantive improvements and visitor feedback over adding more pages; remaining guides still require review. Google's guidance on original content and clear navigation is at https://support.google.com/adsense/answer/7299563.
+
+## Four free practice and planning utilities
+
+Focus & Break Timer, Flashcard Study Tool, Typing Speed & Accuracy Test and Daily Task Planner are browser-based tools with original examples and no AI API, account, or external processing. Deck and planner saving is explicit, local-only, and removable; no automatic cross-device sync. Timer and practice progress reset on page exit. The utilities are intended to support real work and learning, not artificial time-on-site. Monitor anonymized aggregate engagement before claiming traffic or retention improvements. The four routes are in the sitemap and homepage/directory. Automated tests cover calculation, card parsing and repeat-queue behavior, score metrics, and planner validation.

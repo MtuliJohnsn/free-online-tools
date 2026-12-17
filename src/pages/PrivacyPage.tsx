@@ -32,7 +32,7 @@ export function PrivacyPage() {
         <section className="space-y-4">
           <h2 className="text-2xl font-bold text-navy-900">Tool data stays with you</h2>
           <p>
-            Passwords, calculations, text and dates entered into HABARI’s own browser-based utilities are processed in your browser. HABARI does not receive or store that tool input. Closing or refreshing the page generally clears the current input. If you follow a link to an external AI provider, any information you submit there is handled by that provider.
+            Passwords, calculations, text and dates entered into HABARI’s own browser-based utilities are processed in your browser. HABARI does not receive or store that tool input. Closing or refreshing the page generally clears input. Flashcards and daily planner tasks can be saved explicitly in your browser’s local storage and restored there later. These tools provide controls to remove saved content, and clearing site data also removes it. Saved items are not synced across devices; avoid storing sensitive information on shared devices. If you follow a link to an external AI provider, any information you submit there is handled by that provider.
           </p>
         </section>
 

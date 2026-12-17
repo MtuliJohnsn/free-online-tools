@@ -8,6 +8,46 @@ export interface ToolGuideDetail {
 // Written for the actual task each HABARI guide supports. Review provider features and
 // calculator behavior whenever the underlying tool changes.
 export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
+  'focus-timer': {
+    overview: "Use a timed focus session to protect a block of work, then take a break before deciding whether to start again.",
+    example: "Select a 25-minute focus session. After it finishes, choose the five-minute short break. Completing a focus session increases the page’s focus counter by one.",
+    check: "Keep the page open. Countdown uses elapsed wall-clock time; browser throttling may delay completion feedback. Refreshing or closing the page resets the timer and count. No audible background alarm is guaranteed.",
+    faqs: [
+      { question: "Can I customize the duration?", answer: "Yes. Choose one of the provided durations from one to 60 minutes." },
+      { question: "Does a break begin automatically?", answer: "No. You choose and start each session yourself." },
+      { question: "Does the timer continue if I switch tabs?", answer: "It calculates remaining time against an end time when the page can run again. Notifications and exact background feedback are not provided." },
+    ],
+  },
+  'flashcard-study': {
+    overview: "Practise active recall using a deck you create yourself, then compare your memory with the answer before deciding whether to revisit a card.",
+    example: "Enter “largest planet | Jupiter” and “7 × 8 | 56” on separate lines. Mark the first card known and the second Study again. The second card returns until you mark it known.",
+    check: "Maximum 100 cards, 300 characters per side. Progress is self-rated and resets on leaving. Only an explicitly saved deck is stored locally; browser data clearing removes it. Avoid confidential content on shared devices.",
+    faqs: [
+      { question: "Can I study my own notes?", answer: "Yes. Paste question and answer pairs separated by |, one card per line." },
+      { question: "Is this AI-generated?", answer: "No. It uses your own deck and a built-in example, with no AI API." },
+      { question: "Are the cards synced across devices?", answer: "No. Optional saving stores the deck in the current browser only." },
+    ],
+  },
+  'typing-speed-test': {
+    overview: "Improve keyboard familiarity using short passages with everyday words, punctuation and numbers. Compare your own results across practice rounds, not as a formal qualification.",
+    example: "Typing 100 correctly matched characters in 30 seconds corresponds to an estimated 40 words per minute, since five characters count as one word. If 90 of 100 characters match, accuracy is 90%.",
+    check: "WPM uses correctly matched characters divided by five and elapsed minutes. Accuracy measures the typed text after corrections, not every original keystroke. Paste is disabled. Timing includes time spent away from the page; informal practice only.",
+    faqs: [
+      { question: "When does the timer start?", answer: "At your first typed character." },
+      { question: "Can I correct a mistake?", answer: "Yes, before the passage reaches its final length." },
+      { question: "Is my score saved?", answer: "No. Restart or leave the page to begin a fresh test." },
+    ],
+  },
+  'daily-task-planner': {
+    overview: "Break a busy day into a small set of specific tasks, mark urgent work as high priority, and track which tasks are still open.",
+    example: "Add three tasks: review notes, send a draft, and prepare tomorrow’s bag. Set the draft to High. Mark two tasks complete: the overview shows three total, two complete and one remaining.",
+    check: "Maximum 100 tasks. Save is manual and local to this browser; edits require another save. No cloud sync, date calendar, reminders or automatic daily reset. Avoid sensitive task descriptions on shared devices.",
+    faqs: [
+      { question: "Can I prioritize tasks?", answer: "Yes. Select High when creating a task; high-priority items appear first." },
+      { question: "Can I retrieve my planner tomorrow?", answer: "Save the planner before leaving and reopen it in the same browser, if site storage has not been cleared." },
+      { question: "Does the planner send reminders?", answer: "No. It is a checklist with local storage, not a reminder or calendar service." },
+    ],
+  },
   'image-to-pdf': {
     overview: "Combine photographs of notes or receipts into a single document with one image on each page without uploading files.",
     example: "For a portrait photo of 1200 × 1800 pixels, choose A4 portrait and a 24-point margin. The image is centered and scaled to fit without stretching.",
