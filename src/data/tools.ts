@@ -406,8 +406,8 @@ const TOOLS: ToolDefinition[] = [
   {
     slug: 'qr-code-generator',
     name: "QR Code Generator",
-    summary: "Create QR codes for websites, text, Wi-Fi, WhatsApp and contact cards with custom colors and optional centered company or personal names.",
-    description: "Create downloadable static QR codes for websites, text, Wi-Fi networks, WhatsApp chats and vCard contacts. Customize colors, PNG size and an optional centered company or personal name in your browser without tracking links.",
+    summary: "Create QR codes for websites, text, Wi-Fi, WhatsApp and contact cards with a black-and-white pattern and optional colored company or personal name in the center.",
+    description: "Create downloadable static QR codes for websites, text, Wi-Fi networks, WhatsApp chats and vCard contacts. Customize PNG size and the color of an optional centered company or personal name in your browser without tracking links.",
     category: 'productivity',
     icon: QrCode,
     keywords: ["qr", "barcode", "scan", "link", "url", "png", "poster", "wifi", "wi-fi", "whatsapp", "contact", "vcard", "business card", "colors", "company name", "personal name", "caption"],
