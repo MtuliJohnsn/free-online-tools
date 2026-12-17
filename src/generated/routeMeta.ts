@@ -1,6 +1,22 @@
 /** HTML metadata for public routes listed in sitemap.xml. Keep in sync when routes change. */
 export interface RouteMetadata { title: string; description: string }
 export const routeMeta: Record<string, RouteMetadata> = {
+  "/tools/wholesale-deal-calculator": {
+    "title": "Wholesale Deal Calculator — Free Online Tool | HABARI",
+    "description": "Calculate an estimated investor purchase ceiling, maximum seller offer and conditional assignment spread using your own property assumptions. Free, no account needed."
+  },
+  "/tools/house-flip-profit-calculator": {
+    "title": "House Flip Profit Calculator — Free Online Tool | HABARI",
+    "description": "Estimate a project’s resale proceeds, holding and selling expenses, pre-tax profit, margin and break-even price. Free, no account needed."
+  },
+  "/tools/rental-cash-flow-calculator": {
+    "title": "Rental Cash Flow Calculator — Free Online Tool | HABARI",
+    "description": "Model monthly and annual rental cash flow after vacancy, operating expenses, loan payments and a repair reserve. Free, no account needed."
+  },
+  "/tools/renovation-budget-planner": {
+    "title": "Renovation Budget Planner — Free Online Tool | HABARI",
+    "description": "Build an itemized low-to-high renovation cost range, add a contingency allowance and download your budget. Free, no account needed."
+  },
   "/tools/resume-builder": {
     "title": "Resume Builder — Free Online Tool | HABARI",
     "description": "Create a clean résumé with a live preview, text download and printable PDF view. Free, no account needed."

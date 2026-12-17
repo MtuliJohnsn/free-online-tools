@@ -16,6 +16,7 @@ try {
  compile('src/lib/imagePdf.ts','imagePdf.mjs');
  compile('src/lib/engagementTools.ts','engagementTools.mjs');
  compile('src/lib/everydayTools.ts','everydayTools.mjs');
+ compile('src/lib/propertyTools.ts','propertyTools.mjs');
  const f=await import(pathToFileURL(resolve(temp,'practicalTools.mjs')).href);
  const {processPdfs}=await import(pathToFileURL(resolve(temp,'pdfTools.mjs')).href);
  const x=await import(pathToFileURL(resolve(temp,'expandedTools.mjs')).href);
@@ -162,5 +163,37 @@ try {
  }
  console.log('Resume, habit tracker, shopping list, bill split and arithmetic logic tests passed');
  console.log('Focus, flashcard, typing and planner logic tests passed');
+ const property=await import(pathToFileURL(resolve(temp,'propertyTools.mjs')).href);
+ assert.equal(property.moneyCents('250000.25'),25000025);
+ assert.equal(property.moneyCents(''),null);
+ assert.equal(property.moneyCents('-1'),null);
+ assert.equal(property.moneyCents('1.001'),null);
+ assert.equal(property.percentBasisPoints('70.25'),7025);
+ assert.equal(property.percentBasisPoints('100.01'),null);
+ const wholesale={arv:25000000,repairs:4000000,fee:1000000,rule:7000,offer:12000000,ownCosts:200000};
+ assert.deepEqual(property.wholesaleDeal(wholesale),{investorCeiling:13500000,maxSellerOffer:12500000,investorPriceAtTarget:13000000,grossHeadroom:1500000,targetCushion:500000,netAtTarget:800000,netAtInvestorCeiling:1300000});
+ assert.equal(property.wholesaleDeal({...wholesale,offer:14000000}).netAtInvestorCeiling,null);
+ assert.equal(property.wholesaleDeal({...wholesale,repairs:20000000}).maxSellerOffer,-3500000);
+ assert.equal(property.wholesaleDeal({...wholesale,arv:0}),null);
+ assert.equal(property.wholesaleDeal({...wholesale,rule:10001}),null);
+ const flip={resale:25000000,purchase:12000000,repairs:4000000,purchaseClosing:500000,monthlyHolding:120000,months:6,sellRate:600,otherCosts:300000};
+ const flipResult=property.flipEstimate(flip);
+ assert.equal(flipResult.costs,19020000);
+ assert.equal(flipResult.profit,5980000);
+ assert.equal(property.flipEstimate({...flip,months:9}).profit,5620000);
+ assert.equal(property.flipEstimate({...flip,resale:flipResult.breakEven}).profit>=0,true);
+ assert.equal(property.flipEstimate({...flip,sellRate:10000}).breakEven,null);
+ assert.equal(property.flipEstimate({...flip,months:121}),null);
+ const rental={rent:180000,vacancy:500,mortgage:90000,operating:40000,reserve:15000,invested:4000000};
+ assert.equal(property.rentalEstimate(rental).monthlyCashFlow,26000);
+ assert.equal(property.rentalEstimate(rental).annualCashFlow,312000);
+ assert.equal(property.rentalEstimate(rental).cashOnCash,7.8);
+ assert.equal(property.rentalEstimate({...rental,vacancy:1000}).monthlyCashFlow,17000);
+ assert.equal(property.rentalEstimate({...rental,invested:0}).cashOnCash,null);
+ const quoted=[{low:250000,high:400000},{low:150000,high:250000},{low:500000,high:800000}];
+ assert.deepEqual(property.renovationEstimate(quoted,1000),{subtotalLow:900000,subtotalHigh:1450000,bufferLow:90000,bufferHigh:145000,totalLow:990000,totalHigh:1595000});
+ assert.equal(property.renovationEstimate([{low:100,high:99}],1000),null);
+ assert.equal(property.renovationEstimate([],1000),null);
+ console.log('Wholesale, flip, rental and renovation scenario tests passed');
  console.log('Practical utilities tests passed, including date, UTM, text cleanup, JSON/JSONL, subtitle, and image to PDF operations');
 } finally { rmSync(temp,{recursive:true,force:true}); }
