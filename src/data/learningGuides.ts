@@ -2040,5 +2040,399 @@ export const LEARNING_GUIDES: LearningGuide[] = [
         ]
       }
     ]
+  },
+  {
+    "slug": "compare-fixed-rate-loan-terms",
+    "category": "Everyday calculations",
+    "title": "Compare fixed-rate loan terms with a payment worksheet",
+    "description": "Reproduce a fictional loan amortization schedule, compare term lengths and separate monthly payments, interest, fees and total borrowing costs.",
+    "tools": [
+      [
+        "loan-calculator",
+        "Loan Calculator"
+      ],
+      [
+        "online-notepad",
+        "Online Notepad"
+      ],
+      [
+        "percentage-calculator",
+        "Percentage Calculator"
+      ]
+    ],
+    "sources": [
+      [
+        "CFPB: Difference between interest rate and APR",
+        "https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-loan-interest-rate-and-the-apr-en-733/"
+      ],
+      [
+        "CFPB: Compare auto loan offers beyond monthly payment",
+        "https://www.consumerfinance.gov/ask-cfpb/how-do-i-compare-auto-loan-offers-what-should-i-look-at-besides-the-monthly-payment-en-753/"
+      ]
+    ],
+    "intro": "When two installment loans advertise different monthly payments, it is tempting to compare only the smaller number. A payment is only one part of the obligation. A longer term, an additional fee, or a different amount financed can change the total cost even when the headline rate appears similar. This guide uses an invented $6,000 loan to reproduce a fixed-rate monthly amortization calculation and build a comparison sheet. The terms are not offers, predictions, financial advice or a recommendation to borrow. Real contracts can use different daily interest, rounding, payment dates, fees and repayment rules. Use the actual disclosures from your lender to make any real decision.",
+    "sections": [
+      {
+        "heading": "Make the offer comparison consistent",
+        "paragraphs": [
+          "Create three headings in a worksheet: amount financed, annual interest rate, and number of monthly installments. For scenario A, the fictional borrower finances $6,000 at a fixed nominal annual interest rate of six percent for 24 months. Scenario B finances the same $6,000 at six percent for 36 months. Scenario C keeps the 24-month term but uses a fictional 7.5 percent rate. Assume equal monthly installments, no other charges, and the first payment one month after disbursement. This is a controlled comparison: A versus B isolates term length, while A versus C isolates the interest rate. No actual lender has quoted these terms.",
+          "HABARI's Loan Calculator requests principal, annual interest rate, term, term unit and display currency. Enter 6000, 6 and 24, choose months, and use USD as the display currency. Do not enter the monthly rate of 0.5 percent into the annual-rate field. The tool divides the annual percentage by twelve internally. It also does not automatically convert currencies or include lender fees. If two offers use different currencies or different amounts received, a simple side-by-side payment comparison is not enough. Before entering any numbers, note what the principal includes, such as fees financed into the balance, and what would be paid separately."
+        ]
+      },
+      {
+        "heading": "Follow the first installment line by line",
+        "paragraphs": [
+          "Under the simplified monthly model, the six percent annual rate becomes 0.005 as a decimal monthly rate. The fixed installment formula is principal times monthly rate divided by one minus (one plus monthly rate) raised to the negative number of payments. For scenario A, this produces an unrounded monthly installment of approximately $265.92366. The first month's $30 interest is calculated from $6,000 × 0.005. Subtracting $30 from the installment leaves about $235.92 that reduces the principal. The balance after that payment is about $5,764.08. On every subsequent row, interest is calculated from that smaller outstanding balance, not the original $6,000.",
+          "Locate month 12 on the amortization chart or inspect the yearly breakdown. The exercise's calculated remaining balance is approximately $3,089.75 after twelve of the twenty-four payments. In month 12 itself, interest is approximately $16.69 and the principal component is approximately $249.23. The interest amount has declined despite a roughly constant installment. The rounded first payment and first balance are useful independent checks, but do not multiply rounded monthly components and expect an exact total to the penny. The tool operates at full internal precision and adjusts the last row to close the modeled balance; real lender systems may apply their own rounding and timing policies.",
+          "For a useful diagnostic, change the example rate to zero while holding the principal and term constant. Under the tool's zero-rate branch the $6,000 simply divides by 24, producing a $250 payment and zero total interest. The principal balance declines by $250 each month. If a zero-interest loan still has a fee, the interest-only model will not include it automatically. This test is an arithmetic reference point, not a statement that a real zero-rate loan is available or cost-free. Keep the zero-rate test separate from the original scenario; otherwise, the change becomes difficult to identify when you compare the worksheets."
+        ]
+      },
+      {
+        "heading": "Compare term and interest with the same principal",
+        "paragraphs": [
+          "Re-enter scenario B: $6,000, six percent, 36 months. The estimated monthly installment is $182.53, compared with $265.92 in A. The monthly difference is about $83.39. Over the full term, the estimated installments sum to approximately $6,571.14, including $571.14 interest. Scenario A totals approximately $6,382.17, including $382.17 interest. Therefore B reduces the monthly installment but increases modeled interest by about $188.97. The CFPB explains this sort of trade-off when evaluating longer auto loan terms. This does not establish that a shorter term is always affordable or best; it gives you the data needed to assess the difference.",
+          "Now enter scenario C: $6,000, 7.5 percent and 24 months. The installment becomes approximately $270.00, and the modeled total paid is $6,479.94. Interest over the term is $479.94, about $97.77 greater than in A. The modest-looking monthly difference hides the accumulated effect of the changed interest rate. The first month's interest rises from $30 to $37.50 because it applies the monthly rate to the same opening balance. For each of the three scenarios, record the monthly installment, total interest, total amount of installments, and the month when the balance is projected to reach zero.",
+          "Use a second consistency check after writing the figures: for every schedule in this example, total principal amounts should sum to $6,000, total interest plus principal should equal the total of installments, and the last balance should be zero. When comparing a 36-month loan against a 24-month loan after just the first year, also compare balances. Scenario B has approximately $4,118.44 outstanding after month 12, compared with $3,089.75 for A. The difference is another consequence of paying principal down more slowly. A partial-period payment saving is not a complete measure of cost."
+        ]
+      },
+      {
+        "heading": "Distinguish the annual rate from APR and costs outside the schedule",
+        "paragraphs": [
+          "The CFPB distinguishes a loan's stated interest rate from APR, which reflects interest plus certain additional borrowing charges under applicable disclosure rules. A calculator that models interest-only amortization should not be treated as a complete APR calculator. Suppose option A also carries an imaginary $120 fee paid separately at origination. The amount financed remains $6,000 and the monthly estimate remains $265.92, but installments plus the upfront fee total approximately $6,502.17. Do not describe that sum as a newly calculated APR. A valid APR calculation depends on the applicable rules, timing and disclosure details, and the lender's disclosed figure should be checked separately.",
+          "If instead the same $120 is financed on top of the $6,000, enter $6,120 as principal at six percent over 24 months. The monthly model returns about $271.24 with total installments of $6,509.81. That amount includes both repayment of the additional fee and its modeled interest. Do not add the $120 again as an upfront cost unless another, separately charged fee actually exists. Comparing an offer with $6,000 received to one with $5,880 received after a fee withheld from the same principal requires documenting the net funds and fee arrangement. A rate displayed prominently on an advertisement is not enough to resolve these distinctions."
+        ]
+      },
+      {
+        "heading": "Use a separate affordability and uncertainty record",
+        "paragraphs": [
+          "A payment estimate does not show whether a borrower can sustain the obligation. Imagine the worksheet labels two monthly resources as already committed to rent and utilities, with a remaining budget amount that varies over the year. That budget belongs in a separate worksheet; do not change the payment formula to force a loan to fit. A monthly payment can remain fixed while income and other expenses change. Record the contract's required payment and any recurring costs not included in the installment separately. If a real loan creates concern about affordability, ask the lender or a qualified independent financial counselor before committing.",
+          "An early payment or extra principal payment may change the modeled schedule, but the calculator's standard result assumes the entered fixed schedule without extraordinary payments. Actual treatment of extra amounts depends on the loan agreement, including whether a payment is directed to principal or an upcoming installment. Verify any prepayment charge or other contract condition rather than assuming that extra payments will be processed exactly as imagined. Your comparison sheet should state whether a scenario assumes repayment as scheduled and keep hypothetical changes out of the actual offer record. A straightforward result is only reliable under the assumptions used to produce it."
+        ]
+      },
+      {
+        "heading": "Finish with a reproducible comparison checklist",
+        "paragraphs": [
+          "Create a compact worksheet with one row for each offer: exact document date, amount received, amount financed, nominal interest rate, disclosed APR, term in months, modeled installment, actual contract installment, modeled interest, fees paid outside the loan, and total expected outflow. Mark unknown information as unknown. If an official disclosure shows a different installment from the calculator, ask which assumption differs instead of editing the disclosure to match a browser result. The lender may use different interest accrual, dates, rounding, or charges. Check that the loan proposal remains current before treating any value as a quote.",
+          "The fictional baseline should reconcile to a monthly installment of about $265.92, total installments of $6,382.17 and $382.17 in interest with no separately charged fees. The longer six percent case should reconcile to about $182.53 a month and $571.14 in interest. The financed-fee case uses a different principal and should no longer have the same monthly installment. These expected values make the worksheet useful as a test of data entry and arithmetic. They do not tell you whether you should borrow, which lender is best, or which contract will be approved. A careful comparison preserves both the calculation and its limitations."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "plan-savings-goal-with-a-realistic-timeline",
+    "category": "Everyday calculations",
+    "title": "Plan a savings goal with a realistic timeline",
+    "description": "Create a fictional savings worksheet with starting funds, monthly deposits and changing goals; compare a no-interest baseline with clearly labeled assumptions.",
+    "tools": [
+      [
+        "savings-goal-calculator",
+        "Savings Goal Calculator"
+      ],
+      [
+        "online-notepad",
+        "Online Notepad"
+      ],
+      [
+        "percentage-calculator",
+        "Percentage Calculator"
+      ]
+    ],
+    "sources": [
+      [
+        "CFPB: My new money goal worksheet",
+        "https://files.consumerfinance.gov/f/documents/cfpb_my_new_money_goal.pdf"
+      ],
+      [
+        "CFPB: Savings plan tool",
+        "https://files.consumerfinance.gov/f/201508_cfpb_savings-plan-tool.pdf"
+      ]
+    ],
+    "intro": "A savings target is easier to evaluate when it has a specific amount, a planned date and a record of how much is already set aside. A browser calculator can model how deposits add up, but it cannot know what a household can afford or what interest a financial institution will actually pay. This guide uses a fictional equipment replacement fund to demonstrate a no-interest baseline and alternate contribution schedules. The amounts are invented for education, not personal financial advice, investment projections or recommended deposits. Preserve essential expenses and consult appropriate advice for real account or budgeting decisions.",
+    "sections": [
+      {
+        "heading": "Separate the goal from the existing balance",
+        "paragraphs": [
+          "Imagine a hypothetical fund intended to reach $1,700 in ten months. The fund starts with $300, which is already designated for the goal. The remaining difference is $1,400. Under a zero-interest assumption, ten equal deposits must average $140. Open HABARI's Savings Goal Calculator and enter goal 1700, current balance 300, monthly deposit 140, annual interest rate zero, and duration ten months. The projected balance is $1,700, the planned contribution total is $1,400, and estimated interest is zero. The needed monthly deposit is also $140. By separating the existing balance from the contribution total, you avoid calculating $170 a month as if no money had already been saved.",
+          "The CFPB's savings worksheets begin with identifying the goal, setting its timeframe, reviewing available income and expenses, and deciding how much can be committed. The browser tool is useful for the arithmetic portion of that exercise. It does not know whether the $300 is truly available for this goal or reserved for something else. Do not count the same funds toward several separate goals unless you are explicitly modeling alternatives. For a personal worksheet, keep an opening balance date and a label describing the fund; avoid storing account identifiers in a general-purpose web note. The sample assumes that the initial balance is fully available."
+        ]
+      },
+      {
+        "heading": "Test several deposits against the same deadline",
+        "paragraphs": [
+          "Hold the $1,700 target, $300 balance and ten months constant, then try $100 a month instead of $140. The projected balance is $1,300, which leaves a $400 shortfall. The needed monthly amount remains $140 even though the entered plan is smaller. Increase the entered deposit to $160 and the balance becomes $1,900, exceeding the target by $200. These results describe alternative deposit plans rather than three simultaneous deposits. A good worksheet includes a column for the plan label, opening balance, monthly deposit, number of months, projected balance and remaining gap. This makes it clear which assumption changed and why the result differs.",
+          "The calculator rounds the required modeled deposit upward to the next cent to avoid missing a target solely because of rounding. Test a smaller fictional example: a $1,000 goal, $200 already saved and six months left, with zero modeled interest. The gap is $800, and the exact monthly amount is $133.333 recurring. Rounding down to $133.33 gives $799.98 across six months; rounding up to $133.34 gives $800.04. A typical spreadsheet might display $133.33 after ordinary formatting, even though the unrounded value was sufficient. Distinguish display rounding from the actual amount deposited, especially when working with cents.",
+          "If the same ten-month example has only $100 available each month, keep that rate and explore duration instead of forcing a larger deposit. $1,400 divided by $100 gives fourteen months at zero interest. Enter fourteen months to check that the modeled balance is $1,700. A smaller fixed deposit requires a longer timeline if all other conditions are unchanged. For an actual fixed deadline, the appropriate response to a gap may involve adjusting the purchase or timing, reviewing resources, or seeking qualified budgeting help; a mathematical shortfall is not a reason to sacrifice essential expenses. A useful model exposes the conflict rather than hiding it."
+        ]
+      },
+      {
+        "heading": "Record irregular deposits using a month-by-month ledger",
+        "paragraphs": [
+          "A fixed deposit input is convenient for a regular schedule but cannot represent every irregular deposit pattern in one run. For the fictional ten-month plan, suppose months one through three each receive $120, months four through six each receive $160, and months seven through ten each receive $140. Total contributions are 3 × 120 + 3 × 160 + 4 × 140 = $1,400. With the $300 opening balance and no interest, the final target is met. After month three the balance is $660, after month six it is $1,140, and after month ten it is $1,700. The full-period average deposit is $140, but the interim balances differ from ten perfectly equal deposits.",
+          "Create a simple ledger with month number, planned deposit, actual deposit, cumulative balance and difference from plan. For the ledger exercise, suppose month four's actual deposit is only $100 instead of $160. The total ten-month deposits are now $1,340 if later deposits remain unchanged, leaving $60 below target. At the end of month six, the actual balance is $1,080 rather than the planned $1,140. Four months remain, so a new zero-interest calculation can use $1,080 as opening balance and $1,700 as target; $620 divided by four = $155 per month. This is an arithmetic alternative to the original plan, not a direction about what a real person should contribute.",
+          "Preserve the initial plan and the revision separately. Overwriting the month-four planned deposit with the actual amount erases the explanation for the change. Conversely, treating a planned deposit as completed will give an unrealistically favorable balance. A simple workflow is to update the actual column after confirming the deposit, recalculate the remaining gap and note any changed deadline. If a deposit is pending or was reversed, add a note rather than counting it prematurely. An estimate should be able to explain exactly how its opening balance was obtained."
+        ]
+      },
+      {
+        "heading": "Understand the optional interest setting",
+        "paragraphs": [
+          "The calculator models end-of-month deposits with a constant nominal annual interest assumption divided into twelve monthly periods. Interest is applied to the opening balance and accumulated earlier deposits; a deposit made at the end of the month begins accruing interest in following periods under this model. For a simple invented two-month example, use $500 opening balance, $100 monthly deposit and a nominal annual rate of 2.4 percent. The modeled monthly decimal rate is 0.002. In month one the opening balance gains $1.00 and the end-of-month deposit brings it to $601.00. In month two the modeled interest is $1.202, and after the second deposit the balance is $702.202, approximately $702.20.",
+          "If interest is omitted in that two-month example, the end balance is $700. The difference of about $2.20 arises specifically from the fictional nominal-rate assumption, not from an actual account quote. Real savings accounts may disclose annual percentage yield instead of a nominal annual rate, use different compounding or crediting periods, change rates, charge fees, or entail taxes. Do not blindly enter a disclosed yield into the nominal-rate field and expect an exact statement balance. Use the provider's current documentation to understand the rate and calculation; zero interest provides a transparent baseline when the correct terms are unknown. There is no guarantee that an interest-bearing account will generate the displayed projection."
+        ]
+      },
+      {
+        "heading": "Adjust when the target or balance changes",
+        "paragraphs": [
+          "Suppose the fictional equipment price rises from $1,700 to $1,820 after six months. Use the original irregular ledger balance of $1,140, four months remaining, and a zero rate. The revised gap is $680, so an equal contribution of $170 would mathematically reach the new target. If only $140 each month remains in the worksheet, the projected balance is $1,700 and remains $120 below the revised target. Keep the $120 target increase distinct from the earlier missed-deposit scenario. If both occur together, the balance is $1,080 and the revised target is $1,820, making a $740 gap and $185 average contribution across four months.",
+          "An unplanned withdrawal also affects the opening balance used for the next calculation. If the hypothetical fund balance after month six is $1,140 but $90 is used for a necessary expense, the amount actually remaining is $1,050. For the original $1,700 goal, the gap is now $650. Four equal deposits of $162.50 would meet it under the zero-interest assumption. Treat the withdrawal as its own transaction in the ledger rather than reducing the recorded past deposit. The worksheet should show what happened and whether the target or timeline still makes sense. A tool cannot determine which personal expense takes priority."
+        ]
+      },
+      {
+        "heading": "Use a final checklist to keep the projection honest",
+        "paragraphs": [
+          "Before relying on a savings worksheet, verify the goal amount, opening balance and date, whether deposits are actually available, the number of planned deposit periods, whether deposits occur at the beginning or end of each period, and whether the interest setting matches the intended assumptions. Keep fees, withdrawals and taxes explicit if relevant; this tool does not automatically model them. For a simple recurring schedule, an independent no-interest check is opening balance plus deposit multiplied by months. For irregular schedules, add the actual deposit ledger rows directly. This dual check can reveal a confusing term entry or mistakenly counted starting balance.",
+          "The fictional exercise's three anchors are a $1,700 target with $300 already available, $1,400 in contributions across ten months, and the $140 equal monthly deposit with zero interest. The missed-deposit scenario is $60 short without revision, while the higher target changes the needed contribution to $170 over the final four months assuming the original $1,140 balance. These are reproducible scenarios, not promises. The practical result is a small worksheet that shows the effects of changing the goal, schedule or balance before making an actual decision. If personal circumstances make a plan uncertain, discuss them with an appropriate qualified financial professional rather than relying on an estimate alone."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "estimate-break-even-pricing-for-an-online-store",
+    "category": "Everyday calculations",
+    "title": "Estimate break-even pricing for a small online store",
+    "description": "Model an invented order's product cost, fulfillment, payment charges and loss allowance, then test price, shipping and sales-volume assumptions.",
+    "tools": [
+      [
+        "seller-profit-calculator",
+        "Seller Profit Calculator"
+      ],
+      [
+        "business-expense-calculator",
+        "Business Expense Calculator"
+      ],
+      [
+        "online-notepad",
+        "Online Notepad"
+      ]
+    ],
+    "sources": [
+      [
+        "U.S. Small Business Administration: break-even point calculator",
+        "https://www.sba.gov/counseling/plan-your-business/break-even-point-calculator/"
+      ]
+    ],
+    "intro": "An online seller can receive an order and still lose money. Retail price is not the same as contribution after payment fees, advertising, fulfillment and allowances, and a positive contribution is not necessarily net company profit. This guide uses an invented single-product shop to reproduce the HABARI Seller Profit Calculator and build an order-level and monthly break-even worksheet. Every cost and price is synthetic, not a supplier quotation, payment processor fee schedule, tax ruling or recommendation to launch a particular business. Verify your actual invoices, contract terms, product obligations and accounting treatment before using the model in a real operation.",
+    "sections": [
+      {
+        "heading": "Define the unit before entering costs",
+        "paragraphs": [
+          "Imagine a fictional store selling one small cable-storage pouch per order. Suppose the product costs $5.40, shipping and packaging cost $4.80, estimated advertising acquisition cost per completed order is $2.20, and the fixed payment charge is $0.30. The sum of those four costs is $12.70. Assume a percentage fee of 3 percent of total pre-tax revenue and a planning allowance for refunds or other order losses of 5 percent. Those rates are invented and do not represent any particular payment processor or marketplace. For this simple model, enter total pre-tax revenue including any shipping amount charged to the customer, and enter the actual shipping cost separately.",
+          "Set the hypothetical order revenue to $19.00 in the Seller Profit Calculator. Enter product $5.40, shipping $4.80, advertising $2.20, fixed fee $0.30, fee 3 percent, loss allowance 5 percent, and target contribution margin 20 percent. The percentage fee is $0.57 and allowance is $0.95. Subtract all costs from $19.00: $19.00 − $12.70 − $0.57 − $0.95 = $4.78. Divide that contribution by $19.00 to obtain approximately 25.16 percent. Treat the $4.78 as contribution after the included order-level costs, not as money a business has definitely earned or may withdraw.",
+          "If the store lists a product at $16 and adds $3 shipping at checkout, the pre-tax order revenue in this simplified model is still $19. Do not treat the $3 collected from the buyer as the actual carrier cost. If shipping and packaging cost $4.80, that entire cost still belongs in the cost field. Real payment fees may apply to shipping, taxes, foreign exchange or a different base, and refunds can change what is charged or returned. The simple tool uses the stated revenue base for both percentage fields. Keep a note of any actual fee component that needs separate treatment rather than hiding it in an inaccurate generic percentage."
+        ]
+      },
+      {
+        "heading": "Solve for an order-level break-even price",
+        "paragraphs": [
+          "The combined percentage deductions are 8 percent. For each dollar of pre-tax revenue, $0.92 remains before the $12.70 of fixed-per-order costs. An order-level break-even price therefore solves the equation 0.92 × price = 12.70. Divide $12.70 by 0.92 to obtain approximately $13.80435. The tool rounds the minimum upward to $13.81. At exactly $13.81, the simplified unrounded contribution is just above zero. This price excludes periodic overhead such as a monthly store subscription, business insurance, staff time, or taxes unless those costs were explicitly allocated to the order. Calling it the store's complete profitability threshold would be misleading.",
+          "For the fictional target contribution margin of 20 percent, the price equation is different. Revenue must cover the 8 percent modeled deductions plus the desired 20 percent contribution, leaving 72 percent of price for the other $12.70 costs. Dividing $12.70 by 0.72 gives about $17.63889, so the rounded-up modeled minimum is $17.64. This target is not a recommendation; it is an algebraic scenario. Margin is contribution divided by revenue. It is not the same as markup, which expresses an increase relative to a selected cost base. Label each metric so that someone reading the worksheet knows its denominator.",
+          "A useful limit check changes the percentage fee to 95 percent and loss allowance to 5 percent while retaining positive fixed-per-order costs. The two percentage assumptions absorb all revenue. There is then no finite positive price that covers the $12.70 under this model, so the calculator shows a break-even price as not attainable. Similarly, a requested margin combined with percentage deductions can make the target impossible while order break-even remains possible. Real fees are usually more complex than a single pair of rates; this extreme is a mathematical check, not a plausible quote."
+        ]
+      },
+      {
+        "heading": "Stress-test shipping and customer acquisition separately",
+        "paragraphs": [
+          "Suppose actual supplier fulfillment is quoted at $7.20 instead of the assumed $4.80. That is $2.40 more per completed order. Keeping everything else constant, the new fixed-per-order total is $15.10. At the $19 selling price, the modeled contribution drops from $4.78 to $2.38, or around 12.53 percent of revenue. Break-even moves to about $16.41304, which rounds upward to $16.42. The 20 percent target rises to about $20.97222, rounded up to $20.98. These differences quantify the effect of the changed shipping assumption without implying anyone will purchase at the higher target price.",
+          "Now suppose the original shipping remains $4.80 but advertising cost per completed order increases by $1.80 from $2.20 to $4.00. Fixed-per-order costs rise to $14.50, and contribution at $19 becomes $2.98. Run a separate combined stress case with both higher shipping and higher advertising: costs before percentage deductions become $16.90, and contribution falls to $0.58. The order is still barely positive under the included assumptions, but that says very little about net business performance. A spreadsheet that shows all three scenarios side by side helps identify which inputs drive the change instead of merely blaming a product price.",
+          "Estimate advertising cost carefully. Suppose a separate fictional campaign spent $66 and produced 30 completed first orders, with no other relevant uses of the shared budget. $66 divided by 30 is $2.20 per completed order. Counting clicks or abandoned carts as completed orders would understate acquisition cost. If the same expense yields 15 orders, the modeled acquisition cost becomes $4.40. Track a consistent measurement window and attribution assumptions, since ad activity may not map neatly to individual orders. These invented figures illustrate calculation, not expected campaign performance. Use actual records, not generated claims about likely sales."
+        ]
+      },
+      {
+        "heading": "Work out how many orders cover periodic overhead",
+        "paragraphs": [
+          "The SBA's break-even method separates fixed period costs from the contribution earned on each sale. Suppose the invented store also incurs $95.60 per month in fixed overhead beyond the costs already included in the order model. At $4.78 contribution per completed order, $95.60 divided by $4.78 equals exactly 20 orders under the baseline assumptions. At 25 orders, the simplified monthly contribution is 25 × $4.78 = $119.50; subtract $95.60 to leave $23.90 before any omitted costs and taxes. At 15 orders, the monthly contribution is $71.70, leaving a $23.90 shortfall. That is a modeled break-even calculation, not a forecast of actual sales.",
+          "The combined stress case is much more demanding: $95.60 divided by $0.58 is about 164.83, so at least 165 whole completed orders would be needed under those identical assumptions. By contrast, if contribution is zero or negative, adding sales cannot cover positive fixed overhead in this simplified linear model. Avoid counting the same fixed overhead twice by allocating it per order and then subtracting its full monthly total again. A monthly model needs one consistent allocation policy. Also consider when cash is received versus when suppliers or payment providers must be paid; positive modeled contribution does not mean cash is available at every point in time."
+        ]
+      },
+      {
+        "heading": "Reconcile the hypothetical allowance with actual records",
+        "paragraphs": [
+          "The 5 percent loss allowance in the example represents $0.95 per $19 order. It is a planning buffer, not a measured refund expense and not a prediction of how frequently issues occur. Actual refunds, damaged stock, disputes, failed deliveries and fee reversals can behave differently depending on the contracts and applicable rules. When reviewing actual performance, keep allowance assumptions separate from recorded outcomes. For example, if ten invented orders earn a total of $190 before fees, the allowance modeled is $9.50. If a real ledger later shows a different loss amount, reconcile the cause rather than insisting that the actual value must equal the original allowance.",
+          "Create a one-order record including revenue excluding tax for this model, product cost, shipping and packaging, advertising allocation, fixed fee, fee base and rate, loss allowance, contribution and any exclusions. A second monthly record should contain periodic overhead, actual completed orders and the measured or modeled contribution method used. Keep actual settlement reports intact. Do not upload customer addresses, card information or order access links into an informal spreadsheet or AI service. Non-sensitive totals can illustrate the arithmetic; obtain qualified accounting or tax review where required. The core of the workflow is consistent assumptions and reconciled records, not an artificially attractive margin."
+        ]
+      },
+      {
+        "heading": "Use the order worksheet before making any pricing decision",
+        "paragraphs": [
+          "Review the scope of each supplier quote, shipping region, packaging cost, payment fee base, advertising attribution, refunds, separately collected shipping revenue, periodic overhead and other omitted costs. Record the date of the information, because negotiated fees and fulfillment terms can change. The fictional calculator result should match $4.78 contribution at $19, calculated break-even of $13.81, 20 percent margin price of $17.64 and 20 orders to cover $95.60 in additional monthly costs. The stressed $7.20 shipping case should change the order break-even to $16.42 and target price to $20.98. These checks make the model transparent and reproducible.",
+          "A final note should say whether the worksheet uses hypothetical inputs or confirmed records and whether taxes, labor, product compliance expenses and financing are excluded. A modeled break-even price alone does not determine market demand, customer satisfaction, regulatory compliance, supplier reliability or whether a business is worth operating. Use the calculation to find missing inputs and understand sensitivities. For real pricing, verify actual commercial terms and seek appropriate professional guidance where needed. A tool is most useful when its assumptions remain visible after the result is copied into another document."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "estimate-property-renovation-cost-ranges",
+    "category": "Everyday calculations",
+    "title": "Estimate property renovation cost ranges without overpromising",
+    "description": "Build a fictional itemized repair worksheet, compare low and high estimates and reconcile scope gaps before relying on a renovation budget.",
+    "tools": [
+      [
+        "renovation-budget-planner",
+        "Renovation Budget Planner"
+      ],
+      [
+        "online-notepad",
+        "Online Notepad"
+      ],
+      [
+        "percentage-calculator",
+        "Percentage Calculator"
+      ]
+    ],
+    "sources": [
+      [
+        "FTC: How to avoid a home improvement scam",
+        "https://consumer.ftc.gov/articles/how-avoid-home-improvement-scam"
+      ]
+    ],
+    "intro": "A renovation estimate should identify what work is included, what remains unknown, and which price assumptions are supported by a quote. A single total is difficult to audit when contractors price different scopes or unexpected conditions change the work. This guide uses a fictional cosmetic project to demonstrate HABARI's Renovation Budget Planner. It does not offer local construction prices, property valuation, inspection findings, investment advice, engineering guidance or a recommendation to buy a property. Actual work requires appropriate inspections, licensed professionals when required, written quotations and local requirements. The numbers below are deliberately invented to show the worksheet arithmetic.",
+    "sections": [
+      {
+        "heading": "Start by defining the scope of the mock project",
+        "paragraphs": [
+          "Imagine a vacant fictional small workspace that needs three separately described cosmetic improvements: repaint the existing interior finish, replace removable floor covering, and replace cabinet handles and other simple fittings. Assume that a qualified professional will determine the actual condition and feasibility of each task before any work begins. The exercise does not assume that electrical, plumbing, structural, environmental or hidden conditions are safe or resolved. For the mock worksheet, give each item a low and high estimate rather than one price: interior painting $900 to $1,300; flooring $1,400 to $2,100; handles and fittings $250 to $450. None of these values is a local market quote.",
+          "In the Renovation Budget Planner, replace the starting example rows with those three descriptions and pairs of amounts. The low subtotal is $900 + $1,400 + $250 = $2,550. The high subtotal is $1,300 + $2,100 + $450 = $3,850. Do not enter only $2,550 as though the high estimates disappeared, and do not average the two subtotals before preserving the range. Each row's high amount must be at least its low amount. Record the date and basis for each real estimate in a separate note, because a low scenario based on one scope and a high scenario based on another might not be a meaningful comparison.",
+          "For a real project, distinguish estimated material, labor, disposal, equipment, and other expenses where applicable, while recording which costs are already included in a contractor's total. A material-only price cannot be compared directly with a price that includes installation and removal. The useful scope record states which area is covered, what type of finish or material is contemplated, whether preparation and cleanup are included, and what exclusions or assumptions have been written down. If you have not received a qualified assessment, use a label such as “not yet quoted” rather than treating an absent estimate as zero."
+        ]
+      },
+      {
+        "heading": "Apply the same stated allowance to both endpoints",
+        "paragraphs": [
+          "In this fictional exercise the contingency input is 15 percent. The tool applies the selected percentage separately to the low subtotal and the high subtotal. The low allowance is $2,550 × 0.15 = $382.50, resulting in a low modeled budget of $2,932.50. The high allowance is $3,850 × 0.15 = $577.50, making a high modeled budget of $4,427.50. The resulting range spans $1,495.00. This is not a statistically measured confidence interval or prediction of the eventual cost. The contingency percentage is an assumption chosen for the example, not a recommended rule for actual projects.",
+          "Try a second hypothetical contingency, ten percent, without changing any item. Low becomes $2,805.00 and high becomes $4,235.00. Raising the rate from ten to fifteen percent changes the low total by $127.50 and the high by $192.50. Those differences can be calculated without obtaining new contractor quotes, since only the stated allowance changed. Keep each test labeled so the reader knows it is a scenario and does not mistake it for an updated price from a contractor. An allowance cannot make a missing scope item automatically safe or included; it simply expands the specified monetary estimate.",
+          "The high-minus-low difference before the allowance is $1,300. Painting accounts for $400 of that difference, flooring for $700 and handles for $200. Thus flooring contributes the largest numerical uncertainty in the listed scope, about 53.85 percent of the subtotal range. That is a way to prioritize clarification, not proof of which issue will cost the most or be most hazardous. If a professional inspection identifies an important safety or compliance issue, address it through appropriate channels regardless of which line has the largest numerical spread. The worksheet is a cost organization tool only."
+        ]
+      },
+      {
+        "heading": "Check for omitted work before comparing quotations",
+        "paragraphs": [
+          "Suppose the fictional flooring estimate explicitly excludes old covering removal and disposal. A separately quoted invented range is $180 to $260. Add a fourth row instead of replacing the original flooring cost. The updated low subtotal becomes $2,730 and high becomes $4,110. At the same fifteen percent allowance, corresponding totals become $3,139.50 and $4,726.50. The difference compared with the former modeled budget is $207.00 on the low side and $299.00 on the high side, because the allowance also applies to the added work. Document why the new row exists; otherwise, a second reviewer might count it again.",
+          "Now imagine two mock quotes for painting. Quote P is $900 and excludes surface repairs, whereas quote Q is $1,200 and includes specified preparation. If a separate fictional preparation service costs $250, a simplified like-for-like comparison is $1,150 for P plus preparation versus $1,200 for Q, provided every other scope item really is comparable. If the repair requirements are not the same, the difference between those totals is not enough to decide which quote is suitable. Ask for written clarification instead of inventing the omitted service cost. For an actual project, understand whether changes, permits, warranties, cleanup and schedule are included.",
+          "The U.S. Federal Trade Commission recommends obtaining multiple written estimates, checking contractor credentials and insurance as applicable, and making sure the written estimate describes the work and materials, timing and price. That is an important safeguard for real renovations. A browser calculator cannot establish that a contractor is qualified and cannot verify that a work proposal complies with local rules. Do not rely on a photo or automatically generated estimate to diagnose a building. If a potential hazard or structural issue arises, have it assessed by an appropriate qualified professional before deciding how it affects scope."
+        ]
+      },
+      {
+        "heading": "Make uncertainty visible with a separate issue log",
+        "paragraphs": [
+          "Create a note with a row for every assumption: item description, source of cost, estimate date, low amount, high amount, inclusions, exclusions, unresolved condition and who will clarify it. For the mock flooring row, the unresolved condition might be whether a measured floor area and removal method are confirmed. For the painting row, write whether preparation is included. This separates known scope from pricing guesses. If an estimate is a placeholder for a future quote, use that explicit status rather than representing it as a contractor's commitment. The high amount is not a cap on future expenses unless your actual agreement establishes a relevant limit.",
+          "A second fictional example illustrates the danger of forcing unknowns into the calculator: an area has damp markings, and the cause is unknown. It would be inappropriate to insert a fabricated low/high number and call the issue solved. Keep it in a separate “requires qualified assessment” log until a competent professional provides findings and an appropriate scope. The worksheet may then be incomplete, which is more honest than displaying a total that implicitly assumes the unknown condition costs nothing. Avoid instructions for do-it-yourself hazardous repairs. A budget should preserve uncertainty rather than provide a false sense of certainty."
+        ]
+      },
+      {
+        "heading": "Reconcile changes against a frozen baseline",
+        "paragraphs": [
+          "Suppose after review the mock handles and fittings quote becomes a single $320 estimate. If the rest of the original three rows are unchanged, set both endpoints for that line to $320. Low subtotal rises from $2,550 to $2,620 and high subtotal falls from $3,850 to $3,720. At fifteen percent, updated totals are $3,013 and $4,278. Their difference is $1,265, narrower than the initial $1,495, because one interval has been replaced by a specific assumed amount. A narrower modeled range does not necessarily imply lower actual risk; it means the inputs used now have less spread.",
+          "Save the original synthetic worksheet and a revised worksheet with a change log. Record the item changed, old figures, new figures, source date and whether the change was a scope addition, scope reduction or updated estimate. Inspect the arithmetic for double-counting. If a quote includes both removal and installation, do not add another removal estimate unless it covers genuinely additional work. A line that disappears during a revision should have a reason. If a decision depends on an actual contractor's quote, check its validity date and the signed agreement rather than relying on a cached note."
+        ]
+      },
+      {
+        "heading": "Know what this calculation does not establish",
+        "paragraphs": [
+          "The example models a limited set of repair costs only. It does not estimate after-repair property value, rent, taxes, financing, closing costs, insurance, permitting costs, holding expenses or whether an investment is profitable. It also does not determine whether work is legal, safe, complete or insured. If assembling a broader financial model, keep the renovation scope distinct from other costs and avoid inventing an expected resale price based on the repair budget. A purchase decision may require professional appraisal, inspection, financial and legal advice. No numerical output from this worksheet substitutes for those steps.",
+          "Before using the calculator result, check that the same measurement and scope apply to each range, costs are current and identified, missing items are named, high values are at least the low values, contingency assumptions are explicit, and quotes have not been confused with fictional estimates. The original exercise should reconcile to subtotal $2,550–$3,850 and fifteen-percent totals $2,932.50–$4,427.50. The fourth-row scope exercise should reconcile to $3,139.50–$4,726.50. These anchors let a reader independently reproduce the arithmetic. The proper outcome is a clearer list of questions and costs, not a guarantee that a renovation can be completed for the displayed amount."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "compare-creative-ai-workflows-on-limited-hardware",
+    "category": "Digital files & visuals",
+    "title": "Compare creative AI workflows on limited hardware",
+    "description": "Use a fixed fictional poster brief and a repeatable device worksheet to compare online design and AI-assisted visual workflows without invented speed or hardware benchmarks.",
+    "tools": [
+      [
+        "canva",
+        "Canva"
+      ],
+      [
+        "adobe-firefly",
+        "Adobe Firefly"
+      ],
+      [
+        "image-compressor",
+        "Image Compressor & Resizer"
+      ],
+      [
+        "word-counter",
+        "Word Counter"
+      ],
+      [
+        "online-notepad",
+        "Online Notepad"
+      ]
+    ],
+    "sources": [
+      [
+        "Canva: Technical requirements",
+        "https://www.canva.com/en_gb/help/technical-requirements/"
+      ],
+      [
+        "Adobe Firefly: Technical requirements",
+        "https://helpx.adobe.com/firefly/web/get-started/learn-the-basics/technical-requirements.html"
+      ],
+      [
+        "Adobe Firefly: Generate images from text descriptions",
+        "https://helpx.adobe.com/firefly/web/work-with-images/generate-images/generate-images-from-text-descriptions.html"
+      ]
+    ],
+    "intro": "If your phone or computer has limited storage, it may be more practical to test a small browser-based creative task than to install a large application or begin with a long generated video. However, using a website does not eliminate memory, network, export, account or local file requirements. This guide defines an original fictional poster brief, compares a design-first workflow with an AI-image-first workflow, and shows how to record actual observations yourself. No benchmark has been performed on Canva or Adobe Firefly for this article, and no specific device is guaranteed to run either workflow. The aim is a fair, repeatable comparison that preserves your drafts and identifies the actual bottleneck.",
+    "sections": [
+      {
+        "heading": "Start from a brief small enough to test",
+        "paragraphs": [
+          "The test deliverable is one fictional square poster for a community book swap. Use a 1,080 by 1,080 pixel canvas if the chosen tool supports that dimension. Required words are “Books for Everyone”, “Saturday • 10 AM–Noon”, “Bring one book to swap”, and “Community reading room”. The target graphic shows three stacked books and a simple open space for readable text. These are invented event details, not an actual public announcement or an invitation. Use them solely as a miniature creative brief. You can complete the test without real photos, faces, unpublished logos, contact details or other information that you are not authorized to upload.",
+          "Create a folder for the small exercise containing the text brief, a worksheet and eventual exports. Save the wording in HABARI's Online Notepad or a local text file. The visual brief is fixed across both workflows: square composition, three identifiable books, no invented contact information, all four exact phrases, and a readable separation between title and event details. Add an optional test target of a final file size under 500 KB for a fictional delivery channel. This is a deliberately selected exercise constraint, not a universal platform requirement. The poster may need a larger file if readability or printing demands it. Keep the full-quality original when testing compression.",
+          "Use HABARI's Word Counter or a manual comparison to check the words, but do not depend on a word count alone. A poster can have the same number of words and still replace Saturday with Sunday. The project needs a text checklist with the exact phrases, a visual checklist and an export check. They are the same for both methods. Avoid changing the brief midway through the first test simply because a generation produces another interesting image. If you want to explore a new design, save it as a separate variant. Otherwise, a performance or quality comparison mixes workflow differences with changes in the task itself."
+        ]
+      },
+      {
+        "heading": "Check actual requirements before starting each workflow",
+        "paragraphs": [
+          "Canva's official technical-requirements page describes supported browsers, the need for JavaScript and a stable internet connection. Adobe Firefly's official technical-requirements page also lists supported operating systems, browser versions, memory and supported image formats; some image features have different desktop and mobile availability. Check both current pages on the day you run the test. Browser-based does not mean all old devices, operating systems or mobile browsers will support every feature. A product's minimum requirements are not a performance benchmark, and meeting them does not prove a complex project will work without interruptions.",
+          "On your own device, record whether you are using a phone, tablet or laptop, the operating system and browser version, approximate available local storage if you can check it safely, the network type, and whether the chosen account or plan exposes the desired features. Do not record any account password or access key. If the device's browser is unsupported, do not attempt dubious unofficial downloads or disable protections simply to force the test to proceed. If the internet connection repeatedly fails, treat that as part of your observed workflow constraint. A paused project is a better outcome than a lost file or unauthorized subscription purchase.",
+          "Look for the difference between an editor that runs in a browser tab and an export that creates a file on your device. An image may need to be downloaded, temporarily decoded, and then uploaded to another editor. Storage constraints can appear even when no desktop installation is necessary. Browser tabs still consume memory, and a large project with many images may be less responsive than a single poster. Close unrelated unused tabs if they are not needed and save your own work before doing so. This guide does not assert how much memory the providers actually use or how quickly they will respond on any particular device."
+        ]
+      },
+      {
+        "heading": "Workflow A: design-first using a compact layout",
+        "paragraphs": [
+          "Start with a blank square canvas in Canva, or an equivalent simple layout in the available editor, after verifying account access and the supported dimension. Add the headline, time, bring-one-book instruction and fictional location as editable text elements. Use a simple shape arrangement or an authorized visual for the stack of books. Place the title and event details with enough space that the poster remains readable when displayed at a small size. Do not use a generated image to supply the exact words; ordinary text layers allow individual corrections. This route can be completed without requesting a separately generated background image if a simple graphic meets the brief.",
+          "Record the minutes and actions you actually spend from opening the editor until the first complete preview, excluding unrelated interruptions or listing them separately. An editing pause, login issue or failed export is useful information. Do not compare only the time to click a button. If the interface offers export, choose a supported output format and save a clearly named full-quality file. Open the exported image independently, rather than relying only on the editor view, and check all four required phrases. If a selected template introduced extra promotional wording or a made-up location, remove the material before considering the design complete.",
+          "Fill a test row with workflow A, date, account-access status, preview created or not, number of text corrections, export attempted or not, actual output size, any failure and whether the content checklist passed. There is no prescribed completion time. The key result is whether the small controlled deliverable can be edited and exported on your device with reasonable effort. If the editor is unavailable, mark the test as blocked and preserve the brief. A tool's features may be useful on another supported device, but do not pretend this device completed a blocked workflow."
+        ]
+      },
+      {
+        "heading": "Workflow B: generate the visual before assembling the poster",
+        "paragraphs": [
+          "If Adobe Firefly's documented image-generation feature is available to your account and device, start with a text description of the image alone. An original test prompt is: “Square editorial illustration of three distinct stacked books on a pale warm background, books grouped on the lower right, generous plain space above and to the left for later text layout, no lettering, no logos, no recognizable people.” This is a fictional graphic brief and not an imitation of a particular artist or copyrighted design. Use the available aspect controls if appropriate. Download only an image that you are authorized to use, and verify any intended-use terms for your actual project.",
+          "Inspect the visual before proceeding. It should have three identifiable books and sufficient blank space. If the result contains accidental lettering or additional graphic elements that conflict with the brief, record the problem and decide whether to use a revised prompt or reject the image. Do not treat a particular generated result as guaranteed. Open the permitted selected image in an editor and add the four exact text phrases as real text layers. The additional download/import step may be beneficial or burdensome depending on the device and network. Keep the same layout dimensions and output checklist as workflow A, rather than changing to a larger image simply because it is available.",
+          "Record the elapsed time, number of generation attempts, number of imported assets, preview and export status, final size and content checklist result. If you cannot finish within your available storage, time or permitted usage limits, record the stage where you stopped. Do not create repeated huge jobs just to force a comparison, and do not purchase credits for the exercise without authorization. The alternative workflow is meant to isolate what a generated visual adds to a simple design task, not demonstrate that one service is universally better. A different brief may favor a different workflow."
+        ]
+      },
+      {
+        "heading": "Compare exported file sizes without claiming invented benchmarks",
+        "paragraphs": [
+          "Here is a separate synthetic file-size worksheet for arithmetic practice. Imagine an original image of exactly 1,500 KB and an exported version of 480 KB using the same decimal KB convention. The difference is 1,020 KB; 1,020 divided by 1,500 times one hundred equals 68 percent reduction. These numbers were constructed solely for the calculation and were not obtained from Canva, Adobe Firefly or a specific real file. If another hypothetical export measures 520 KB, it misses the mock 500 KB target by 20 KB even if it looks acceptable. The target is only one criterion; a smaller file with blurred event details may be less useful.",
+          "For a real export, measure the actual size and dimensions and use consistent units. File managers may report KB or KiB differently; where possible compare byte counts. HABARI's Image Compressor and Resizer can help create a smaller copy from an authorized image, but preserve the original first. Resize or adjust quality in a separate test copy, then view the actual output at an ordinary phone display size. Zoom in afterward to make sure the text remains clean and no important edge or transparency has changed. If needed, keep a larger readable file rather than pretending that meeting the target is more important than conveying the information.",
+          "A storage worksheet can include the number of intermediate images, combined byte count, final file size and space available before and after the task. For another invented example, two intermediate files are 800 KB and 1,200 KB and one final file is 480 KB. Together they account for 2,480 KB of saved example assets. The browser's cache and working memory are not included. Do not describe the sum as the total resources the workflow consumed. A fair comparison uses observed file sizes, not estimated resource usage disguised as a measurement. Delete only your own unnecessary test copies after confirming that the required final and original files are preserved."
+        ]
+      },
+      {
+        "heading": "Decide using a transparent test record",
+        "paragraphs": [
+          "Make a two-column comparison with one row each for feature access, preview success, recorded time, design corrections, generated visual corrections, export success, size and four-text-phrase accuracy. Keep device and network conditions visible. If an interruption occurred in one run but not the other, note it rather than reporting a definitive speed ranking. You can repeat the exercise once under similar conditions and compare the actual recorded values, but no small test guarantees future performance with a different file, model, service plan or network. An unanswered or blocked row is an honest result, not a failure that must be hidden.",
+          "The completed poster must contain the four stated phrases, clearly communicate its invented timing and instruction, use only authorized visual material, and remain readable in an exported copy. The independent file-size exercise should return a 68 percent reduction from 1,500 to 480 KB and the example asset total of 2,480 KB. Neither numerical exercise constitutes a provider benchmark. Use the provider's current system requirements, preserve editable drafts and test a small workload before investing time or money in a more complicated project. A simple design-first approach can be preferable when exact text and minimal transfers matter, while generation-first may add visual options if your environment and usage rights support it."
+        ]
+      }
+    ]
   }
 ];

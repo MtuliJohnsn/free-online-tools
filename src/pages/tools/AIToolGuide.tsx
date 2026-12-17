@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { CopyButton } from '@/components/ui/CopyButton';
 import { guideNavigation } from '@/data/guideNavigation';
 import { REVIEWED_WORKFLOWS } from '@/data/reviewedAIWorkflows';
+import { LEARNING_GUIDE_INDEX } from '@/data/learningGuideIndex';
 import { ArrowUpRight, CheckCircle2, ExternalLink, HelpCircle, Lightbulb, ListChecks, ShieldAlert } from 'lucide-react';
 import { Link, useLocation } from '@/lib/router';
 import { useDocumentMeta } from '@/lib/useDocumentMeta';
@@ -1495,6 +1496,7 @@ export function AIToolGuide() {
   const practicalExample = guide ? getPracticalExample(slug) : null;
   const reviewed = REVIEWED_WORKFLOWS[slug];
   const navigation=guideNavigation(slug);
+  const learningGuides=LEARNING_GUIDE_INDEX.filter(guide=>guide.tools.some(([toolSlug])=>toolSlug===slug));
 
   useDocumentMeta({
     title: guide ? `${name} AI Tool Guide: Uses and How to Get Started` : 'AI Tool Guide',
@@ -1575,6 +1577,8 @@ export function AIToolGuide() {
           <GuideExercise key={slug} exercise={reviewed.exercise} />
         </>
       )}
+
+      {learningGuides.length > 0 && <section className="habari-paper rounded-2xl p-5 sm:p-6" aria-labelledby="ai-learning-guides-title"><h2 id="ai-learning-guides-title" className="text-xl font-bold text-slate-900">Learn with a detailed guide</h2><ul className="mt-4 space-y-3">{learningGuides.map(guide=><li key={guide.slug}><Link className="font-semibold text-indigo-700 underline" to={'/guides/'+guide.slug}>{guide.title}</Link><p className="mt-1 text-sm leading-6 text-slate-600">{guide.description}</p></li>)}</ul></section>}
 
       {COMPARISONS[slug] && (
         <section className="rounded-2xl border border-slate-200 p-6">

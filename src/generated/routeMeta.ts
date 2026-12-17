@@ -872,5 +872,25 @@ export const routeMeta: Record<string, RouteMetadata> = {
   "/guides/estimate-ai-api-costs-with-your-own-rates": {
     "title": "Estimate an AI API budget with your own token rates | HABARI",
     "description": "Calculate a fictional API workload from input/output token counts, distinguish estimate from billed usage and model retries, longer prompts and parallel request variants."
+  },
+  "/guides/compare-fixed-rate-loan-terms": {
+    "title": "Compare fixed-rate loan terms with a payment worksheet | HABARI",
+    "description": "Reproduce a fictional loan amortization schedule, compare term lengths and separate monthly payments, interest, fees and total borrowing costs."
+  },
+  "/guides/plan-savings-goal-with-a-realistic-timeline": {
+    "title": "Plan a savings goal with a realistic timeline | HABARI",
+    "description": "Create a fictional savings worksheet with starting funds, monthly deposits and changing goals; compare a no-interest baseline with clearly labeled assumptions."
+  },
+  "/guides/estimate-break-even-pricing-for-an-online-store": {
+    "title": "Estimate break-even pricing for a small online store | HABARI",
+    "description": "Model an invented order's product cost, fulfillment, payment charges and loss allowance, then test price, shipping and sales-volume assumptions."
+  },
+  "/guides/estimate-property-renovation-cost-ranges": {
+    "title": "Estimate property renovation cost ranges without overpromising | HABARI",
+    "description": "Build a fictional itemized repair worksheet, compare low and high estimates and reconcile scope gaps before relying on a renovation budget."
+  },
+  "/guides/compare-creative-ai-workflows-on-limited-hardware": {
+    "title": "Compare creative AI workflows on limited hardware | HABARI",
+    "description": "Use a fixed fictional poster brief and a repeatable device worksheet to compare online design and AI-assisted visual workflows without invented speed or hardware benchmarks."
   }
 };

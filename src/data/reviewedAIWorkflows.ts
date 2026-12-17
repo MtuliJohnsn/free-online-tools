@@ -1283,4 +1283,128 @@ export const REVIEWED_WORKFLOWS: Record<string, ReviewedWorkflow> = {
       ]
     }
   },
+  "adcreative-ai": {
+    "title": "Compare two ad layouts against a factual product brief",
+    "checked": "December 17, 2026",
+    "context": "AdCreative.ai's documentation describes creating a brand, preparing a social creative project, setting its format, supplying text and imagery, and downloading selected results. A small fictional product is sufficient for reviewing the designs without connecting a real ad account or spending on a campaign. The purpose of the exercise is checking readability and factual accuracy before considering an ad, not measuring sales performance.",
+    "steps": [
+      "Create a fictional brand brief for a reusable desk tray using only authorized assets. Specify one exact feature: it has three compartments. Set a square creative format if available. Provide the exact headline 'Three spaces. One tidy tray.' and a short neutral caption; leave pricing, discounts and customer claims out because none are verified.",
+      "Generate or draft two variants, if permitted by your plan. Evaluate one with a close product view and one with a straightforward arrangement on a desk. In each preview, check that the product actually has three compartments, the headline is legible at a small size and the text makes no invented guarantee about durability or results.",
+      "Before downloading, check the selected format, actual media rights and any account-specific export terms. Save only authorized outputs, and keep the fictional brief next to them. Do not connect or post to advertising accounts merely to complete this exercise. A stylistically appealing image is not evidence of a higher conversion rate."
+    ],
+    "caution": "This is a documentation-based review exercise, not a tested ad campaign or revenue projection. Generated product images can misrepresent a feature. Rights, plan limits and advertising requirements need separate verification for real use; a proposed ad must be truthful and checked against the actual product.",
+    "sources": [
+      {
+        "label": "AdCreative.ai: Add a brand",
+        "url": "https://help.adcreative.ai/en/articles/5713533-how-to-add-a-brand"
+      },
+      {
+        "label": "AdCreative.ai: Create social creatives",
+        "url": "https://help.adcreative.ai/en/articles/6539834-how-to-create-social-creatives"
+      },
+      {
+        "label": "AdCreative.ai: Download generated posts",
+        "url": "https://help.adcreative.ai/en/articles/5716990-how-can-i-download-generated-posts"
+      }
+    ],
+    "exercise": {
+      "input": "Two square poster concepts for an invented three-compartment desk tray. Headline: Three spaces. One tidy tray. No price, testimonials, durability claims, endorsements or campaign publication.",
+      "expected": "Both layout options preserve the three-compartment requirement and exact headline. A separate inspection flags any generated feature mismatch or unreadable text. Neither design is assigned a predicted sales rate.",
+      "checks": [
+        "Exactly three compartments, not an extra one",
+        "Headline accurate and legible",
+        "No unsupported commercial claims",
+        "No ad account connection or publication during practice"
+      ]
+    }
+  },
+  "lalal-ai": {
+    "title": "Inspect stem separation using an original audio sample",
+    "checked": "December 17, 2026",
+    "context": "LALAL.AI describes uploading a supported audio or video file, choosing a separation type, listening to stem previews and downloading processed outputs under applicable account terms. To evaluate a result, use a short recording you made and are authorized to share rather than a commercial song or another person's recorded voice. The preview is a chance to identify bleed, missing notes or processing artifacts before deciding whether a full export is appropriate.",
+    "steps": [
+      "Make or obtain an authorized original 20-second test file consisting of a simple original vocal phrase and an original percussion or accompaniment part, with three sections: accompaniment only, both together, and accompaniment only. Save a reference note containing the times and what each segment contains. Never upload a private conversation or protected recording without permission.",
+      "If the provider's current account options permit, choose separation appropriate to the material and review each available preview with the original timing in mind. Listen for voice leaking into the accompaniment stem, accompaniment intruding on the voice stem, or gaps and audible artifacts. Mark the affected segment rather than making a blanket claim that the audio was perfectly isolated.",
+      "Only if the preview meets your task requirements and you have the applicable rights and plan access, consider downloading the permitted outputs. Keep the original file and record the actual selected format and duration. Do not assume that converting or separating another person's recording changes its underlying rights."
+    ],
+    "caution": "No audio was uploaded or listened to while preparing this guide. Separation quality varies by recording and model, and isolated stems may still contain traces of other material. Use recordings you have permission to process and share; do not claim the result is public domain, original to you, or freely redistributable merely because a separation tool produced it.",
+    "sources": [
+      {
+        "label": "LALAL.AI: Stem splitter",
+        "url": "https://www.lalal.ai/stem-splitter/"
+      },
+      {
+        "label": "LALAL.AI: Instrumental track workflow",
+        "url": "https://www.lalal.ai/guides/how-to-create-an-instrumental-track/"
+      }
+    ],
+    "exercise": {
+      "input": "Original authorized 20-second sample: 0–5 seconds simple accompaniment only; 5–15 seconds voice and accompaniment; 15–20 seconds accompaniment only. Inspect the separated previews for missing material, bleed, and timing.",
+      "expected": "The inspection worksheet has three contiguous intervals and notes observed quality for each available stem, especially the middle section. It distinguishes the intended separation from actual listening observations; no perfect separation claim is made.",
+      "checks": [
+        "Three intervals totaling 20 seconds",
+        "Original sample and permissions confirmed",
+        "Bleed and artifacts assessed with actual listening",
+        "No invented output result or assertion of redistribution rights"
+      ]
+    }
+  },
+  "fliki": {
+    "title": "Verify the facts and timing in a short script-to-video draft",
+    "checked": "December 17, 2026",
+    "context": "Fliki's current documentation describes a script-to-video workflow with adjustable scene, media, narration, format and caption settings. A tiny educational script with specific, checkable claims is preferable to a long generated script that is hard to audit. This exercise uses invented activity instructions whose exact numbers and sequence must survive the transformation into a video.",
+    "steps": [
+      "Prepare a three-part script for an imaginary craft sorting activity. Scene one says 'Set out four empty trays.' Scene two says 'Put three paper shapes in each tray.' Scene three says 'Check that there are twelve shapes in total.' Add visual instructions for four trays and paper shapes, without private reference images or existing characters. Choose a supported format and scene controls if available.",
+      "Review the preview before exporting. Compare narration, captions and visible quantities separately: a generated image might depict five trays even if the voice correctly says four. A caption might replace twelve with twenty due to an incorrect transcription. Inspect the beginning, transitions and ending, and note any corrections needed rather than treating the script as proof that the final visual is correct.",
+      "If you intend to export, check current plan limits, format, media rights and permissions first. Open the permitted finished file and check intelligibility and captions against the script. Keep the editable script and corrections log. Do not publish the output automatically or invent an actual rendering time."
+    ],
+    "caution": "This exercise is a verification plan, not evidence that a video has been produced or rendered. Actual available media and export choices depend on plan and product behavior. Generated people, voices and stock media need appropriate rights and responsible use. Never assume the video is accurate just because the input script was correct.",
+    "sources": [
+      {
+        "label": "Fliki: Script to video workflow",
+        "url": "https://fliki.ai/text-to-video"
+      },
+      {
+        "label": "Fliki: Product guide",
+        "url": "https://fliki.ai/guide"
+      }
+    ],
+    "exercise": {
+      "input": "Three fictional scenes: Set out four empty trays. Put three paper shapes in each tray. Check that there are twelve shapes in total. Include visible captions, no real people, and no extra instructions.",
+      "expected": "The narrated and captioned sequence matches the script. A correct illustrative count is four trays with three shapes each, totaling twelve. Generated media that conflicts with the count is corrected or rejected before export.",
+      "checks": [
+        "Three scenes in correct order",
+        "Four trays × three shapes = twelve",
+        "Caption and spoken values independently checked",
+        "Actual export rights checked; no invented video result"
+      ]
+    }
+  },
+  "framer-ai": {
+    "title": "Review a one-page site draft at multiple screen widths",
+    "checked": "December 17, 2026",
+    "context": "Framer documents a preview mode for checking the way a site behaves across breakpoints and interactions before publishing. An AI-assisted initial layout is only a starting point; missing navigation, invented contact links and text clipping can remain even when a page looks polished at one width. Use a fictional one-page library swap notice whose content and navigation can be checked without deploying or connecting a domain.",
+    "steps": [
+      "Draft a private sample project with a heading 'Book Swap', description 'Bring one book on Saturday', three section headings 'When', 'What to bring', and 'Questions', and a button labeled 'View details' that links to the When section. Use fictional copy with no actual names, phone numbers or event registration promises. If using AI assistance, ask it to preserve the given facts, and remove any invented locations or links.",
+      "Use the documented preview controls to inspect a wide desktop view and a narrow phone view, along with intermediate widths where practical. Check that the headline fits, the button remains visible and its target works, content can be read without unintended horizontal scrolling, and the section order remains understandable. Record the screen widths and any observed issue rather than assuming the default breakpoints cover every device.",
+      "Keep publication separate from the design test. If sharing a preview, verify the intended access settings. Review actual navigation paths, accessible labels, privacy implications and any form or integration behavior before approving a real site. A private prototype does not prove that a public deployment, form submission or search indexing is configured."
+    ],
+    "caution": "This workflow describes an exercise against documented preview features, not a site actually published or tested in Framer. Design and AI capabilities, sharing options and site publishing can vary. Generated text and links require review; never connect a real domain, publish, or collect visitor information without authorization.",
+    "sources": [
+      {
+        "label": "Framer: Previewing your site",
+        "url": "https://www.framer.com/help/articles/how-to-preview-your-site/"
+      }
+    ],
+    "exercise": {
+      "input": "Private fictional Book Swap page. Three sections: When, What to bring, Questions. 'View details' should navigate to When. Check at example widths 360, 768 and 1280 pixels, or the closest supported preview controls, and record observations.",
+      "expected": "The checklist confirms whether each required section and navigation target appears without clipping at the tested widths. Blocked or untested behavior is explicitly marked, and no live URL or publishing result is invented.",
+      "checks": [
+        "All required content present",
+        "Button target verified in preview",
+        "Three screen widths reviewed or limitations recorded",
+        "No publication or connected domain during exercise"
+      ]
+    }
+  },
 };

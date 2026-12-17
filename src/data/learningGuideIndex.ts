@@ -531,5 +531,113 @@ export const LEARNING_GUIDE_INDEX = [
         "Percentage Calculator"
       ]
     ]
+  },
+  {
+    "slug": "compare-fixed-rate-loan-terms",
+    "category": "Everyday calculations",
+    "title": "Compare fixed-rate loan terms with a payment worksheet",
+    "description": "Reproduce a fictional loan amortization schedule, compare term lengths and separate monthly payments, interest, fees and total borrowing costs.",
+    "tools": [
+      [
+        "loan-calculator",
+        "Loan Calculator"
+      ],
+      [
+        "online-notepad",
+        "Online Notepad"
+      ],
+      [
+        "percentage-calculator",
+        "Percentage Calculator"
+      ]
+    ]
+  },
+  {
+    "slug": "plan-savings-goal-with-a-realistic-timeline",
+    "category": "Everyday calculations",
+    "title": "Plan a savings goal with a realistic timeline",
+    "description": "Create a fictional savings worksheet with starting funds, monthly deposits and changing goals; compare a no-interest baseline with clearly labeled assumptions.",
+    "tools": [
+      [
+        "savings-goal-calculator",
+        "Savings Goal Calculator"
+      ],
+      [
+        "online-notepad",
+        "Online Notepad"
+      ],
+      [
+        "percentage-calculator",
+        "Percentage Calculator"
+      ]
+    ]
+  },
+  {
+    "slug": "estimate-break-even-pricing-for-an-online-store",
+    "category": "Everyday calculations",
+    "title": "Estimate break-even pricing for a small online store",
+    "description": "Model an invented order's product cost, fulfillment, payment charges and loss allowance, then test price, shipping and sales-volume assumptions.",
+    "tools": [
+      [
+        "seller-profit-calculator",
+        "Seller Profit Calculator"
+      ],
+      [
+        "business-expense-calculator",
+        "Business Expense Calculator"
+      ],
+      [
+        "online-notepad",
+        "Online Notepad"
+      ]
+    ]
+  },
+  {
+    "slug": "estimate-property-renovation-cost-ranges",
+    "category": "Everyday calculations",
+    "title": "Estimate property renovation cost ranges without overpromising",
+    "description": "Build a fictional itemized repair worksheet, compare low and high estimates and reconcile scope gaps before relying on a renovation budget.",
+    "tools": [
+      [
+        "renovation-budget-planner",
+        "Renovation Budget Planner"
+      ],
+      [
+        "online-notepad",
+        "Online Notepad"
+      ],
+      [
+        "percentage-calculator",
+        "Percentage Calculator"
+      ]
+    ]
+  },
+  {
+    "slug": "compare-creative-ai-workflows-on-limited-hardware",
+    "category": "Digital files & visuals",
+    "title": "Compare creative AI workflows on limited hardware",
+    "description": "Use a fixed fictional poster brief and a repeatable device worksheet to compare online design and AI-assisted visual workflows without invented speed or hardware benchmarks.",
+    "tools": [
+      [
+        "canva",
+        "Canva"
+      ],
+      [
+        "adobe-firefly",
+        "Adobe Firefly"
+      ],
+      [
+        "image-compressor",
+        "Image Compressor & Resizer"
+      ],
+      [
+        "word-counter",
+        "Word Counter"
+      ],
+      [
+        "online-notepad",
+        "Online Notepad"
+      ]
+    ]
   }
 ] as const;

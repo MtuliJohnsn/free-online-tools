@@ -4,7 +4,7 @@
 
 Single niche: practical digital productivity and free browser tools. Preserve all existing utilities and games, and keep the legal Free Movies guide available. Do not publish incomplete content or delete a functional tool because it contains fewer than 600 words. The requested 1,200-word article target is an internal editorial goal, not Google policy. Quality, originality, accuracy and user usefulness are more important than a word count.
 
-This branch proposes twenty-five full-length guides in six editorial batches. They are prepared with original fictional examples and source links; they are not independently human-reviewed, and no personal experience or credentials are asserted. Until the owner approves publication, treat these as review candidates. The remaining topics below are an internal editorial queue, not live placeholder pages. Drafts must not be added to the sitemap.
+This branch proposes thirty full-length guides in seven editorial batches. They are prepared with original fictional examples and source links; they are not independently human-reviewed, and no personal experience or credentials are asserted. Until the owner approves publication, treat these as review candidates. All 30 roadmap manuscripts are present in the draft branch; this does not establish that the public site is ready. Content requires human review and explicit publication approval.
 
 ## 30-article roadmap
 
@@ -25,16 +25,16 @@ This branch proposes twenty-five full-length guides in six editorial batches. Th
 | 13 | Evaluate a GPA scenario accurately | Worked fictional credits and institutional policy limitations | Draft in branch |
 | 14 | Practice arithmetic and diagnose mistakes | Original problem set, worked solutions and error categories | Draft in branch |
 | 15 | Compare sale prices including fees and shipping | Original checkout comparison, sensitivity examples | Draft in branch |
-| 16 | Compare fixed-rate loan terms | Synthetic amortization example with authoritative definitions | Planned |
-| 17 | Plan a savings goal with a realistic timeline | Original contribution-change worksheet; no investment promises | Planned |
-| 18 | Estimate break-even pricing for a small online store | Original unit cost and shipping stress test | Planned |
+| 16 | Compare fixed-rate loan terms | Synthetic amortization example with authoritative definitions | Draft in branch |
+| 17 | Plan a savings goal with a realistic timeline | Original contribution-change worksheet; no investment promises | Draft in branch |
+| 18 | Estimate break-even pricing for a small online store | Original unit cost and shipping stress test | Draft in branch |
 | 19 | Calculate net shift hours across midnight | Original time cards, unpaid breaks and policy caveats | Draft in branch |
-| 20 | Explore property renovation costs without overpromising | Fictional itemized cost and uncertainty ranges; no deal recommendation | Planned |
+| 20 | Explore property renovation costs without overpromising | Fictional itemized cost and uncertainty ranges; no deal recommendation | Draft in branch |
 | 21 | Turn messy notes into an AI-ready prompt | Original non-sensitive prompt, expected output checklist | Draft in branch |
 | 22 | Remove sensitive details before using an AI service | Synthetic examples, limitations and manual inspection | Draft in branch |
 | 23 | Estimate an AI API budget with your own rates | Calculated scenario and input/output assumptions | Draft in branch |
 | 24 | Evaluate AI answers against source material | Fictional reading and explicit scoring rubric | Draft in branch |
-| 25 | Compare creative AI workflows on limited hardware | Documented requirements and reproducible workload, no invented benchmarks | Planned |
+| 25 | Compare creative AI workflows on limited hardware | Documented requirements and reproducible workload, no invented benchmarks | Draft in branch |
 | 26 | Make a QR code that still scans after printing | Original sizing calculations and six-cell scan worksheet | Draft in branch |
 | 27 | Validate JSON without losing important data | Original inventory fixtures, precision and reconciliation exercise | Draft in branch |
 | 28 | Compress an image while preserving readability | Original visual quality checklist and measurable sample file sizes | Draft in branch |
@@ -54,7 +54,7 @@ This branch proposes twenty-five full-length guides in six editorial batches. Th
 
 ## Existing pages and pruning
 
-A public URL count is not an article count. The existing 82 utilities, 100 third-party AI guides and 10 top-level pages have different purposes. Do not indiscriminately remove interactive tools, legal pages, directories or the Free Movies guide. First assess the 50 AI guides not labeled as documentation-reviewed: evaluate substantive original workflow, provider source links, distinct task examples, duplicate content and current claims. Improve useful guide pages; only propose unpublishing confirmed placeholders or thin duplicates, with a URL-by-URL rationale and redirect/noindex plan where appropriate. The current sprint does not unpublish any route.
+A public URL count is not an article count. The existing 82 utilities, 100 third-party AI guides and 10 top-level pages have different purposes. Do not indiscriminately remove interactive tools, legal pages, directories or the Free Movies guide. First assess the 46 AI guides not labeled as documentation-reviewed: evaluate substantive original workflow, provider source links, distinct task examples, duplicate content and current claims. Improve useful guide pages; only propose unpublishing confirmed placeholders or thin duplicates, with a URL-by-URL rationale and redirect/noindex plan where appropriate. The current sprint does not unpublish any route.
 
 ## Launch and approval gates
 

@@ -22,6 +22,7 @@ try {
  compile('src/lib/qrTools.ts','qrTools.mjs');
  compile('src/lib/devtools.ts','devtools.mjs');
  compile('src/lib/calculators.ts','calculators.mjs');
+ compile('src/lib/sellerPricing.ts','sellerPricing.mjs');
  compile('src/lib/chessGame.ts','chessGame.mjs');
  compile('src/lib/boardGames.ts','boardGames.mjs');
  compile('src/lib/extraFreeTools.ts','extraFreeTools.mjs');
@@ -75,6 +76,7 @@ try {
  console.log('Chess legal move/perft, board-game logic, chase, trail and six extra utility checks passed');
  const dev=await import(pathToFileURL(resolve(temp,'devtools.mjs')).href);
  const calc=await import(pathToFileURL(resolve(temp,'calculators.mjs')).href);
+ const {calculateSellerPricing}=await import(pathToFileURL(resolve(temp,'sellerPricing.mjs')).href);
  // Legacy utility boundary checks, including Unicode and inserted/deleted lines.
  const inserted=dev.computeDiff('alpha\nbeta\ngamma','alpha\nnew\nbeta\ngamma');
  assert.deepEqual(inserted.map(row=>[row.type,row.text]),[['equal','alpha'],['added','new'],['equal','beta'],['equal','gamma']]);
@@ -513,5 +515,31 @@ try {
  assert.equal(f.approximateTokens('Sort the bins by label.',4),6);assert.equal(f.approximateTokens('Sort the bins by label.',3),8);
  assert.deepEqual([18-7,12-5,9-3,15-4],[11,7,6,11]);assert.equal(11+8+5+11,35);
  console.log('Editorial grocery, GPA, shift, privacy, token-budget and inventory fixtures passed');
+
+ // Phase 7 independently reproducible loan, savings, pricing, renovation and visual worksheets.
+ const loanGuideA=calc.buildLoanSchedule(6000,6,24),loanGuideB=calc.buildLoanSchedule(6000,6,36),loanGuideC=calc.buildLoanSchedule(6000,7.5,24);
+ const twoDecimals=value=>Number(value.toFixed(2));
+ assert.deepEqual([loanGuideA,loanGuideB,loanGuideC].map(x=>[twoDecimals(x.monthlyPayment),twoDecimals(x.totalPaid),twoDecimals(x.totalInterest)]),[[265.92,6382.17,382.17],[182.53,6571.14,571.14],[270,6479.94,479.94]]);
+ approx(loanGuideA.rows[0].interest,30);assert.equal(twoDecimals(loanGuideA.rows[11].balance),3089.75);
+ for(const schedule of [loanGuideA,loanGuideB,loanGuideC]){approx(schedule.rows.reduce((n,row)=>n+row.principal,0),6000);approx(schedule.rows.at(-1).balance,0);}
+ approx(calc.buildLoanSchedule(6000,0,24).monthlyPayment,250);assert.equal(twoDecimals(calc.buildLoanSchedule(6120,6,24).totalPaid),6509.81);
+ const savingsGuide=finance.savingsEstimate({goal:170000,balance:30000,monthly:14000,rate:0,months:10});
+ assert.equal(savingsGuide.required,14000);assert.equal(savingsGuide.projected,170000);assert.equal(savingsGuide.estimatedInterest,0);
+ assert.equal(finance.savingsEstimate({goal:100000,balance:20000,monthly:0,rate:0,months:6}).required,13334);
+ assert.equal(finance.savingsEstimate({goal:170000,balance:108000,monthly:14000,rate:0,months:4}).required,15500);
+ approx(finance.savingsEstimate({goal:70000,balance:50000,monthly:10000,rate:240,months:2}).projected,70220.2);
+ const sellerGuide=calculateSellerPricing({price:19,productCost:5.4,shipping:4.8,advertising:2.2,fixedFee:.3,feePercent:3,reservePercent:5,targetMargin:20});
+ approx(sellerGuide.contribution,4.78);assert.equal(sellerGuide.breakEvenPrice,13.81);assert.equal(sellerGuide.targetPrice,17.64);
+ const stressedSeller=calculateSellerPricing({price:19,productCost:5.4,shipping:7.2,advertising:2.2,fixedFee:.3,feePercent:3,reservePercent:5,targetMargin:20});
+ approx(stressedSeller.contribution,2.38);assert.equal(stressedSeller.breakEvenPrice,16.42);assert.equal(stressedSeller.targetPrice,20.98);assert.equal(Math.ceil(95.6/.58),165);
+ const renovationGuide=[{low:90000,high:130000},{low:140000,high:210000},{low:25000,high:45000}];
+ assert.deepEqual(property.renovationEstimate(renovationGuide,1500),{subtotalLow:255000,subtotalHigh:385000,bufferLow:38250,bufferHigh:57750,totalLow:293250,totalHigh:442750});
+ const expandedRenovation=property.renovationEstimate([...renovationGuide,{low:18000,high:26000}],1500);
+ assert.equal(expandedRenovation.totalLow,313950);assert.equal(expandedRenovation.totalHigh,472650);
+ const narrowedRenovation=property.renovationEstimate([...renovationGuide.slice(0,2),{low:32000,high:32000}],1500);
+ assert.equal(narrowedRenovation.totalLow,301300);assert.equal(narrowedRenovation.totalHigh,427800);
+ approx((1500-480)/1500*100,68);assert.equal(800+1200+480,2480);
+ assert.equal(4*3,12);assert.equal(5+10+5,20);
+ console.log('Editorial loan, savings, seller pricing, renovation and visual worksheet fixtures passed');
  console.log('Practical utilities tests passed, including date, UTM, text cleanup, JSON/JSONL, subtitle, and image to PDF operations');
 } finally { rmSync(temp,{recursive:true,force:true}); }
