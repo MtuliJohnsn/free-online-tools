@@ -63,7 +63,7 @@ export function FreeMoviesPage() {
         </div>
       </PageHeader>
 
-      <section className="bg-slate-950">
+      <section className="habari-masthead relative overflow-hidden text-white">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:py-14">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-cyan-300">Your next watch starts here</p>

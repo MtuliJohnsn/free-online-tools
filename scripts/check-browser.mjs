@@ -16,6 +16,8 @@ assert.equal(utilities.length,68);
 const routeSource=readFileSync('src/generated/routeMeta.ts','utf8');
 const routes=JSON.parse(routeSource.slice(routeSource.indexOf('= {')+2).trim().replace(/;$/,''));
 const mainRoutes=Object.keys(routes).filter(path=>!path.startsWith('/tools/'));
+const aiRoutes=Object.keys(routes).filter(path=>path.startsWith('/tools/')&&!utilities.includes(path));
+assert.equal(aiRoutes.length,100);
 const server=spawn(process.execPath,['node_modules/vite/bin/vite.js','preview','--host','127.0.0.1','--port','4173','--strictPort'],{stdio:'inherit'});
 let browser;
 try {
@@ -52,9 +54,10 @@ try {
   }
   await page.close();
  }
- await audit(mobile,[...mainRoutes,...utilities],true);
- await audit(desktop,[...mainRoutes,...utilities]);
- console.log('Browser page render checks passed:',checked.length,'page/viewport combinations;',utilities.length,'utilities at mobile and desktop widths');
+ await audit(mobile,[...mainRoutes,...utilities,...aiRoutes],true);
+ await audit(desktop,[...mainRoutes,...utilities,...aiRoutes]);
+ assert.equal(checked.length,Object.keys(routes).length*2);
+ console.log('Browser page render checks passed:',checked.length,'page/viewport combinations;',utilities.length,'utilities and',aiRoutes.length,'AI guides at mobile and desktop widths');
  // Reject mobile page-wide overflow and inspect the named routes.
  assert.deepEqual(overflow,[],'Mobile viewport overflow; inspect named routes');
  const page=await desktop.newPage();
@@ -159,6 +162,62 @@ try {
  await page.getByText('3.50 / 4.00',{exact:true}).waitFor();
  await page.getByRole('combobox',{name:'Grade for course 2',exact:true}).selectOption('A');
  await page.getByText('4.00 / 4.00',{exact:true}).waitFor();
+ await tool('english-vocabulary-quiz');
+ assert.equal(await page.getByRole('button',{name:'Advanced',exact:true}).getAttribute('aria-pressed'),'true');
+ await page.getByRole('button',{name:'Expert',exact:true}).click();
+ await page.getByLabel('Questions per round').selectOption('20');
+ await page.getByRole('heading',{name:'Question 1 of 20',exact:true}).waitFor();
+ await page.getByLabel('Questions per round').selectOption('10');
+ const originalVocabulary=readFileSync('src/lib/everydayPlus.ts','utf8');
+ const vocabRows=new Map(originalVocabulary.split('\n').filter(line=>line.trim().startsWith('["')&&line.trim().endsWith('],')).map(line=>JSON.parse(line.trim().slice(0,-1))).map(row=>[row[0],row]));
+ for(let i=0;i<10;i++){
+   await page.getByRole('heading',{name:'Question '+(i+1)+' of 10',exact:true}).waitFor();
+   const prompt=await page.getByTestId('vocab-question').innerText();
+   const entry=vocabRows.get(prompt);assert.ok(entry,'Expert question comes from original bank');
+   await page.getByTestId('vocab-option').getByText(entry[i===0?2:1],{exact:true}).click();
+   await page.getByRole('button',{name:i===9?'See score':'Next question',exact:true}).click();
+ }
+ await page.getByText('90%',{exact:true}).waitFor();
+ await page.getByRole('button',{name:'Practice missed questions'}).click();
+ await page.getByRole('heading',{name:'Question 1 of 1',exact:true}).waitFor();
+ const reviewPrompt=await page.getByTestId('vocab-question').innerText();
+ await page.getByTestId('vocab-option').getByText(vocabRows.get(reviewPrompt)[1],{exact:true}).click();
+ await page.getByRole('button',{name:'See score',exact:true}).click();
+ await page.getByText('100%',{exact:true}).waitFor();
+ console.log('Expert vocabulary default/levels, 10/20 rounds, score and missed-question retry passed');
+ await tool('flashcard-study');
+ await page.getByRole('button',{name:'Load vocabulary deck (12)',exact:true}).click();
+ await page.getByText('12 cards ready',{exact:true}).waitFor();
+ await page.getByRole('button',{name:'Clear draft',exact:true}).click();
+ for(const [front,back] of [['Sample question one','First answer'],['Sample question two','Second answer']]){
+   await page.getByLabel('Question or term',{exact:true}).fill(front);
+   await page.getByLabel('Answer or definition',{exact:true}).fill(back);
+   await page.getByRole('button',{name:'Add card',exact:true}).click();
+ }
+ await page.getByText('2 cards ready',{exact:true}).waitFor();
+ await page.getByRole('button',{name:'Save deck on this device',exact:true}).click();
+ await page.getByText('Deck saved in this browser.',{exact:true}).waitFor();
+ await page.reload();await page.getByTestId('habari-interactive-tool').waitFor();
+ await page.getByText('2 cards ready',{exact:true}).waitFor();
+ await page.getByRole('button',{name:'Start studying',exact:true}).click();
+ assert.equal(await page.getByTestId('flashcard-text').innerText(),'Sample question one');
+ await page.getByRole('button',{name:'Reveal answer',exact:true}).click();
+ assert.equal(await page.getByTestId('flashcard-text').innerText(),'First answer');
+ await page.getByRole('button',{name:'Study again',exact:true}).click();
+ assert.equal(await page.getByTestId('flashcard-text').innerText(),'Sample question two');
+ await page.getByRole('button',{name:'Reveal answer',exact:true}).click();
+ await page.getByRole('button',{name:'I knew it',exact:true}).click();
+ assert.equal(await page.getByTestId('flashcard-text').innerText(),'Sample question one');
+ await page.getByRole('button',{name:'Reveal answer',exact:true}).click();
+ await page.getByRole('button',{name:'I knew it',exact:true}).click();
+ await page.getByRole('heading',{name:'Deck completed',exact:true}).waitFor();
+ await page.getByRole('button',{name:'Edit deck',exact:true}).click();
+ await page.getByRole('button',{name:'Remove saved deck',exact:true}).click();
+ await page.getByRole('button',{name:'Paste list',exact:true}).click();
+ await page.getByLabel('Your flashcard deck',{exact:true}).fill('Paste question | Paste answer');
+ await page.getByRole('button',{name:'Start studying',exact:true}).click();
+ await page.getByText('Paste question',{exact:true}).waitFor();
+ console.log('Flashcard visual builder, local save, reveal, retry, completion and paste list passed');
  await tool('online-notepad');
  await page.getByLabel('Your notes').fill('A temporary test note.');
  await page.getByRole('button',{name:'Save note on this device'}).click();
@@ -204,6 +263,22 @@ try {
  const mobileHabitLayout=await navigation.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,tableWidth:document.querySelector('[aria-label="Weekly habit table"]')?.clientWidth}));
  assert.ok(mobileHabitLayout.scroll<=mobileHabitLayout.width+4 && mobileHabitLayout.tableWidth<=mobileHabitLayout.width,'Populated habit table must not extend beyond the mobile viewport');
  console.log('Mobile habit tracking and contained table passed');
+ await navigation.goto(BASE+'/tools/flashcard-study');
+ await navigation.getByTestId('habari-interactive-tool').waitFor();
+ await navigation.getByRole('button',{name:'Load vocabulary deck (12)',exact:true}).click();
+ await navigation.getByRole('button',{name:'Start studying',exact:true}).click();
+ await navigation.getByRole('button',{name:'Reveal answer',exact:true}).click();
+ await navigation.getByRole('button',{name:'Study again',exact:true}).waitFor();
+ const flashLayout=await navigation.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
+ assert.ok(flashLayout.scroll<=flashLayout.width+4,'Revealed mobile flashcard fits viewport');
+ await navigation.goto(BASE+'/tools/english-vocabulary-quiz');
+ await navigation.getByTestId('habari-interactive-tool').waitFor();
+ await navigation.getByRole('button',{name:'Expert',exact:true}).click();
+ await navigation.getByTestId('vocab-option').first().click();
+ await navigation.getByRole('button',{name:'Next question',exact:true}).waitFor();
+ const vocabularyLayout=await navigation.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
+ assert.ok(vocabularyLayout.scroll<=vocabularyLayout.width+4,'Answered mobile vocabulary question fits viewport');
+ console.log('Mobile vocabulary and flashcard interactions passed');
  await mobile.close();await desktop.close();
 } finally {
  await browser?.close();

@@ -1,4 +1,4 @@
-import { ChevronRight } from 'lucide-react';
+import { BookOpen, ChevronRight } from 'lucide-react';
 import { Suspense } from 'react';
 import { CATEGORIES, categoryName, searchTools, type ToolDefinition } from '@/data/tools';
 import { Link } from '@/lib/router';
@@ -48,10 +48,10 @@ const TOOL_GUIDES: Record<string, ToolGuide> = {
     note: "A single illustrative 4.0 scale is used, including plus/minus grades and A+ capped at 4.0. Schools differ in grading, repeated course and pass/fail policies. Not an official transcript calculation.",
   },
   'english-vocabulary-quiz': {
-    intro: "Review common English words and practical meanings using a mix of sentence-completion and definition questions. Each answer provides a short explanation to reinforce understanding.",
-    steps: ["Read the question and consider the meaning or sentence context.","Select one answer from the four options.","Review the immediate feedback and explanation.","Continue through ten questions and start another round to practice again."],
-    example: "For the question “Which word means very small?”, choose “tiny.” The explanation clarifies the meaning; your correct-answer score increases by one.",
-    note: "Twenty original built-in questions are sampled into ten-question rounds. Repeated questions are normal. No AI generation or language proficiency certification; scores are not saved.",
+    intro: "Build English word knowledge with 120 original questions across everyday, advanced and expert levels. Practice distinctions between close synonyms, sentence context and academic vocabulary. Each answer includes an explanation.",
+    steps: ["Choose Everyday, Advanced or Expert and a 10- or 20-question round.","Read the question carefully, then choose the most precise of four answers.","Review the explanation and continue to the next question.","At the end, review missed meanings and practice them in a focused retry round."],
+    example: "In an expert question, a person whose reply is equivocal gives an ambiguous or noncommittal answer. Distinguish this from being dishonest or merely brief.",
+    note: "120 original built-in questions: 20 Everyday, 50 Advanced and 50 Expert. Rounds are randomly sampled; repeats are normal. Missed-word review and scores last only for the session. No AI API or formal proficiency certification.",
   },
   'sudoku': {
     intro: "Solve a classic 9×9 number puzzle by filling blank squares so each row, column and 3×3 box contains the numbers 1 through 9 exactly once. Each generated board is checked for a unique solution.",
@@ -175,7 +175,7 @@ const TOOL_GUIDES: Record<string, ToolGuide> = {
   },
   'flashcard-study': {
     intro: "Practise active recall using a deck you create yourself, then compare your memory with the answer before deciding whether to revisit a card.",
-    steps: ["Enter each question and answer on one line separated by a vertical bar (|), or load the sample.","Start studying and try to recall the answer before revealing it.","Mark cards you remember as known. Cards marked Study again move to the end of the queue.","Optionally save the deck on this device to reuse later."],
+    steps: ["Add question and answer pairs with the card builder, paste a list separated by |, or load a sample or vocabulary deck.","Choose whether to shuffle the deck, start studying, and tap the card to reveal the answer.","Mark cards you remember as known. Cards marked Study again move to the end of the queue.","Optionally save the deck on this device to reuse later."],
     example: "Enter “largest planet | Jupiter” and “7 × 8 | 56” on separate lines. Mark the first card known and the second Study again. The second card returns until you mark it known.",
     note: "Maximum 100 cards, 300 characters per side. Progress is self-rated and resets on leaving. Only an explicitly saved deck is stored locally; browser data clearing removes it. Avoid confidential content on shared devices.",
   },
@@ -565,40 +565,42 @@ export function ToolPage({ tool }: ToolPageProps) {
 
   return (
     <div>
-      <div className={`border-b border-slate-200 bg-gradient-to-br ${style.background}`}>
-        <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14">
+      <div data-category={tool.category} className="habari-tool-hero border-b border-slate-200">
+        <div className="mx-auto max-w-6xl px-4 pb-12 pt-6 sm:px-6 sm:pb-16 sm:pt-9">
           <nav aria-label="Breadcrumb">
-            <ol className="flex flex-wrap items-center gap-1.5 text-sm text-slate-600">
-              <li><Link to="/" className="hover:text-primary-700">Home</Link></li>
+            <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-slate-600 sm:text-sm">
+              <li><Link to="/" className="hover:text-primary-700 hover:underline">Home</Link></li>
               <li aria-hidden="true"><ChevronRight className="h-4 w-4" /></li>
-              <li><Link to="/tools" className="hover:text-primary-700">All Tools</Link></li>
+              <li><Link to="/tools" className="hover:text-primary-700 hover:underline">All Tools</Link></li>
               <li aria-hidden="true"><ChevronRight className="h-4 w-4" /></li>
               <li aria-current="page" className="font-semibold text-navy-900">{tool.name}</li>
             </ol>
           </nav>
-
-          <div className="mt-8 flex items-start gap-5">
-            <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${style.icon} text-white shadow-lg ring-4 ring-white/80`}>
-              <Icon className="h-7 w-7" aria-hidden="true" />
-            </span>
-            <div className="min-w-0">
-              <p className={`text-sm font-bold uppercase tracking-wider ${style.eyebrow}`}>{categoryLabel}</p>
-              <h1 className="mt-1 text-3xl font-bold leading-tight text-navy-900 sm:text-4xl">{tool.name}</h1>
-              <p className="mt-3 max-w-2xl text-lg leading-relaxed text-slate-600">{tool.summary}</p>
+          <div className="mt-6 flex flex-wrap items-end justify-between gap-5 sm:mt-8">
+            <div className="flex min-w-0 flex-1 basis-full items-start gap-3 sm:basis-auto sm:gap-5">
+              <span className="habari-tool-icon flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-white sm:h-16 sm:w-16 sm:rounded-[1.3rem]">
+                <Icon className="h-6 w-6 sm:h-8 sm:w-8" aria-hidden="true" />
+              </span>
+              <div className="min-w-0">
+                <Link to={`/tools?category=${tool.category}`} className={`inline-block text-xs font-bold uppercase tracking-[0.14em] hover:underline ${style.eyebrow}`}>{categoryLabel}</Link>
+                <h1 className="mt-1 text-[1.85rem] font-extrabold leading-[1.12] tracking-tight text-navy-900 sm:text-4xl lg:text-[2.75rem]">{tool.name}</h1>
+                <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600 sm:mt-3 sm:text-base sm:leading-7">{tool.summary}</p>
+              </div>
             </div>
+            <a href="#tool-guide-title" className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-xl border border-slate-200 bg-white/90 px-3.5 py-2 text-sm font-semibold text-slate-700 shadow-sm hover:border-indigo-300 hover:text-indigo-800"><BookOpen className="h-4 w-4" aria-hidden="true" /> Guide &amp; examples</a>
           </div>
         </div>
       </div>
 
-      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <div className="rounded-3xl border border-white bg-white p-6 shadow-xl shadow-slate-200/60 ring-1 ring-slate-200/70 sm:p-8 animate-fade-in-up">
+      <section className="relative mx-auto -mt-6 max-w-6xl px-4 pb-12 sm:-mt-8 sm:px-6">
+        <div className="habari-workspace rounded-[1.65rem] p-4 sm:p-8">
           {typeof window === 'undefined' ? (
             <p className="text-slate-600">Read the instructions and worked example below. Enable JavaScript to use the interactive tool; calculations and generated values run on your device.</p>
            ) : <Suspense fallback={<p role="status" className="text-slate-600">Loading interactive tool…</p>}><div data-testid="habari-interactive-tool"><Tool /></div></Suspense>}
         </div>
 
         {practice && (
-          <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8" aria-labelledby="practice-title">
+          <section className="habari-paper mt-8 rounded-[1.5rem] p-5 sm:p-8" aria-labelledby="practice-title">
             <h2 id="practice-title" className="text-xl font-bold text-navy-900">Try a worked exercise</h2>
             <p className="mt-3 text-slate-700">{practice.task}</p>
             <pre className="mt-4 whitespace-pre-wrap break-words rounded-xl bg-slate-100 p-4 text-sm text-slate-800">{practice.input}</pre>
@@ -613,13 +615,12 @@ export function ToolPage({ tool }: ToolPageProps) {
 
         <AdSlot className="mt-12" />
 
-        <section className="mt-12 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8" aria-labelledby="tool-guide-title">
+        <section className="habari-paper mt-10 rounded-[1.5rem] p-5 sm:p-8" aria-labelledby="tool-guide-title">
             <div className="max-w-4xl">
-              <p className="text-sm font-bold uppercase tracking-wider text-primary-700">HABARI practical guide</p>
-              <h2 id="tool-guide-title" className="mt-2 text-2xl font-bold text-navy-900">How to use the {tool.name}</h2>
+              <h2 id="tool-guide-title" className="scroll-mt-24 text-2xl font-bold tracking-tight text-navy-900">How to use the {tool.name}</h2>
               <p className="mt-4 leading-relaxed text-slate-700">{TOOL_GUIDES[tool.slug]?.intro || TOOL_GUIDE_DETAILS[tool.slug]?.overview || fallbackGuide.intro}</p>
               <h3 className="mt-7 text-lg font-bold text-navy-900">Step-by-step instructions</h3>
-              <ol className="mt-3 list-decimal space-y-2 pl-5 leading-relaxed text-slate-700">
+              <ol className="mt-4 list-decimal space-y-3 pl-5 leading-relaxed marker:font-bold marker:text-indigo-700 text-slate-700">
                 {(TOOL_GUIDES[tool.slug]?.steps || fallbackGuide.steps).map((step) => <li key={step}>{step}</li>)}
               </ol>
               <h3 className="mt-7 text-lg font-bold text-navy-900">Practical example</h3>
@@ -630,7 +631,7 @@ export function ToolPage({ tool }: ToolPageProps) {
               </div>
               <div className="mt-8">
                 <h3 className="text-xl font-bold text-navy-900">Frequently asked questions</h3>
-                <div className="mt-4 divide-y divide-slate-200 border-y border-slate-200">
+                <div className="mt-4 divide-y divide-slate-200 rounded-2xl border border-slate-200 px-4 sm:px-5">
                   {guideFaqs.map((faq) => (
                     <details key={faq.question} className="group py-4">
                       <summary className="flex cursor-pointer list-none items-start justify-between gap-4 font-semibold text-navy-900 marker:content-none">

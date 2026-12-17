@@ -1504,18 +1504,17 @@ export function AIToolGuide() {
   }
 
   return (
-    <div className="mx-auto max-w-4xl space-y-10 px-4 py-12 sm:px-6">
-      <header className="relative isolate overflow-hidden rounded-3xl bg-[#0b1020] p-7 text-white shadow-xl shadow-indigo-950/10 sm:p-10">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_8%_0%,rgba(99,102,241,0.34),transparent_48%),radial-gradient(ellipse_at_95%_90%,rgba(34,211,238,0.16),transparent_36%)]" />
-        <p className="inline-flex rounded-full border border-cyan-200/20 bg-white/[0.07] px-3 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-cyan-100">HABARI AI GUIDE</p>
-        <h1 className="mt-5 text-3xl font-extrabold tracking-tight sm:text-4xl">{name}</h1>
+    <div className="habari-guide-page mx-auto max-w-5xl space-y-7 px-4 py-8 sm:px-6 sm:py-10">
+      <header className="habari-masthead relative overflow-hidden rounded-[1.65rem] p-6 text-white shadow-xl shadow-indigo-950/10 sm:p-10">
+        <nav aria-label="Guide breadcrumb" className="flex flex-wrap items-center gap-2 text-xs font-semibold text-indigo-100"><Link to="/ai-tools" className="hover:text-white hover:underline">AI directory</Link><span aria-hidden="true">/</span><span aria-current="page">Independent guide</span></nav>
+        <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-5xl">{name}</h1>
         <p className="mt-3 max-w-2xl leading-7 text-slate-300">{guide.bestFor}</p>
       </header>
 
       <section>
         <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-violet-700"><Lightbulb className="h-4 w-4" /> About this AI tool</div>
         <p className="mt-3 text-base leading-7 text-slate-700">{guide.overview}</p>
-        <div className="mt-5 rounded-2xl bg-violet-50 p-5">
+        <div className="mt-5 rounded-2xl border border-violet-100 bg-violet-50 p-5">
           <h2 className="font-bold text-slate-900">What is {name} best for?</h2>
           <p className="mt-2 leading-7 text-slate-700">{guide.bestFor}</p>
         </div>
@@ -1607,7 +1606,7 @@ export function AIToolGuide() {
 
       <div className="flex flex-col gap-3 border-t border-slate-200 pt-6 sm:flex-row sm:items-center sm:justify-between">
         <div><h2 className="font-bold text-slate-900">Ready to try {name}?</h2><p className="mt-1 text-sm text-slate-600">Open the provider’s official website in a new tab.</p></div>
-        <a href={guide.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-xl bg-violet-600 px-5 py-3 font-bold text-white transition hover:bg-violet-700">Visit {name} <ExternalLink className="h-4 w-4" /><ArrowUpRight className="h-4 w-4" /></a>
+        <a href={guide.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-700 px-5 py-3 font-bold text-white transition hover:bg-indigo-800">Visit {name} <ExternalLink className="h-4 w-4" /><ArrowUpRight className="h-4 w-4" /></a>
       </div>
 
       <nav aria-label="More HABARI tools" className="flex flex-wrap gap-x-6 gap-y-2 border-t border-slate-200 pt-5 text-sm font-semibold text-violet-700">

@@ -5,7 +5,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background: #f7f8fc;
+    background: #f4f5fa;
   }
 
   body {
@@ -13,7 +13,7 @@
     background:
       radial-gradient(ellipse at 8% 0%, rgba(129, 140, 248, 0.10), transparent 36rem),
       radial-gradient(ellipse at 92% 5%, rgba(34, 211, 238, 0.07), transparent 32rem),
-      #f7f8fc;
+      #f4f5fa;
     font-feature-settings: "ss01" on;
     text-rendering: optimizeLegibility;
   }
@@ -76,3 +76,72 @@
   .habari-invoice-print thead { display: table-header-group; }
   .habari-invoice-print article { font-size: 11pt; }
 }
+
+/* HABARI visual system: quiet paper surfaces, ink navigation, category-specific accents.
+   These shared styles are deliberately scoped so functional widgets keep their own layout. */
+.habari-site {
+  background: radial-gradient(ellipse at 92% 5%,#e9ecfc 0,transparent 32rem),#f4f5fa;
+}
+.habari-masthead, .habari-study-ink {
+  isolation:isolate;
+  background-color:#11172b;
+  background-image:radial-gradient(ellipse at 8% 0%,rgba(99,102,241,.32),transparent 52%),radial-gradient(ellipse at 100% 100%,rgba(45,212,191,.15),transparent 48%),linear-gradient(125deg,#11172b,#1b2140 65%,#18283c);
+}
+.habari-masthead::before, .habari-study-ink::before {
+  content:"";
+  pointer-events:none;
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background-image:linear-gradient(115deg,transparent 0 60%,rgba(148,163,184,.07) 60% 60.4%,transparent 60.4% 72%,rgba(148,163,184,.06) 72% 72.3%,transparent 72.3%);
+}
+.habari-tool-hero {
+  --tool-accent:#4f46e5;
+  --tool-wash:#eef0ff;
+  --tool-glow:rgba(99,102,241,.13);
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:radial-gradient(ellipse at 88% -15%,var(--tool-glow),transparent 50%),linear-gradient(115deg,#fff 0%,#f9fafc 54%,var(--tool-wash) 100%);
+}
+.habari-tool-hero[data-category="calculators"]{--tool-accent:#7c3aed;--tool-wash:#f2eaff;--tool-glow:rgba(124,58,237,.17)}
+.habari-tool-hero[data-category="text"]{--tool-accent:#be185d;--tool-wash:#fcecf4;--tool-glow:rgba(190,24,93,.12)}
+.habari-tool-hero[data-category="datetime"]{--tool-accent:#0369a1;--tool-wash:#e7f5ff;--tool-glow:rgba(3,105,161,.14)}
+.habari-tool-hero[data-category="productivity"]{--tool-accent:#047857;--tool-wash:#e8f7ef;--tool-glow:rgba(4,120,87,.13)}
+.habari-tool-hero[data-category="developer"]{--tool-accent:#4338ca;--tool-wash:#edf0ff;--tool-glow:rgba(67,56,202,.15)}
+.habari-tool-hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+  background-image:linear-gradient(90deg,var(--tool-glow) 1px,transparent 1px),linear-gradient(var(--tool-glow) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:linear-gradient(to left,black,transparent 62%);
+  opacity:.45;
+}
+.habari-tool-icon{
+  background:var(--tool-accent);
+  box-shadow:0 10px 24px var(--tool-glow),inset 0 1px 0 rgba(255,255,255,.24);
+}
+.habari-workspace{
+  min-width:0;
+  border:1px solid #dfe3ed;
+  background:#fff;
+  box-shadow:0 22px 58px rgba(39,43,85,.08),0 2px 5px rgba(39,43,85,.03);
+}
+.habari-paper{
+  background:#fff;
+  border:1px solid #e1e4ee;
+  box-shadow:0 8px 28px rgba(39,43,85,.04);
+}
+.habari-guide-page>section:not([class*="bg-"]){
+  background:#fff;border:1px solid #e1e4ee;border-radius:1.25rem;padding:1.5rem;
+  box-shadow:0 8px 28px rgba(39,43,85,.04);
+}
+.habari-progress{appearance:none;display:block;background:#ffffff27;border:0;overflow:hidden;}
+.habari-progress::-webkit-progress-bar{background:#ffffff27;border-radius:9999px;}
+.habari-progress::-webkit-progress-value{background:linear-gradient(90deg,#a5b4fc,#5eead4);border-radius:9999px;}
+.habari-progress::-moz-progress-bar{background:linear-gradient(90deg,#a5b4fc,#5eead4);border-radius:9999px;}
+.habari-flashcard{
+  box-shadow:0 8px 0 -3px #dde3fa,0 16px 0 -7px #e9edf9,0 20px 32px -15px rgba(30,41,90,.2);
+}
+.habari-flashcard:focus-visible{outline:3px solid #6366f1;outline-offset:4px}
+@media(min-width:640px){.habari-guide-page>section:not([class*="bg-"]){padding:2rem}}
+@media print{.habari-site{background:#fff}.habari-workspace,.habari-paper{box-shadow:none}}

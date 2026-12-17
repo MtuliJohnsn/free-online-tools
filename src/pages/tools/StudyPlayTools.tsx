@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { GPA_POINTS,calculateGpa,shuffle,createSudoku,validSudokuSolution,memoryDeck,VOCABULARY } from '@/lib/everydayPlus';
+import { ArrowRight, BookOpen, CheckCircle2, RotateCcw, Target, Trophy, XCircle } from 'lucide-react';
+import { GPA_POINTS,calculateGpa,shuffle,createSudoku,validSudokuSolution,memoryDeck,VOCABULARY_BANK,VOCABULARY_LEVELS,vocabularyRound,type VocabularyLevel,type VocabularyQuestion } from '@/lib/everydayPlus';
 const primary='min-h-11 rounded-xl bg-indigo-700 px-5 py-2.5 font-semibold text-white hover:bg-indigo-800 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-700';
 const secondary='min-h-11 rounded-xl border border-slate-300 bg-white px-4 py-2.5 font-semibold text-slate-800 hover:bg-slate-50 disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-700';
 const field='w-full rounded-xl border border-slate-300 bg-white p-3 text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200';
@@ -24,19 +25,61 @@ export function GpaCalculator(){
   </div>;
 }
 export function VocabularyQuiz(){
-  const [round,setRound]=useState(()=>shuffle(VOCABULARY).slice(0,10).map(q=>({...q,options:shuffle(q.options)})));
+  const [level,setLevel]=useState<VocabularyLevel>('advanced');
+  const [length,setLength]=useState<10|20>(10);
+  const [round,setRound]=useState(()=>vocabularyRound('advanced',10));
   const [index,setIndex]=useState(0),[selected,setSelected]=useState<string|null>(null),[score,setScore]=useState(0);
-  const question=round[index];
-  function restart(){setRound(shuffle(VOCABULARY).slice(0,10).map(q=>({...q,options:shuffle(q.options)})));setIndex(0);setSelected(null);setScore(0);}
-  return <div className="mx-auto max-w-2xl space-y-5">
-    <div className="rounded-2xl bg-indigo-950 p-6 text-white">
-      <div className="flex justify-between text-sm text-indigo-200"><span>{question?'Question '+(index+1)+' of 10':'Round complete'}</span><span>{score} correct</span></div>
-      <progress className="mt-3 h-2 w-full accent-indigo-300" aria-label="Quiz progress" value={index+(selected!==null?1:0)} max={10}/>
-      {question?<><p className="my-7 text-2xl font-bold">{question.prompt}</p>
-        <div className="grid gap-2">{question.options.map(option=><button type="button" key={option} disabled={selected!==null} onClick={()=>{setSelected(option);if(option===question.answer)setScore(s=>s+1);}} className={'rounded-xl border p-3 text-left font-semibold '+(selected===null?'border-white/40 bg-white/10 hover:bg-white/20':option===question.answer?'border-green-300 bg-green-700':option===selected?'border-rose-300 bg-rose-800':'border-white/20 bg-white/5 opacity-70')}>{option}{selected!==null&&option===question.answer?' ✓':''}</button>)}</div>
-        {selected!==null&&<div className="mt-5" role="status"><p className="font-semibold">{selected===question.answer?'Correct!':'Not quite.'} {question.explanation}</p><button type="button" className="mt-4 min-h-11 rounded-xl bg-white px-5 font-semibold text-indigo-950" onClick={()=>{setIndex(i=>i+1);setSelected(null);}}>{index===9?'See score':'Next question'}</button></div>}
-      </>:<div className="py-7 text-center"><p className="text-5xl font-bold">{score}/10</p><p className="mb-5 mt-2">{score*10}% correct</p><button className="rounded-xl bg-white px-5 py-3 font-bold text-indigo-950" onClick={restart}>Play again</button></div>}
-    </div><p className="text-sm text-slate-600">Ten original multiple-choice questions are sampled from a built-in question set. Results are temporary and are not a formal proficiency assessment.</p>
+  const [missed,setMissed]=useState<VocabularyQuestion[]>([]);
+  const [review,setReview]=useState(false);
+  const question=round[index], total=round.length, answered=index+(selected!==null?1:0);
+  function reset(next:VocabularyQuestion[],isReview=false){setRound(next);setIndex(0);setSelected(null);setScore(0);setMissed([]);setReview(isReview);}
+  function startRound(nextLevel=level,nextLength=length){setLevel(nextLevel);setLength(nextLength);reset(vocabularyRound(nextLevel,nextLength));}
+  function choose(answer:string){if(selected!==null||!question)return;setSelected(answer);if(answer===question.answer)setScore(s=>s+1);else setMissed(items=>[...items,question]);}
+  function retryMissed(){reset(shuffle(missed).map(q=>({...q,options:shuffle(q.options)})),true);}
+  const difficulty=VOCABULARY_LEVELS.find(item=>item.id===level)!;
+  return <div className="mx-auto max-w-5xl space-y-6">
+    <div className="rounded-[1.6rem] border border-slate-200 bg-white p-4 sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div><h2 className="text-xl font-bold tracking-tight text-slate-950">Choose your difficulty</h2><p className="mt-1 text-sm leading-6 text-slate-600">120 original questions. Changing level or length starts a new round.</p></div>
+        <label className="block text-sm font-semibold text-slate-700">Questions per round<select aria-label="Questions per round" className={field+' mt-1 min-w-32'} value={length} onChange={e=>startRound(level,Number(e.target.value) as 10|20)}><option value="10">10 questions</option><option value="20">20 questions</option></select></label>
+      </div>
+      <div className="mt-5 grid gap-3 sm:grid-cols-3">
+        {VOCABULARY_LEVELS.map((item,i)=><button type="button" key={item.id} aria-label={item.label} aria-pressed={item.id===level} onClick={()=>{if(item.id!==level||review)startRound(item.id);}} className={'group min-w-0 rounded-2xl border p-4 text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 '+(item.id===level?'border-indigo-400 bg-indigo-50 ring-1 ring-indigo-300':'border-slate-200 bg-slate-50/60 hover:border-indigo-200 hover:bg-white')}>
+          <span className="flex items-center justify-between gap-2"><span className={'flex h-9 w-9 items-center justify-center rounded-xl '+(item.id===level?'bg-indigo-700 text-white':'bg-white text-indigo-700 ring-1 ring-slate-200')}>{i===0?<BookOpen size={18} aria-hidden="true"/>:i===1?<Target size={18} aria-hidden="true"/>:<Trophy size={18} aria-hidden="true"/>}</span><span className="text-xs font-semibold text-slate-500">{VOCABULARY_BANK[item.id].length} questions</span></span>
+          <span className="mt-3 block font-bold text-slate-950">{item.label}</span><span className="mt-1 block text-xs leading-5 text-slate-600">{item.description}</span>
+        </button>)}
+      </div>
+    </div>
+    <section aria-label="Vocabulary practice" className="overflow-hidden rounded-[1.7rem] border border-slate-200 bg-white shadow-[0_16px_50px_rgba(39,43,85,.08)]">
+      <div className="habari-study-ink relative overflow-hidden px-5 py-5 text-white sm:px-8 sm:py-6">
+        <div className="relative flex flex-wrap items-center justify-between gap-4">
+          <div><p className="text-sm font-semibold text-indigo-200">{review?'Missed-word review':difficulty.label+' practice'}</p><h2 className="mt-1 text-xl font-bold tracking-tight sm:text-2xl">{question?'Question '+(index+1)+' of '+total:'Round complete'}</h2></div>
+          <div className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 px-4 py-2"><CheckCircle2 size={20} className="text-emerald-300" aria-hidden="true"/><div><p className="text-xs font-medium text-slate-300">Correct</p><p className="text-xl font-bold tabular-nums">{score}<span className="text-sm text-slate-300"> / {total}</span></p></div></div>
+        </div>
+        <div className="relative mt-5 flex items-center gap-3"><progress aria-label="Quiz progress" value={answered} max={total} className="habari-progress h-2.5 min-w-0 flex-1 rounded-full"/><span className="whitespace-nowrap text-xs tabular-nums text-slate-200">{answered}/{total}</span></div>
+      </div>
+      {question?<div className="space-y-5 p-5 sm:p-8">
+        <p data-testid="vocab-question" className="text-xl font-bold leading-snug tracking-tight text-slate-950 sm:text-[1.75rem]">{question.prompt}</p>
+        <div aria-label="Answer choices" className="grid gap-3 sm:grid-cols-2">{question.options.map((option,i)=>{
+          const correct=selected!==null&&option===question.answer,incorrect=selected===option&&!correct;
+          return <button type="button" key={option} data-testid="vocab-option" disabled={selected!==null} onClick={()=>choose(option)} className={'flex min-h-16 min-w-0 items-center gap-3 rounded-2xl border p-4 text-left text-sm font-semibold leading-6 transition sm:text-base '+(correct?'border-emerald-500 bg-emerald-50 text-emerald-950 ring-1 ring-emerald-200':incorrect?'border-rose-400 bg-rose-50 text-rose-950 ring-1 ring-rose-200':selected!==null?'border-slate-200 bg-slate-50 text-slate-600':'border-slate-200 bg-white text-slate-800 hover:-translate-y-0.5 hover:border-indigo-400 hover:bg-indigo-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-700')}>
+            <span className={'flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border text-sm font-bold '+(correct?'border-emerald-300 bg-emerald-100 text-emerald-800':incorrect?'border-rose-300 bg-rose-100 text-rose-800':'border-slate-200 bg-slate-100 text-slate-600')}>{correct?<CheckCircle2 size={18} aria-label="Correct answer"/>:incorrect?<XCircle size={18} aria-label="Your incorrect choice"/>:'ABCD'[i]}</span>
+            <span className="min-w-0 break-words">{option}</span>
+          </button>;
+        })}</div>
+        {selected!==null?<div className={'rounded-2xl border p-4 sm:p-5 '+(selected===question.answer?'border-emerald-200 bg-emerald-50':'border-amber-200 bg-amber-50')} role="status"><p className="font-bold text-slate-950">{selected===question.answer?'Correct!':'Not quite. Correct answer: '+question.answer}</p><p className="mt-2 text-sm leading-6 text-slate-700">{question.explanation}</p><div className="mt-4 flex justify-end"><button type="button" className={primary+' inline-flex items-center gap-2'} onClick={()=>{setIndex(i=>i+1);setSelected(null);}}>{index===total-1?'See score':'Next question'} <ArrowRight size={16} aria-hidden="true"/></button></div></div>:<p className="text-sm text-slate-500">Select the most accurate meaning or phrase.</p>}
+      </div>:<div className="p-5 sm:p-8">
+        <div className="grid items-center gap-6 rounded-3xl border border-indigo-100 bg-gradient-to-br from-indigo-50 to-white p-6 sm:grid-cols-[auto_1fr]">
+          <div className="mx-auto flex h-36 w-36 items-center justify-center rounded-full bg-white text-center shadow-sm ring-8 ring-indigo-100"><div><p className="text-4xl font-black tabular-nums text-indigo-900">{Math.round(score/total*100)}%</p><p className="mt-1 text-xs font-medium text-slate-600">{score} of {total} correct</p></div></div>
+          <div className="text-center sm:text-left"><h3 className="text-2xl font-bold text-slate-950">{score===total?'Excellent recall!':'Keep building your vocabulary.'}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{missed.length?missed.length+' question'+(missed.length===1?'':'s')+' to revisit. Review the meanings below, then try again.':'You answered every question correctly. Try a fresh round or a harder level.'}</p>
+            <div className="mt-4 flex flex-wrap justify-center gap-2 sm:justify-start">{missed.length>0&&<button type="button" className={primary} onClick={retryMissed}>Practice missed questions</button>}<button type="button" className={secondary+' inline-flex items-center gap-2'} onClick={()=>startRound()}><RotateCcw size={16} aria-hidden="true"/>New round</button></div>
+          </div>
+        </div>
+        {missed.length>0&&<div className="mt-6 space-y-3"><h3 className="font-bold text-slate-950">Your review list</h3>{missed.map(q=><details key={q.prompt} className="rounded-xl border border-slate-200 p-4"><summary className="cursor-pointer font-semibold text-slate-800">{q.prompt}</summary><p className="mt-2 text-sm font-semibold text-emerald-800">Answer: {q.answer}</p><p className="mt-2 text-sm leading-6 text-slate-600">{q.explanation}</p></details>)}</div>}
+      </div>}
+    </section>
+    {question&&<div className="flex justify-end"><button type="button" className={secondary+' inline-flex items-center gap-2'} onClick={()=>startRound()}><RotateCcw size={16} aria-hidden="true"/>New round</button></div>}
+    <p className="text-sm leading-6 text-slate-600">Practice is informal and scores are not saved or certified. Questions are built in, with no AI API.</p>
   </div>;
 }
 export function Sudoku(){

@@ -19,7 +19,7 @@ export const routeMeta: Record<string, RouteMetadata> = {
   },
   "/tools/english-vocabulary-quiz": {
     "title": "English Vocabulary Quiz — Free Online Tool | HABARI",
-    "description": "Practice English word meanings and contextual usage with original ten-question multiple-choice rounds. Free, no account needed."
+    "description": "Practice 120 English vocabulary questions across everyday, advanced and expert levels, with explanations and missed-word review."
   },
   "/tools/sudoku": {
     "title": "Sudoku — Free Online Tool | HABARI",
@@ -103,7 +103,7 @@ export const routeMeta: Record<string, RouteMetadata> = {
   },
   "/tools/flashcard-study": {
     "title": "Flashcard Study Tool — Free Online Tool | HABARI",
-    "description": "Create your own study cards, reveal answers, revisit missed cards and optionally save your deck in this browser. Free, no account needed."
+    "description": "Build and study flashcard decks with a visual card builder, sample vocabulary, shuffle, recall practice and optional local saving."
   },
   "/tools/typing-speed-test": {
     "title": "Typing Speed & Accuracy Test — Free Online Tool | HABARI",

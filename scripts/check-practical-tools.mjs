@@ -167,6 +167,9 @@ try {
  assert.match(z.parseDeck('invalid').error,/Line 1/);
  assert.match(z.parseDeck('Q |').error,/answer/);
  assert.equal(z.parseDeck(z.SAMPLE_DECK).cards.length,4);
+ assert.equal(z.parseDeck(z.VOCABULARY_SAMPLE_DECK).cards.length,12);
+ assert.deepEqual(z.flashcardQueue(4,false),[0,1,2,3]);
+ assert.deepEqual([...z.flashcardQueue(12,true,()=>0.3)].sort((a,b)=>a-b),Array.from({length:12},(_,i)=>i));
  assert.match(z.parseDeck(Array(101).fill('A | B').join('\n')).error,/100 cards/);
  assert.deepEqual(z.rateCard([0,1],0,true),{queue:[1,0],known:0});
  assert.deepEqual(z.rateCard([0,1],0,false),{queue:[1],known:1});
@@ -289,7 +292,13 @@ try {
  }
  const deck=plus.memoryDeck(8);assert.equal(deck.length,16);
  for(const symbol of new Set(deck))assert.equal(deck.filter(card=>card===symbol).length,2);
- assert.ok(plus.VOCABULARY.length>=20);assert.ok(plus.VOCABULARY.every(question=>question.options.includes(question.answer)&&new Set(question.options).size===4));
+ assert.equal(plus.VOCABULARY.length,120);assert.ok(plus.VOCABULARY.every(question=>question.options.includes(question.answer)&&new Set(question.options).size===4&&question.explanation.length>15));
+ assert.equal(new Set(plus.VOCABULARY.map(q=>q.prompt)).size,120);
+ assert.deepEqual(Object.values(plus.VOCABULARY_BANK).map(q=>q.length),[20,50,50]);
+ for(const level of ['everyday','advanced','expert'])for(const count of [10,20]){
+  const round=plus.vocabularyRound(level,count,()=>0.37);assert.equal(round.length,count);assert.equal(new Set(round.map(q=>q.prompt)).size,count);
+  for(const question of round){assert.ok(plus.VOCABULARY_BANK[level].some(q=>q.prompt===question.prompt));assert.ok(question.options.includes(question.answer));}
+ }
  assert.deepEqual(plus.textStats('Meet at noon'),{words:3,characters:12,lines:1});
  assert.equal(plus.validateDocxArchive(new ArrayBuffer(100)),false);
  // Minimal ZIP directory metadata test: bounded document XML entry, and rejected encrypted/oversized entries.

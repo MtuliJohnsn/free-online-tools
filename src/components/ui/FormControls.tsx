@@ -1,7 +1,7 @@
 import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from 'react';
 
 const inputClass =
-  'w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base text-navy-900 placeholder:text-slate-500 transition-colors duration-200 focus:border-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-200 aria-[invalid=true]:border-error-600';
+  'w-full min-w-0 rounded-xl border border-slate-300 bg-slate-50/60 px-3.5 py-2.5 text-base text-navy-900 placeholder:text-slate-500 transition-colors duration-200 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-200 aria-[invalid=true]:border-error-600';
 
 interface ControlProps {
   id: string;
@@ -18,7 +18,7 @@ function describedBy(id: string, hint?: string, error?: string): string | undefi
 function ControlShell({ id, label, hint, error, children }: ControlProps & { children: ReactNode }) {
   return (
     <div className="w-full">
-      <label htmlFor={id} className="mb-1.5 block text-sm font-semibold text-navy-900">
+      <label htmlFor={id} className="mb-2 block text-sm font-semibold text-navy-900">
         {label}
       </label>
       {children}

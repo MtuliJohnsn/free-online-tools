@@ -14,11 +14,13 @@ import { Link } from '@/lib/router';
 import { useDocumentMeta } from '@/lib/useDocumentMeta';
 
 const QUICK_TOOL_SLUGS = [
+  'english-vocabulary-quiz',
+  'flashcard-study',
+  'qr-code-generator',
   'pdf-to-image-converter',
   'word-to-pdf-converter',
   'photo-collage-maker',
   'gpa-calculator',
-  'english-vocabulary-quiz',
   'sudoku',
   'memory-game',
   'online-notepad',
@@ -39,7 +41,6 @@ const QUICK_TOOL_SLUGS = [
   'bill-splitter',
   'math-practice',
   'focus-timer',
-  'flashcard-study',
   'typing-speed-test',
   'daily-task-planner',
   'seller-profit-calculator',
@@ -78,27 +79,23 @@ export function HomePage() {
   const displayedTools = showAll ? visibleTools : visibleTools.slice(0, 12);
 
   return (
-    <div className="relative isolate min-h-screen overflow-hidden bg-[#070910] text-slate-100">
+    <div className="relative isolate min-h-screen overflow-hidden bg-[#11172b] text-slate-100">
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[850px] bg-[radial-gradient(ellipse_at_50%_-18%,rgba(99,102,241,0.28),transparent_58%),radial-gradient(ellipse_at_88%_22%,rgba(34,211,238,0.12),transparent_34%),radial-gradient(ellipse_at_8%_46%,rgba(168,85,247,0.13),transparent_36%)]" />
       <div aria-hidden="true" className="pointer-events-none absolute -left-56 top-[26rem] -z-10 h-[32rem] w-[32rem] rounded-full bg-cyan-500/[0.08] blur-[140px]" />
       <div aria-hidden="true" className="pointer-events-none absolute -right-56 top-[56rem] -z-10 h-[34rem] w-[34rem] rounded-full bg-violet-500/[0.09] blur-[150px]" />
 
-      <section className="relative px-4 pb-16 pt-12 sm:px-6 sm:pb-24 sm:pt-20 lg:pt-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
+      <section className="habari-masthead relative px-4 pb-14 pt-10 sm:px-6 sm:pb-20 sm:pt-16 lg:pt-20">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
           <div className="relative">
             <div aria-hidden="true" className="pointer-events-none absolute -left-16 -top-20 h-56 w-56 rounded-full bg-indigo-500/15 blur-[90px]" />
-            <div className="relative inline-flex items-center gap-2.5 rounded-full border border-white/[0.12] bg-white/[0.055] px-4 py-2.5 text-xs font-semibold tracking-[0.12em] text-indigo-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_8px_32px_rgba(0,0,0,0.18)] backdrop-blur-xl">
-              <Sparkles className="h-4 w-4 text-cyan-200" aria-hidden="true" />
-              BROWSER-BASED UTILITIES
-            </div>
-            <h1 className="mt-8 max-w-3xl text-[3.4rem] font-semibold leading-[0.99] tracking-[-0.065em] text-white sm:text-7xl lg:text-[5.5rem]">
+            <h1 className="max-w-3xl text-[3.05rem] font-extrabold leading-[1.02] tracking-[-0.065em] text-white sm:text-7xl lg:text-[5.5rem]">
               Practical tools.
               <span className="mt-3 block bg-gradient-to-r from-cyan-100 via-indigo-200 to-fuchsia-200 bg-clip-text pb-2 text-transparent">
                 Real answers.
               </span>
             </h1>
             <p className="mt-7 max-w-xl text-base leading-8 text-slate-300/80 sm:text-lg sm:leading-8">
-              Calculate selling prices, check everyday expenses, edit text and work with data using free tools built into HABARI. Each tool includes a worked example and explains its limitations. Explore third-party AI guides separately.
+              Study vocabulary, create flashcards and QR codes, calculate costs, edit text, and work with files. HABARI’s own tools are free and run in your browser. Explore independent AI guides separately.
             </p>
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -131,12 +128,12 @@ export function HomePage() {
           <div className="relative mx-auto w-full max-w-xl">
             <div aria-hidden="true" className="absolute -inset-8 rounded-[3rem] bg-gradient-to-br from-indigo-500/25 via-violet-500/10 to-cyan-400/20 opacity-80 blur-3xl" />
             <div aria-hidden="true" className="absolute -inset-px rounded-[2rem] bg-gradient-to-br from-white/20 via-indigo-300/10 to-cyan-200/20 blur-sm" />
-            <div className="relative overflow-hidden rounded-[1.9rem] border border-white/[0.14] bg-gradient-to-br from-white/[0.09] via-[#111522]/90 to-[#0b1019]/95 p-5 shadow-[0_40px_120px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.13)] backdrop-blur-2xl sm:p-7">
+            <div className="relative overflow-hidden rounded-[1.65rem] border border-white/[0.16] bg-[#1c2540] p-5 shadow-[0_40px_120px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.13)] backdrop-blur-2xl sm:p-7">
               <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-cyan-400/[0.12] blur-[80px]" />
               <div className="relative flex items-center justify-between border-b border-white/[0.1] pb-5">
                 <div>
-                  <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-slate-400">HABARI TOOLKIT</p>
-                  <p className="mt-2 text-lg font-medium tracking-tight text-white">A little help, right on time.</p>
+                  <h2 className="text-xl font-bold tracking-tight text-white">Popular tools</h2>
+                  <p className="mt-1 text-sm text-slate-300">Quick access to everyday utilities</p>
                 </div>
                 <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-cyan-200/20 bg-gradient-to-br from-cyan-200/15 to-indigo-400/10 text-cyan-100 shadow-[0_0_26px_rgba(103,232,249,0.12)]">
                   <Sparkles className="h-5 w-5" aria-hidden="true" />
@@ -155,7 +152,7 @@ export function HomePage() {
                     <Link
                       key={tool.slug}
                       to={`/tools/${tool.slug}`}
-                      className="group rounded-2xl border border-white/[0.09] bg-white/[0.035] p-4.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.055)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-white/[0.18] hover:bg-white/[0.07] hover:shadow-[0_14px_38px_rgba(0,0,0,0.25)]"
+                      className="group rounded-2xl border border-white/[0.09] bg-white/[0.035] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.055)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-white/[0.18] hover:bg-white/[0.07] hover:shadow-[0_14px_38px_rgba(0,0,0,0.25)]"
                     >
                       <span className={`flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br ${accents[index % accents.length]} ring-1`}>
                         <Icon className="h-5 w-5" aria-hidden="true" />
@@ -169,13 +166,7 @@ export function HomePage() {
                   );
                 })}
               </div>
-              <div className="relative mt-4 flex items-center justify-between rounded-xl border border-white/[0.08] bg-black/20 px-4 py-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
-                <span className="text-xs text-slate-400">Made for everyday moments</span>
-                <span className="flex items-center gap-2 text-xs font-medium text-emerald-200">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-300 shadow-[0_0_10px_rgba(110,231,183,0.9)]" />
-                  Ready when you are
-                </span>
-              </div>
+              <Link to="/tools" className="relative mt-4 flex items-center justify-between rounded-xl border border-white/15 bg-white/5 px-4 py-3.5 text-sm font-semibold text-slate-100 hover:bg-white/10">View the full collection <ArrowRight className="h-4 w-4 text-cyan-200" aria-hidden="true" /></Link>
             </div>
           </div>
         </div>

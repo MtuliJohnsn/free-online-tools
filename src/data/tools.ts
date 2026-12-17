@@ -76,7 +76,7 @@ const TOOLS: ToolDefinition[] = [
   {
     slug: 'english-vocabulary-quiz',
     name: "English Vocabulary Quiz",
-    summary: "Practice English word meanings and contextual usage with original ten-question multiple-choice rounds.",
+    summary: "Study 120 original English questions across everyday, advanced and expert levels, with explanations and missed-word review.",
     description: "Practice English word meanings and contextual usage with original ten-question multiple-choice rounds. Includes a worked example and instructions.",
     category: 'productivity',
     icon: BrainCircuit,
@@ -286,7 +286,7 @@ const TOOLS: ToolDefinition[] = [
   {
     slug: 'flashcard-study',
     name: "Flashcard Study Tool",
-    summary: "Create your own study cards, reveal answers, revisit missed cards and optionally save your deck in this browser.",
+    summary: "Build visual flashcard decks, use sample vocabulary cards, shuffle and revisit missed answers, and optionally save locally.",
     description: "Create your own study cards, reveal answers, revisit missed cards and optionally save your deck in this browser. Includes a worked example and instructions.",
     category: 'productivity',
     icon: BrainCircuit,
