@@ -246,10 +246,10 @@ const TOOL_GUIDES: Record<string, ToolGuide> = {
     note: "The discount applies before tax, and line totals are rounded to cents. Check local invoice and tax requirements; this generator does not collect payments or issue legally certified tax documents.",
   },
   'qr-code-generator': {
-    intro: "Use a QR code on a handout, product insert or event sign to let a scanner read the exact link or short text you specify.",
-    steps: ["Enter the complete URL or short text that should be encoded.", "Choose a PNG resolution and error correction level.", "Download the black-and-white code and scan it from another device before printing."],
-    example: "Enter https://habari.uk to generate a QR code that opens the HABARI homepage in a compatible phone camera or scanner.",
-    note: "These codes are static; the destination cannot be edited after printing without making a new code. Higher correction levels can make a code denser. Do not encode passwords or private credentials.",
+    intro: "Make a static QR code for a website, plain text, Wi-Fi network, WhatsApp chat or vCard contact. Customize the PNG with your brand colors and an optional small logo, then use it on a business card, handout or sign.",
+    steps: ["Choose the QR code type and fill in the required fields.", "Choose a PNG size and high-contrast colors. Optionally select a PNG, JPEG or WebP logo up to 2 MB; high error correction is applied automatically.", "Review the QR preview. Download the PNG and scan it with another device at the intended print size."],
+    example: "Choose Website URL and enter https://habari.uk, select 512 × 512 pixels and download the PNG. Alternatively, choose Contact card and enter a public business name, phone and email to make a compatible vCard.",
+    note: "These codes are static, and anyone who gets the image can decode its information. Share only guest Wi-Fi or contact details you are authorized to share. Logos may be slightly offset to protect functional patterns. Strong color contrast and sufficient resolution help scanning, but do not guarantee it. Supported QR actions depend on the scanner.",
   },
   'image-compressor': {
     intro: "Large photographs can slow a page or exceed an attachment limit. Resize the longest edge and choose an output format before comparing the original and new file sizes.",
