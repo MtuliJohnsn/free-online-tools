@@ -296,7 +296,7 @@ try {
  await workspace.getByText(/exceeds the safe JavaScript/).waitFor();
  await workspace.getByLabel('JSON input').fill('{"id":"9007199254740993"}');
  await workspace.getByRole('button',{name:'Minify'}).click();
- await workspace.getByText('{"id":"9007199254740993"}',{exact:true}).waitFor();
+ await workspace.locator('pre').filter({hasText:'{"id":"9007199254740993"}'}).waitFor();
  await tool('base64-encoder-decoder');
  workspace=page.getByTestId('habari-interactive-tool');
  await workspace.getByRole('button',{name:'Decode',exact:true}).click();
