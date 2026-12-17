@@ -105,3 +105,8 @@ PDF to Image Converter uses bundled PDF.js 6.5.438 with self-hosted fonts, CMaps
 ## Free games and additional utilities
 
 Added 14 browser-based experiences: Chess, Crystal Chase, Tic-Tac-Toe, Four in a Row, Sliding Tile Puzzle, Minefield Puzzle, Trail Garden, Reaction Time Game, Random Choice Wheel, Stopwatch, Countdown Timer, Work Hours Calculator, Text Line Sorter and Compound Growth Calculator. All run locally without paid APIs, accounts or wagers. Each has a distinct guide, example, limitations and related-tool navigation. Chess uses an original rules engine and simple two-ply computer opponent; there is no online matchmaking. The tools directory now has 82 utilities and 100 independent AI guides. Google independently evaluates the site for AdSense eligibility.
+
+
+## Reliability and dependency security follow-up
+
+Updated the locked Vite, cross-spawn, minimatch and semver versions to supported patched releases; npm audit reported zero known vulnerabilities after the update. Added a dependency security audit to CI. Expanded game regression cases for special chess positions, checkmate avoidance, visible collectibles, terminal states, small-phone layouts and timer precision. The compound projection tool now rejects balances above $1 trillion rather than displaying misleading currency amounts. Text helpers accept Windows, Unix and older Mac line endings. All processing remains client-side; no paid services or accounts were introduced.

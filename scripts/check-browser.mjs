@@ -368,7 +368,7 @@ try {
  const labels=await tiles.evaluateAll(buttons=>buttons.map(b=>b.getAttribute('aria-label')));
  const blank=labels.indexOf('Empty square');assert.ok(blank>=0);
  await tiles.nth(blank%4===0?blank+1:blank-1).click();
- await workspace.getByText(/1 moves/).waitFor();
+ await workspace.getByText('1 move',{exact:true}).waitFor();
  await tool('minefield-puzzle');workspace=page.getByTestId('habari-interactive-tool');
  await workspace.getByRole('button',{name:'Cell 1, covered',exact:true}).click();
  await workspace.getByRole('button',{name:'Cell 1, 0 nearby mines',exact:true}).waitFor();
@@ -449,6 +449,50 @@ try {
  await navigation.getByRole('button',{name:'Next question',exact:true}).waitFor();
  const vocabularyLayout=await navigation.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
  assert.ok(vocabularyLayout.scroll<=vocabularyLayout.width+4,'Answered mobile vocabulary question fits viewport');
+ // Exercise narrow phones and tablet widths after interactions, not only initial render.
+ await navigation.setViewportSize({width:320,height:740});
+ await navigation.goto(BASE+'/tools/chess');
+ let gameWorkspace=navigation.getByTestId('habari-interactive-tool');
+ await gameWorkspace.getByLabel('Opponent').selectOption('local');
+ await gameWorkspace.getByRole('button',{name:'e2 White pawn',exact:true}).tap();
+ await gameWorkspace.getByRole('button',{name:'e4 empty',exact:true}).tap();
+ await gameWorkspace.getByRole('button',{name:'e4 White pawn',exact:true}).waitFor();
+ const checkViewport=async (p,label)=>{const layout=await p.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));assert.ok(layout.scroll<=layout.width+4,label+' overflows '+layout.scroll+' > '+layout.width);};
+ await checkViewport(navigation,'Chess on narrow phone');
+ await navigation.goto(BASE+'/tools/chase-game');
+ gameWorkspace=navigation.getByTestId('habari-interactive-tool');
+ await gameWorkspace.getByRole('button',{name:'Move right'}).tap();
+ await gameWorkspace.getByRole('button',{name:'Move down'}).tap();
+ await checkViewport(navigation,'Chase on narrow phone');
+ await navigation.goto(BASE+'/tools/trail-garden');
+ gameWorkspace=navigation.getByTestId('habari-interactive-tool');
+ assert.equal(await gameWorkspace.getByRole('button',{name:'Resume',exact:true}).isEnabled(),false);
+ await gameWorkspace.getByRole('button',{name:'Start new game'}).tap();
+ await gameWorkspace.getByRole('button',{name:'Pause',exact:true}).tap();
+ await gameWorkspace.getByRole('button',{name:'Resume',exact:true}).waitFor();
+ await checkViewport(navigation,'Trail garden on narrow phone');
+ await navigation.goto(BASE+'/tools/stopwatch');
+ gameWorkspace=navigation.getByTestId('habari-interactive-tool');
+ await gameWorkspace.getByText('00:00:00.0',{exact:true}).waitFor();
+ await gameWorkspace.getByRole('button',{name:'Start',exact:true}).tap();
+ await gameWorkspace.getByRole('button',{name:'Record lap'}).tap();
+ await gameWorkspace.getByRole('button',{name:'Pause',exact:true}).tap();
+ await checkViewport(navigation,'Stopwatch with lap on narrow phone');
+ await navigation.goto(BASE+'/tools/compound-growth-calculator');
+ gameWorkspace=navigation.getByTestId('habari-interactive-tool');
+ await gameWorkspace.getByLabel('Initial balance ($)',{exact:true}).fill('100000000');
+ await gameWorkspace.getByLabel('Monthly contribution ($)',{exact:true}).fill('1000000');
+ await gameWorkspace.getByLabel('Assumed annual return (%)').fill('50');
+ await gameWorkspace.getByLabel('Years',{exact:true}).fill('50');
+ await gameWorkspace.getByText(/Projected balances must stay at or below/).waitFor();
+ await checkViewport(navigation,'Compound projection on narrow phone');
+ for(const width of [320,768,1280]){
+  await navigation.setViewportSize({width,height:820});
+  await navigation.goto(BASE+'/tools?workflow=games');
+  await navigation.getByRole('link',{name:/Chess Play classic chess/}).waitFor();
+  await checkViewport(navigation,'Free games directory at '+width);
+ }
+ console.log('Small-phone gameplay, timers, projection validation, and 320/768/1280px directory layout passed');
  console.log('Mobile vocabulary and flashcard interactions passed');
  await mobile.close();await desktop.close();
 } finally {

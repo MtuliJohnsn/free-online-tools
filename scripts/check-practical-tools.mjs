@@ -52,6 +52,26 @@ try {
  assert.equal(extras.sortLines('Banana\nApple\nCherry\nApple','asc',true,true),'Apple\nBanana\nCherry');
  assert.equal(extras.compoundEstimate(1000,100,0,1).balance,2200);assert.ok(Math.abs(extras.compoundEstimate(1000,0,10,1).balance-1100)<1e-8);
  assert.equal(extras.elapsedLabel(3661000),'01:01:01');
+ // Special position contains castling, pinned pieces and all piece types.
+ const fromFen=(fen)=>{const [layout,turn,rights,ep]=fen.split(' ');const board=[];for(const token of layout){if(token==='/')continue;if(/^\d$/.test(token))board.push(...Array(Number(token)).fill(null));else board.push({side:token===token.toUpperCase()?'w':'b',kind:token.toLowerCase()});}return {board,turn,rights: rights==='-'?'':rights,ep:ep==='-'?null:8*(8-Number(ep[1]))+ep.charCodeAt(0)-97,halfmove:0,ply:0};};
+ const complexChess=fromFen('r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq -');
+ assert.equal(perft(complexChess,1),48);assert.equal(perft(complexChess,2),2039);
+ const threat=chessMove(chessMove(startChess,'f2','f3'),'e7','e5');
+ const safeReply=chess.applyChess(threat,chess.computerChess(threat));
+ assert.ok(!chess.legalChess(safeReply).some(m=>chess.chessStatus(chess.applyChess(safeReply,m))==='Black wins by checkmate'));
+ assert.equal(chess.chessStatus(startChess,[startChess,startChess,startChess]),'Draw by threefold repetition');
+ assert.equal(games.isSolvedTile([]),false);
+ assert.equal(games.bestThree(['X','X','X',null,null,null,null,null,null],'O'),-1);
+ assert.equal(games.bestFour(four,2),-1);
+ const hiddenGem=games.chaseMove({player:2,hunter:27,gem:19,score:0,steps:1,over:false},'down');
+ assert.equal(hiddenGem.hunter,19);assert.notEqual(hiddenGem.gem,hiddenGem.hunter);assert.notEqual(hiddenGem.gem,hiddenGem.player);
+ const tailMove=games.trailMove({body:[4,3,0,1],direction:'right',fruit:8,score:1,over:false,won:false},'up',3);
+ assert.equal(tailMove.over,false);assert.deepEqual(tailMove.body,[1,4,3,0]);
+ assert.deepEqual(extras.choiceList('Apple\rPear\r\nPlum\nApple'),['Apple','Pear','Plum']);
+ assert.equal(extras.sortLines('Banana\rApple\r\napple\nCherry','asc',true,true),'Apple\nBanana\nCherry');
+ assert.equal(extras.compoundEstimate(1e8,1e6,50,50),null);
+ assert.equal(extras.stopwatchLabel(1234),'00:00:01.2');
+ console.log('Game reliability, mixed line endings, projection cap and timer precision passed');
  console.log('Chess legal move/perft, board-game logic, chase, trail and six extra utility checks passed');
  const dev=await import(pathToFileURL(resolve(temp,'devtools.mjs')).href);
  const calc=await import(pathToFileURL(resolve(temp,'calculators.mjs')).href);
