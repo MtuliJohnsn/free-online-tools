@@ -70,7 +70,7 @@ try {
  assert.equal(f.fittedImageSize(10000,10000,1600),null);
  const qr=QRCode.create('https://habari.uk',{errorCorrectionLevel:'M'});assert.ok(qr.modules.size>=21);
  assert.match(await QRCode.toDataURL('https://habari.uk',{width:384,margin:4}),/^data:image\/png;base64,/);
- // QR content modes, safe appearance and logo placement on actual QR matrices.
+ // QR content modes, safe appearance and quiet zones on actual QR matrices.
  const q=await import(pathToFileURL(resolve(temp,'qrTools.mjs')).href);
  const qFields={...q.initialQrFields};
  assert.equal(q.makeQrPayload('website',qFields).value,'https://habari.uk');
@@ -103,9 +103,6 @@ try {
    const m=QRCode.create(sample,{errorCorrectionLevel:'H'}).modules;
    const geom=q.qrGeometry(m.size,512);
    assert.ok(geom.offset>=4*geom.cell && 512-geom.offset-geom.span>=4*geom.cell);
-   const placement=q.qrLogoPlacement(m.size,m.reservedBit);
-   assert.ok(placement, 'a logo-safe area exists for sample');
-   for(let row=placement.row;row<placement.row+placement.cells;row++) for(let col=placement.col;col<placement.col+placement.cells;col++) assert.equal(m.reservedBit[row*m.size+col],0);
    assert.match(await QRCode.toDataURL(sample,{width:512,margin:4,errorCorrectionLevel:'H'}),/^data:image\/png;base64,/);
  }
  // Build real synthetic PDFs and verify merge order, extraction and rotation.

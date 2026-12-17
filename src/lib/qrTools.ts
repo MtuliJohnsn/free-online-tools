@@ -69,31 +69,6 @@ export function qrGeometry(modules: number, size: number) {
   const cell=Math.floor(size/(modules+8)), span=modules*cell;
   return {cell,span,offset:Math.floor((size-span)/2)};
 }
-// Limit the complete logo patch, including padding, to about 14% of the symbol.
-// Odd cell counts align the patch to module edges and its middle to the symbol.
-export function qrLogoCells(modules: number) {
-  let cells=Math.floor(modules*0.14);
-  if(cells%2===0) cells--;
-  return Math.max(3,cells);
-}
-
-// Search near the symbol center, leaving functional patterns untouched.
-export function qrLogoPlacement(modules: number, reserved: ArrayLike<number>) {
-  if(reserved.length !== modules*modules) return null;
-  const cells=qrLogoCells(modules), mid=Math.floor((modules-cells)/2), reach=Math.floor(modules/5);
-  let best: {row:number;col:number;cells:number;distance:number}|null=null;
-  for(let row=Math.max(0,mid-reach);row<=Math.min(modules-cells,mid+reach);row++) {
-    for(let col=Math.max(0,mid-reach);col<=Math.min(modules-cells,mid+reach);col++) {
-      const distance=(row-mid)**2+(col-mid)**2;
-      if(best && best.distance<=distance) continue;
-      let fits=true;
-      for(let r=row;r<row+cells && fits;r++) for(let c=col;c<col+cells;c++) if(reserved[r*modules+c]) {fits=false;break;}
-      if(fits) best={row,col,cells,distance};
-    }
-  }
-  return best;
-}
-
 // A visible caption is separate from the QR payload and starts after its quiet zone.
 // Word wrap first, then split unusually long unbroken names by Unicode codepoint.
 export function normalizeQrCaption(value: string) {

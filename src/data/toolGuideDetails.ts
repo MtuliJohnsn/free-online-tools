@@ -283,14 +283,14 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     ],
   },
   'qr-code-generator': {
-    overview: "Make a static QR code for a website, plain text, Wi-Fi network, WhatsApp chat or vCard contact. Choose the content type, fill in the fields and download a PNG for a flyer, business card or sign. Custom colors, a small logo and a printed company or personal name are optional.",
+    overview: "Make a static QR code for a website, plain text, Wi-Fi network, WhatsApp chat or vCard contact. Choose the content type, fill in the fields and download a PNG for a flyer, business card or sign. Custom colors and a printed company or personal name are optional. No files are uploaded.",
     example: "For a business card, choose Contact card, add a name and public business email, select 512 × 512 pixels and download the PNG. Scan it to confirm your phone can import the contact. For a website, enter https://habari.uk to open the HABARI homepage.",
-    check: "A static QR code cannot change after printing. Anyone with the image can decode its content; use only guest Wi-Fi credentials or contact details you are allowed to share. Colors should have strong contrast; logos require high error correction and may be offset to avoid functional patterns. Always test at the actual printed size. Some scanner apps may not support Wi-Fi or vCard actions.",
+    check: "A static QR code cannot change after printing. Anyone with the image can decode its content; use only guest Wi-Fi credentials or contact details you are allowed to share. Colors should have strong contrast. Always test at the actual printed size. Some scanner apps may not support Wi-Fi or vCard actions.",
     faqs: [
       { question: "Do these QR codes expire or require an account?", answer: "No. The PNG contains the data directly and does not require a tracking or redirect service. A linked website, phone number or network may change independently." },
       { question: "Can I make a QR code for Wi-Fi or WhatsApp?", answer: "Yes. Wi-Fi mode encodes the network name and security information for compatible scanners. WhatsApp mode generates a link to an international phone number with an optional draft message; it does not send the message automatically." },
-      { question: "Can I add my name, business logo and brand colors?", answer: "Yes. Enter an optional name to print below the QR square without changing its encoded contents. Select a PNG, JPEG or WebP logo up to 2 MB. The tool keeps it small, enables high error correction and avoids known functional modules. Use a dark foreground with a light background, test the exported code, and remove the logo if scanning is unreliable." },
-      { question: "How do I save the code?", answer: "Choose a QR width from 256 to 1024 pixels and click Download QR PNG. A caption adds height below the QR square. All code and logo processing occurs locally in your browser." },
+      { question: "Can I add a company or personal name and brand colors?", answer: "Yes. Enter an optional name to print below the QR square without changing its encoded contents. No photo or PDF upload is needed. Use a dark foreground with a light background and test the exported code." },
+      { question: "How do I save the code?", answer: "Choose a QR width from 256 to 1024 pixels and click Download QR PNG. A caption adds height below the QR square. The QR image is created locally in your browser." },
     ],
   },
   'image-compressor': {

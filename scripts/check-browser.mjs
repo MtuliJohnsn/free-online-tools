@@ -81,13 +81,7 @@ try {
  png=await qrRead('https://habari.uk');
  assert.equal(png.width,384);assert.ok(png.height>384);
  assert.ok(png.data.subarray(384*384*4).some((channel,i)=>i%4!==3&&channel<128),'The downloaded caption contains visible text');
- const logo=new PNG({width:32,height:32});
- for(let y=0;y<32;y++)for(let x=0;x<32;x++){const i=(y*32+x)*4;logo.data.set(x>7&&x<24&&y>7&&y<24?[15,47,88,255]:[255,255,255,255],i);}
- await page.getByLabel('Business logo (optional)',{exact:true}).setInputFiles({name:'sample-logo.png',mimeType:'image/png',buffer:PNG.sync.write(logo)});
- await page.getByRole('button',{name:'Remove logo'}).waitFor();
- assert.equal(await page.getByLabel('Error correction').inputValue(),'H');
- await qrRead('https://habari.uk');
- await page.getByRole('button',{name:'Remove logo'}).click();
+ assert.equal(await page.locator('input[type="file"]').count(),0,'QR generator must not offer photo, logo or PDF uploads');
  await page.getByLabel('Foreground color').fill('#ffffff');
  await page.getByText('Choose a darker foreground and a lighter background with strong contrast.',{exact:true}).waitFor();
  assert.equal(await page.getByRole('link',{name:'Download QR PNG'}).count(),0);
@@ -109,7 +103,7 @@ try {
  await page.getByLabel('Last name',{exact:true}).fill('Example');
  await page.getByLabel('Company (optional)',{exact:true}).fill('Habari');
  await qrRead('BEGIN:VCARD\r\nVERSION:3.0\r\nN:Example;Sam;;;\r\nFN:Sam Example\r\nORG:Habari\r\nEND:VCARD');
- console.log('All five QR payloads, caption in downloaded PNG, logo QR, and contrast rejection decoded or verified');
+ console.log('All five QR payloads, caption in downloaded PNG, no file uploads, and contrast rejection decoded or verified');
  await tool('mortgage-calculator');
  await page.getByText('$1,838.92',{exact:true}).waitFor();
  await page.getByLabel('Down payment',{exact:true}).fill('30000');
