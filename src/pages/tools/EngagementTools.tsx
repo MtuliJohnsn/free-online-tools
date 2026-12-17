@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
-import { FOCUS_MODES, secondsRemaining, timerLabel, SAMPLE_DECK, parseDeck, rateCard, TYPING_PASSAGES, typingStats, parseSavedTasks, summarizeTasks, type DailyTask } from '@/lib/engagementTools';
+import { useEffect, useState, type FormEvent } from 'react';
+import { ArrowRight, BookOpen, CheckCircle2, Layers, Plus, RotateCcw, Shuffle, Trash2 } from 'lucide-react';
+import { FOCUS_MODES, secondsRemaining, timerLabel, SAMPLE_DECK, VOCABULARY_SAMPLE_DECK, flashcardQueue, parseDeck, rateCard, TYPING_PASSAGES, typingStats, parseSavedTasks, summarizeTasks, type DailyTask } from '@/lib/engagementTools';
 
 const primary = 'min-h-11 rounded-xl bg-indigo-700 px-5 py-2.5 font-semibold text-white hover:bg-indigo-800 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700';
 const secondary = 'min-h-11 rounded-xl border border-slate-300 bg-white px-4 py-2.5 font-semibold text-slate-800 hover:bg-slate-50 disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-700';
@@ -91,81 +92,90 @@ function initialDeck(): string {
 }
 
 export function FlashcardStudy() {
-  const [draft, setDraft] = useState(initialDeck);
-  const [cards, setCards] = useState(() => parseDeck(initialDeck()).cards);
-  const [queue, setQueue] = useState<number[]>([]);
-  const [known, setKnown] = useState(0);
-  const [reviewing, setReviewing] = useState(false);
-  const [showAnswer, setShowAnswer] = useState(false);
-  const [message, setMessage] = useState('');
-  const parsed = parseDeck(draft);
-  const active = queue.length ? cards[queue[0]] : undefined;
-  function start() {
-    if (parsed.error) { setMessage(parsed.error); return; }
-    setCards(parsed.cards);
-    setQueue(parsed.cards.map((_, i) => i));
-    setKnown(0);
-    setShowAnswer(false);
-    setReviewing(true);
-    setMessage('');
+  const [draft,setDraft]=useState(initialDeck);
+  const [editor,setEditor]=useState<'cards'|'paste'>('cards');
+  const [front,setFront]=useState(''),[back,setBack]=useState('');
+  const [cards,setCards]=useState(()=>parseDeck(initialDeck()).cards);
+  const [queue,setQueue]=useState<number[]>([]);
+  const [known,setKnown]=useState(0),[revisits,setRevisits]=useState(0);
+  const [shuffleCards,setShuffleCards]=useState(false);
+  const [reviewing,setReviewing]=useState(false),[showAnswer,setShowAnswer]=useState(false);
+  const [message,setMessage]=useState('');
+  const parsed=parseDeck(draft),active=queue.length?cards[queue[0]]:undefined;
+  function loadDeck(value:string,notice:string){setDraft(value);setMessage(notice);setEditor('cards');}
+  function add(event:FormEvent<HTMLFormElement>){
+    event.preventDefault();
+    if(!front.trim()||!back.trim())return;
+    if(front.includes('|')||/[\r\n]/.test(front+back)){setMessage('Use one line on each side and keep the vertical bar out of the question.');return;}
+    if(draft.trim()&&parsed.error){setEditor('paste');setMessage('Fix the existing deck before adding a card.');return;}
+    const next=[draft.trim(),front.trim()+' | '+back.trim()].filter(Boolean).join('\n');
+    const check=parseDeck(next);if(check.error){setMessage(check.error);return;}
+    setDraft(next);setFront('');setBack('');setMessage('Card added.');
   }
-  function rate(again: boolean) {
-    const next = rateCard(queue, known, again);
-    setQueue(next.queue);
-    setKnown(next.known);
-    setShowAnswer(false);
+  function remove(index:number){
+    setDraft(parsed.cards.filter((_,i)=>i!==index).map(card=>card.front+' | '+card.back).join('\n'));
+    setMessage('Card removed from the open deck.');
   }
-  function save() {
-    if (parsed.error) { setMessage(parsed.error); return; }
-    try { window.localStorage.setItem(DECK_KEY, draft); setMessage('Deck saved in this browser.'); }
-    catch { setMessage('This browser could not save the deck. You can still study or copy the text.'); }
+  function start(){
+    if(parsed.error){setMessage(parsed.error);return;}
+    setCards(parsed.cards);setQueue(flashcardQueue(parsed.cards.length,shuffleCards));setKnown(0);setRevisits(0);setShowAnswer(false);setReviewing(true);setMessage('');
   }
-  function clearSaved() {
-    try { window.localStorage.removeItem(DECK_KEY); setMessage('Saved deck removed. Your current draft is still open.'); }
-    catch { setMessage('Could not remove the saved deck. You may clear site data in your browser.'); }
+  function rate(again:boolean){
+    if(!active||!showAnswer)return;
+    const next=rateCard(queue,known,again);
+    setQueue(next.queue);setKnown(next.known);if(again)setRevisits(n=>n+1);setShowAnswer(false);
   }
-  return (
-    <div className="mx-auto max-w-3xl space-y-6">
-      {!reviewing ? (
-        <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <label htmlFor="flashcard-deck" className="font-semibold text-slate-900">Your flashcard deck</label>
-            <button type="button" className={secondary} onClick={() => { setDraft(SAMPLE_DECK); setMessage('Sample deck loaded.'); }}>Load sample</button>
-          </div>
-          <p className="text-sm text-slate-600">Enter one card per line, using a vertical bar (|) between question and answer. Up to 100 cards.</p>
-          <textarea id="flashcard-deck" rows={7} maxLength={60000} value={draft} onChange={event => { setDraft(event.target.value); setMessage(''); }} className={field + ' font-mono text-sm'} />
-          <p className="text-sm" role="status">{parsed.error ? <span className="text-rose-700">{parsed.error}</span> : <span className="text-slate-600">{parsed.cards.length} cards ready</span>}</p>
-          <div className="flex flex-wrap gap-2">
-            <button type="button" className={primary} disabled={!!parsed.error} onClick={start}>Start studying</button>
-            <button type="button" className={secondary} disabled={!!parsed.error} onClick={save}>Save deck on this device</button>
-            <button type="button" className={secondary} onClick={clearSaved}>Remove saved deck</button>
-          </div>
-          <p aria-live="polite" className="min-h-6 text-sm text-slate-700">{message}</p>
+  function save(){
+    if(parsed.error){setMessage(parsed.error);return;}
+    try{window.localStorage.setItem(DECK_KEY,draft);setMessage('Deck saved in this browser.');}
+    catch{setMessage('This browser could not save the deck. You can still study or copy the text.');}
+  }
+  function clearSaved(){
+    try{window.localStorage.removeItem(DECK_KEY);setMessage('Saved deck removed. Your current draft is still open.');}
+    catch{setMessage('Could not remove the saved deck. You may clear site data in your browser.');}
+  }
+  return <div className="mx-auto max-w-5xl space-y-6">
+    {!reviewing?<div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,.95fr)]">
+      <div className="min-w-0 space-y-4">
+        <div className="habari-study-ink relative overflow-hidden rounded-[1.6rem] p-5 text-white sm:p-6">
+          <div className="relative flex items-center gap-4"><span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/20 bg-white/10 text-indigo-100"><Layers size={24} aria-hidden="true"/></span><div><h2 className="text-2xl font-bold tracking-tight">Build your study deck</h2><p className="mt-1 text-sm leading-6 text-indigo-100">Make your own question-and-answer cards or start with a ready-made deck.</p></div></div>
+          <div className="relative mt-5 flex flex-wrap gap-2"><button type="button" className="min-h-10 rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-sm font-semibold text-white hover:bg-white/20" onClick={()=>loadDeck(SAMPLE_DECK,'Sample deck loaded.')}>Load sample</button><button type="button" className="min-h-10 rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-sm font-semibold text-white hover:bg-white/20" onClick={()=>loadDeck(VOCABULARY_SAMPLE_DECK,'Vocabulary deck loaded.')}>Load vocabulary deck (12)</button></div>
         </div>
-      ) : (
-        <>
-          <div className="flex justify-between gap-4 text-sm font-semibold text-slate-700"><span>Learned: {known} of {cards.length}</span><span>Remaining: {queue.length}</span></div>
-          <progress aria-label="Cards learned" value={known} max={cards.length} className="w-full accent-indigo-700"/>
-          <div className="flex min-h-60 flex-col items-center justify-center gap-5 rounded-3xl bg-gradient-to-br from-indigo-50 to-violet-100 p-6 text-center ring-1 ring-indigo-200 sm:p-10">
-            {active ? <>
-              <p className="font-semibold text-indigo-700">{showAnswer ? 'Answer' : 'Question'}</p>
-              <p className="max-w-full break-words text-2xl font-bold text-slate-900 sm:text-3xl">{showAnswer ? active.back : active.front}</p>
-              {showAnswer ? <div className="flex flex-wrap justify-center gap-2">
-                <button type="button" className={secondary} onClick={() => rate(true)}>Study again</button>
-                <button type="button" className={primary} onClick={() => rate(false)}>I knew it</button>
-              </div> : <button type="button" className={primary} onClick={() => setShowAnswer(true)}>Reveal answer</button>}
-            </> : <>
-              <p className="text-3xl font-bold text-indigo-900">Deck completed</p>
-              <p className="text-slate-700">You marked every card as learned. Try another round to check your recall.</p>
-              <button type="button" className={primary} onClick={start}>Study again</button>
-            </>}
-          </div>
-          <button type="button" className={secondary} onClick={() => setReviewing(false)}>Edit deck</button>
-        </>
-      )}
-      <p className="text-sm leading-6 text-slate-600">Cards marked “Study again” return at the end of the current deck. Progress resets when you leave; saving the deck is optional and uses only this browser’s storage. Do not put sensitive information in a shared device’s deck.</p>
-    </div>
-  );
+        <div className="rounded-[1.6rem] border border-slate-200 bg-white p-4 sm:p-6">
+          <div role="group" aria-label="Deck editing method" className="grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1"><button type="button" aria-pressed={editor==='cards'} className={'min-h-10 rounded-lg px-2 py-2 text-sm font-semibold '+(editor==='cards'?'bg-white text-indigo-800 shadow-sm':'text-slate-600 hover:bg-white/70')} onClick={()=>setEditor('cards')}>Add cards</button><button type="button" aria-pressed={editor==='paste'} className={'min-h-10 rounded-lg px-2 py-2 text-sm font-semibold '+(editor==='paste'?'bg-white text-indigo-800 shadow-sm':'text-slate-600 hover:bg-white/70')} onClick={()=>setEditor('paste')}>Paste list</button></div>
+          {editor==='cards'?<form onSubmit={add} className="mt-5 space-y-4">
+            <label className="block text-sm font-semibold text-slate-800">Question or term<input aria-label="Question or term" value={front} maxLength={300} onChange={e=>setFront(e.target.value)} className={field+' mt-2'} placeholder="e.g. What does meticulous mean?" /></label>
+            <label className="block text-sm font-semibold text-slate-800">Answer or definition<input aria-label="Answer or definition" value={back} maxLength={300} onChange={e=>setBack(e.target.value)} className={field+' mt-2'} placeholder="e.g. Showing great attention to detail" /></label>
+            <button type="submit" className={primary+' inline-flex w-full items-center justify-center gap-2'} disabled={!front.trim()||!back.trim()||parsed.cards.length>=100}><Plus size={18} aria-hidden="true"/>Add card</button>
+          </form>:<div className="mt-5 space-y-3"><label htmlFor="flashcard-deck" className="block text-sm font-semibold text-slate-800">Your flashcard deck</label><p className="text-xs leading-5 text-slate-600">One question | answer pair per line. Up to 100 cards.</p><textarea id="flashcard-deck" rows={8} maxLength={60000} value={draft} onChange={e=>{setDraft(e.target.value);setMessage('');}} className={field+' font-mono text-sm'} placeholder="Question | Answer"/></div>}
+          {parsed.error&&draft.trim()&&<p className="mt-4 text-sm font-medium text-rose-700" role="alert">{parsed.error}</p>}
+          <p className="mt-3 min-h-5 text-sm text-slate-600" aria-live="polite">{message}</p>
+        </div>
+      </div>
+      <div className="min-w-0 rounded-[1.6rem] border border-slate-200 bg-slate-50/80 p-4 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-xl font-bold tracking-tight text-slate-950">Your deck</h2><p role="status" className="mt-1 text-sm text-slate-600">{parsed.cards.length} {parsed.cards.length===1?'card':'cards'} ready</p></div><button type="button" className="text-sm font-semibold text-slate-600 underline-offset-4 hover:underline" disabled={!draft.trim()} onClick={()=>{setDraft('');setMessage('Open deck cleared. Saved deck is unchanged.');}}>Clear draft</button></div>
+        <div className="mt-4 max-h-[360px] space-y-2 overflow-y-auto pr-1" aria-label="Cards in your deck">
+          {parsed.cards.map((card,i)=><div key={i} className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-3">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-sm font-bold tabular-nums text-indigo-800">{i+1}</span><div className="min-w-0 flex-1"><p className="break-words text-sm font-bold text-slate-900">{card.front}</p><p className="mt-1 break-words text-sm leading-5 text-slate-600">{card.back}</p></div><button type="button" aria-label={'Remove card '+(i+1)} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-500 hover:bg-rose-50 hover:text-rose-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-700" onClick={()=>remove(i)}><Trash2 size={16} aria-hidden="true"/></button>
+          </div>)}
+          {!parsed.cards.length&&<div className="rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center"><BookOpen size={26} className="mx-auto text-indigo-500" aria-hidden="true"/><p className="mt-3 font-semibold text-slate-800">No cards ready</p><p className="mt-1 text-sm leading-6 text-slate-600">Add a question and answer or load a sample deck.</p></div>}
+        </div>
+        <label className="mt-5 flex items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 text-sm font-semibold text-slate-800"><input type="checkbox" checked={shuffleCards} onChange={e=>setShuffleCards(e.target.checked)} className="h-4 w-4 accent-indigo-700"/><Shuffle size={16} className="text-indigo-700" aria-hidden="true"/>Shuffle cards before studying</label>
+        <button type="button" className={primary+' mt-3 inline-flex w-full items-center justify-center gap-2'} disabled={!!parsed.error} onClick={start}>Start studying <ArrowRight size={18} aria-hidden="true"/></button>
+        <div className="mt-3 flex flex-wrap gap-2"><button type="button" className={secondary+' flex-1 text-sm'} disabled={!!parsed.error} onClick={save}>Save deck on this device</button><button type="button" className={secondary+' text-sm'} onClick={clearSaved}>Remove saved deck</button></div>
+      </div>
+    </div>:<section aria-label="Flashcard study session" className="mx-auto max-w-3xl overflow-hidden rounded-[1.65rem] border border-slate-200 bg-white shadow-[0_16px_50px_rgba(39,43,85,.08)]">
+      <div className="habari-study-ink relative overflow-hidden px-5 py-5 text-white sm:px-7"><div className="relative flex flex-wrap items-center justify-between gap-3"><div><p className="text-sm font-semibold text-indigo-200">Active recall</p><h2 className="mt-1 text-xl font-bold tracking-tight">Learned: {known} of {cards.length}</h2></div><div className="text-right text-sm text-indigo-100"><p>Remaining: {queue.length}</p><p className="mt-1 text-xs text-indigo-200">Revisited: {revisits}</p></div></div><div className="relative mt-4 flex items-center gap-3"><progress aria-label="Cards learned" value={known} max={cards.length} className="habari-progress h-2.5 min-w-0 flex-1 rounded-full"/><span className="text-xs font-semibold tabular-nums text-white">{Math.round(known/cards.length*100)}%</span></div></div>
+      <div className="p-5 sm:p-8">
+        {active?<><button type="button" onClick={()=>setShowAnswer(a=>!a)} aria-label={showAnswer?'Show question':'Reveal answer'} aria-describedby="flashcard-face" className={'habari-flashcard relative flex min-h-64 w-full min-w-0 flex-col items-center justify-center gap-5 overflow-hidden rounded-[1.5rem] border p-6 text-center transition sm:min-h-80 sm:p-10 '+(showAnswer?'border-emerald-200 bg-gradient-to-br from-emerald-50 to-white':'border-indigo-200 bg-gradient-to-br from-white via-indigo-50 to-violet-100')}>
+          <span className={'rounded-full px-3 py-1 text-xs font-bold '+(showAnswer?'bg-emerald-100 text-emerald-800':'bg-indigo-100 text-indigo-800')}>{showAnswer?'Answer':'Question'}</span><span id="flashcard-face" data-testid="flashcard-text" aria-live="polite" className="max-w-full break-words text-2xl font-bold leading-snug tracking-tight text-slate-950 sm:text-3xl">{showAnswer?active.back:active.front}</span><span className="inline-flex items-center gap-2 text-sm font-semibold text-indigo-800"><RotateCcw size={16} aria-hidden="true"/>{showAnswer?'Show question':'Reveal answer'}</span>
+        </button>
+        {showAnswer?<div className="mt-7 grid grid-cols-2 gap-3"><button type="button" className={secondary+' inline-flex items-center justify-center gap-2'} onClick={()=>rate(true)}><RotateCcw size={17} aria-hidden="true"/>Study again</button><button type="button" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 font-semibold text-white hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700" onClick={()=>rate(false)}><CheckCircle2 size={18} aria-hidden="true"/>I knew it</button></div>:<p className="mt-6 text-center text-sm text-slate-600">Try to recall the answer, then tap the card to reveal it.</p>}</>:<div className="rounded-[1.5rem] border border-emerald-200 bg-emerald-50 p-7 text-center sm:p-10"><CheckCircle2 size={48} className="mx-auto text-emerald-700" aria-hidden="true"/><h3 className="mt-4 text-3xl font-bold tracking-tight text-slate-950">Deck completed</h3><p className="mt-2 text-sm leading-6 text-slate-700">You marked every card as learned. Repeat the deck to check your recall.</p><button type="button" className={primary+' mt-5'} onClick={start}>Study again</button></div>}
+        <div className="mt-6 flex justify-end"><button type="button" className={secondary} onClick={()=>setReviewing(false)}>Edit deck</button></div>
+      </div>
+    </section>}
+    <p className="text-sm leading-6 text-slate-600">Cards marked “Study again” return at the end of the queue. Progress is self-rated and resets when you leave. Only an explicitly saved deck stays in this browser; avoid sensitive information on shared devices.</p>
+  </div>;
 }
 
 export function TypingSpeedTest() {

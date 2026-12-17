@@ -20,11 +20,11 @@ const linkClass = 'text-sm text-slate-400 transition-colors hover:text-cyan-200'
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-white/[0.07] bg-[#090d15] text-white">
+    <footer className="relative overflow-hidden border-t border-white/[0.07] bg-[#11172b] text-white">
       <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-32 h-80 w-80 rounded-full bg-indigo-500/[0.08] blur-3xl" />
       <div className="relative mx-auto max-w-7xl px-4 pt-10 sm:px-6">
-        <div className="flex flex-col gap-5 rounded-3xl border border-indigo-300/20 bg-gradient-to-br from-indigo-500/15 to-cyan-500/5 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-          <div><h2 className="text-xl font-semibold tracking-tight text-white">Your next idea starts here.</h2><p className="mt-2 text-sm leading-6 text-slate-300">Find a useful calculator, discover an AI service or explore free entertainment.</p></div>
+        <div className="flex flex-col gap-5 rounded-3xl border border-indigo-300/20 bg-gradient-to-br from-indigo-500/20 to-teal-500/10 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <div><h2 className="text-xl font-semibold tracking-tight text-white">Find the right tool</h2><p className="mt-2 text-sm leading-6 text-slate-300">Browse calculators, study tools, developer utilities and independent AI guides.</p></div>
           <Link to="/tool-finder" className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-indigo-500 px-5 py-3 text-sm font-semibold text-white hover:bg-indigo-400">Find a tool</Link>
         </div>
       </div>
@@ -34,7 +34,7 @@ export function Footer() {
             <Logo />
           </div>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">
-            Useful tools, inspiring discoveries and helpful resources — all in one place.
+            Free browser tools and independent AI guides.
           </p>
         </div>
 
@@ -73,7 +73,7 @@ export function Footer() {
       </div>
 
       <div className="relative border-t border-white/[0.07]">
-        <p className="mx-auto max-w-7xl px-4 py-6 text-center text-xs tracking-wide text-slate-500 sm:px-6">
+        <p className="mx-auto max-w-7xl px-4 py-6 text-center text-xs tracking-wide text-slate-400 sm:px-6">
           © 2026 HABARI. All rights reserved.
         </p>
       </div>

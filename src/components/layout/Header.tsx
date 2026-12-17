@@ -15,7 +15,7 @@ const NAV_ITEMS = [
 
 function isActive(pathname: string, to: string): boolean {
   if (to === '/') return pathname === '/';
-  return pathname === to || (to !== '/tools' && pathname.startsWith(`${to}/`));
+  return pathname === to || pathname.startsWith(`${to}/`);
 }
 
 export function Header() {
@@ -35,22 +35,22 @@ export function Header() {
   }, [pathname]);
 
   return (
-    <header className={`sticky top-0 z-40 border-b border-white/10 bg-[#090d15]/95 text-white backdrop-blur-xl transition-shadow ${scrolled ? 'shadow-lg shadow-black/25' : ''}`}>
-      <div className="mx-auto flex min-h-20 max-w-7xl items-center justify-between gap-5 px-4 py-3 sm:px-6">
+    <header className={`sticky top-0 z-40 border-b border-indigo-100/10 bg-[#11172b]/95 text-white backdrop-blur-xl transition-shadow ${scrolled ? 'shadow-lg shadow-black/25' : ''}`}>
+      <div className="mx-auto flex min-h-[72px] max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <div className="[&_a]:text-white [&_svg]:text-cyan-200"><Logo /></div>
         <nav aria-label="Main navigation" className="hidden xl:block">
           <ul className="flex items-center gap-1">
             {NAV_ITEMS.map((item) => (
               <li key={item.to}>
                 <Link to={item.to} aria-current={isActive(pathname, item.to) ? 'page' : undefined}
-                  className={`rounded-full px-3 py-2.5 text-sm font-medium transition-colors ${isActive(pathname,item.to) ? 'bg-indigo-300/15 text-white' : 'text-slate-300 hover:bg-white/10 hover:text-white'}`}>
+                  className={`rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors ${isActive(pathname,item.to) ? 'bg-white/10 text-white ring-1 ring-white/10' : 'text-slate-300 hover:bg-white/10 hover:text-white'}`}>
                   {item.label}
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
-        <Link to="/contact" className="hidden min-h-11 items-center gap-2 rounded-xl border border-indigo-300/25 bg-indigo-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-950/30 transition hover:bg-indigo-400 xl:inline-flex">
+        <Link to="/contact" className="hidden min-h-11 items-center gap-2 rounded-xl border border-indigo-300/25 bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-950/30 transition hover:bg-indigo-400 xl:inline-flex">
           Get in touch <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
         <button type="button" className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white hover:bg-white/10 xl:hidden"
@@ -59,12 +59,12 @@ export function Header() {
         </button>
       </div>
       {menuOpen ? (
-        <nav id="mobile-nav" aria-label="Mobile navigation" className="border-t border-white/10 bg-[#090d15] px-4 py-3 xl:hidden">
+        <nav id="mobile-nav" aria-label="Mobile navigation" className="border-t border-white/10 bg-[#11172b] px-4 py-3 xl:hidden">
           <ul className="mx-auto flex max-w-7xl flex-col gap-1">
             {[...NAV_ITEMS, { to: '/contact', label: 'Contact us' }].map((item) => (
               <li key={item.to}>
                 <Link to={item.to} aria-current={isActive(pathname,item.to) ? 'page' : undefined} onClick={() => setMenuOpen(false)}
-                  className={`block rounded-xl px-4 py-3 text-base font-medium ${isActive(pathname,item.to) ? 'bg-indigo-300/15 text-white' : 'text-slate-300 hover:bg-white/10 hover:text-white'}`}>
+                  className={`block rounded-xl px-4 py-3 text-base font-medium ${isActive(pathname,item.to) ? 'bg-white/10 text-white ring-1 ring-white/10' : 'text-slate-300 hover:bg-white/10 hover:text-white'}`}>
                   {item.label}
                 </Link>
               </li>

@@ -15,6 +15,14 @@ export function timerLabel(seconds: number): string {
 export type Flashcard = { front: string; back: string };
 export const SAMPLE_DECK = 'What is 7 × 8? | 56\nWhat is the capital of Kenya? | Nairobi\nWhat does HTML stand for? | HyperText Markup Language\nHow many minutes are in 2 hours? | 120';
 
+
+export const VOCABULARY_SAMPLE_DECK = 'Meticulous | Showing great attention to detail\nEquivocal | Ambiguous or not clearly committed\nPragmatic | Focused on practical results\nObviate | Make a need or difficulty unnecessary\nLaconic | Using very few words\nDisparate | Fundamentally different\nCorroborate | Confirm with additional evidence\nInchoate | Not yet fully formed\nTrenchant | Sharp and forcefully expressed\nPernicious | Seriously harmful, often subtly\nAttenuate | Reduce strength or intensity\nPerspicacious | Showing keen perception or insight';
+export function flashcardQueue(count:number,shuffleCards:boolean,random:()=>number=Math.random){
+  const queue=Array.from({length:count},(_,i)=>i);
+  if(shuffleCards)for(let i=queue.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]];}
+  return queue;
+}
+
 export function parseDeck(text: string): { cards: Flashcard[]; error: string } {
   const lines = text.split(/\r?\n/).map((line, index) => ({ line: line.trim(), index: index + 1 })).filter(item => item.line);
   if (!lines.length) return { cards: [], error: 'Enter at least one card.' };

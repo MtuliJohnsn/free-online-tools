@@ -111,7 +111,7 @@ export function AIToolsPage() {
 
   return (
     <div className="min-h-screen bg-[#f5f6ff]">
-      <section className="relative isolate overflow-hidden bg-[#090d20] text-white">
+      <section className="habari-masthead relative overflow-hidden text-white">
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_12%_18%,rgba(124,58,237,0.55),transparent_38%),radial-gradient(ellipse_at_88%_75%,rgba(6,182,212,0.34),transparent_35%),radial-gradient(ellipse_at_50%_110%,rgba(236,72,153,0.18),transparent_45%)]" />
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 md:grid-cols-[1.2fr_0.8fr] md:items-center md:py-28">
           <div>

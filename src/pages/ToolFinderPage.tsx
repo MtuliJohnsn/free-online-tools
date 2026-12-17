@@ -183,7 +183,7 @@ export function ToolFinderPage() {
 
   return (
     <div className="min-h-screen bg-[#100f15] text-white">
-      <section className="relative isolate overflow-hidden bg-[#0b1020] px-4 py-16 text-center text-white sm:px-6">
+      <section className="habari-masthead relative overflow-hidden px-4 py-12 text-center text-white sm:px-6 sm:py-16">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_12%_10%,rgba(99,102,241,0.34),transparent_44%),radial-gradient(ellipse_at_88%_85%,rgba(34,211,238,0.16),transparent_36%)]" />
         <div className="mx-auto max-w-4xl">
           <span className="inline-flex items-center gap-2 rounded-full border border-cyan-200/20 bg-white/[0.07] px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-cyan-100">

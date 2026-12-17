@@ -33,9 +33,9 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     faqs: [{"question":"Does it weight by credits?","answer":"Yes. A larger-credit course contributes more to the GPA."},{"question":"Does it support plus and minus grades?","answer":"Yes, using the displayed example 4.0 scale."},{"question":"Will it match every school?","answer":"No. Confirm your school's official grade scale and exclusions."}],
   },
   'english-vocabulary-quiz': {
-    overview: "Review common English words and practical meanings using a mix of sentence-completion and definition questions. Each answer provides a short explanation to reinforce understanding.",
-    example: "For the question “Which word means very small?”, choose “tiny.” The explanation clarifies the meaning; your correct-answer score increases by one.",
-    check: "Twenty original built-in questions are sampled into ten-question rounds. Repeated questions are normal. No AI generation or language proficiency certification; scores are not saved.",
+    overview: "Practice 120 original English vocabulary questions across everyday, advanced and expert levels, with precise meanings, sentence completion, synonyms, and academic usage.",
+    example: "In an expert question, “equivocal” describes a reply that is ambiguous or noncommittal. Compare the plausible alternatives and review the explanation.",
+    check: "20 everyday, 50 advanced and 50 expert original questions. Choose 10 or 20 per round and retry missed questions. Repeated questions are normal. No AI API or formal proficiency certification; scores are temporary.",
     faqs: [{"question":"Does it require an AI API?","answer":"No. The questions are included in the tool."},{"question":"Do I see the correct answer?","answer":"Yes, after choosing an option."},{"question":"Is the quiz graded officially?","answer":"No. It is informal vocabulary practice."}],
   },
   'sudoku': {
@@ -163,12 +163,12 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     ],
   },
   'flashcard-study': {
-    overview: "Practise active recall using a deck you create yourself, then compare your memory with the answer before deciding whether to revisit a card.",
+    overview: "Create a deck with individual question and answer fields or paste a list. Load an original twelve-card vocabulary sample, optionally shuffle, tap to reveal the answer, and revisit cards you miss.",
     example: "Enter “largest planet | Jupiter” and “7 × 8 | 56” on separate lines. Mark the first card known and the second Study again. The second card returns until you mark it known.",
     check: "Maximum 100 cards, 300 characters per side. Progress is self-rated and resets on leaving. Only an explicitly saved deck is stored locally; browser data clearing removes it. Avoid confidential content on shared devices.",
     faqs: [
-      { question: "Can I study my own notes?", answer: "Yes. Paste question and answer pairs separated by |, one card per line." },
-      { question: "Is this AI-generated?", answer: "No. It uses your own deck and a built-in example, with no AI API." },
+      { question: "Can I study my own notes?", answer: "Yes. Add cards one at a time, or paste question and answer pairs separated by |, one card per line." },
+      { question: "Is this AI-generated?", answer: "No. It uses your own deck and built-in sample decks, with no AI API." },
       { question: "Are the cards synced across devices?", answer: "No. Optional saving stores the deck in the current browser only." },
     ],
   },
