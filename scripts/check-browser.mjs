@@ -118,7 +118,7 @@ try {
  await page.getByText('$1,838.92',{exact:true}).waitFor();
  await tool('gpa-calculator');
  await page.getByText('3.50 / 4.00',{exact:true}).waitFor();
- await page.getByLabel('Grade',{exact:true}).last().selectOption('A');
+ await page.getByRole('combobox',{name:'Grade for course 2',exact:true}).selectOption('A');
  await page.getByText('4.00 / 4.00',{exact:true}).waitFor();
  await tool('online-notepad');
  await page.getByLabel('Your notes').fill('A temporary test note.');
