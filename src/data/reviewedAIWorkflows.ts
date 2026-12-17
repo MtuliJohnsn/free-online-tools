@@ -705,4 +705,66 @@ export const REVIEWED_WORKFLOWS: Record<string, ReviewedWorkflow> = {
       ]
     }
   },
+  "leonardo-ai": {
+    "title": "Compare a poster concept against a simple visual acceptance brief",
+    "checked": "December 17, 2026",
+    "context": "Leonardo's image generation interface supports prompt-driven images and, depending on the selected model, reference images and additional generation controls. Use a small, original visual brief rather than judging the service using a vague request for a beautiful image.",
+    "steps": [
+      "Make a written brief for a fictional library gardening workshop: square artwork, one green seedling in a terracotta pot, pale background, generous empty space above the subject for separately typeset text.",
+      "Generate a concept with the brief. Record which model and dimension settings were selected if the interface exposes them; if an initial output has little room for the heading, revise the wording and compare the new candidate. Do not assume both generations will otherwise be identical.",
+      "At thumbnail size and full size, compare the number of pots, usable empty space and obvious impossible details. Add actual typography separately in a suitable editor. If you choose to use Image Guidance, supply only a reference you made or have permission to use."
+    ],
+    "caution": "Features, credit costs and reference controls vary by model or plan. Generated illustrations can contain unintended details, and reference images may be processed by an external provider. Avoid using private images or copying a particular artist or brand.",
+    "sources": [
+      {
+        "label": "Leonardo AI: Generate images",
+        "url": "https://intercom.help/leonardo-ai/en/articles/8942360-how-to-generate-images-with-leonardo-ai"
+      },
+      {
+        "label": "Leonardo AI: Image Guidance",
+        "url": "https://intercom.help/leonardo-ai/en/articles/8497988-image-guidance"
+      }
+    ],
+    "exercise": {
+      "input": "Create a square, original illustration: one terracotta pot with a green seedling, soft pale background, pot centered in the bottom half, completely empty top third for real text added later; no lettering, no logo.",
+      "expected": "A candidate concept suitable for placing a separate heading. Outputs are variable, so reject images that fail the brief rather than assuming success.",
+      "checks": [
+        "One recognizable seedling and pot",
+        "Top third has usable empty space",
+        "No invented text or logo",
+        "No obvious distracting visual errors"
+      ]
+    }
+  },
+  "suno": {
+    "title": "Evaluate an instrumental sketch without confusing preview and publishing rights",
+    "checked": "December 17, 2026",
+    "context": "Suno offers a Custom creation workflow with styles and an instrumental setting. Start with a fictional noncommercial study-video exercise and listen to the result against your own short brief; generated audio is not guaranteed to follow exact timing.",
+    "steps": [
+      "Write a sound brief for a private study video: light acoustic guitar, gentle instrumental background, no vocals, restrained dynamics. Avoid asking for a particular performer or existing composition.",
+      "Use the creation interface and choose Custom and the instrumental setting where available. Give the output a clear working title, then create and listen to a short section against the fictional narration.",
+      "Keep a simple listening checklist: unwanted voices, whether the music obscures the words, distracting abrupt changes and whether the generated length fits your edit. Revise the brief or reject the result as needed. Before any public or commercial use, check the applicable creation-time plan and all rights in the materials."
+    ],
+    "caution": "Suno's documentation limits free-plan songs to noncommercial use; starting a paid subscription later does not automatically grant commercial rights for earlier free-plan tracks. Commercial licenses are not a guarantee that output is copyrightable or free of third-party claims. Keep the practice example private and do not upload copyrighted lyrics or recordings without authorization.",
+    "sources": [
+      {
+        "label": "Suno Help: Custom creation workflow",
+        "url": "https://help.suno.com/en/articles/3726721"
+      },
+      {
+        "label": "Suno Help: Distribution and commercial use",
+        "url": "https://help.suno.com/en/articles/2410177"
+      }
+    ],
+    "exercise": {
+      "input": "Generate an instrumental draft for a fictional private video about organizing study notes: gentle acoustic guitar, airy texture, steady relaxed pace, no vocals, no imitation of a named artist. Read the sentence 'Sort your notes into three related groups before starting' over the candidate.",
+      "expected": "A variable draft evaluated by ear, not an automatically accepted soundtrack. The spoken sentence should remain intelligible and the track should contain no unwanted vocals; keep the exercise private.",
+      "checks": [
+        "No unexpected singing or spoken words",
+        "Narration remains intelligible",
+        "No jarring changes in the selected section",
+        "Creation-time plan and intended use recorded"
+      ]
+    }
+  },
 };

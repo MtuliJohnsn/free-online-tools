@@ -784,5 +784,17 @@ export const routeMeta: Record<string, RouteMetadata> = {
   "/guides/build-a-vocabulary-flashcard-system": {
     "title": "Build a vocabulary flashcard system that tests understanding | HABARI",
     "description": "An original seven-day vocabulary practice routine with example cards, context challenges, review intervals and a reproducible self-check worksheet."
+  },
+  "/guides/convert-word-to-pdf-and-check-layout": {
+    "title": "Convert Word to PDF and verify page layout before sharing | HABARI",
+    "description": "Choose the right Word-to-PDF workflow, use an original three-page test document, and check layout, text, accessibility and the final export."
+  },
+  "/guides/merge-pdf-pages-without-mixing-documents": {
+    "title": "Merge PDF pages without mixing confidential documents | HABARI",
+    "description": "Build and verify a PDF packet using original sample files, a page manifest, extraction and rotation checks, and safe document-handling boundaries."
+  },
+  "/guides/compare-sale-prices-with-shipping-and-fees": {
+    "title": "Compare sale prices including shipping and fees | HABARI",
+    "description": "Use a worked three-store checkout comparison, sequential discounts, tax assumptions, shipping thresholds and an original price worksheet before buying."
   }
 };

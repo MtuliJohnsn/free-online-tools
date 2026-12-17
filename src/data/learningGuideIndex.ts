@@ -63,5 +63,61 @@ export const LEARNING_GUIDE_INDEX = [
         "Online Notepad"
       ]
     ]
+  },
+  {
+    "slug": "convert-word-to-pdf-and-check-layout",
+    "category": "Digital files & visuals",
+    "title": "Convert Word to PDF and verify page layout before sharing",
+    "description": "Choose the right Word-to-PDF workflow, use an original three-page test document, and check layout, text, accessibility and the final export.",
+    "tools": [
+      [
+        "word-to-pdf-converter",
+        "Word to PDF Converter"
+      ],
+      [
+        "pdf-tools",
+        "PDF Tools"
+      ],
+      [
+        "online-notepad",
+        "Online Notepad"
+      ]
+    ]
+  },
+  {
+    "slug": "merge-pdf-pages-without-mixing-documents",
+    "category": "Digital files & visuals",
+    "title": "Merge PDF pages without mixing confidential documents",
+    "description": "Build and verify a PDF packet using original sample files, a page manifest, extraction and rotation checks, and safe document-handling boundaries.",
+    "tools": [
+      [
+        "pdf-tools",
+        "PDF Tools"
+      ],
+      [
+        "word-to-pdf-converter",
+        "Word to PDF Converter"
+      ],
+      [
+        "online-notepad",
+        "Online Notepad"
+      ]
+    ]
+  },
+  {
+    "slug": "compare-sale-prices-with-shipping-and-fees",
+    "category": "Everyday calculations",
+    "title": "Compare sale prices including shipping and fees",
+    "description": "Use a worked three-store checkout comparison, sequential discounts, tax assumptions, shipping thresholds and an original price worksheet before buying.",
+    "tools": [
+      [
+        "discount-calculator",
+        "Discount Calculator"
+      ],
+      [
+        "online-notepad",
+        "Online Notepad"
+      ]
+    ]
   }
 ] as const;
