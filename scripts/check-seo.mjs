@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
 const source=readFileSync('src/generated/routeMeta.ts','utf8');
 const routes=JSON.parse(source.slice(source.indexOf('= {')+2).trim().replace(/;$/,''));
 const origin='https://habari.uk';
@@ -83,4 +84,46 @@ assert.match(readFileSync('dist/404.html','utf8'), /name="robots" content="noind
 assert.match(readFileSync('dist/contact.html','utf8'), /mailto:support@habari.uk/);
 assert.match(readFileSync('dist/tools/seller-profit-calculator.html','utf8'), /22\.26/);
 for(const folder of ['cmaps','standard_fonts','wasm','iccs']) assert.ok(existsSync('dist/pdfjs/'+folder),'Missing locally hosted PDF resource '+folder);
+
+// Check every rendered same-site anchor and the complete route graph, including actual
+// URI fragments and task-collection query parameters. External providers are not crawled.
+const workflowSource=readFileSync('src/data/toolWorkflows.ts','utf8');
+const workflows=JSON.parse(workflowSource.slice(workflowSource.indexOf('= [')+2,workflowSource.indexOf(';\nconst bySlug')));
+const workflowIds=new Set(workflows.map(group=>group.id));
+const utilitySlugs=workflows.flatMap(group=>group.slugs);
+const catalogUtilities=[...tools.matchAll(/\bslug:\s*['"]([a-z0-9-]+)['"],[\s\S]*?\bcategory:\s*['"]([a-z]+)['"]/g)].filter(match=>match[2]!=='ai').map(match=>match[1]);
+assert.deepEqual([...utilitySlugs].sort(),[...catalogUtilities].sort(),'Every free utility must appear in exactly one collection');
+assert.equal(new Set(utilitySlugs).size,68);
+for(const group of workflows){assert.ok(utilitySlugs.includes(group.bridge),group.id+' bridge');assert.ok(group.slugs.length>=3,group.id);}
+const pages=new Map(Object.keys(routes).map(path=>[path,readFileSync(path==='/'?'dist/index.html':'dist'+path+'.html','utf8')]));
+const edges=new Map(Object.keys(routes).map(path=>[path,new Set()]));
+let links=0;
+for(const [path,html] of pages){
+ for(const [,value] of html.matchAll(/<a\b[^>]*\bhref=["']([^"']+)["']/gi)){
+  const href=value.replaceAll('&amp;','&').replaceAll('&#x27;',"'");
+  let url;try{url=new URL(href,origin+path);}catch{throw Error('Invalid anchor '+href+' from '+path);}
+  if(url.origin!==origin)continue;
+  const target=url.pathname.replace(/\/$/,'')||'/';
+  if(!pages.has(target)){assert.ok(existsSync('dist'+target),'Unknown link '+href+' on '+path);continue;}
+  if(url.searchParams.has('workflow'))assert.ok(workflowIds.has(url.searchParams.get('workflow')),'Unknown task collection: '+href);
+  if(url.hash&&url.hash!=='#'){const id=decodeURIComponent(url.hash.slice(1));assert.ok(pages.get(target).includes('id="'+id+'"'),'Missing anchor '+href+' on '+path);}
+  edges.get(path).add(target);links++;
+ }
+ if(utilitySlugs.includes(path.slice(7)))assert.match(html,/aria-label="Continue this workflow"/,path);
+ else if(path.startsWith('/tools/'))assert.match(html,/aria-label="Related guides and free tools"/,path);
+}
+const seen=new Set(['/']),queue=['/'];while(queue.length){for(const target of edges.get(queue.shift()))if(!seen.has(target)){seen.add(target);queue.push(target);}}
+assert.deepEqual([...seen].sort(),[...pages.keys()].sort(),'Every indexable route must be reachable from the homepage');
+for(const slug of utilitySlugs){const path='/tools/'+slug;assert.ok([...edges.entries()].some(([from,to])=>from!==path&&from.startsWith('/tools/')&&to.has(path)),path+' lacks incoming tool-to-tool links');}
+// Budget the actual bootstrap static JS graph. Utility and guide chunks must not
+// ship in the common entry; build-time preloads are route-specific.
+const manifest=JSON.parse(readFileSync('dist/.vite/manifest.json','utf8'));
+const entry=Object.keys(manifest).find(key=>manifest[key].isEntry), visited=new Set(),staticJs=new Set();
+function traverse(key){if(visited.has(key))return;visited.add(key);const chunk=manifest[key];assert.ok(chunk,key);if(chunk.file.endsWith('.js'))staticJs.add(chunk.file);for(const dependency of chunk.imports??[])traverse(dependency);}
+traverse(entry);
+const bootstrapBytes=[...staticJs].reduce((sum,file)=>sum+gzipSync(readFileSync('dist/'+file)).length,0);
+assert.ok(bootstrapBytes<85000,'Bootstrap budget exceeded: '+bootstrapBytes);
+for(const [path,html] of pages){assert.match(html,/rel="modulepreload"[^>]*href="\/assets\//,path+' needs route preloading');}
+console.log('Internal link graph passed: '+links+' links across '+seen.size+' reachable routes; '+utilitySlugs.length+' utilities in '+workflows.length+' collections.');
+console.log('Common bootstrap JavaScript: '+bootstrapBytes+' gzip bytes.');
 console.log('SEO checks passed for '+expected.length+' routes');

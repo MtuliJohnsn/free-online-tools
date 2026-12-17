@@ -1,4 +1,4 @@
-import { CATEGORIES } from '@/data/tools';
+const CATEGORIES = [{id:'calculators',name:'Calculators'},{id:'text',name:'Text Tools'},{id:'datetime',name:'Date & Time'},{id:'productivity',name:'Productivity'},{id:'developer',name:'Developer Tools'},{id:'ai',name:'AI Tools'}] as const;
 import { Link } from '@/lib/router';
 import { Logo } from '@/components/layout/Logo';
 
@@ -6,6 +6,7 @@ const COMPANY_LINKS = [
   { to: '/tools', label: 'All Online Tools' },
   { to: '/tool-finder', label: 'Tool Finder' },
   { to: '/ai-tools', label: 'AI Tools Library' },
+  { to: '/ai-creative-tools', label: 'Creative AI' },
   { to: '/free-movies', label: 'Free Movie Guide' },
   { to: '/about', label: 'About HABARI' },
   { to: '/contact', label: 'Contact Us' },

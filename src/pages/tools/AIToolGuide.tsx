@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { CopyButton } from '@/components/ui/CopyButton';
+import { guideNavigation } from '@/data/guideNavigation';
 import { REVIEWED_WORKFLOWS } from '@/data/reviewedAIWorkflows';
 import { ArrowUpRight, CheckCircle2, ExternalLink, HelpCircle, Lightbulb, ListChecks, ShieldAlert } from 'lucide-react';
 import { Link, useLocation } from '@/lib/router';
@@ -1493,6 +1494,7 @@ export function AIToolGuide() {
 
   const practicalExample = guide ? getPracticalExample(slug) : null;
   const reviewed = REVIEWED_WORKFLOWS[slug];
+  const navigation=guideNavigation(slug);
 
   useDocumentMeta({
     title: guide ? `${name} AI Tool Guide: Uses and How to Get Started` : 'AI Tool Guide',
@@ -1505,12 +1507,17 @@ export function AIToolGuide() {
 
   return (
     <div className="habari-guide-page mx-auto max-w-5xl space-y-7 px-4 py-8 sm:px-6 sm:py-10">
-      <header className="habari-masthead relative overflow-hidden rounded-[1.65rem] p-6 text-white shadow-xl shadow-indigo-950/10 sm:p-10">
-        <nav aria-label="Guide breadcrumb" className="flex flex-wrap items-center gap-2 text-xs font-semibold text-indigo-100"><Link to="/ai-tools" className="hover:text-white hover:underline">AI directory</Link><span aria-hidden="true">/</span><span aria-current="page">Independent guide</span></nav>
+      <header data-ai-workflow={navigation?.workflow?.id} className="habari-masthead habari-ai-guide-hero relative overflow-hidden rounded-[1.65rem] p-6 text-white shadow-xl shadow-indigo-950/10 sm:p-10">
+        <nav aria-label="Guide breadcrumb" className="flex flex-wrap items-center gap-2 text-xs font-semibold text-indigo-100"><Link to="/ai-tools" className="hover:text-white hover:underline">AI directory</Link><span aria-hidden="true">/</span><span aria-current="page">{navigation?.category??'Independent guide'}</span></nav>
         <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-5xl">{name}</h1>
         <p className="mt-3 max-w-2xl leading-7 text-slate-300">{guide.bestFor}</p>
       </header>
 
+      {navigation&&<nav aria-label="Related guides and free tools" className="habari-paper rounded-2xl p-5 sm:p-6">
+        <h2 className="font-bold text-slate-950">Keep exploring {navigation.category.toLowerCase()}</h2>
+        <div className="mt-3 flex flex-wrap gap-2">{navigation.alternatives.map(item=><Link key={item.slug} to={'/tools/'+item.slug} className="rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-2 text-sm font-semibold text-indigo-800 hover:bg-indigo-100">{item.name} guide</Link>)}</div>
+        {navigation.utilities.length>0&&<><h3 className="mt-5 text-sm font-bold text-slate-800">Free HABARI tools for this workflow</h3><div className="mt-2 flex flex-wrap gap-2">{navigation.utilities.map(item=><Link key={item.slug} to={'/tools/'+item.slug} className="rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">{item.name}</Link>)}<Link to={'/tools?workflow='+navigation.workflow?.id} className="rounded-xl px-3 py-2 text-sm font-semibold text-indigo-700 hover:underline">View collection</Link></div></>}
+      </nav>}
       <section>
         <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-violet-700"><Lightbulb className="h-4 w-4" /> About this AI tool</div>
         <p className="mt-3 text-base leading-7 text-slate-700">{guide.overview}</p>

@@ -50,6 +50,9 @@ try {
     const layout=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
     if(layout.scroll>layout.width+4) overflow.push({path,...layout});
    }
+   // Validate client-rendered links as well as the prerendered crawl graph.
+   const anchors=await page.locator('main a[href]').evaluateAll(nodes=>nodes.map(node=>({href:node.getAttribute('href')})));
+   for(const {href} of anchors){if(!href)continue;const url=new URL(href,BASE+path);if(url.origin!==BASE&&url.origin!=='https://habari.uk')continue;const target=url.pathname.replace(/\/$/,'')||'/';if(/\.(png|svg|pdf|txt|xml|jpg|jpeg|webp)$/i.test(target))continue;assert.ok(routes[target],path+' links to unknown route '+href);if(url.hash&&target===path)assert.ok(await page.locator('[id="'+decodeURIComponent(url.hash.slice(1))+'"]').count(),path+' has invalid hash '+href);}
    checked.push(path);
   }
   await page.close();
@@ -162,6 +165,22 @@ try {
  await page.getByText('3.50 / 4.00',{exact:true}).waitFor();
  await page.getByRole('combobox',{name:'Grade for course 2',exact:true}).selectOption('A');
  await page.getByText('4.00 / 4.00',{exact:true}).waitFor();
+ // Follow task-based links in the production SPA, then use the browser history.
+ await tool('english-vocabulary-quiz');
+ await page.getByRole('navigation',{name:'Continue this workflow'}).getByRole('link',{name:'Flashcard Study Tool',exact:true}).click();
+ await page.waitForURL(BASE+'/tools/flashcard-study');
+ await page.getByTestId('habari-interactive-tool').waitFor();
+ await page.getByRole('navigation',{name:'Continue this workflow'}).getByRole('link',{name:'View collection'}).click();
+ await page.waitForURL(BASE+'/tools?workflow=study');
+ await page.getByRole('link',{name:/English Vocabulary Quiz/}).first().waitFor();
+ assert.equal(await page.getByRole('link',{name:/QR Code Generator/}).count(),0,'Study collection must not contain unrelated QR tool');
+ await page.goBack();await page.getByTestId('habari-interactive-tool').waitFor();
+ await page.goto(BASE+'/tools/chatgpt',{waitUntil:'domcontentloaded'});
+ const aiNav=page.getByRole('navigation',{name:'Related guides and free tools'});
+ await aiNav.getByRole('link',{name:'AI Prompt Builder',exact:true}).click();
+ await page.waitForURL(BASE+'/tools/ai-prompt-builder');
+ await page.getByTestId('habari-interactive-tool').waitFor();
+ console.log('Workflow navigation, deep-linked task filters, browser back and AI-to-utility links passed');
  await tool('english-vocabulary-quiz');
  assert.equal(await page.getByRole('button',{name:'Advanced',exact:true}).getAttribute('aria-pressed'),'true');
  await page.getByRole('button',{name:'Expert',exact:true}).click();

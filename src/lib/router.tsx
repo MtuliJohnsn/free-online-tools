@@ -43,12 +43,12 @@ export function navigate(to: string): void {
   const target = new URL(to, window.location.origin);
   const current = window.location.pathname + window.location.search;
   if (target.pathname + target.search === current) {
-    window.scrollTo({ top: 0 });
+    window.scrollTo({ top: 0, behavior: 'instant' });
     return;
   }
   window.history.pushState({}, '', target.pathname + target.search);
   window.dispatchEvent(new Event(NAVIGATE_EVENT));
-  window.scrollTo({ top: 0 });
+  window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 interface LinkProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> {
@@ -64,7 +64,8 @@ export function Link({ to, onClick, children, ...rest }: LinkProps) {
     }
     // Let the browser handle hash links so section navigation works across routes
     // and with keyboard, history, and direct-link navigation.
-    if (new URL(to, window.location.origin).hash) return;
+    const url=new URL(to,window.location.origin);
+    if (url.hash || url.origin!==window.location.origin || rest.target && rest.target!=='_self' || rest.download!==undefined) return;
     event.preventDefault();
     navigate(to);
   }

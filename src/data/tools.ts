@@ -32,6 +32,11 @@ export const CATEGORIES: ToolCategory[] = [
   { id: 'ai', name: 'AI Tools', description: 'AI assistants, research, image, video, writing and coding tools', icon: Sparkles },
 ];
 
+type ToolLoader = () => Promise<{ default: ComponentType }>;
+const toolLoaders = new Map<string, ToolLoader>();
+function registerTool(slug:string,loader:ToolLoader){toolLoaders.set(slug,loader);return lazy(loader);}
+export function preloadTool(slug:string){return toolLoaders.get(slug)?.();}
+
 const TOOLS: ToolDefinition[] = [
   {
     slug: 'pdf-to-image-converter',
@@ -41,7 +46,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'productivity',
     icon: Image,
     keywords: ["pdf","image","png","jpg","jpeg","page","converter","document","raster"],
-    component: lazy(() => import('@/pages/tools/DocumentStudioTools').then(m => ({ default: m.PdfToImageConverter }))),
+    component: registerTool('pdf-to-image-converter', () => import('@/pages/tools/DocumentStudioTools').then(m => ({ default: m.PdfToImageConverter }))),
   },
   {
     slug: 'word-to-pdf-converter',
@@ -51,7 +56,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'productivity',
     icon: FileText,
     keywords: ["word","docx","pdf","document","print","text","converter"],
-    component: lazy(() => import('@/pages/tools/DocumentStudioTools').then(m => ({ default: m.WordToPdfConverter }))),
+    component: registerTool('word-to-pdf-converter', () => import('@/pages/tools/DocumentStudioTools').then(m => ({ default: m.WordToPdfConverter }))),
   },
   {
     slug: 'photo-collage-maker',
@@ -61,7 +66,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'productivity',
     icon: Image,
     keywords: ["photo","collage","image","picture","grid","png","stitch","combine"],
-    component: lazy(() => import('@/pages/tools/CreativeUtilityTools').then(m => ({ default: m.PhotoCollageMaker }))),
+    component: registerTool('photo-collage-maker', () => import('@/pages/tools/CreativeUtilityTools').then(m => ({ default: m.PhotoCollageMaker }))),
   },
   {
     slug: 'gpa-calculator',
@@ -71,17 +76,17 @@ const TOOLS: ToolDefinition[] = [
     category: 'calculators',
     icon: Calculator,
     keywords: ["gpa","grade","credits","college","school","university","grade point average"],
-    component: lazy(() => import('@/pages/tools/StudyPlayTools').then(m => ({ default: m.GpaCalculator }))),
+    component: registerTool('gpa-calculator', () => import('@/pages/tools/StudyPlayTools').then(m => ({ default: m.GpaCalculator }))),
   },
   {
     slug: 'english-vocabulary-quiz',
     name: "English Vocabulary Quiz",
     summary: "Study 120 original English questions across everyday, advanced and expert levels, with explanations and missed-word review.",
-    description: "Practice English word meanings and contextual usage with original ten-question multiple-choice rounds. Includes a worked example and instructions.",
+    description: "Study 120 original English vocabulary questions with three difficulty levels, 10- or 20-question rounds, answer explanations and missed-word review.",
     category: 'productivity',
     icon: BrainCircuit,
     keywords: ["english","vocabulary","language","quiz","practice","word meanings","learning"],
-    component: lazy(() => import('@/pages/tools/StudyPlayTools').then(m => ({ default: m.VocabularyQuiz }))),
+    component: registerTool('english-vocabulary-quiz', () => import('@/pages/tools/StudyPlayTools').then(m => ({ default: m.VocabularyQuiz }))),
   },
   {
     slug: 'sudoku',
@@ -91,7 +96,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'productivity',
     icon: BrainCircuit,
     keywords: ["sudoku","puzzle","numbers","logic","game","brain","play","daily puzzle"],
-    component: lazy(() => import('@/pages/tools/StudyPlayTools').then(m => ({ default: m.Sudoku }))),
+    component: registerTool('sudoku', () => import('@/pages/tools/StudyPlayTools').then(m => ({ default: m.Sudoku }))),
   },
   {
     slug: 'memory-game',
@@ -101,7 +106,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'productivity',
     icon: BrainCircuit,
     keywords: ["memory","matching","game","pairs","concentration","puzzle","cards"],
-    component: lazy(() => import('@/pages/tools/StudyPlayTools').then(m => ({ default: m.MemoryGame }))),
+    component: registerTool('memory-game', () => import('@/pages/tools/StudyPlayTools').then(m => ({ default: m.MemoryGame }))),
   },
   {
     slug: 'online-notepad',
@@ -111,7 +116,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'text',
     icon: FileText,
     keywords: ["notepad","note","text","writing","editor","scratchpad","word count","local"],
-    component: lazy(() => import('@/pages/tools/DocumentStudioTools').then(m => ({ default: m.OnlineNotepad }))),
+    component: registerTool('online-notepad', () => import('@/pages/tools/DocumentStudioTools').then(m => ({ default: m.OnlineNotepad }))),
   },
   {
     slug: 'calendar-generator',
@@ -121,7 +126,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'datetime',
     icon: CalendarClock,
     keywords: ["calendar","month","year","printable","planner","date","week","pdf"],
-    component: lazy(() => import('@/pages/tools/DocumentStudioTools').then(m => ({ default: m.CalendarGenerator }))),
+    component: registerTool('calendar-generator', () => import('@/pages/tools/DocumentStudioTools').then(m => ({ default: m.CalendarGenerator }))),
   },
   {
     slug: 'signature-maker',
@@ -131,7 +136,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'productivity',
     icon: FileText,
     keywords: ["signature","sign","draw","typed","png","transparent","ink","maker"],
-    component: lazy(() => import('@/pages/tools/CreativeUtilityTools').then(m => ({ default: m.SignatureMaker }))),
+    component: registerTool('signature-maker', () => import('@/pages/tools/CreativeUtilityTools').then(m => ({ default: m.SignatureMaker }))),
   },
   {
     slug: 'mortgage-calculator',
@@ -141,7 +146,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'calculators',
     icon: Landmark,
     keywords: ["mortgage","home loan","payment","interest","property tax","insurance","hoa","down payment","amortization"],
-    component: lazy(() => import('@/pages/tools/PersonalFinanceTools').then(m => ({ default: m.MortgageCalculator }))),
+    component: registerTool('mortgage-calculator', () => import('@/pages/tools/PersonalFinanceTools').then(m => ({ default: m.MortgageCalculator }))),
   },
   {
     slug: 'savings-goal-calculator',
@@ -151,7 +156,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'calculators',
     icon: Landmark,
     keywords: ["savings","goal","budget","money","monthly deposit","saving","compound interest","financial planning"],
-    component: lazy(() => import('@/pages/tools/PersonalFinanceTools').then(m => ({ default: m.SavingsGoalCalculator }))),
+    component: registerTool('savings-goal-calculator', () => import('@/pages/tools/PersonalFinanceTools').then(m => ({ default: m.SavingsGoalCalculator }))),
   },
   {
     slug: 'debt-payoff-calculator',
@@ -161,7 +166,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'calculators',
     icon: Calculator,
     keywords: ["debt","payoff","credit card","interest","extra payment","months","repayment","balance"],
-    component: lazy(() => import('@/pages/tools/PersonalFinanceTools').then(m => ({ default: m.DebtPayoffCalculator }))),
+    component: registerTool('debt-payoff-calculator', () => import('@/pages/tools/PersonalFinanceTools').then(m => ({ default: m.DebtPayoffCalculator }))),
   },
   {
     slug: 'fuel-cost-calculator',
@@ -171,7 +176,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'calculators',
     icon: Calculator,
     keywords: ["fuel","gas","petrol","diesel","trip","mpg","kilometers","litres","road trip","driving"],
-    component: lazy(() => import('@/pages/tools/PersonalFinanceTools').then(m => ({ default: m.FuelCostCalculator }))),
+    component: registerTool('fuel-cost-calculator', () => import('@/pages/tools/PersonalFinanceTools').then(m => ({ default: m.FuelCostCalculator }))),
   },
   {
     slug: 'car-payment-calculator',
@@ -181,7 +186,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'calculators',
     icon: Calculator,
     keywords: ["car","auto loan","vehicle","payment","trade in","negative equity","financing","interest","monthly"],
-    component: lazy(() => import('@/pages/tools/PersonalFinanceTools').then(m => ({ default: m.CarPaymentCalculator }))),
+    component: registerTool('car-payment-calculator', () => import('@/pages/tools/PersonalFinanceTools').then(m => ({ default: m.CarPaymentCalculator }))),
   },
   {
     slug: 'wholesale-deal-calculator',
@@ -191,7 +196,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'calculators',
     icon: Calculator,
     keywords: ["real estate","wholesale","arv","after repair value","assignment fee","maximum allowable offer","70 percent rule","property","profit"],
-    component: lazy(() => import('@/pages/tools/PropertyTools').then(m => ({ default: m.WholesaleDealCalculator }))),
+    component: registerTool('wholesale-deal-calculator', () => import('@/pages/tools/PropertyTools').then(m => ({ default: m.WholesaleDealCalculator }))),
   },
   {
     slug: 'house-flip-profit-calculator',
@@ -201,7 +206,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'calculators',
     icon: Landmark,
     keywords: ["house flip","fix and flip","home","property","profit","rehab","real estate","holding costs","break even","resale"],
-    component: lazy(() => import('@/pages/tools/PropertyTools').then(m => ({ default: m.FlipProfitCalculator }))),
+    component: registerTool('house-flip-profit-calculator', () => import('@/pages/tools/PropertyTools').then(m => ({ default: m.FlipProfitCalculator }))),
   },
   {
     slug: 'rental-cash-flow-calculator',
@@ -211,7 +216,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'calculators',
     icon: Calculator,
     keywords: ["rental","property","cash flow","rent","mortgage","vacancy","expenses","landlord","cash on cash"],
-    component: lazy(() => import('@/pages/tools/PropertyTools').then(m => ({ default: m.RentalCashFlowCalculator }))),
+    component: registerTool('rental-cash-flow-calculator', () => import('@/pages/tools/PropertyTools').then(m => ({ default: m.RentalCashFlowCalculator }))),
   },
   {
     slug: 'renovation-budget-planner',
@@ -221,7 +226,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'calculators',
     icon: Briefcase,
     keywords: ["renovation","rehab","repair","estimate","budget","contractor","house","project","contingency","home improvement"],
-    component: lazy(() => import('@/pages/tools/PropertyTools').then(m => ({ default: m.RenovationBudgetPlanner }))),
+    component: registerTool('renovation-budget-planner', () => import('@/pages/tools/PropertyTools').then(m => ({ default: m.RenovationBudgetPlanner }))),
   },
   {
     slug: 'resume-builder',
@@ -231,7 +236,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'productivity',
     icon: FileText,
     keywords: ["resume","résumé","cv","job","career","application","builder","print","pdf"],
-    component: lazy(() => import('@/pages/tools/EverydayTools').then(m => ({ default: m.ResumeBuilder }))),
+    component: registerTool('resume-builder', () => import('@/pages/tools/EverydayTools').then(m => ({ default: m.ResumeBuilder }))),
   },
   {
     slug: 'habit-tracker',
@@ -241,7 +246,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'productivity',
     icon: CalendarClock,
     keywords: ["habit","tracker","weekly","routine","goals","consistency","calendar","checklist"],
-    component: lazy(() => import('@/pages/tools/EverydayTools').then(m => ({ default: m.HabitTracker }))),
+    component: registerTool('habit-tracker', () => import('@/pages/tools/EverydayTools').then(m => ({ default: m.HabitTracker }))),
   },
   {
     slug: 'grocery-list',
@@ -251,7 +256,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'productivity',
     icon: Briefcase,
     keywords: ["grocery","shopping","list","supermarket","checklist","quantity","food","organizer"],
-    component: lazy(() => import('@/pages/tools/EverydayTools').then(m => ({ default: m.GroceryList }))),
+    component: registerTool('grocery-list', () => import('@/pages/tools/EverydayTools').then(m => ({ default: m.GroceryList }))),
   },
   {
     slug: 'bill-splitter',
@@ -261,7 +266,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'calculators',
     icon: Calculator,
     keywords: ["bill","split","tip","restaurant","shared","cost","dinner","gratuity","per person"],
-    component: lazy(() => import('@/pages/tools/EverydayTools').then(m => ({ default: m.BillSplitter }))),
+    component: registerTool('bill-splitter', () => import('@/pages/tools/EverydayTools').then(m => ({ default: m.BillSplitter }))),
   },
   {
     slug: 'math-practice',
@@ -271,7 +276,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'productivity',
     icon: BrainCircuit,
     keywords: ["math","arithmetic","quiz","multiplication","division","addition","subtraction","practice","school"],
-    component: lazy(() => import('@/pages/tools/EverydayTools').then(m => ({ default: m.MathPractice }))),
+    component: registerTool('math-practice', () => import('@/pages/tools/EverydayTools').then(m => ({ default: m.MathPractice }))),
   },
   {
     slug: 'focus-timer',
@@ -281,7 +286,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'datetime',
     icon: Timer,
     keywords: ["pomodoro","focus","study","timer","break","work","productivity"],
-    component: lazy(() => import('@/pages/tools/EngagementTools').then(m => ({ default: m.FocusTimer }))),
+    component: registerTool('focus-timer', () => import('@/pages/tools/EngagementTools').then(m => ({ default: m.FocusTimer }))),
   },
   {
     slug: 'flashcard-study',
@@ -291,7 +296,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'productivity',
     icon: BrainCircuit,
     keywords: ["flashcards","study","quiz","memorize","recall","learning","revision","vocabulary"],
-    component: lazy(() => import('@/pages/tools/EngagementTools').then(m => ({ default: m.FlashcardStudy }))),
+    component: registerTool('flashcard-study', () => import('@/pages/tools/EngagementTools').then(m => ({ default: m.FlashcardStudy }))),
   },
   {
     slug: 'typing-speed-test',
@@ -301,7 +306,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'productivity',
     icon: Type,
     keywords: ["typing test","typing speed","wpm","keyboard","accuracy","practice","words per minute"],
-    component: lazy(() => import('@/pages/tools/EngagementTools').then(m => ({ default: m.TypingSpeedTest }))),
+    component: registerTool('typing-speed-test', () => import('@/pages/tools/EngagementTools').then(m => ({ default: m.TypingSpeedTest }))),
   },
   {
     slug: 'daily-task-planner',
@@ -311,7 +316,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'productivity',
     icon: Briefcase,
     keywords: ["daily planner","task list","todo","checklist","priority","organizer","schedule"],
-    component: lazy(() => import('@/pages/tools/EngagementTools').then(m => ({ default: m.DailyTaskPlanner }))),
+    component: registerTool('daily-task-planner', () => import('@/pages/tools/EngagementTools').then(m => ({ default: m.DailyTaskPlanner }))),
   },
   {
     slug: 'image-to-pdf',
@@ -321,7 +326,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'productivity',
     icon: FileCode,
     keywords: ["jpg", "jpeg", "png", "image", "pdf", "convert", "scan", "document"],
-    component: lazy(() => import('@/pages/tools/ImageToPdf').then(m => ({ default: m.ImageToPdf }))),
+    component: registerTool('image-to-pdf', () => import('@/pages/tools/ImageToPdf').then(m => ({ default: m.ImageToPdf }))),
   },
   {
     slug: 'text-to-speech',
@@ -331,7 +336,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'productivity',
     icon: Mic,
     keywords: ["voice", "speech", "tts", "reader", "narration", "script", "audio", "accessibility"],
-    component: lazy(() => import('@/pages/tools/TextToSpeech').then(m => ({ default: m.TextToSpeech }))),
+    component: registerTool('text-to-speech', () => import('@/pages/tools/TextToSpeech').then(m => ({ default: m.TextToSpeech }))),
   },
   {
     slug: 'subtitle-to-transcript',
@@ -341,7 +346,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'text',
     icon: FileText,
     keywords: ["srt", "vtt", "webvtt", "subtitle", "caption", "transcript", "youtube", "text"],
-    component: lazy(() => import('@/pages/tools/ExpandedTextTools').then(m => ({ default: m.SubtitleToTranscript }))),
+    component: registerTool('subtitle-to-transcript', () => import('@/pages/tools/ExpandedTextTools').then(m => ({ default: m.SubtitleToTranscript }))),
   },
   {
     slug: 'date-difference-calculator',
@@ -351,7 +356,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'datetime',
     icon: CalendarClock,
     keywords: ["date", "day", "days", "weekdays", "business days", "weekend", "duration", "calendar"],
-    component: lazy(() => import('@/pages/tools/ExpandedPlanningTools').then(m => ({ default: m.DateDifferenceCalculator }))),
+    component: registerTool('date-difference-calculator', () => import('@/pages/tools/ExpandedPlanningTools').then(m => ({ default: m.DateDifferenceCalculator }))),
   },
   {
     slug: 'utm-link-builder',
@@ -361,7 +366,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'productivity',
     icon: Link2,
     keywords: ["utm", "campaign", "marketing", "analytics", "url", "tracking", "newsletter", "social"],
-    component: lazy(() => import('@/pages/tools/ExpandedPlanningTools').then(m => ({ default: m.UtmLinkBuilder }))),
+    component: registerTool('utm-link-builder', () => import('@/pages/tools/ExpandedPlanningTools').then(m => ({ default: m.UtmLinkBuilder }))),
   },
   {
     slug: 'text-cleaner',
@@ -371,7 +376,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'text',
     icon: Type,
     keywords: ["text", "cleanup", "duplicate", "lines", "sort", "spaces", "list", "deduplicate"],
-    component: lazy(() => import('@/pages/tools/ExpandedTextTools').then(m => ({ default: m.TextCleaner }))),
+    component: registerTool('text-cleaner', () => import('@/pages/tools/ExpandedTextTools').then(m => ({ default: m.TextCleaner }))),
   },
   {
     slug: 'json-to-csv-converter',
@@ -381,7 +386,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'developer',
     icon: FileJson,
     keywords: ["json", "csv", "tsv", "spreadsheet", "convert", "table", "data", "export"],
-    component: lazy(() => import('@/pages/tools/ExpandedTextTools').then(m => ({ default: m.JsonToCsvConverter }))),
+    component: registerTool('json-to-csv-converter', () => import('@/pages/tools/ExpandedTextTools').then(m => ({ default: m.JsonToCsvConverter }))),
   },
   {
     slug: 'ai-jsonl-validator',
@@ -391,7 +396,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'developer',
     icon: ShieldCheck,
     keywords: ["ai", "jsonl", "ndjson", "dataset", "training", "fine tuning", "validate", "messages"],
-    component: lazy(() => import('@/pages/tools/ExpandedTextTools').then(m => ({ default: m.JsonlValidator }))),
+    component: registerTool('ai-jsonl-validator', () => import('@/pages/tools/ExpandedTextTools').then(m => ({ default: m.JsonlValidator }))),
   },
   {
     slug: 'invoice-generator',
@@ -401,7 +406,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'productivity',
     icon: FileText,
     keywords: ["invoice", "bill", "freelance", "receipt", "print", "pdf", "business"],
-    component: lazy(() => import('@/pages/tools/InvoiceGenerator').then(m => ({ default: m.InvoiceGenerator }))),
+    component: registerTool('invoice-generator', () => import('@/pages/tools/InvoiceGenerator').then(m => ({ default: m.InvoiceGenerator }))),
   },
   {
     slug: 'qr-code-generator',
@@ -411,7 +416,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'productivity',
     icon: QrCode,
     keywords: ["qr", "barcode", "scan", "link", "url", "png", "poster", "wifi", "wi-fi", "whatsapp", "contact", "vcard", "business card", "colors", "company name", "personal name", "caption"],
-    component: lazy(() => import('@/pages/tools/QrCodeGenerator').then(m => ({ default: m.QrCodeGenerator }))),
+    component: registerTool('qr-code-generator', () => import('@/pages/tools/QrCodeGenerator').then(m => ({ default: m.QrCodeGenerator }))),
   },
   {
     slug: 'image-compressor',
@@ -421,7 +426,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'productivity',
     icon: Image,
     keywords: ["image", "resize", "compress", "webp", "jpeg", "jpg", "png", "photo", "pixels"],
-    component: lazy(() => import('@/pages/tools/ImageCompressor').then(m => ({ default: m.ImageCompressor }))),
+    component: registerTool('image-compressor', () => import('@/pages/tools/ImageCompressor').then(m => ({ default: m.ImageCompressor }))),
   },
   {
     slug: 'pdf-tools',
@@ -431,7 +436,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'productivity',
     icon: FileCode,
     keywords: ["pdf", "merge", "split", "extract", "rotate", "pages", "document", "files"],
-    component: lazy(() => import('@/pages/tools/PdfTools').then(m => ({ default: m.PdfTools }))),
+    component: registerTool('pdf-tools', () => import('@/pages/tools/PdfTools').then(m => ({ default: m.PdfTools }))),
   },
   {
     slug: 'business-expense-calculator',
@@ -441,7 +446,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'calculators',
     icon: Briefcase,
     keywords: ["expense", "budget", "business", "spending", "cost", "csv", "category", "monthly"],
-    component: lazy(() => import('@/pages/tools/BusinessExpenseCalculator').then(m => ({ default: m.BusinessExpenseCalculator }))),
+    component: registerTool('business-expense-calculator', () => import('@/pages/tools/BusinessExpenseCalculator').then(m => ({ default: m.BusinessExpenseCalculator }))),
   },
   {
     slug: 'salary-overtime-calculator',
@@ -451,7 +456,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'calculators',
     icon: Clock,
     keywords: ["salary", "overtime", "pay", "hourly", "wage", "gross", "weekly", "annual"],
-    component: lazy(() => import('@/pages/tools/SalaryOvertimeCalculator').then(m => ({ default: m.SalaryOvertimeCalculator }))),
+    component: registerTool('salary-overtime-calculator', () => import('@/pages/tools/SalaryOvertimeCalculator').then(m => ({ default: m.SalaryOvertimeCalculator }))),
   },
   {
     slug: 'ai-prompt-builder',
@@ -461,7 +466,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'productivity',
     icon: Sparkles,
     keywords: ["ai", "prompt", "chatgpt", "claude", "gemini", "template", "instructions", "writing", "research"],
-    component: lazy(() => import('@/pages/tools/AiPromptBuilder').then(m => ({ default: m.AiPromptBuilder }))),
+    component: registerTool('ai-prompt-builder', () => import('@/pages/tools/AiPromptBuilder').then(m => ({ default: m.AiPromptBuilder }))),
   },
   {
     slug: 'ai-token-cost-estimator',
@@ -471,7 +476,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'calculators',
     icon: Calculator,
     keywords: ["ai", "token", "cost", "budget", "api", "pricing", "model", "estimate", "requests"],
-    component: lazy(() => import('@/pages/tools/AiCostEstimator').then(m => ({ default: m.AiCostEstimator }))),
+    component: registerTool('ai-token-cost-estimator', () => import('@/pages/tools/AiCostEstimator').then(m => ({ default: m.AiCostEstimator }))),
   },
   {
     slug: 'ai-text-redactor',
@@ -481,7 +486,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'text',
     icon: ShieldCheck,
     keywords: ["ai", "privacy", "redact", "mask", "email", "phone", "sensitive", "prompt", "personal"],
-    component: lazy(() => import('@/pages/tools/AiTextRedactor').then(m => ({ default: m.AiTextRedactor }))),
+    component: registerTool('ai-text-redactor', () => import('@/pages/tools/AiTextRedactor').then(m => ({ default: m.AiTextRedactor }))),
   },
   {
     slug: 'unit-converter',
@@ -491,7 +496,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'calculators',
     icon: Calculator,
     keywords: ["unit", "convert", "length", "distance", "weight", "mass", "temperature", "volume", "speed", "metric", "imperial"],
-    component: lazy(() => import('@/pages/tools/UnitConverter').then(m => ({ default: m.UnitConverter }))),
+    component: registerTool('unit-converter', () => import('@/pages/tools/UnitConverter').then(m => ({ default: m.UnitConverter }))),
   },
   {
     slug: 'csv-to-json-converter',
@@ -501,7 +506,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'developer',
     icon: FileJson,
     keywords: ["csv", "json", "tsv", "spreadsheet", "data", "convert", "quoted", "developer"],
-    component: lazy(() => import('@/pages/tools/CsvToJsonConverter').then(m => ({ default: m.CsvToJsonConverter }))),
+    component: registerTool('csv-to-json-converter', () => import('@/pages/tools/CsvToJsonConverter').then(m => ({ default: m.CsvToJsonConverter }))),
   },
   {
     slug: 'seller-profit-calculator',
@@ -511,7 +516,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'calculators',
     icon: Tag,
     keywords: ['seller', 'profit', 'margin', 'break even', 'ecommerce', 'dropshipping', 'price', 'fees', 'shipping'],
-    component: lazy(() => import('@/pages/tools/SellerProfitCalculator').then(m => ({ default: m.SellerProfitCalculator }))),
+    component: registerTool('seller-profit-calculator', () => import('@/pages/tools/SellerProfitCalculator').then(m => ({ default: m.SellerProfitCalculator }))),
   },
   {
     slug: 'word-counter',
@@ -521,7 +526,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'text',
     icon: FileText,
     keywords: ['words', 'characters', 'count', 'essay', 'reading time'],
-    component: lazy(() => import('@/pages/tools/WordCounter').then((m) => ({ default: m.WordCounter }))),
+    component: registerTool('word-counter', () => import('@/pages/tools/WordCounter').then((m) => ({ default: m.WordCounter }))),
   },
   {
     slug: 'case-converter',
@@ -531,7 +536,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'text',
     icon: CaseSensitive,
     keywords: ['uppercase', 'lowercase', 'title case', 'camelcase', 'snake case', 'capitalize'],
-    component: lazy(() => import('@/pages/tools/CaseConverter').then((m) => ({ default: m.CaseConverter }))),
+    component: registerTool('case-converter', () => import('@/pages/tools/CaseConverter').then((m) => ({ default: m.CaseConverter }))),
   },
   {
     slug: 'age-calculator',
@@ -541,7 +546,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'calculators',
     icon: Cake,
     keywords: ['age', 'birthday', 'date of birth', 'years old'],
-    component: lazy(() => import('@/pages/tools/AgeCalculator').then((m) => ({ default: m.AgeCalculator }))),
+    component: registerTool('age-calculator', () => import('@/pages/tools/AgeCalculator').then((m) => ({ default: m.AgeCalculator }))),
   },
   {
     slug: 'percentage-calculator',
@@ -551,7 +556,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'calculators',
     icon: Percent,
     keywords: ['percent', 'percentage', 'percentage change', 'ratio'],
-    component: lazy(() => import('@/pages/tools/PercentageCalculator').then((m) => ({ default: m.PercentageCalculator }))),
+    component: registerTool('percentage-calculator', () => import('@/pages/tools/PercentageCalculator').then((m) => ({ default: m.PercentageCalculator }))),
   },
   {
     slug: 'random-number-generator',
@@ -561,7 +566,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'productivity',
     icon: Dices,
     keywords: ['random', 'number', 'dice', 'lottery', 'draw'],
-    component: lazy(() => import('@/pages/tools/RandomNumberGenerator').then((m) => ({ default: m.RandomNumberGenerator }))),
+    component: registerTool('random-number-generator', () => import('@/pages/tools/RandomNumberGenerator').then((m) => ({ default: m.RandomNumberGenerator }))),
   },
   {
     slug: 'live-digital-clock',
@@ -571,7 +576,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'datetime',
     icon: Clock,
     keywords: ['clock', 'time', 'digital', 'now', 'live'],
-    component: lazy(() => import('@/pages/tools/LiveClock').then((m) => ({ default: m.LiveClock }))),
+    component: registerTool('live-digital-clock', () => import('@/pages/tools/LiveClock').then((m) => ({ default: m.LiveClock }))),
   },
   {
     slug: 'world-time-converter',
@@ -581,7 +586,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'datetime',
     icon: Globe,
     keywords: ['time zone', 'world clock', 'convert time', 'timezone', 'city time'],
-    component: lazy(() => import('@/pages/tools/WorldTimeConverter').then((m) => ({ default: m.WorldTimeConverter }))),
+    component: registerTool('world-time-converter', () => import('@/pages/tools/WorldTimeConverter').then((m) => ({ default: m.WorldTimeConverter }))),
   },
   {
     slug: 'loan-calculator',
@@ -591,7 +596,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'calculators',
     icon: Landmark,
     keywords: ['loan', 'mortgage', 'interest', 'repayment', 'emi', 'monthly payment'],
-    component: lazy(() => import('@/pages/tools/LoanCalculator').then((m) => ({ default: m.LoanCalculator }))),
+    component: registerTool('loan-calculator', () => import('@/pages/tools/LoanCalculator').then((m) => ({ default: m.LoanCalculator }))),
   },
   {
     slug: 'discount-calculator',
@@ -601,7 +606,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'calculators',
     icon: Tag,
     keywords: ['discount', 'sale', 'savings', 'price', 'tax', 'off'],
-    component: lazy(() => import('@/pages/tools/DiscountCalculator').then((m) => ({ default: m.DiscountCalculator }))),
+    component: registerTool('discount-calculator', () => import('@/pages/tools/DiscountCalculator').then((m) => ({ default: m.DiscountCalculator }))),
   },
   {
     slug: 'password-generator',
@@ -611,7 +616,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'productivity',
     icon: KeyRound,
     keywords: ['password', 'secure', 'random', 'strong password', 'security'],
-    component: lazy(() => import('@/pages/tools/PasswordGenerator').then((m) => ({ default: m.PasswordGenerator }))),
+    component: registerTool('password-generator', () => import('@/pages/tools/PasswordGenerator').then((m) => ({ default: m.PasswordGenerator }))),
   },
   {
     slug: 'json-formatter',
@@ -621,7 +626,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'developer',
     icon: FileJson,
     keywords: ['json', 'format', 'minify', 'validate', 'beautify', 'pretty print'],
-    component: lazy(() => import('@/pages/tools/JsonFormatter').then((m) => ({ default: m.JsonFormatter }))),
+    component: registerTool('json-formatter', () => import('@/pages/tools/JsonFormatter').then((m) => ({ default: m.JsonFormatter }))),
   },
   {
     slug: 'base64-encoder-decoder',
@@ -631,7 +636,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'developer',
     icon: Binary,
     keywords: ['base64', 'encode', 'decode', 'atob', 'btoa'],
-    component: lazy(() => import('@/pages/tools/Base64Encoder').then((m) => ({ default: m.Base64Encoder }))),
+    component: registerTool('base64-encoder-decoder', () => import('@/pages/tools/Base64Encoder').then((m) => ({ default: m.Base64Encoder }))),
   },
   {
     slug: 'uuid-generator',
@@ -641,7 +646,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'developer',
     icon: Fingerprint,
     keywords: ['uuid', 'guid', 'v4', 'identifier', 'unique id'],
-    component: lazy(() => import('@/pages/tools/UuidGenerator').then((m) => ({ default: m.UuidGenerator }))),
+    component: registerTool('uuid-generator', () => import('@/pages/tools/UuidGenerator').then((m) => ({ default: m.UuidGenerator }))),
   },
   {
     slug: 'url-encoder-decoder',
@@ -651,7 +656,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'developer',
     icon: Link2,
     keywords: ['url', 'encode', 'decode', 'percent', 'uri', 'query string'],
-    component: lazy(() => import('@/pages/tools/UrlEncoder').then((m) => ({ default: m.UrlEncoder }))),
+    component: registerTool('url-encoder-decoder', () => import('@/pages/tools/UrlEncoder').then((m) => ({ default: m.UrlEncoder }))),
   },
   {
     slug: 'regex-tester',
@@ -661,7 +666,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'developer',
     icon: Regex,
     keywords: ['regex', 'regular expression', 'pattern', 'match', 'test'],
-    component: lazy(() => import('@/pages/tools/RegexTester').then((m) => ({ default: m.RegexTester }))),
+    component: registerTool('regex-tester', () => import('@/pages/tools/RegexTester').then((m) => ({ default: m.RegexTester }))),
   },
   {
     slug: 'yaml-to-json-converter',
@@ -671,7 +676,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'developer',
     icon: FileCode,
     keywords: ['yaml', 'json', 'convert', 'yml', 'configuration'],
-    component: lazy(() => import('@/pages/tools/YamlToJsonConverter').then((m) => ({ default: m.YamlToJsonConverter }))),
+    component: registerTool('yaml-to-json-converter', () => import('@/pages/tools/YamlToJsonConverter').then((m) => ({ default: m.YamlToJsonConverter }))),
   },
   {
     slug: 'text-diff-checker',
@@ -681,7 +686,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'developer',
     icon: GitCompare,
     keywords: ['diff', 'compare', 'text', 'changes', 'difference'],
-    component: lazy(() => import('@/pages/tools/TextDiffChecker').then((m) => ({ default: m.TextDiffChecker }))),
+    component: registerTool('text-diff-checker', () => import('@/pages/tools/TextDiffChecker').then((m) => ({ default: m.TextDiffChecker }))),
   },
   {
     slug: 'unix-timestamp-converter',
@@ -691,7 +696,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'developer',
     icon: Timer,
     keywords: ['unix', 'timestamp', 'epoch', 'date', 'converter'],
-    component: lazy(() => import('@/pages/tools/UnixTimestampConverter').then((m) => ({ default: m.UnixTimestampConverter }))),
+    component: registerTool('unix-timestamp-converter', () => import('@/pages/tools/UnixTimestampConverter').then((m) => ({ default: m.UnixTimestampConverter }))),
   },
   {
     slug: 'color-converter',
@@ -701,7 +706,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'developer',
     icon: Palette,
     keywords: ['color', 'hex', 'rgb', 'hsl', 'converter', 'css color'],
-    component: lazy(() => import('@/pages/tools/ColorConverter').then((m) => ({ default: m.ColorConverter }))),
+    component: registerTool('color-converter', () => import('@/pages/tools/ColorConverter').then((m) => ({ default: m.ColorConverter }))),
   },
   {
     slug: 'html-entity-encoder-decoder',
@@ -711,7 +716,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'developer',
     icon: FileText,
     keywords: ['html', 'entity', 'encode', 'decode', 'escape', 'unescape'],
-    component: lazy(() => import('@/pages/tools/HtmlEntityEncoder').then((m) => ({ default: m.HtmlEntityEncoder }))),
+    component: registerTool('html-entity-encoder-decoder', () => import('@/pages/tools/HtmlEntityEncoder').then((m) => ({ default: m.HtmlEntityEncoder }))),
   },
   {
     slug: 'chatgpt',
@@ -721,7 +726,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Bot,
     keywords: ["AI assistant","chatbot","write","research","coding","image generation"],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('chatgpt', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'google-gemini',
@@ -731,7 +736,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: BrainCircuit,
     keywords: ["Google AI","assistant","chatbot","writing","learning"],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('google-gemini', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'claude',
@@ -741,7 +746,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Bot,
     keywords: ["AI assistant","writing","documents","analysis","coding"],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('claude', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'perplexity',
@@ -751,7 +756,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Search,
     keywords: ["AI search","research","sources","answers"],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('perplexity', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'notebooklm',
@@ -761,7 +766,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: BrainCircuit,
     keywords: ["Google","documents","study","research","summaries"],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('notebooklm', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'canva',
@@ -771,7 +776,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Image,
     keywords: ["design","graphics","social media","presentations","AI design"],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('canva', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'adobe-firefly',
@@ -781,7 +786,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Sparkles,
     keywords: ["image generation","Adobe","design","creative"],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('adobe-firefly', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'leonardo-ai',
@@ -791,7 +796,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Image,
     keywords: ["AI art","image generator","visual design"],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('leonardo-ai', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'capcut',
@@ -801,7 +806,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Video,
     keywords: ["video editing","captions","TikTok","social video"],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('capcut', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'runway',
@@ -811,7 +816,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Video,
     keywords: ["AI video","video generation","editing"],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('runway', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'grammarly',
@@ -821,7 +826,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: FileText,
     keywords: ["grammar","proofreading","writing","editing"],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('grammarly', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'deepl-write',
@@ -831,7 +836,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: FileText,
     keywords: ["rewrite","writing","editing","tone"],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('deepl-write', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'elevenlabs',
@@ -841,7 +846,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Mic,
     keywords: ["AI voice","text to speech","voiceover","audio"],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('elevenlabs', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'suno',
@@ -851,7 +856,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Mic,
     keywords: ["AI music","song generator","music creation"],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('suno', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'github-copilot',
@@ -861,7 +866,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Code2,
     keywords: ["coding","programming","developer","code assistant"],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('github-copilot', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'cursor',
@@ -871,7 +876,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Code2,
     keywords: ["AI code editor","programming","developer","software"],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('cursor', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'notion-ai',
@@ -881,7 +886,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Briefcase,
     keywords: ["productivity","notes","workspace","summaries"],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('notion-ai', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'zapier',
@@ -891,7 +896,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Sparkles,
     keywords: ["automation","workflow","integrations","productivity"],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('zapier', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'microsoft-copilot',
@@ -901,7 +906,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Bot,
     keywords: ['microsoft', 'copilot', 'assistants', 'general', 'assistance', 'and', 'workflows', 'assistant', 'for', 'answering'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('microsoft-copilot', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'meta-ai',
@@ -911,7 +916,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Bot,
     keywords: ['meta', 'assistants', 'everyday', 'questions', 'and', 'ideas', 'conversational', 'assistant', 'for', 'brainstorming'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('meta-ai', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'grok',
@@ -921,7 +926,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Bot,
     keywords: ['grok', 'assistants', 'general', 'assistance', 'and', 'current', 'topic', 'exploration', 'conversational', 'assistant'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('grok', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'mistral-le-chat',
@@ -931,7 +936,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Bot,
     keywords: ['mistral', 'chat', 'assistants', 'general', 'assistance', 'and', 'analysis', 'assistant', 'for', 'research'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('mistral-le-chat', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'deepseek',
@@ -941,7 +946,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Bot,
     keywords: ['deepseek', 'assistants', 'reasoning', 'and', 'coding', 'tasks', 'assistant', 'offering', 'conversational', 'capabilities'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('deepseek', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'poe',
@@ -951,7 +956,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Bot,
     keywords: ['poe', 'assistants', 'trying', 'different', 'platform', 'for', 'exploring', 'and', 'chatting', 'with'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('poe', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'elicit',
@@ -961,7 +966,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Search,
     keywords: ['elicit', 'research', 'literature', 'reviews', 'and', 'academic', 'assistant', 'designed', 'help', 'find'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('elicit', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'consensus',
@@ -971,7 +976,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Search,
     keywords: ['consensus', 'research', 'evidence', 'discovery', 'from', 'papers', 'search', 'engine', 'that', 'helps'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('consensus', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'scite',
@@ -981,7 +986,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Search,
     keywords: ['scite', 'research', 'checking', 'context', 'and', 'citations', 'platform', 'that', 'helps', 'inspect'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('scite', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'researchrabbit',
@@ -991,7 +996,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Search,
     keywords: ['researchrabbit', 'research', 'finding', 'related', 'academic', 'literature', 'discovery', 'tool', 'for', 'exploring'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('researchrabbit', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'semantic-scholar',
@@ -1001,7 +1006,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Search,
     keywords: ['semantic', 'scholar', 'research', 'searching', 'scholarly', 'literature', 'academic', 'search', 'platform', 'with'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('semantic-scholar', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'ideogram',
@@ -1011,7 +1016,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Image,
     keywords: ['ideogram', 'images', 'design', 'posters', 'graphics', 'and', 'text', 'led', 'image', 'generation'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('ideogram', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'midjourney',
@@ -1021,7 +1026,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Image,
     keywords: ['midjourney', 'images', 'design', 'art', 'direction', 'and', 'image', 'generation', 'service', 'for'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('midjourney', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'recraft',
@@ -1031,7 +1036,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Image,
     keywords: ['recraft', 'images', 'design', 'brand', 'graphics', 'and', 'vector', 'style', 'assets', 'visual'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('recraft', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'krea',
@@ -1041,7 +1046,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Image,
     keywords: ['krea', 'images', 'design', 'visual', 'exploration', 'and', 'image', 'enhancement', 'creative', 'platform'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('krea', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'playground',
@@ -1051,7 +1056,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Image,
     keywords: ['playground', 'images', 'design', 'image', 'creation', 'and', 'experiments', 'assisted', 'creative', 'platform'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('playground', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'pika',
@@ -1061,7 +1066,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Video,
     keywords: ['pika', 'video', 'animation', 'short', 'form', 'generative', 'creation', 'platform', 'for', 'turning'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('pika', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'luma-dream-machine',
@@ -1071,7 +1076,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Video,
     keywords: ['luma', 'dream', 'machine', 'video', 'animation', 'generative', 'and', 'scene', 'concepts', 'tool'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('luma-dream-machine', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'kling-ai',
@@ -1081,7 +1086,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Video,
     keywords: ['kling', 'video', 'animation', 'generated', 'and', 'visuals', 'creative', 'platform', 'with', 'tools'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('kling-ai', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'descript',
@@ -1091,7 +1096,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Video,
     keywords: ['descript', 'video', 'animation', 'podcast', 'and', 'editing', 'audio', 'editor', 'with', 'transcript'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('descript', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'veed',
@@ -1101,7 +1106,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Video,
     keywords: ['veed', 'video', 'animation', 'browser', 'based', 'editing', 'online', 'editor', 'with', 'tools'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('veed', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'synthesia',
@@ -1111,7 +1116,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Video,
     keywords: ['synthesia', 'video', 'animation', 'training', 'and', 'explainer', 'videos', 'platform', 'for', 'creating'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('synthesia', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'heygen',
@@ -1121,7 +1126,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Video,
     keywords: ['heygen', 'video', 'animation', 'avatar', 'videos', 'and', 'translation', 'platform', 'for', 'led'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('heygen', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'jasper',
@@ -1131,7 +1136,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: FileText,
     keywords: ['jasper', 'writing', 'language', 'marketing', 'content', 'production', 'platform', 'focused', 'and', 'brand'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('jasper', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'copy-ai',
@@ -1141,7 +1146,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: FileText,
     keywords: ['copy', 'writing', 'language', 'marketing', 'and', 'sales', 'content', 'platform', 'for', 'drafting'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('copy-ai', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'quillbot',
@@ -1151,7 +1156,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: FileText,
     keywords: ['quillbot', 'writing', 'language', 'rewriting', 'and', 'summarizing', 'text', 'toolkit', 'with', 'paraphrasing'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('quillbot', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'wordtune',
@@ -1161,7 +1166,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: FileText,
     keywords: ['wordtune', 'writing', 'language', 'sentence', 'level', 'rewriting', 'assistant', 'for', 'sentences', 'and'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('wordtune', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'languagetool',
@@ -1171,7 +1176,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: FileText,
     keywords: ['languagetool', 'writing', 'language', 'grammar', 'and', 'style', 'checking', 'checker', 'for', 'reviewing'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('languagetool', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'writesonic',
@@ -1181,7 +1186,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: FileText,
     keywords: ['writesonic', 'writing', 'language', 'content', 'drafting', 'and', 'optimization', 'search', 'visibility', 'platform'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('writesonic', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'murf-ai',
@@ -1191,7 +1196,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Mic,
     keywords: ['murf', 'voice', 'audio', 'voiceovers', 'for', 'presentations', 'and', 'videos', 'generation', 'platform'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('murf-ai', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'playht',
@@ -1201,7 +1206,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Mic,
     keywords: ['playht', 'voice', 'audio', 'text', 'speech', 'and', 'narration', 'platform', 'for', 'generating'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('playht', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'aiva',
@@ -1211,7 +1216,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Mic,
     keywords: ['aiva', 'voice', 'audio', 'instrumental', 'music', 'composition', 'platform', 'for', 'creating', 'and'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('aiva', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'udio',
@@ -1221,7 +1226,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Mic,
     keywords: ['udio', 'voice', 'audio', 'music', 'generation', 'and', 'song', 'ideas', 'service', 'for'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('udio', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'replit',
@@ -1231,7 +1236,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Code2,
     keywords: ['replit', 'coding', 'development', 'building', 'and', 'deploying', 'software', 'projects', 'browser', 'based'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('replit', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'bolt-new',
@@ -1241,7 +1246,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Code2,
     keywords: ['bolt', 'new', 'coding', 'development', 'rapid', 'web', 'app', 'prototyping', 'powered', 'tool'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('bolt-new', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'lovable',
@@ -1251,7 +1256,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Code2,
     keywords: ['lovable', 'coding', 'development', 'building', 'full', 'stack', 'app', 'prototypes', 'platform', 'for'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('lovable', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'v0',
@@ -1261,7 +1266,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Code2,
     keywords: ['coding', 'development', 'generating', 'frontend', 'interfaces', 'interface', 'generation', 'tool', 'for', 'creating'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('v0', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'tabnine',
@@ -1271,7 +1276,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Code2,
     keywords: ['tabnine', 'coding', 'development', 'code', 'completion', 'developer', 'workflows', 'assistant', 'that', 'provides'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('tabnine', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'clickup-ai',
@@ -1281,7 +1286,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Sparkles,
     keywords: ['clickup', 'productivity', 'project', 'and', 'task', 'management', 'features', 'inside', 'work', 'platform'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('clickup-ai', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'make',
@@ -1291,7 +1296,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Sparkles,
     keywords: ['make', 'productivity', 'code', 'workflow', 'automation', 'visual', 'platform', 'for', 'connecting', 'apps'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('make', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'n8n',
@@ -1301,7 +1306,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Sparkles,
     keywords: ['n8n', 'productivity', 'flexible', 'workflow', 'automation', 'platform', 'for', 'connecting', 'services', 'and'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('n8n', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'otter-ai',
@@ -1311,7 +1316,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Sparkles,
     keywords: ['otter', 'productivity', 'meeting', 'notes', 'and', 'transcription', 'assistant', 'that', 'creates', 'transcripts'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('otter-ai', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'fireflies-ai',
@@ -1321,7 +1326,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Sparkles,
     keywords: ['fireflies', 'productivity', 'meeting', 'transcription', 'and', 'searchable', 'notes', 'assistant', 'for', 'recording'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('fireflies-ai', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'gamma',
@@ -1331,7 +1336,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Sparkles,
     keywords: ['gamma', 'presentations', 'creating', 'first', 'draft', 'turns', 'prompts', 'and', 'source', 'material', 'into', 'visual'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('gamma', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'beautiful-ai',
@@ -1341,7 +1346,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Sparkles,
     keywords: ['beautiful', 'presentations', 'polished', 'business', 'presentation', 'platform', 'with', 'guided', 'layouts', 'and', 'design', 'automation'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('beautiful-ai', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'pitch',
@@ -1351,7 +1356,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Sparkles,
     keywords: ['pitch', 'presentations', 'team', 'slide', 'collaboration', 'collaborative', 'platform', 'for', 'creating', 'sharing', 'and', 'reviewing'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('pitch', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'slidesai',
@@ -1361,7 +1366,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Sparkles,
     keywords: ['slidesai', 'presentations', 'turning', 'notes', 'into', 'slide', 'drafts', 'turns', 'written', 'content', 'presentation', 'for'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('slidesai', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'prezi-ai',
@@ -1371,7 +1376,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Sparkles,
     keywords: ['prezi', 'presentations', 'visual', 'storytelling', 'assisted', 'tools', 'for', 'developing', 'and', 'presentation', 'drafts'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('prezi-ai', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'figma-ai',
@@ -1381,7 +1386,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Image,
     keywords: ['figma', 'design', 'and', 'prototyping', 'assisted', 'features', 'for', 'interface', 'workflows'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('figma-ai', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'framer-ai',
@@ -1391,7 +1396,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Image,
     keywords: ['framer', 'design', 'website', 'prototypes', 'and', 'landing', 'pages', 'assisted', 'tools', 'for', 'generating', 'refining'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('framer-ai', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'uizard',
@@ -1401,7 +1406,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Image,
     keywords: ['uizard', 'design', 'app', 'and', 'website', 'wireframes', 'turns', 'text', 'prompts', 'sketches', 'into', 'interface'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('uizard', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'napkin-ai',
@@ -1411,7 +1416,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Image,
     keywords: ['napkin', 'design', 'diagrams', 'from', 'written', 'explanations', 'turns', 'ideas', 'into', 'and', 'visual', 'graphics'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('napkin-ai', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'microsoft-designer',
@@ -1421,7 +1426,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Image,
     keywords: ['microsoft', 'designer', 'design', 'social', 'graphics', 'and', 'visual', 'assets', 'assisted', 'image', 'layout', 'creation'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('microsoft-designer', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'surfer-seo',
@@ -1431,7 +1436,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Sparkles,
     keywords: ['surfer', 'seo', 'marketing', 'content', 'optimization', 'platform', 'with', 'tools', 'for', 'researching', 'and', 'optimizing'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('surfer-seo', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'semrush',
@@ -1441,7 +1446,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Search,
     keywords: ['semrush', 'marketing', 'seo', 'research', 'and', 'analysis', 'digital', 'platform', 'for', 'search', 'visibility', 'keyword'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('semrush', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'adcreative-ai',
@@ -1451,7 +1456,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Image,
     keywords: ['adcreative', 'marketing', 'seo', 'creative', 'concepts', 'generates', 'and', 'evaluates', 'advertising', 'visuals', 'copy'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('adcreative-ai', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'ocoya',
@@ -1461,7 +1466,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Sparkles,
     keywords: ['ocoya', 'marketing', 'seo', 'social', 'media', 'content', 'platform', 'for', 'creating', 'and', 'managing', 'posts'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('ocoya', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'rytr',
@@ -1471,7 +1476,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: FileText,
     keywords: ['rytr', 'writing', 'language', 'short', 'form', 'assistant', 'for', 'drafting', 'emails', 'product', 'descriptions', 'and'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('rytr', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'ollama',
@@ -1481,7 +1486,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Code2,
     keywords: ['ollama', 'local', 'language', 'models', 'runs', 'supported', 'locally', 'computer'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('ollama', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'lm-studio',
@@ -1491,7 +1496,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Code2,
     keywords: ['studio', 'local', 'testing', 'models', 'desktop', 'app', 'for', 'discovering', 'downloading', 'and', 'running', 'compatible'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('lm-studio', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'jan',
@@ -1501,7 +1506,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Code2,
     keywords: ['jan', 'local', 'first', 'experimentation', 'open', 'source', 'desktop', 'assistant', 'designed', 'run', 'supported', 'models'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('jan', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'anythingllm',
@@ -1511,7 +1516,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Code2,
     keywords: ['anythingllm', 'local', 'document', 'knowledge', 'bases', 'assistant', 'platform', 'for', 'documents', 'and', 'using', 'hosted'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('anythingllm', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'open-webui',
@@ -1521,7 +1526,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Code2,
     keywords: ['open', 'webui', 'local', 'self', 'hosted', 'chat', 'hostable', 'interface', 'for', 'interacting', 'with', 'supported'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('open-webui', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'hugging-face',
@@ -1531,7 +1536,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Code2,
     keywords: ['hugging', 'face', 'models', 'platforms', 'open', 'and', 'resources', 'platform', 'for', 'discovering', 'machine', 'learning'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('hugging-face', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'chatpdf',
@@ -1541,7 +1546,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Search,
     keywords: ['chatpdf', 'research', 'pdf', 'document', 'question', 'answering', 'service', 'for', 'asking', 'questions', 'about', 'uploaded'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('chatpdf', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'humata-ai',
@@ -1551,7 +1556,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Search,
     keywords: ['humata', 'research', 'document', 'review', 'assistant', 'for', 'asking', 'questions', 'about', 'files', 'and', 'extracting'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('humata-ai', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'scispace',
@@ -1561,7 +1566,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Search,
     keywords: ['scispace', 'research', 'academic', 'papers', 'platform', 'for', 'discovering', 'reading', 'and', 'understanding', 'scientific', 'literature'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('scispace', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'you-com',
@@ -1571,7 +1576,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Search,
     keywords: ['you', 'com', 'research', 'web', 'search', 'and', 'assistant', 'platform', 'for', 'exploring', 'topics', 'information'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('you-com', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'genspark',
@@ -1581,7 +1586,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Search,
     keywords: ['genspark', 'research', 'multi', 'step', 'and', 'agent', 'platform', 'for', 'exploring', 'topics', 'compiling', 'information'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('genspark', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'opus-clip',
@@ -1591,7 +1596,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Video,
     keywords: ['opus', 'clip', 'video', 'animation', 'short', 'form', 'clips', 'repurposing', 'platform', 'for', 'turning', 'longer'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('opus-clip', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'captions',
@@ -1601,7 +1606,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Video,
     keywords: ['captions', 'video', 'animation', 'creator', 'editing', 'creation', 'and', 'app', 'with', 'tools', 'for', 'workflows'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('captions', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'invideo-ai',
@@ -1611,7 +1616,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Video,
     keywords: ['invideo', 'video', 'animation', 'marketing', 'and', 'explainer', 'videos', 'creation', 'platform', 'that', 'turns', 'scripts'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('invideo-ai', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'fliki',
@@ -1621,7 +1626,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Video,
     keywords: ['fliki', 'video', 'animation', 'narrated', 'videos', 'text', 'and', 'speech', 'platform', 'for', 'visual', 'content'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('fliki', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'd-id',
@@ -1631,7 +1636,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Video,
     keywords: ['video', 'animation', 'avatar', 'explainers', 'creates', 'talking', 'videos', 'and', 'visual', 'communication', 'content'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('d-id', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'adobe-podcast',
@@ -1641,7 +1646,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Mic,
     keywords: ['adobe', 'podcast', 'voice', 'audio', 'speech', 'cleanup', 'platform', 'with', 'tools', 'for', 'enhancing', 'recordings'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('adobe-podcast', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'lalal-ai',
@@ -1651,7 +1656,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Mic,
     keywords: ['lalal', 'voice', 'audio', 'stem', 'separation', 'processing', 'service', 'for', 'separating', 'vocals', 'and', 'instruments'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('lalal-ai', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'soundraw',
@@ -1661,7 +1666,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Mic,
     keywords: ['soundraw', 'voice', 'audio', 'background', 'music', 'platform', 'for', 'generating', 'and', 'customizing', 'creative', 'projects'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('soundraw', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'beatoven-ai',
@@ -1671,7 +1676,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Mic,
     keywords: ['beatoven', 'voice', 'audio', 'podcast', 'and', 'video', 'scores', 'generates', 'background', 'for', 'videos', 'podcasts'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('beatoven-ai', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'julius-ai',
@@ -1681,7 +1686,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Sparkles,
     keywords: ['julius', 'data', 'analytics', 'spreadsheet', 'analysis', 'assistant', 'for', 'exploring', 'datasets', 'analytical', 'questions', 'and'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('julius-ai', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'chatbase',
@@ -1691,7 +1696,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Sparkles,
     keywords: ['chatbase', 'customer', 'support', 'website', 'bots', 'builds', 'chat', 'assistants', 'using', 'business', 'content', 'and'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('chatbase', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'tidio-ai',
@@ -1701,7 +1706,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Sparkles,
     keywords: ['tidio', 'customer', 'support', 'chat', 'service', 'platform', 'with', 'assisted', 'and', 'automation'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('tidio-ai', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   },
   {
     slug: 'photoroom',
@@ -1711,7 +1716,7 @@ const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Image,
     keywords: ['photoroom', 'design', 'product', 'photography', 'image', 'editing', 'platform', 'with', 'tools', 'for', 'photos', 'backgrounds'],
-    component: lazy(() => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
+    component: registerTool('photoroom', () => import('@/pages/tools/AIToolGuide').then((m) => ({ default: m.AIToolGuide }))),
   }
 ];
 
