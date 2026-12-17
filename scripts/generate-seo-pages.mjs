@@ -14,7 +14,7 @@ const template = readFileSync('dist/index.html','utf8');
 const manifest=JSON.parse(readFileSync('dist/.vite/manifest.json','utf8'));
 const toolSource=readFileSync('src/data/tools.ts','utf8');
 const toolModules=new Map([...toolSource.matchAll(/\bslug:\s*['"]([a-z0-9-]+)['"],[\s\S]*?\bcomponent:\s*registerTool\('[a-z0-9-]+',\s*\(\)\s*=>\s*import\('@\/([^']+)'\)/g)].map(match=>[match[1],'src/'+match[2]+'.tsx']));
-if(toolModules.size!==168)throw Error('Route asset map is incomplete: '+toolModules.size);
+if(toolModules.size!==Object.keys(routes).filter(path=>path.startsWith('/tools/')).length)throw Error('Route asset map is incomplete: '+toolModules.size);
 const routeModules={'/':'HomePage','/tools':'UnifiedToolsPage','/about':'AboutPage','/ai-tools':'AIToolsPage','/ai-creative-tools':'AICreativeToolsPage','/contact':'ContactPage','/free-movies':'FreeMoviesPage','/privacy':'PrivacyPage','/terms':'TermsPage','/tool-finder':'ToolFinderPage'};
 const entryAssets=new Set();
 function collectAssets(key,assets,visited=new Set()){

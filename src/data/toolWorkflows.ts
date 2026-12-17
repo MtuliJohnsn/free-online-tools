@@ -60,7 +60,8 @@ export const TOOL_WORKFLOWS:readonly ToolWorkflow[] = [
       "text-diff-checker",
       "subtitle-to-transcript",
       "text-to-speech",
-      "resume-builder"
+      "resume-builder",
+      "line-sorter"
     ],
     "bridge": "word-to-pdf-converter"
   },
@@ -79,7 +80,9 @@ export const TOOL_WORKFLOWS:readonly ToolWorkflow[] = [
       "fuel-cost-calculator",
       "bill-splitter",
       "discount-calculator",
-      "percentage-calculator"
+      "percentage-calculator",
+      "work-hours-calculator",
+      "compound-growth-calculator"
     ],
     "bridge": "business-expense-calculator"
   },
@@ -127,20 +130,31 @@ export const TOOL_WORKFLOWS:readonly ToolWorkflow[] = [
       "live-digital-clock",
       "world-time-converter",
       "age-calculator",
-      "unit-converter"
+      "unit-converter",
+      "stopwatch",
+      "countdown-timer"
     ],
     "bridge": "focus-timer"
   },
   {
     "id": "games",
-    "label": "Brain games & random picks",
-    "description": "Solve puzzles and practice memory.",
+    "label": "Free games & random picks",
+    "description": "Play original browser games, solve puzzles and make random choices.",
     "accent": "#b45309",
     "wash": "#fff7ed",
     "slugs": [
+      "chess",
+      "chase-game",
+      "tic-tac-toe",
+      "four-in-a-row",
+      "sliding-puzzle",
+      "minefield-puzzle",
+      "trail-garden",
+      "reaction-test",
       "sudoku",
       "memory-game",
-      "random-number-generator"
+      "random-number-generator",
+      "choice-wheel"
     ],
     "bridge": "math-practice"
   },

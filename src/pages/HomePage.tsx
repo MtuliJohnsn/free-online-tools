@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   ArrowRight,
   Clapperboard,
+  Gamepad2,
   LockKeyhole,
   Search,
   ShieldCheck,
@@ -191,6 +192,7 @@ export function HomePage() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6" aria-labelledby="free-games-home"><div className="rounded-3xl border border-amber-200/20 bg-gradient-to-br from-[#31252a] to-[#192842] p-5 sm:p-8"><div className="flex flex-wrap items-center justify-between gap-4"><div><div className="flex items-center gap-2 text-amber-200"><Gamepad2 aria-hidden="true" size={22}/><h2 id="free-games-home" className="text-2xl font-black tracking-tight text-white">Free games</h2></div><p className="mt-2 text-sm text-slate-300">Take a break with chess, puzzles and original mini-games. No account needed.</p></div><Link to="/tools?workflow=games" className="rounded-xl bg-amber-300 px-4 py-3 font-bold text-slate-900 hover:bg-amber-200">Browse games</Link></div><div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{['chess','chase-game','four-in-a-row','sudoku'].map(slug=>{const game=findTool(slug);return game?<Link key={slug} to={'/tools/'+slug} className="group flex min-w-0 items-start gap-3 rounded-2xl border border-white/10 bg-white/5 p-4 hover:border-amber-300/50 hover:bg-white/10"><span className="rounded-xl bg-amber-300/15 p-2 text-amber-200"><game.icon size={22} aria-hidden="true"/></span><span className="min-w-0"><strong className="block text-white">{game.name}</strong><span className="mt-1 block text-xs leading-5 text-slate-300">{game.summary}</span></span></Link>:null;})}</div></div></section>
       <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6" aria-labelledby="task-collections-home"><div className="flex flex-wrap items-end justify-between gap-3"><div><h2 id="task-collections-home" className="text-2xl font-bold tracking-tight text-white sm:text-3xl">Find tools for what you do</h2><p className="mt-2 text-sm text-slate-300">Browse connected utilities by task, not just by category.</p></div><Link to="/tools" className="inline-flex items-center gap-2 text-sm font-semibold text-cyan-200 hover:underline">All tools <ArrowRight size={16} aria-hidden="true"/></Link></div><div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">{TOOL_WORKFLOWS.map(group=><Link key={group.id} to={'/tools?workflow='+group.id} className="group min-w-0 rounded-2xl border border-white/10 bg-white/[0.045] p-4 hover:border-cyan-300/30 hover:bg-white/[0.075]"><span className="flex items-center justify-between gap-2"><span className="h-2.5 w-2.5 rounded-full" style={{background:group.wash}} aria-hidden="true"/><span className="text-xs text-slate-400">{group.slugs.length} tools</span></span><h3 className="mt-2 text-sm font-bold text-white sm:text-base">{group.label}</h3><p className="mt-1 text-xs leading-5 text-slate-400 hidden sm:block">{group.description}</p></Link>)}</div></section>
 
       <section id="tools" className="scroll-mt-24 px-4 pb-24 sm:px-6 sm:pb-28" aria-labelledby="tools-heading">

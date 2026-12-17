@@ -93,7 +93,7 @@ const workflowIds=new Set(workflows.map(group=>group.id));
 const utilitySlugs=workflows.flatMap(group=>group.slugs);
 const catalogUtilities=[...tools.matchAll(/\bslug:\s*['"]([a-z0-9-]+)['"],[\s\S]*?\bcategory:\s*['"]([a-z]+)['"]/g)].filter(match=>match[2]!=='ai').map(match=>match[1]);
 assert.deepEqual([...utilitySlugs].sort(),[...catalogUtilities].sort(),'Every free utility must appear in exactly one collection');
-assert.equal(new Set(utilitySlugs).size,68);
+assert.equal(new Set(utilitySlugs).size,82);
 for(const group of workflows){assert.ok(utilitySlugs.includes(group.bridge),group.id+' bridge');assert.ok(group.slugs.length>=3,group.id);}
 const pages=new Map(Object.keys(routes).map(path=>[path,readFileSync(path==='/'?'dist/index.html':'dist'+path+'.html','utf8')]));
 const edges=new Map(Object.keys(routes).map(path=>[path,new Set()]));
