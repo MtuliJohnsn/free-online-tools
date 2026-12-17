@@ -767,4 +767,128 @@ export const REVIEWED_WORKFLOWS: Record<string, ReviewedWorkflow> = {
       ]
     }
   },
+  "gamma": {
+    "title": "Turn a fixed outline into a three-card briefing and check every fact",
+    "checked": "December 17, 2026",
+    "context": "Gamma's creation modes include formatting pasted content and generating drafts. Pasting a small, approved outline makes it possible to check whether the resulting deck preserves your facts rather than evaluating appearance alone.",
+    "steps": [
+      "Create a new presentation and choose the paste-existing-text workflow where available. Separate the exercise's three sections with three dashes. Set a concise visual style and use the option that preserves your wording if offered.",
+      "Check that each section starts on its intended card. Compare the three quantities and the trial duration against the source; remove any invented results, testimonials or percentages. Review the reading order and make sure the smallest important label can be read in presentation mode.",
+      "Use HABARI's Word Counter on your spoken notes, then rehearse the whole briefing rather than assuming polished visuals fit a fixed speaking time. Keep a version of the original outline for comparison."
+    ],
+    "caution": "Generated or imported presentations may include incorrect claims, unwanted images or layout changes. Features and exports may vary by plan. Do not upload confidential documents or share an unfinished presentation publicly.",
+    "sources": [
+      {
+        "label": "Gamma Help: Creation modes and using pasted text",
+        "url": "https://help.gamma.app/en/articles/7838093-how-do-i-create-a-new-presentation-document-or-webpage-in-gamma"
+      },
+      {
+        "label": "Gamma Help: Importing existing presentations",
+        "url": "https://help.gamma.app/en/articles/11047840-how-can-i-import-slides-or-content-into-gamma"
+      }
+    ],
+    "exercise": {
+      "input": "Card 1: Fictional workshop trial — three sessions, 18 places per session. --- Card 2: Test one registration sheet. Record confirmed registrations and actual attendance separately. --- Card 3: Review the trial after the three sessions; no results are available yet.",
+      "expected": "An editable three-card draft that retains the limits, the separate attendance measures and the absence of results. The exercise is fictional.",
+      "checks": [
+        "Exactly three trial sessions, 18 places each",
+        "Registrations and attendance kept separate",
+        "No invented results or percentages",
+        "All three sections legible"
+      ]
+    }
+  },
+  "recraft": {
+    "title": "Choose a raster or vector concept for a small sign",
+    "checked": "December 17, 2026",
+    "context": "Recraft's studio includes models for raster graphics and editable vector outputs, with format choices that depend on the selected workflow. A simple original icon makes it easier to evaluate visual clarity and scalability.",
+    "steps": [
+      "Write a brief for a fictional workshop sign: an original icon of two overlapping sheets of paper, flat teal and navy, no letters or brand marks. Try an appropriate vector model if available, and separately try a raster candidate from the same brief.",
+      "Compare the candidates at a small icon size and at a larger sign size. Inspect the corners and the overlap; verify the icon remains understandable without text. If an SVG export is offered, open it in a trusted compatible viewer or editor and check whether the shapes suit your intended design.",
+      "For a raster delivery copy, use HABARI's Image Compressor & Resizer to compare suitable dimensions and formats. Keep the source asset, record the intended output format, and check the terms and permissions before using an AI-generated graphic publicly."
+    ],
+    "caution": "Generated outputs vary, and vector export alone does not guarantee clean paths, usable proportions or a correct design. Output formats, usage rights and plan limits may differ; do not copy another logo or assume a unique trademark.",
+    "sources": [
+      {
+        "label": "Recraft: Available image models and vector generation",
+        "url": "https://www.recraft.ai/ai-models/recraft"
+      },
+      {
+        "label": "Recraft: Image conversion and export formats",
+        "url": "https://www.recraft.ai/features/image-converter"
+      }
+    ],
+    "exercise": {
+      "input": "Create an original flat icon of two overlapping sheets of paper with rounded corners. Two colors only, teal and navy, no words, no logo, no shadows. Design for a 32-pixel display and a larger printed sign.",
+      "expected": "A draft icon that can be assessed at small and large sizes. Choose a suitable file format after checking the real output; do not assume every generated candidate meets the brief.",
+      "checks": [
+        "Two distinguishable sheets at small size",
+        "No lettering or unintended marks",
+        "Larger rendition remains understandable",
+        "Export format suits the intended use"
+      ]
+    }
+  },
+  "wordtune": {
+    "title": "Revise an instruction without changing its deadline or obligations",
+    "checked": "December 17, 2026",
+    "context": "Wordtune's editing interface offers paragraph rewriting and context-sensitive word alternatives. A fictional instruction with fixed conditions is a practical way to check whether suggestions improve clarity without rewriting the actual requirements.",
+    "steps": [
+      "Paste the practice text below into the editor. Use a rewrite or synonym suggestion for one sentence at a time. Keep the original in a separate note.",
+      "Read the suggested text against the original and mark the deadline, required form and optional item. Reject suggestions that change a requirement into a preference or remove the exception. Check each suggested replacement in the sentence rather than accepting a synonym in isolation.",
+      "Compare the accepted version against the original in HABARI's Text Diff Checker. Review the highlighted differences for meaning, not just grammar. Save the final text only after the key conditions are confirmed."
+    ],
+    "caution": "A fluent suggestion can change meaning or introduce claims. Provider features and usage limits may vary. Use fictional or authorized material, and keep human review for actual policies and instructions.",
+    "sources": [
+      {
+        "label": "Wordtune Help: Editor rewriting and synonym features",
+        "url": "https://support.wordtune.com/en/articles/9024394-wordtune-editor-writing-features"
+      }
+    ],
+    "exercise": {
+      "input": "Submit the workshop registration form by Wednesday at noon. A pencil is required. Bringing your own notebook is optional. Rewrite for clarity without altering any requirement.",
+      "expected": "A clearer instruction preserving Wednesday at noon, the form submission requirement, required pencil and optional notebook. There is no need for a particular wording.",
+      "checks": [
+        "Wednesday at noon preserved",
+        "Form submission remains required",
+        "Pencil required",
+        "Notebook optional"
+      ]
+    }
+  },
+  "otter-ai": {
+    "title": "Check a short transcript before treating it as a meeting record",
+    "checked": "December 17, 2026",
+    "context": "Otter documents recording conversations, editing recognized text and correcting speaker labels when the user has appropriate permissions. Test accuracy on a short script that you own before using a transcript to make decisions.",
+    "steps": [
+      "Read the fictional exercise aloud into your microphone in a quiet space, recording only yourself or a consenting practice partner. Let the transcription finish processing.",
+      "Listen to the recording and compare the recognized times, numbers and names with the script. Correct the transcript using its editing controls if available; confirm speaker labels if there were two speakers.",
+      "Compare any summary with the corrected transcript. If the provider offers summary regeneration, regenerate after corrections and recheck it. Use the original recording as the reference, especially for whether a decision was approved or merely proposed."
+    ],
+    "caution": "Automatic transcription and speaker identification can be wrong, and access and edit permissions may vary. Do not record other people without their knowledge and appropriate permission. Review organizational recording and data-sharing rules before using real conversations.",
+    "sources": [
+      {
+        "label": "Otter Help: Record a conversation",
+        "url": "https://help.otter.ai/hc/en-us/articles/360048269733-Record-a-conversation"
+      },
+      {
+        "label": "Otter Help: Edit conversation transcription",
+        "url": "https://help.otter.ai/hc/en-us/articles/360047731754-Edit-a-conversation"
+      },
+      {
+        "label": "Otter Help: Regenerate a summary after edits",
+        "url": "https://help.otter.ai/hc/en-us/articles/25846455610263-Regenerate-the-summary"
+      }
+    ],
+    "exercise": {
+      "input": "Read: Cedar Workshop plans to open at nine fifteen on Friday. We have fourteen chairs, not forty. A second session was proposed, but it has not been approved.",
+      "expected": "The transcription and any reviewed summary preserve Friday at 9:15, 14 chairs rather than 40, and the distinction between a proposed session and an approved decision.",
+      "checks": [
+        "Friday at 9:15 correct",
+        "14 chairs rather than 40",
+        "Second session not approved",
+        "Corrections checked against audio"
+      ]
+    }
+  },
 };

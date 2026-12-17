@@ -489,5 +489,321 @@ export const LEARNING_GUIDES: LearningGuide[] = [
         "https://consumer.ftc.gov/media/79929"
       ]
     ]
+  },
+  {
+    "slug": "presentation-word-and-time-budget",
+    "category": "Study & learning",
+    "title": "Prepare a presentation with a word and time budget",
+    "description": "Plan a timed talk using a worked script budget, your own speaking pace, a rehearsal log, and a practical method for cutting content without losing the main point.",
+    "intro": "A presentation can be too long even when its script looks short, because the audience needs time to understand a chart, inspect an example or hear a transition. A better plan budgets elapsed time and spoken words separately. This guide uses a fictional five-minute briefing on improving a community library's workshop registration process. You'll calculate a first script budget with HABARI's Word Counter, rehearse the whole talk with a stopwatch and make a second version that preserves the evidence and request. All rehearsal times in the example are invented to demonstrate the method, not reported observations.",
+    "sections": [
+      {
+        "heading": "Choose what the audience should know or do",
+        "paragraphs": [
+          "Imagine that the library coordinator gives you five minutes during a staff meeting, including transitions but excluding a later question period. Your topic is a proposed change to the workshop sign-up process. The audience already knows which workshops exist. It does not need their entire history. It does need to understand the current problem, the proposed alternative and whether you are asking for a decision or simply giving an update.",
+          "Write a one-sentence goal before opening the slide editor: 'Ask staff to test one standard registration sheet at the next two workshops and review the results afterward.' This sentence states a limited decision rather than promising that a new method will definitely solve the problem. Create three supporting points: information is scattered across several files; a standard sheet could reduce the number of fields staff must interpret; a small trial would give staff evidence about whether the change helps.",
+          "Decide which information will be spoken and which information will be displayed for reference. For example, the proposed sheet has four headings: workshop name, preferred date, reserved place and confirmation status. The audience can inspect these rather than hearing every possible field read aloud. If the chart or sheet requires explanation, budget that explanation. Do not count an audience's silent reading time as though it were free."
+        ]
+      },
+      {
+        "heading": "Measure a pace you can actually sustain",
+        "paragraphs": [
+          "The HABARI Word Counter gives an approximate speaking time using 130 words per minute and rounds up to a whole minute for nonempty text. That is a useful planning default, not a universal speed that suits every speaker, language, subject or audience. To personalize it, pick a paragraph from your draft that contains a mix of normal sentences and a few technical terms. Count its words with the tool, then read the paragraph aloud as you would during the presentation. Time it with a stopwatch.",
+          "Suppose your paragraph contains exactly 120 words and your first practice reading lasts 60 seconds. Your estimated pace for that practice sample is 120 words per minute. If a second reading takes 70 seconds, the pace is about 103 words per minute. These figures come from dividing the word count by the duration in minutes. Both are plausible inputs to the worked example; neither is a claim about an actual speaker. Decide on a conservative planning pace, such as 110 words per minute, rather than selecting the fastest recording.",
+          "Check that the sample has the same complexity as the presentation. A paragraph with ordinary conversational language may be easier to deliver than a passage that includes acronyms, room numbers or instructions for a demonstration. If you need to explain a long identifier aloud, a word counter might count it as one word even though it takes several seconds to pronounce. Numbers, pauses, emphasis and audience reactions also change the elapsed time. That is why a complete rehearsal will still be necessary."
+        ]
+      },
+      {
+        "heading": "Allocate the five minutes before writing the script",
+        "paragraphs": [
+          "Start with 300 seconds. Reserve 15 seconds for getting the audience settled, 25 seconds for changing slides and 20 seconds for a quiet look at the sample registration sheet. Keep another 20 seconds as a contingency near the end. The remaining speech budget is 220 seconds, which is three minutes and forty seconds. At the illustrative rate of 110 spoken words per minute, the initial script target is about 403 words: multiply 220 by 110 and divide by 60. This is a starting ceiling, not a requirement to fill every second.",
+          "Divide those approximately 400 words into sections. Allow 45 for the opening, 100 for the problem, 130 for the proposed method and sample sheet, 80 for the trial and its checks, and 45 for the closing request. The sum is 400 words. During delivery, the time spent actually looking at the sample is already reserved separately. If the proposed-method section needs more explanation, decide explicitly which other section becomes shorter or which visual could make the explanation clearer.",
+          "Use HABARI's Online Notepad to keep a separate working outline, then paste only the spoken script into the Word Counter. If your outline includes stage cues like 'pause for slide' or 'point to example,' a word count that includes those cues overstates the number of words you intend to say. You can keep a clean version for counting and a marked version for delivery. Label both with the same draft number so that you do not accidentally rehearse an old revision."
+        ]
+      },
+      {
+        "heading": "Record the first rehearsal as an experiment",
+        "paragraphs": [
+          "Conduct a complete run with the actual slides or props instead of reciting just the script. If you use PowerPoint, Microsoft's guidance describes its slide-show rehearsal timing feature, which records the time spent on individual slides as well as the overall run. A stopwatch and a handwritten log are also sufficient for the exercise. Start timing at the first moment the audience would experience the presentation; include pauses, changing slides and the demonstration.",
+          "Here is an invented first-run log: opening 34 seconds; problem 76 seconds; proposed method including the demonstration 110 seconds; trial plan 61 seconds; closing request 35 seconds. The total is 316 seconds, or five minutes and sixteen seconds. That exceeds the five-minute limit by 16 seconds and exceeds the four-minute-forty-second target that preserved our contingency by 36 seconds. Record the overrun against both thresholds. Finishing just before the strict deadline may still leave no room to recover from a small interruption.",
+          "Compare the actual section times with the planned word counts rather than removing the opening at random. In this fictional run the demonstration section took almost two minutes. Inspect why: perhaps the speaker explained the four sample headings twice after displaying them. The problem section may also repeat information the staff already knows. These are candidates for a deliberate edit, not a reason to rush through the evidence or the requested decision."
+        ]
+      },
+      {
+        "heading": "Cut repetition while retaining the important conditions",
+        "paragraphs": [
+          "Keep a copy of the initial script. In the second draft replace a long introduction to the library's workshops with one sentence that describes the specific registration issue. Then replace four repetitive explanations of the sample columns with a single guided example: 'For the Tuesday session, this row tells us the place is reserved and the confirmation is still pending.' The audience can look at the other headings on the slide. The edited script still needs to distinguish reserved from confirmed; those are different statuses, and shortening the talk must not erase that difference.",
+          "Keep the boundaries of the trial: two workshops, use the same standard sheet, and compare the results afterward. If you cut the review step to save time, the request becomes less accountable. Mark each essential condition in the source outline and verify that it appears in the revised wording. HABARI's Text Diff Checker can highlight line changes if the scripts have matching line structure, but you must read the meaning yourself. A visually small deletion can change the decision you are asking someone to make.",
+          "Suppose the second run logs 29, 59, 92, 61 and 35 seconds for the same five sections. The total is 276 seconds, which is four minutes and thirty-six seconds. The speaker now has 24 seconds before the deadline, and the revised version meets the planned contingency target of four minutes and forty seconds. Those are calculated outcomes from the invented timings, not a guarantee that your own edit will save the same amount of time."
+        ]
+      },
+      {
+        "heading": "Prepare a shorter path and check the delivery setup",
+        "paragraphs": [
+          "Create a backup if the meeting agenda changes. If your slot drops to three minutes, do not simply speak the five-minute script faster. Use the same goal sentence, one example of the current problem, one visual explanation of the standard sheet and the trial request. Leave optional background in a reference slide instead of trying to squeeze it into the shorter talk. Ask the organizer whether the question period is included; if it is, reserve time for it rather than treating it as an unexpected delay.",
+          "Before presenting, open the final slide file on the device you intend to use. Check the labels at the viewing size your audience will see, and verify slide order. If you recorded automatic rehearsal timings, confirm whether the live slideshow is meant to advance automatically or manually; Microsoft documents controls for changing this behavior. Keep a printed or plain-text outline in case the visual setup is unavailable, and practice the short explanation without the slides once.",
+          "For your own next talk, save the word count, planned speech rate, reserved non-speaking time, total rehearsal time and margin to the deadline. Repeat the timing with the final script rather than trusting a first draft's estimate. The useful outcome is not reaching a particular target word count; it is delivering a complete, understandable decision within the real time available."
+        ]
+      }
+    ],
+    "tools": [
+      [
+        "word-counter",
+        "Word Counter"
+      ],
+      [
+        "online-notepad",
+        "Online Notepad"
+      ],
+      [
+        "text-diff-checker",
+        "Text Diff Checker"
+      ]
+    ],
+    "sources": [
+      [
+        "Microsoft Support — rehearse and time presentation delivery",
+        "https://support.microsoft.com/en-us/powerpoint/training/rehearse-and-time-the-delivery-of-a-presentation"
+      ]
+    ]
+  },
+  {
+    "slug": "compress-image-without-losing-readability",
+    "category": "Digital files & visuals",
+    "title": "Compress an image while preserving readability",
+    "description": "Build a reproducible image-compression comparison using pixel dimensions, measured file sizes, format decisions and a practical visual quality checklist.",
+    "intro": "A smaller image is useful when it remains readable wherever the recipient will see it. Reducing a file until it meets an upload limit may make a photograph acceptable as a thumbnail but unreadable as a diagram. This guide gives you a repeatable way to decide which pixels and visual details matter, select an output format, and compare several candidates with HABARI's Image Compressor and Resizer. The example uses an invented workshop poster with clear text and a small illustration. Sample byte counts are hypothetical values for arithmetic practice; your browser and your own image will produce different sizes.",
+    "sections": [
+      {
+        "heading": "Define a useful output rather than the smallest file",
+        "paragraphs": [
+          "Imagine that a volunteer group wants to share a workshop notice on a website and send the same notice as an attachment. Its original artwork is 2400 pixels wide by 3600 pixels high, with the heading Cedar Workshop, a short schedule table, a small room illustration and a footer that contains the registration deadline. The site needs a compact display image that people can read on a phone. The organizer also wants to retain the original high-resolution artwork for a printed sign. These are two different requirements, and therefore they deserve two different output files.",
+          "Identify three visually important areas before compressing: the smallest text, the highest-contrast text near a colored edge, and the most complicated illustrated detail. For the fictional poster, the deadline at the bottom is essential, the dark schedule text on a light background needs to remain clear, and the room illustration should still communicate the correct entrance. If the image contains a QR code or a barcode, verifying that it scans is a separate acceptance check; looking sharp in a tiny preview is not sufficient.",
+          "Also write down the actual destination requirements. A site may specify a maximum file size, a minimum image width, an accepted file format or a preferred aspect ratio. Your delivery copy must satisfy the applicable rules rather than an arbitrary number you have selected. Do not replace the source artwork. Keeping the original gives you a way to make a larger or differently formatted version later without repeatedly applying lossy compression to the same output."
+        ]
+      },
+      {
+        "heading": "Understand dimensions and compression as separate decisions",
+        "paragraphs": [
+          "The image's width and height measure how many pixels describe its visible grid. File size measures how many bytes the encoded file occupies. Two images with exactly the same pixel dimensions can have markedly different sizes because their visual content and encoding differ. A photograph with complex texture may compress differently from a plain diagram with large areas of solid color. Therefore a quality setting alone does not predict the final number of bytes.",
+          "Use the example source at 2400 by 3600 pixels. Setting a longest-side limit of 1800 pixels gives a scale factor of 1800 divided by 3600, or 0.5. The expected output dimensions are 1200 by 1800. The original comprises 8,640,000 pixels, and the resized version has 2,160,000 pixels, exactly a quarter of the original pixel count. That does not establish that its file will be exactly one quarter of the original size. The encoding, visual complexity and file overhead all matter.",
+          "HABARI's tool preserves the aspect ratio as it fits the image within the selected longest-side limit. It does not enlarge a smaller source when the limit exceeds its dimensions. It accepts JPEG, PNG and WebP images up to 20 MB, with a maximum supported source area of 40 megapixels and a longest-side setting between 32 and 4096 pixels. If the image exceeds the supported input limits or is an unsupported format, use a suitable editor or export a compatible copy from the original instead of changing the extension."
+        ]
+      },
+      {
+        "heading": "Select a format for the artwork you actually have",
+        "paragraphs": [
+          "JPEG is often a useful candidate for photographic content when an opaque image is sufficient. It does not retain transparency in HABARI; transparent regions are placed on white. For artwork with a transparent background, such as a logo intended to sit on colored page backgrounds, start with PNG or a compatible WebP output instead. Check the result against the intended background. The format guide published by MDN describes the different browser image formats and their transparency and compression capabilities.",
+          "The PNG option in HABARI uses lossless encoding and does not show the quality slider. Lossless encoding should not be confused with retaining the original dimensions: resizing itself can remove detail even when the newly rendered pixels are stored losslessly. For a schedule screenshot or a graphic with thin lines, a PNG at an appropriate width may be a better candidate than forcing a low-quality JPEG. But PNG does not guarantee the smallest file, particularly for a complex photograph.",
+          "The tool offers JPEG and WebP with an adjustable quality setting. Under the hood the browser encodes the rendered canvas; MDN documents that the canvas encoding interface can create a file and that its format support depends on the browser. Quality controls are not an exact percentage of the original visual information or a prediction of file size. If the browser cannot produce the selected format, HABARI reports the problem; try another supported format. Animated WebP is treated as a still image by this utility, so do not use it to preserve animations."
+        ]
+      },
+      {
+        "heading": "Run a three-candidate experiment from the same source",
+        "paragraphs": [
+          "Start by saving a fictional poster-test.png file with the same small schedule, illustration and footer as above. In HABARI choose the source, choose JPEG, set the longest side to 1800 pixels and select quality 85. Process the image and note its output dimensions and file size. Download it with a versioned name such as cedar-poster-1800-jpeg85.jpg. Now repeat from the original source with JPEG quality 65 and a third time with PNG at the same 1800-pixel limit. Use a distinct filename for each candidate. Do not make the second export from the already compressed first candidate.",
+          "Here is an invented measurement log to practice the arithmetic. Original: 3,200,000 bytes, 2400 by 3600. JPEG 85: 460,000 bytes, 1200 by 1800. JPEG 65: 260,000 bytes, 1200 by 1800. PNG: 930,000 bytes, 1200 by 1800. For the first JPEG, subtract 460,000 from 3,200,000, divide by 3,200,000 and multiply by 100. The reduction is 85.625 percent, or about 85.6 percent. The second JPEG would reduce size by about 91.9 percent; the PNG would reduce it by about 70.9 percent. Actual byte counts depend on the input and encoder.",
+          "Suppose the delivery specification is no more than 500,000 bytes. Both JPEG examples satisfy that size limit; the hypothetical PNG does not. This does not yet select a winner. Open both qualifying files at a size that represents the intended website, then zoom to actual pixels and check the three visual regions recorded earlier. If the lower-quality JPEG makes the deadline difficult to read but the higher-quality candidate is acceptable, use the higher-quality one. Choosing the minimum file size is not the goal when the larger qualifying file is more useful."
+        ]
+      },
+      {
+        "heading": "Inspect at real display size and account for the page layout",
+        "paragraphs": [
+          "For the poster example, load the candidate into a temporary preview at approximately the width that a phone visitor will have. Look at the deadline, the schedule row relationships and the room illustration. Observe whether colored bands around letters make them harder to read, whether tiny digits merge together, or whether the layout feels unreadable simply because the source places too much information in too little space. Inspect the original alongside the candidate at the same displayed size. A larger source might be equally unreadable if the webpage shrinks it too far.",
+          "If the original and candidate are both difficult to read on the destination page, compression is not the only issue. Revise the artwork to make important text larger, provide a text transcript or present the schedule directly as webpage text. Do not attempt to compensate by increasing image dimensions indefinitely, because layout and accessibility problems will remain. If a printed output is intended, inspect a print proof at the intended physical dimensions instead of judging it only on a phone screen.",
+          "Check the saved output itself, not just the temporary preview. Open the downloaded file, inspect its orientation, verify the full visible content and check its reported byte size in the upload interface. If your destination requires a specific file type, verify the extension and the recognized format. If you need to protect confidential or location-sensitive information, use an approved metadata and disclosure review workflow; a successful resized image is not proof that a file is suitable to share."
+        ]
+      },
+      {
+        "heading": "Create a small decision record you can reuse",
+        "paragraphs": [
+          "Make a note containing the source filename, destination, required maximum bytes, required format, candidate dimensions, quality settings, actual downloaded size and the three visual checks. In the worked example, you would record the higher-quality JPEG at 1800 pixels as the provisional choice only if its deadline, schedule and illustration all passed. If none of the candidates pass, change one factor at a time: file format, quality or dimensions. That makes it possible to identify why a result improves rather than changing every setting and losing the comparison.",
+          "When all checks pass, keep the chosen delivery copy and the original source. Repeat the exercise with a photograph and a screenshot; compare the two sets of measured sizes rather than assuming one setting works for every type of image. HABARI processes these files locally in your browser, and a successful output is not always smaller. Familiarity with your own files and destination constraints helps you choose a practical result without unnecessary reductions in visual quality."
+        ]
+      }
+    ],
+    "tools": [
+      [
+        "image-compressor",
+        "Image Compressor & Resizer"
+      ],
+      [
+        "online-notepad",
+        "Online Notepad"
+      ],
+      [
+        "qr-code-generator",
+        "QR Code Generator"
+      ]
+    ],
+    "sources": [
+      [
+        "MDN — browser image format guide",
+        "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types"
+      ],
+      [
+        "MDN — canvas image encoding and supported output types",
+        "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob"
+      ]
+    ]
+  },
+  {
+    "slug": "convert-csv-to-json-without-changing-identifiers",
+    "category": "Digital workflows",
+    "title": "Convert CSV to JSON without changing identifiers",
+    "description": "Practice CSV-to-JSON conversion with a fictional inventory, quoted commas, escaped quotes, blank values and leading zeros, then reconcile every record.",
+    "intro": "Spreadsheet exports often look simple until you try to send them to another application. A comma may belong inside a product name, a code such as 0007 must keep its leading zeros, and an empty shipment note is not necessarily the same thing as a zero quantity. This guide demonstrates how to convert a deliberately tricky, original five-row inventory sample to JSON using HABARI's browser converter. It includes a field contract, several intentionally broken variations and an acceptance worksheet. The records below are fictional practice data and are suitable for reproducing the exercise without using your customer's information.",
+    "sections": [
+      {
+        "heading": "Agree on the shape of the data before converting",
+        "paragraphs": [
+          "Suppose the fictional Cedar Workshop tracks supplies in a spreadsheet with the columns item_id, label, quantity and note. The receiving application expects a list of records, each with four named fields. The first column is an identifier, not a number. The quantity is a count when known, and the note is optional as a business rule. The important distinction is that the source data may contain an empty note, but the receiving application may represent missing values differently. A conversion should not guess the receiving application’s policy.",
+          "Write a short contract: every item_id must match the source exactly including leading zeros; each label must preserve punctuation; the quantity field must initially remain text until the application has validated it; the note field must remain present even when its value is empty. If you later require an integer quantity, perform that conversion separately after checking the field explicitly. This separation is useful because finding an invalid number is not the same task as parsing a CSV file.",
+          "The HABARI CSV to JSON Converter uses the first row as field names and preserves every cell value as a string. It supports comma, semicolon and tab delimiters, and it requires unique, nonempty column names with consistent field counts per record. This behavior is deliberate: keeping a cell as text is safer for identifiers than automatically changing every digit-looking cell into a number. The tool runs the conversion locally and has an input limit of one million characters; selected files must be no larger than one million bytes."
+        ]
+      },
+      {
+        "heading": "Construct the five-record inventory fixture",
+        "paragraphs": [
+          "Create a new plain-text file rather than opening real inventory data. Each sample record below is surrounded by square brackets for clarity: do not type the brackets into the CSV. Use the header [item_id,label,quantity,note]. On the next line enter [0007,\"Paper, blue\",12,ready]. After that enter [0010,\"Marker \"\"fine\"\" tip\",3,]. The second data line ends immediately after its last comma so its note is an empty string, not a one-space note. The quotation marks around the marker label keep the inner quotation marks as literal text when decoded.",
+          "Enter the third record as [0011,Glue,0,review]. Enter the fourth as [0042,Scissors,,count pending]. Enter the fifth as [9007199254740993,Storage box,1,check label]. Type all five lines directly in the converter's textarea, with the header above them and without the square brackets. There should be four cells on every record; the first record includes a comma within the label and the fourth includes an empty quantity between two consecutive separators.",
+          "RFC 4180 records common conventions for comma-separated data, including the use of enclosing quotation marks for fields that contain a separator and doubling an inner quotation mark inside such a field. Semicolon-separated and tab-separated files are related formats with different separators. If you selected semicolon for this exercise while leaving the original comma-separated data unchanged, the converter would not necessarily recognize the intended four columns. Always verify the header field names and record shape, not only the absence of an error message."
+        ]
+      },
+      {
+        "heading": "Perform the conversion, then check the result as data",
+        "paragraphs": [
+          "Open the CSV to JSON Converter, choose Comma as the delimiter and leave Compact JSON unchecked for the first inspection. Select Convert to JSON. For a correctly entered fixture, the result should report five records. The output is one JSON array with five objects. Expand or inspect each object in the displayed result, keeping the field contract in front of you. A readable pretty-printed result is convenient for review, but it does not by itself establish that all the fields were mapped correctly.",
+          "The first record should have item_id equal to the string 0007, label equal to Paper, blue, quantity equal to the string 12 and note equal to ready. The second record's identifier is 0010, not 10. Its decoded label reads Marker \"fine\" tip, and its quantity remains the string 3. The empty note should be represented by an empty JSON string. In the printed JSON you will see backslash-escaped inner quotation marks inside the label. They are part of the JSON representation, not extra backslashes intended to be shown to your users.",
+          "The third record has quantity equal to the string 0 and note equal to review. The fourth record has quantity equal to the empty string and note equal to count pending. These two quantity values have distinct meanings in the fictional inventory: one confirms none in stock, the other says no count has been entered. The fifth identifier must remain the full string 9007199254740993. Do not convert that identifier into a number. Some applications using ordinary JavaScript numbers cannot represent all integers of that magnitude exactly.",
+          "The JSON specification distinguishes strings from numbers, objects, arrays, booleans and null. A numerical literal such as 0007 is not a valid JSON number according to RFC 8259. The corresponding string can preserve the four characters without trouble. This is why the receiving application should carry an identifier as text. The converter will not decide which identifiers should become numbers, nor should such a decision be made solely by looking for digits."
+        ]
+      },
+      {
+        "heading": "Try three meaningful failure tests",
+        "paragraphs": [
+          "First duplicate a field name in the header by replacing note with label, giving two columns the name label. A mapping keyed by column name cannot retain two distinct values under the same key without a separate schema design. The HABARI converter should report that the first row needs unique and nonempty names. Restore the header instead of arbitrarily deleting a column. You may need to ask the person exporting real data which of the duplicate column headings is intended.",
+          "Second, remove the surrounding quotation marks from the Paper, blue label, leaving the comma in the unquoted name. That introduces an extra separator and makes the row appear to have five fields instead of four. The converter should identify the unexpected field count. Restore the enclosing quotation marks rather than replacing all commas globally; some commas separate fields and others represent meaningful content.",
+          "Third, alter the marker row by deleting its final closing quotation mark before the separator after tip. The quoted field is no longer properly terminated, so subsequent commas or lines can be interpreted incorrectly. The converter should reject the broken quotation structure. Restore the line from the original fixture. If you are editing an actual source file, keep an untouched original copy and record the reason for any repair, because a syntactically valid replacement is not necessarily the correct business value.",
+          "A delimiter mismatch can be harder to diagnose because it may not always produce a parsing error. If a semicolon-separated file contains no commas at all, converting it with the comma setting might treat each row as one cell with a long header. The resulting data could look valid as JSON while still failing the recipient's field contract. That is why the expected four fields and the record count are explicit checks in this exercise."
+        ]
+      },
+      {
+        "heading": "Validate and reconcile rather than relying on formatting",
+        "paragraphs": [
+          "Copy the five-record JSON output to HABARI's JSON Formatter and Validator. The output should parse successfully and remain an array with five elements. You may use the formatted representation to inspect the five identifier values one by one. A generic JSON validator checks syntax; it does not establish that you have preserved all inventory items or fulfilled your application schema. In this example, the business checks you wrote before converting are more useful than simply seeing a successful parse.",
+          "Create a reconciliation note with five identifiers: 0007, 0010, 0011, 0042 and 9007199254740993. Verify that each appears exactly once where expected. Confirm that all five records have four fields. Verify the comma in Paper, blue, both quotation marks in the marker label, the blank note, quantity 0 and the blank count. These explicit checks make the exercise reproducible. In a larger dataset, automate such comparisons with appropriate code and still inspect known edge cases. Do not automatically coerce the identifier column or deduplicate records without a defined rule.",
+          "If you obtain the original CSV from a spreadsheet application, be aware that the spreadsheet may already have reformatted a value before exporting. If 0007 became 7 before it reached the converter, no format conversion can reliably recover those missing leading zeros. Inspect the source file as plain text and compare it with the authoritative source. You may need to adjust the export settings or column types in the spreadsheet and regenerate the CSV."
+        ]
+      },
+      {
+        "heading": "Deliver the intended representation and preserve the source",
+        "paragraphs": [
+          "After the checks pass, optionally select Compact JSON and convert the same fixture again. The compact output removes optional formatting whitespace outside string values; the five records and their content should stay the same. Use readable JSON for human review when size is not an issue, and use the compact form when the receiving workflow benefits from it. Do not confuse a shorter text file with fewer business records.",
+          "Save the untouched sample CSV and the verified JSON as distinct files with clear versioned names. Ask the receiving application owner which fields need numbers, booleans or null values and validate those changes separately. In a real workflow, keep the reconciliation results, the data contract and the source version in your approved working location. A good conversion is not merely a valid JSON download. It is a faithful representation of the source with an intentional, documented process for any later type changes."
+        ]
+      }
+    ],
+    "tools": [
+      [
+        "csv-to-json-converter",
+        "CSV to JSON Converter"
+      ],
+      [
+        "json-formatter",
+        "JSON Formatter & Validator"
+      ],
+      [
+        "online-notepad",
+        "Online Notepad"
+      ]
+    ],
+    "sources": [
+      [
+        "RFC 4180 — common CSV format conventions",
+        "https://www.rfc-editor.org/info/rfc4180/"
+      ],
+      [
+        "RFC 8259 — JSON data interchange format",
+        "https://www.rfc-editor.org/info/rfc8259/"
+      ]
+    ]
+  },
+  {
+    "slug": "compare-two-drafts-without-missing-meaningful-changes",
+    "category": "Digital workflows",
+    "title": "Compare two drafts without missing meaningful changes",
+    "description": "Review revisions with an original workshop notice, line-level diff, a meaning-change register and a reproducible final approval checklist.",
+    "intro": "Revising a notice, instruction sheet or email can improve its wording and accidentally change its meaning at the same time. A text comparison tool helps you find where the words changed, but the author or reviewer still has to determine whether the new meaning was intended. This guide uses a fictional library workshop notice with two deliberately different drafts. You will compare their lines with HABARI's Text Diff Checker, classify the changes and make a corrected release copy. The example is not legal advice or a real registration policy. It is a reusable way to review ordinary work and study documents.",
+    "sections": [
+      {
+        "heading": "Agree on what is allowed to change before editing",
+        "paragraphs": [
+          "Imagine you are helping a fictional library prepare a short workshop notice. The organizer approves the day, time, capacity and registration rules, but asks you to make the notice easier to read. As the editor, you can simplify sentences or add an explanation of where to find the form. You cannot independently change the date, tell more people to arrive than the room can accommodate, or make a promise that the organizer never approved. Write these boundaries down before drafting.",
+          "Separate editorial preferences and factual constraints. A preference might be to replace the word participants with visitors, or to divide a long sentence into two sentences. A factual constraint is that registration closes at noon on Wednesday, which must remain unless the organizer explicitly changes it. A decision about exceptions, promises, quantities or times may have consequences for a reader even when it changes only one word. In a notice with several revisions, relying on memory is an unreliable way to identify these differences.",
+          "Save the approved original as cedar-notice-v01 and the changed copy as cedar-notice-v02. Keep a copy of the source before making any further edit. If two people send you different documents with the same filename, record which one was approved and which came afterward. A comparison of two arbitrary files cannot establish which one is the authoritative version. It is your responsibility to identify the direction of the intended comparison."
+        ]
+      },
+      {
+        "heading": "Create two small drafts with known differences",
+        "paragraphs": [
+          "Use this six-line fictional original. For the exercise, type the content between each pair of square brackets on a separate line, without typing the brackets: [Cedar Workshop: Saturday session] [Doors open at 9:00 am.] [The session starts at 9:15 am.] [Register by noon on Wednesday.] [The room has 18 places; registration is required.] [Bring a pencil; paper will be provided.]. Every bracketed item is one line. This fixture contains a heading, two times, a deadline, capacity and a requirement, and a materials instruction.",
+          "Create the revised six-line draft using the same convention: [Cedar Workshop: Saturday session] [Doors open at 9:00 am.] [The session starts at 9:30 am.] [Register by noon on Thursday.] [The room has 18 places; drop-ins are welcome.] [Bring a pencil. Paper will be provided.]. The new wording of the last sentence is a plausible readability edit. The other three changes imply differences in how the event operates. Your task is to identify them before treating this draft as ready.",
+          "Before opening the comparison, predict that the heading and door-opening time will remain unchanged and that four of the six lines differ. The individual changes include a 15-minute later start, a one-day later registration deadline, removal of the registration requirement in favor of welcoming drop-ins, and replacement of a semicolon with two sentences in the last line. Make this prediction so you can compare your reading with the tool's output. No real person's private information is needed."
+        ]
+      },
+      {
+        "heading": "Read the line comparison in the correct direction",
+        "paragraphs": [
+          "Open the HABARI Text Diff Checker. Paste the original text into Original text and the revised text into Changed text. As you paste, the tool computes a comparison and indicates added and removed lines. Its implementation matches sequences of unchanged lines rather than simply pairing the first line in one file with the first line in the other. This is useful when an editor inserts a line, because the subsequent unchanged material can still be recognized. GNU's diffutils manual explains the general idea of comparing textual sequences line by line, although HABARI uses its own browser implementation.",
+          "For the six-line fixture, expect two unchanged lines, four old lines marked removed and four new lines marked added. A replacement of a sentence can be shown as a removal and an addition rather than as one modification. The display may group several removed lines and then several added lines; do not interpret that grouping as a real-world sequence of editing operations. What matters is which content occurs in each version. Read the old and new values carefully in their surrounding context.",
+          "Now try a variation: put a new line saying 'See the registration desk for directions.' between the heading and door-opening time in the revised copy without making any other changes to that version. The tool should match the heading and the old opening line, while identifying the new instruction as an added line. Although line numbers following the insertion have changed, that does not mean every later line was rewritten. Compare this variation with your original six-line test to understand why matching unchanged sequences is helpful."
+        ]
+      },
+      {
+        "heading": "Classify the meaning of each change",
+        "paragraphs": [
+          "Use a change register with columns for old wording, new wording, meaning, authorization and action. First record the session start: original 9:15 am; revised 9:30 am; meaning the session is scheduled 15 minutes later; authorization none in our example; action restore 9:15 unless the organizer approves the change. Notice that the doors still open at 9:00 am in both texts. You must not automatically move that time because the session time changed.",
+          "Next record the deadline: original Wednesday noon; revised Thursday noon; meaning registration stays open a day longer; authorization none; action restore Wednesday. Record the capacity and requirement separately even though they appear together in one line. The capacity remains 18 places, but drop-ins are now welcome. This is a consequential change because it removes the explicit requirement to register. The fact that the number 18 is still present does not mean the registration policy remained the same.",
+          "Finally record the materials line. The original says to bring a pencil and says paper will be provided; the changed line says the same two things in separate sentences. In our invented fixture, this is a permitted editorial change, assuming that the organization agrees with the style. Keeping the change does not require inventing a different materials policy. The useful output is the register that distinguishes meaning-changing revisions from formatting and editing preferences, not simply the count of colored lines on a screen."
+        ]
+      },
+      {
+        "heading": "Check limitations that matter in different document types",
+        "paragraphs": [
+          "HABARI compares plain text. It does not compare the page layout of two PDFs, track comments in an editable Word file, inspect hidden metadata or establish that a table remains accessible. Copying from formatted documents may alter line wraps, omit certain elements or rearrange content. If the exact visual layout matters, use an appropriate document comparison and PDF review workflow in addition to plain text. Keep the original source rather than treating a pasted extraction as definitive.",
+          "The tool accepts up to 120,000 characters and 1,200 lines per text. If a longer document exceeds those bounds, split it at meaningful section boundaries and label the corresponding original and changed sections. Avoid dividing solely by a line number if one version has inserted or removed headings. For heavily reformatted text, try arranging both plain-text copies into a comparable paragraph structure. Be careful not to erase significant spaces, indentation or line breaks in documents where they matter, such as code or structured records.",
+          "Line comparison is especially useful for finding small textual changes that are easy to miss while reading fluently. Consider 'Visitors may arrive' versus 'Visitors must arrive.' The visual difference is one word, but the obligation changes. Conversely, two paragraphs that are reformatted across several lines may generate a large collection of differences while the original meaning is intact. Review content by meaning and use the comparison as a location aid. Do not equate the number of additions or removals with the risk of a change."
+        ]
+      },
+      {
+        "heading": "Build and verify the final version",
+        "paragraphs": [
+          "Create cedar-notice-v03 from the revised version. Restore the original 9:15 am start and Wednesday noon deadline, and restore the requirement to register while retaining the room limit. Keep the improved two-sentence materials line. If the fictional directions line from the variation has not been verified by the organizer, exclude it from the final notice. You now have a candidate that preserves the stated facts while accepting the permitted editorial edit.",
+          "Compare v03 directly against v01 in HABARI, rather than relying solely on the comparison with v02. The expected remaining change is the final line's punctuation and capitalization. Verify that Saturday, 9:00 am, 9:15 am, noon on Wednesday, 18 places, required registration, pencil and provided paper all remain in the approved text. In this example the final comparison should therefore show one removed line and one added line, with the other five lines unchanged. If your copy differs, inspect whether a line break or trailing space was introduced before assuming the text has a different meaning.",
+          "Save the approved text and a record of the reviewer and date when actual approval takes place. Open the exact file or message that will be published, because a comparison of saved drafts does not check a last-minute manual edit to an email or web form. For sensitive or legally significant documents, follow the authorized review process rather than relying on a generic diff checker. This technique is valuable because it demonstrates the changes clearly, but ownership of the final meaning belongs to the person responsible for the content."
+        ]
+      }
+    ],
+    "tools": [
+      [
+        "text-diff-checker",
+        "Text Diff Checker"
+      ],
+      [
+        "word-counter",
+        "Word Counter"
+      ],
+      [
+        "online-notepad",
+        "Online Notepad"
+      ]
+    ],
+    "sources": [
+      [
+        "GNU Diffutils manual — what textual comparison means",
+        "https://www.gnu.org/software/diffutils/manual/diffutils.pdf#page=11"
+      ]
+    ]
   }
 ];

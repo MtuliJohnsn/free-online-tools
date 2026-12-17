@@ -119,5 +119,85 @@ export const LEARNING_GUIDE_INDEX = [
         "Online Notepad"
       ]
     ]
+  },
+  {
+    "slug": "presentation-word-and-time-budget",
+    "category": "Study & learning",
+    "title": "Prepare a presentation with a word and time budget",
+    "description": "Plan a timed talk using a worked script budget, your own speaking pace, a rehearsal log, and a practical method for cutting content without losing the main point.",
+    "tools": [
+      [
+        "word-counter",
+        "Word Counter"
+      ],
+      [
+        "online-notepad",
+        "Online Notepad"
+      ],
+      [
+        "text-diff-checker",
+        "Text Diff Checker"
+      ]
+    ]
+  },
+  {
+    "slug": "compress-image-without-losing-readability",
+    "category": "Digital files & visuals",
+    "title": "Compress an image while preserving readability",
+    "description": "Build a reproducible image-compression comparison using pixel dimensions, measured file sizes, format decisions and a practical visual quality checklist.",
+    "tools": [
+      [
+        "image-compressor",
+        "Image Compressor & Resizer"
+      ],
+      [
+        "online-notepad",
+        "Online Notepad"
+      ],
+      [
+        "qr-code-generator",
+        "QR Code Generator"
+      ]
+    ]
+  },
+  {
+    "slug": "convert-csv-to-json-without-changing-identifiers",
+    "category": "Digital workflows",
+    "title": "Convert CSV to JSON without changing identifiers",
+    "description": "Practice CSV-to-JSON conversion with a fictional inventory, quoted commas, escaped quotes, blank values and leading zeros, then reconcile every record.",
+    "tools": [
+      [
+        "csv-to-json-converter",
+        "CSV to JSON Converter"
+      ],
+      [
+        "json-formatter",
+        "JSON Formatter & Validator"
+      ],
+      [
+        "online-notepad",
+        "Online Notepad"
+      ]
+    ]
+  },
+  {
+    "slug": "compare-two-drafts-without-missing-meaningful-changes",
+    "category": "Digital workflows",
+    "title": "Compare two drafts without missing meaningful changes",
+    "description": "Review revisions with an original workshop notice, line-level diff, a meaning-change register and a reproducible final approval checklist.",
+    "tools": [
+      [
+        "text-diff-checker",
+        "Text Diff Checker"
+      ],
+      [
+        "word-counter",
+        "Word Counter"
+      ],
+      [
+        "online-notepad",
+        "Online Notepad"
+      ]
+    ]
   }
 ] as const;

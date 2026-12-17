@@ -392,5 +392,50 @@ try {
  zipView.setUint16(8,1,true);assert.equal(plus.validateDocxArchive(zipBuffer),false);
  zipView.setUint16(8,0,true);zipView.setUint32(24,100*1024*1024,true);assert.equal(plus.validateDocxArchive(zipBuffer),false);
  console.log('Household calculator, GPA, quiz, memory, Sudoku, calendar, notepad and DOCX bounds tests passed');
+
+ // Reconcile the fictional practice fixtures in the editorial guides with the
+ // same pure functions that power the public utilities.
+ const editorialCsv = [
+  'item_id,label,quantity,note',
+  '0007,"Paper, blue",12,ready',
+  '0010,"Marker ""fine"" tip",3,',
+  '0011,Glue,0,review',
+  '0042,Scissors,,count pending',
+  '9007199254740993,Storage box,1,check label',
+ ].join('\n');
+ assert.deepEqual(f.csvToJson(editorialCsv),[
+  {item_id:'0007',label:'Paper, blue',quantity:'12',note:'ready'},
+  {item_id:'0010',label:'Marker "fine" tip',quantity:'3',note:''},
+  {item_id:'0011',label:'Glue',quantity:'0',note:'review'},
+  {item_id:'0042',label:'Scissors',quantity:'',note:'count pending'},
+  {item_id:'9007199254740993',label:'Storage box',quantity:'1',note:'check label'},
+ ]);
+ assert.throws(()=>f.csvToJson(editorialCsv.replace('quantity,note','quantity,label')),/unique/);
+ assert.throws(()=>f.csvToJson(editorialCsv.replace('"Paper, blue"','Paper, blue')),/fields/);
+ assert.throws(()=>f.csvToJson(editorialCsv.replace('tip",3,','tip,3,')),/closing quote/);
+ assert.deepEqual(f.fittedImageSize(2400,3600,1800),{width:1200,height:1800});
+ const editorialOriginal=[
+  'Cedar Workshop: Saturday session',
+  'Doors open at 9:00 am.',
+  'The session starts at 9:15 am.',
+  'Register by noon on Wednesday.',
+  'The room has 18 places; registration is required.',
+  'Bring a pencil; paper will be provided.',
+ ];
+ const editorialRevision=[
+  ...editorialOriginal.slice(0,2),
+  'The session starts at 9:30 am.',
+  'Register by noon on Thursday.',
+  'The room has 18 places; drop-ins are welcome.',
+  'Bring a pencil. Paper will be provided.',
+ ];
+ const compareCounts=(a,b)=>{
+  const rows=dev.computeDiff(a.join('\n'),b.join('\n'));
+  return Object.fromEntries(['equal','removed','added'].map(type=>[type,rows.filter(row=>row.type===type).length]));
+ };
+ assert.deepEqual(compareCounts(editorialOriginal,editorialRevision),{equal:2,removed:4,added:4});
+ assert.deepEqual(compareCounts(editorialOriginal,[...editorialOriginal.slice(0,5),editorialRevision[5]]),{equal:5,removed:1,added:1});
+ assert.deepEqual(compareCounts(editorialOriginal,[editorialOriginal[0],'See the registration desk for directions.',...editorialRevision.slice(1)]),{equal:2,removed:4,added:5});
+ console.log('Editorial CSV, image sizing and draft comparison fixtures passed');
  console.log('Practical utilities tests passed, including date, UTM, text cleanup, JSON/JSONL, subtitle, and image to PDF operations');
 } finally { rmSync(temp,{recursive:true,force:true}); }

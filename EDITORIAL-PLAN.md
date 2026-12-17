@@ -4,7 +4,7 @@
 
 Single niche: practical digital productivity and free browser tools. Preserve all existing utilities and games, and keep the legal Free Movies guide available. Do not publish incomplete content or delete a functional tool because it contains fewer than 600 words. The requested 1,200-word article target is an internal editorial goal, not Google policy. Quality, originality, accuracy and user usefulness are more important than a word count.
 
-This branch proposes six full-length guides in two editorial batches. They are prepared with original fictional examples and source links; they are not independently human-reviewed, and no personal experience or credentials are asserted. Until the owner approves publication, treat these as review candidates. The remaining topics below are an internal editorial queue, not live placeholder pages. Drafts must not be added to the sitemap.
+This branch proposes ten full-length guides in three editorial batches. They are prepared with original fictional examples and source links; they are not independently human-reviewed, and no personal experience or credentials are asserted. Until the owner approves publication, treat these as review candidates. The remaining topics below are an internal editorial queue, not live placeholder pages. Drafts must not be added to the sitemap.
 
 ## 30-article roadmap
 
@@ -15,7 +15,7 @@ This branch proposes six full-length guides in two editorial batches. They are p
 | 3 | Convert Word files to PDF and verify page layout | Synthetic document test with tables, different margins and page breaks | Draft in branch |
 | 4 | Merge PDF pages without mixing confidential documents | Synthetic file order test; distinguish merging from secure redaction | Draft in branch |
 | 5 | Create a readable PDF from phone photos | Original sample page ordering and size comparison | Planned |
-| 6 | Prepare a presentation with a word and time budget | Worked script budget, rehearsal log and sample changes | Planned |
+| 6 | Prepare a presentation with a word and time budget | Worked script budget, rehearsal log and sample changes | Draft in branch |
 | 7 | Organize grocery lists and compare unit costs | Fictional shopping list and clearly computed price comparison | Planned |
 | 8 | Track a recurring habit without misleading yourself | Sample habit log, denominators, and missed-day interpretation | Planned |
 | 9 | Build a vocabulary flashcard system that tests understanding | Original six-card deck, seven-day plan and context test | Draft in branch |
@@ -37,9 +37,9 @@ This branch proposes six full-length guides in two editorial batches. They are p
 | 25 | Compare creative AI workflows on limited hardware | Documented requirements and reproducible workload, no invented benchmarks | Planned |
 | 26 | Make a QR code that still scans after printing | Original sizing calculations and six-cell scan worksheet | Draft in branch |
 | 27 | Validate JSON without losing important data | Original inventory fixtures, precision and reconciliation exercise | Draft in branch |
-| 28 | Compress an image while preserving readability | Original visual quality checklist and measurable sample file sizes | Planned |
-| 29 | Convert CSV to structured JSON without changing identifiers | Original data fixture with leading zeros, commas and blank values | Planned |
-| 30 | Compare two drafts without missing meaningful changes | Original amendments and a semantic review checklist | Planned |
+| 28 | Compress an image while preserving readability | Original visual quality checklist and measurable sample file sizes | Draft in branch |
+| 29 | Convert CSV to structured JSON without changing identifiers | Original data fixture with leading zeros, commas and blank values | Draft in branch |
+| 30 | Compare two drafts without missing meaningful changes | Original amendments and a semantic review checklist | Draft in branch |
 
 ## Gate for every article
 
@@ -54,7 +54,7 @@ This branch proposes six full-length guides in two editorial batches. They are p
 
 ## Existing pages and pruning
 
-A public URL count is not an article count. The existing 82 utilities, 100 third-party AI guides and 10 top-level pages have different purposes. Do not indiscriminately remove interactive tools, legal pages, directories or the Free Movies guide. First assess the 66 AI guides not labeled as documentation-reviewed: evaluate substantive original workflow, provider source links, distinct task examples, duplicate content and current claims. Improve useful guide pages; only propose unpublishing confirmed placeholders or thin duplicates, with a URL-by-URL rationale and redirect/noindex plan where appropriate. The current sprint does not unpublish any route.
+A public URL count is not an article count. The existing 82 utilities, 100 third-party AI guides and 10 top-level pages have different purposes. Do not indiscriminately remove interactive tools, legal pages, directories or the Free Movies guide. First assess the 62 AI guides not labeled as documentation-reviewed: evaluate substantive original workflow, provider source links, distinct task examples, duplicate content and current claims. Improve useful guide pages; only propose unpublishing confirmed placeholders or thin duplicates, with a URL-by-URL rationale and redirect/noindex plan where appropriate. The current sprint does not unpublish any route.
 
 ## Launch and approval gates
 

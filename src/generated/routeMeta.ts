@@ -796,5 +796,21 @@ export const routeMeta: Record<string, RouteMetadata> = {
   "/guides/compare-sale-prices-with-shipping-and-fees": {
     "title": "Compare sale prices including shipping and fees | HABARI",
     "description": "Use a worked three-store checkout comparison, sequential discounts, tax assumptions, shipping thresholds and an original price worksheet before buying."
+  },
+  "/guides/presentation-word-and-time-budget": {
+    "title": "Prepare a presentation with a word and time budget | HABARI",
+    "description": "Plan a timed talk using a worked script budget, your own speaking pace, a rehearsal log, and a practical method for cutting content without losing the main point."
+  },
+  "/guides/compress-image-without-losing-readability": {
+    "title": "Compress an image while preserving readability | HABARI",
+    "description": "Build a reproducible image-compression comparison using pixel dimensions, measured file sizes, format decisions and a practical visual quality checklist."
+  },
+  "/guides/convert-csv-to-json-without-changing-identifiers": {
+    "title": "Convert CSV to JSON without changing identifiers | HABARI",
+    "description": "Practice CSV-to-JSON conversion with a fictional inventory, quoted commas, escaped quotes, blank values and leading zeros, then reconcile every record."
+  },
+  "/guides/compare-two-drafts-without-missing-meaningful-changes": {
+    "title": "Compare two drafts without missing meaningful changes | HABARI",
+    "description": "Review revisions with an original workshop notice, line-level diff, a meaning-change register and a reproducible final approval checklist."
   }
 };
