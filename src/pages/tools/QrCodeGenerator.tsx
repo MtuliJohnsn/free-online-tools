@@ -7,13 +7,14 @@ import { ToolNotice } from '@/components/ui/ToolOutput';
 import { initialQrFields, makeQrPayload, qrColorsReadable, qrGeometry, normalizeQrCaption, qrCenterPatch, qrCenterLabelLayout, type QrFields, type QrMode, type WifiSecurity } from '@/lib/qrTools';
 
 type Correction = 'L' | 'M' | 'Q' | 'H';
+const DEFAULT_NAME_COLOR = '#2563eb';
 const modes: { value: QrMode; label: string }[] = [
   { value: 'website', label: 'Website URL' }, { value: 'text', label: 'Plain text' },
   { value: 'wifi', label: 'Wi-Fi network' }, { value: 'whatsapp', label: 'WhatsApp chat' },
   { value: 'contact', label: 'Contact card (vCard)' },
 ];
 
-function renderQr(value: string, size: number, correction: Correction, dark: string, light: string, caption: string) {
+function renderQr(value: string, size: number, correction: Correction, nameColor: string, caption: string) {
   const initial = QRCode.create(value, { errorCorrectionLevel: correction });
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = size;
@@ -33,16 +34,16 @@ function renderQr(value: string, size: number, correction: Correction, dark: str
     const patch = caption && reserved ? qrCenterPatch(matrix.size,reserved) : null;
     const layout = patch ? qrCenterLabelLayout(caption,patch.wide*cell,patch.high*cell,(line,fontSize)=>{ctx.font='700 '+fontSize+'px system-ui, sans-serif';return ctx.measureText(line).width;}) : null;
     if(caption&&(!patch||!layout)) continue;
-    ctx.fillStyle=light;
+    ctx.fillStyle='#ffffff';
     ctx.fillRect(0,0,size,size);
-    ctx.fillStyle=dark;
+    ctx.fillStyle='#000000';
     for(let row=0;row<matrix.size;row++)for(let col=0;col<matrix.size;col++) {
       if(matrix.get(row,col))ctx.fillRect(offset+col*cell,offset+row*cell,cell,cell);
     }
     if(patch&&layout) {
       const x=offset+patch.col*cell,y=offset+patch.row*cell,w=patch.wide*cell,h=patch.high*cell;
-      ctx.fillStyle=light;ctx.fillRect(x,y,w,h);
-      ctx.fillStyle=dark;ctx.font='700 '+layout.fontSize+'px system-ui, sans-serif';
+      ctx.fillStyle='#ffffff';ctx.fillRect(x,y,w,h);
+      ctx.fillStyle=nameColor;ctx.font='700 '+layout.fontSize+'px system-ui, sans-serif';
       ctx.textAlign='center';ctx.textBaseline='middle';ctx.save();
       ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();
       layout.lines.forEach((line,index)=>ctx.fillText(line,x+w/2,y+h/2+(index-(layout.lines.length-1)/2)*layout.lineHeight,w-2*layout.padding));
@@ -61,26 +62,25 @@ export function QrCodeGenerator() {
   const [fields, setFields] = useState<QrFields>({ ...initialQrFields });
   const [size, setSize] = useState('384');
   const [correction, setCorrection] = useState<Correction>('M');
-  const [dark, setDark] = useState('#000000');
-  const [light, setLight] = useState('#ffffff');
+  const [nameColor, setNameColor] = useState(DEFAULT_NAME_COLOR);
   const [name, setName] = useState('');
   const caption = normalizeQrCaption(name);
-  const [result, setResult] = useState<{ value: string; size: string; level: Correction; dark: string; light: string; caption: string; image: string; height: number; error: string } | null>(null);
+  const [result, setResult] = useState<{ value: string; size: string; level: Correction; nameColor: string; caption: string; image: string; height: number; error: string } | null>(null);
   const update = <K extends keyof QrFields,>(key: K, value: QrFields[K]) => setFields(old => ({ ...old, [key]: value }));
   const payload = makeQrPayload(mode, fields);
   const value = payload.value || '';
   const level = caption ? 'H' : correction;
-  const readable = qrColorsReadable(dark, light);
-  const current = result && result.value === value && result.size === size && result.level === level && result.dark === dark && result.light === light && result.caption === caption ? result : null;
+  const readable = !caption || qrColorsReadable(nameColor, '#ffffff');
+  const current = result && result.value === value && result.size === size && result.level === level && result.nameColor === nameColor && result.caption === caption ? result : null;
   useEffect(() => {
     if (!value || !readable) { setResult(null); return; }
     let image = '', error = '', height = Number(size);
-    try { ({ image, height } = renderQr(value, Number(size), level, dark, light, caption)); }
+    try { ({ image, height } = renderQr(value, Number(size), level, nameColor, caption)); }
     catch (e) { error = e instanceof Error && ['Choose a larger', 'Your browser'].some(prefix => e.message.startsWith(prefix)) ? e.message : 'The content does not fit this error correction level. Shorten the content or remove the optional name.'; }
-    setResult({ value, size, level, dark, light, caption, image, height, error });
-  }, [value, size, level, dark, light, caption, readable]);
-  const reset = () => { setMode('website'); setFields({ ...initialQrFields, website: '' }); setSize('384'); setCorrection('M'); setDark('#000000'); setLight('#ffffff'); setName(''); };
-  const error = payload.error || (!readable ? 'Choose a darker foreground and a lighter background with strong contrast.' : current?.error);
+    setResult({ value, size, level, nameColor, caption, image, height, error });
+  }, [value, size, level, nameColor, caption, readable]);
+  const reset = () => { setMode('website'); setFields({ ...initialQrFields, website: '' }); setSize('384'); setCorrection('M'); setNameColor(DEFAULT_NAME_COLOR); setName(''); };
+  const error = payload.error || (!readable ? 'Choose a darker name color for strong contrast against white.' : current?.error);
   return (
     <div className="grid gap-6 md:grid-cols-[1fr_0.9fr]">
       <div className="space-y-5">
@@ -115,9 +115,8 @@ export function QrCodeGenerator() {
         <div className="rounded-xl border border-slate-200 p-4 space-y-4">
           <h3 className="font-bold text-navy-900">Customize appearance</h3>
           <Input id="qr-name" label="Company or personal name (optional)" value={name} maxLength={80} placeholder="e.g. HABARI" onChange={e => setName(e.target.value)} hint="Printed in the center of the QR image. Use a short name for best readability." />
+          <Input id="qr-name-color" label="Name color" type="color" className="h-12 max-w-40 p-1 cursor-pointer" value={nameColor} disabled={!caption} onChange={e => setNameColor(e.target.value)} hint="Only the name is colored; the QR code stays black and white." />
           <div className="grid gap-3 sm:grid-cols-2">
-            <Input id="qr-dark" label="Foreground color" type="color" className="h-12 p-1 cursor-pointer" value={dark} onChange={e => setDark(e.target.value)} />
-            <Input id="qr-light" label="Background color" type="color" className="h-12 p-1 cursor-pointer" value={light} onChange={e => setLight(e.target.value)} />
             <Select id="qr-size" label="PNG size" value={size} onChange={e => setSize(e.target.value)}>{[256,384,512,1024].map(s => <option key={s} value={s}>{s} × {s} px</option>)}</Select>
             <Select id="qr-correction" label="Error correction" value={level} disabled={Boolean(caption)} hint={caption ? "High correction is required for a centered name." : undefined} onChange={e => setCorrection(e.target.value as Correction)}>
               <option value="L">Low</option><option value="M">Medium</option><option value="Q">Quartile</option><option value="H">High</option>
@@ -125,7 +124,7 @@ export function QrCodeGenerator() {
           </div>
         </div>
         <Button variant="secondary" onClick={reset}>Reset</Button>
-        <ToolNotice>Static codes are generated on your device without tracking links. Scan the result with another device before sharing or printing, especially with a centered name or custom colors. Anyone with the image can read its data.</ToolNotice>
+        <ToolNotice>Static codes are generated on your device without tracking links. Scan the result with another device before sharing or printing, especially with a centered name. Anyone with the image can read its data.</ToolNotice>
       </div>
       <div className="flex min-h-64 flex-col items-center justify-center gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-4 md:sticky md:top-24 md:self-start">
         <h3 className="text-lg font-bold text-navy-900">QR preview</h3>

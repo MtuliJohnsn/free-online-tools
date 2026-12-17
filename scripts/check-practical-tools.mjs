@@ -87,6 +87,9 @@ try {
  assert.ok(q.makeQrPayload('contact',{...qFields,given:'Jane',email:'bad'}).error);
  assert.ok(q.makeQrPayload('text',{...qFields,text:'🙂'.repeat(400)}).error);
  assert.equal(q.qrColorsReadable('#000000','#ffffff'),true);
+ assert.equal(q.qrColorsReadable('#2563eb','#ffffff'),true);
+ assert.equal(q.qrColorsReadable('#b91c1c','#ffffff'),true);
+ assert.equal(q.qrColorsReadable('#ffffff','#ffffff'),false);
  assert.equal(q.qrColorsReadable('#ffffff','#000000'),false);
  assert.equal(q.qrColorsReadable('#999999','#aaaaaa'),false);
  const measureCaption = (text,fontSize) => Array.from(text).length * fontSize * 0.62;

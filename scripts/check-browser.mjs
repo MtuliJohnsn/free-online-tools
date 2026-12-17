@@ -77,6 +77,8 @@ try {
  await tool('qr-code-generator');
  let png=await qrRead('https://habari.uk');
  assert.equal(png.width,384);assert.equal(png.height,384);
+ assert.equal(await page.getByLabel('Name color').isEnabled(),false);
+ assert.ok(png.data.every((channel,i)=>i%4===3?channel===255:(channel===0||channel===255)),'Unnamed QR must contain only black and white pixels');
  await page.getByLabel('Company or personal name (optional)',{exact:true}).fill('HABARI Studio');
  await page.getByRole('img',{name:'Generated QR code with name: HABARI Studio',exact:true}).waitFor();
  png=await qrRead('https://habari.uk');
@@ -89,7 +91,8 @@ try {
  let changed=0;
  for(let r=0;r<namedMatrix.size;r++)for(let c=0;c<namedMatrix.size;c++){
   const x=namedOffset+c*namedCell+Math.floor(namedCell/2),y=namedOffset+r*namedCell+Math.floor(namedCell/2);
-  const dark=png.data[(y*png.width+x)*4]<128;
+  const pixel=(y*png.width+x)*4;
+  const dark=(png.data[pixel]+png.data[pixel+1]+png.data[pixel+2])/3<160;
   if(dark!==Boolean(namedMatrix.get(r,c))){
    changed++;
    assert.ok(Math.abs(r-(namedMatrix.size-1)/2)<=Math.ceil(namedMatrix.size*.17/2)&&Math.abs(c-(namedMatrix.size-1)/2)<=Math.ceil(namedMatrix.size*.43/2),'Name modifications must be confined to center');
@@ -97,6 +100,23 @@ try {
   }
  }
  assert.ok(changed>0,'Printed name must visibly modify the center of the QR matrix');
+ assert.equal(await page.getByLabel('Foreground color').count(),0);
+ assert.equal(await page.getByLabel('Background color').count(),0);
+ assert.equal(await page.getByLabel('Name color').inputValue(),'#2563eb');
+ function verifyNameColor(png,r,g,b){
+  let colored=0,solid=0;
+  for(let y=0;y<png.height;y++)for(let x=0;x<png.width;x++){
+   const i=(y*png.width+x)*4,red=png.data[i],green=png.data[i+1],blue=png.data[i+2];
+   if(red!==green||red!==blue){
+    colored++;if(red===r&&green===g&&blue===b)solid++;
+    assert.ok(Math.abs(x-png.width/2)<png.width*.23&&Math.abs(y-png.height/2)<png.height*.10,'Only central name pixels may have color');
+   }else if(Math.abs(x-png.width/2)>=png.width*.23||Math.abs(y-png.height/2)>=png.height*.10)assert.ok(red===0||red===255,'QR pattern outside name must stay pure black and white');
+  }
+  assert.ok(colored>0&&solid>0,'Name must contain chosen color');
+ }
+ verifyNameColor(png,37,99,235);
+ await page.getByLabel('Name color').fill('#b91c1c');
+ png=await qrRead('https://habari.uk');verifyNameColor(png,185,28,28);
  await page.getByLabel('PNG size').selectOption('256');
  await page.getByLabel('Company or personal name (optional)',{exact:true}).fill('HABARI');
  png=await qrRead('https://habari.uk');assert.equal(png.width,256);assert.equal(png.height,256);
@@ -106,10 +126,10 @@ try {
  await page.getByLabel('PNG size').selectOption('384');
  await page.getByLabel('Company or personal name (optional)',{exact:true}).fill('HABARI Studio');
  assert.equal(await page.locator('input[type="file"]').count(),0,'QR generator must not offer photo, logo or PDF uploads');
- await page.getByLabel('Foreground color').fill('#ffffff');
- await page.getByText('Choose a darker foreground and a lighter background with strong contrast.',{exact:true}).waitFor();
+ await page.getByLabel('Name color').fill('#ffffff');
+ await page.getByText('Choose a darker name color for strong contrast against white.',{exact:true}).waitFor();
  assert.equal(await page.getByRole('link',{name:'Download QR PNG'}).count(),0);
- await page.getByLabel('Foreground color').fill('#000000');
+ await page.getByLabel('Name color').fill('#2563eb');
  await page.getByLabel('Company or personal name (optional)',{exact:true}).fill('HABARI');
  await page.getByLabel('QR code type').selectOption('text');
  await page.getByLabel('Text',{exact:true}).fill('Original sample text');
@@ -128,7 +148,7 @@ try {
  await page.getByLabel('Last name',{exact:true}).fill('Example');
  await page.getByLabel('Company (optional)',{exact:true}).fill('Habari');
  await qrRead('BEGIN:VCARD\r\nVERSION:3.0\r\nN:Example;Sam;;;\r\nFN:Sam Example\r\nORG:Habari\r\nEND:VCARD');
- console.log('All five QR payloads, centered name in square downloaded PNG, no file uploads, and contrast rejection decoded or verified');
+ console.log('All five QR payloads, colored names on black-and-white square PNG, no file uploads, and name contrast rejection decoded or verified');
  await tool('mortgage-calculator');
  await page.getByText('$1,838.92',{exact:true}).waitFor();
  await page.getByLabel('Down payment',{exact:true}).fill('30000');
