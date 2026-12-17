@@ -473,5 +473,22 @@ try {
   [p.pageWidth,p.pageHeight,p.width,p.height,p.x,p.y].forEach((n,i)=>approx(n,expected[i]));
  }
  console.log('Editorial planner, habit week, focus interval and image PDF layout fixtures passed');
+
+ // Original arithmetic and source-verification fixtures from the editorial guide.
+ assert.deepEqual([38+27,84-39,6*14,96/8,57+48,92-56,9*12,105/7],[65,45,84,12,105,36,108,15]);
+ assert.deepEqual([7*13,46+38,81-57,126/9],[91,84,24,14]);
+ assert.deepEqual([16-11,16-(11+2),24-19,24-20],[5,3,5,4]);
+ const editorialCounts=[15,6,3];
+ assert.equal(editorialCounts.reduce((a,b)=>a+b,0),24);
+ assert.equal(15/24*100,62.5);
+ assert.equal(24/40*100,60);
+ assert.equal(15/40*100,37.5);
+ assert.equal(18/30*100,60);
+ assert.equal(4/8*100,50);
+ const editorialPromptInputs={role:'A careful editor of community event notices.',task:'Draft a short public notice and a separate staff-only verification checklist from the supplied source.',context:'Confirmed: Saturday 10 am to noon; 12 workstations; Thursday 6 pm deadline; one item per participant. Unresolved: exact date, location, fee and additional room.',format:'Two clearly labeled sections.',constraints:'Do not invent dates or fees or guarantee repairs.',checks:'Verify 12 workstations and one item per participant.'};
+ const editorialPrompt=f.makePrompt(editorialPromptInputs);
+ assert.equal(editorialPrompt,['Role:\n'+editorialPromptInputs.role,'Task:\n'+editorialPromptInputs.task,'Context:\n'+editorialPromptInputs.context,'Desired output:\n'+editorialPromptInputs.format,'Constraints:\n'+editorialPromptInputs.constraints,'Review before answering:\n'+editorialPromptInputs.checks].join('\n\n'));
+ assert.equal(f.makePrompt({...editorialPromptInputs,task:'  '}),'');
+ console.log('Editorial arithmetic, quiz, evidence and prompt-builder fixtures passed');
  console.log('Practical utilities tests passed, including date, UTM, text cleanup, JSON/JSONL, subtitle, and image to PDF operations');
 } finally { rmSync(temp,{recursive:true,force:true}); }

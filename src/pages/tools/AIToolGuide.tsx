@@ -274,9 +274,9 @@ const GUIDES: Record<string, Guide> = {
     ]
   },
   'mistral-le-chat': {
-    name: 'Mistral Le Chat',
+    name: 'Mistral Vibe (formerly Le Chat)',
     url: 'https://chat.mistral.ai',
-    overview: 'Mistral Le Chat is an AI assistant for research, writing, coding and document-based tasks. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
+    overview: 'Mistral Vibe, formerly Le Chat, offers a unified chat and productivity experience for migrated accounts. Learn to check a source-based answer and verify current features and migration details.',
     bestFor: 'General assistance and analysis.',
     workflow: ['Open the service and describe your goal with enough context to make the request specific.', 'Review the response, ask a focused follow-up and check important claims against reliable sources.', 'Save the useful result and verify accuracy, privacy implications and any usage restrictions before relying on it.'],
     strengths: ['Conversational interface for varied tasks', 'Can support iterative questions and follow-up', 'Useful for exploring ideas and first drafts'],

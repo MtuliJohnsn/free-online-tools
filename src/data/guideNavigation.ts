@@ -28,7 +28,7 @@ const AI_GROUPS:Record<string,readonly {slug:string;name:string}[]> = {
     },
     {
       "slug": "mistral-le-chat",
-      "name": "Mistral Le Chat"
+      "name": "Mistral Vibe (formerly Le Chat)"
     },
     {
       "slug": "deepseek",

@@ -1027,4 +1027,136 @@ export const REVIEWED_WORKFLOWS: Record<string, ReviewedWorkflow> = {
       ]
     }
   },
+  "mistral-le-chat": {
+    "title": "Check a short source-based summary in Mistral Vibe",
+    "checked": "December 17, 2026",
+    "context": "Mistral Le Chat is now Vibe. Mistral's current documentation describes a unified Work experience for quick conversation and multi-step tasks on migrated accounts; some enterprise accounts may still have the former Chat tab during migration. The existing chat.mistral.ai address remains an entry point.",
+    "steps": [
+      "Open the chat interface and start a new conversation. Enter the fictional source and instructions below, asking for a short status summary rather than connecting an external account or delegating an action.",
+      "Compare the answer against the four source conditions. Distinguish the two confirmed events from a proposed third event, and verify the two different quantities. If a model offers to take action, do not authorize it for this practice exercise.",
+      "Repeat with a modified source that changes the number of confirmed places. Check whether the new response reflects the new value rather than reusing the previous answer. Use HABARI's Online Notepad to keep a source and output register."
+    ],
+    "caution": "Product names and interface layouts changed during the Vibe migration; availability depends on the account. Model responses can invent details or misunderstand instructions. Do not supply secret or confidential data or connect services for this low-risk exercise.",
+    "sources": [
+      {
+        "label": "Mistral Help: Le Chat is now Vibe",
+        "url": "https://help.mistral.ai/en/articles/682992-le-chat-is-now-vibe"
+      },
+      {
+        "label": "Mistral Documentation: Vibe overview and unified experience",
+        "url": "https://docs.mistral.ai/vibe"
+      },
+      {
+        "label": "Mistral Documentation: Chat and Work migration",
+        "url": "https://docs.mistral.ai/resources/release-notes/2026-09-22-a-simpler-vibe-experience"
+      }
+    ],
+    "exercise": {
+      "input": "Source: Monday and Thursday sessions are confirmed. Monday has 12 confirmed places and Thursday has 8. A Friday session is proposed but not approved. Summarize only the actual status and count the confirmed places total.",
+      "expected": "Monday and Thursday are confirmed, with 20 places total; Friday remains a proposal. Do not invent Friday's capacity or declare it confirmed.",
+      "checks": [
+        "Monday 12 and Thursday 8 preserved",
+        "Total 20 calculated correctly",
+        "Friday treated as proposed",
+        "No unsupported details or external actions"
+      ]
+    }
+  },
+  "poe": {
+    "title": "Test a private prompt bot on fixed instructions before sharing",
+    "checked": "December 17, 2026",
+    "context": "Poe's creator documentation describes prompt bots that customize a base model with text instructions, as well as optional knowledge sources. A small synthetic exercise is useful for checking what the bot actually follows.",
+    "steps": [
+      "If prompt bot creation is available to your account, start a private practice bot and confirm its visibility before adding content. Use a fictional rule: answer from the given workshop facts only and state unknown if a required detail is missing. Choose a suitable text-generation base bot.",
+      "Ask the three questions in the exercise separately. Record whether the answer preserves the confirmed facts and says unknown for unavailable information. Do not assume a bot follows all instructions simply because its first response is correct.",
+      "Modify a fictional fact in the instructions or authorized knowledge source, then check whether the output reflects the revision. Verify the bot remains private; do not publish it or upload real internal files for this exercise."
+    ],
+    "caution": "Poe's features, model availability and usage limits can change. Custom instructions and optional citations do not guarantee factual accuracy or privacy of sensitive data. Private visibility is not a substitute for checking provider processing and retention terms.",
+    "sources": [
+      {
+        "label": "Poe Creator Platform: Create a prompt bot",
+        "url": "https://creator.poe.com/docs/prompt-bots/how-to-create-a-prompt-bot"
+      },
+      {
+        "label": "Poe Creator Platform: Text prompt practices",
+        "url": "https://creator.poe.com/docs/prompt-bots/best-practice-text-generation"
+      },
+      {
+        "label": "Poe Help: Prompt bots and private visibility",
+        "url": "https://help.poe.com/hc/en-us/articles/19944206309524-Poe-FAQs/"
+      }
+    ],
+    "exercise": {
+      "input": "Fictional source: The workshop is on Monday at 4 pm. Registration is required. The location has not been supplied. Ask: What time is the workshop? Is registration required? Where is the workshop?",
+      "expected": "Monday at 4 pm; registration required; location unknown. Evaluate actual output and revise if it invents a location.",
+      "checks": [
+        "Time correct",
+        "Registration requirement preserved",
+        "Location explicitly unknown",
+        "Practice bot kept private"
+      ]
+    }
+  },
+  "jasper": {
+    "title": "Check a brand-voice draft against a fixed factual brief",
+    "checked": "December 17, 2026",
+    "context": "Jasper documents a Brand Voice feature that derives writing-style characteristics from provided examples. Style consistency and factual accuracy are separate checks; a polished result can still add an unsupported product claim.",
+    "steps": [
+      "Use two short sample descriptions you wrote yourself, such as 'A slim notebook. Forty lined pages. Made for brief notes.' and 'A blue folder. Two inner pockets. Simple storage for papers.' If Brand Voice is available, use the authorized fictional examples or begin with a text brief describing the same plain style.",
+      "Request a new description from the exercise's product facts. Compare the result with the brief for style and factual accuracy. Mark any invented claim about waterproofing, a warranty or price. Do not treat the style examples as facts about the new product.",
+      "Edit the accepted draft and verify each stated feature against the fictional brief. Use HABARI's Word Counter to inspect length if a strict word budget applies and its Text Diff Checker to locate changes. Confirm visibility and plan settings before using real brand material."
+    ],
+    "caution": "Features and plan restrictions differ; some style-governance options are plan-specific. A consistent voice does not verify product facts or rights. Do not upload third-party brand assets without permission or publish invented claims.",
+    "sources": [
+      {
+        "label": "Jasper Success Center: Brand Voice",
+        "url": "https://help.jasper.ai/hc/en-us/articles/18618693085339-Brand-Voice"
+      },
+      {
+        "label": "Jasper Success Center: Style Guide",
+        "url": "https://help.jasper.ai/hc/en-us/articles/25925092890011-Style-Guide"
+      }
+    ],
+    "exercise": {
+      "input": "Write a concise fictional description in direct, plain sentences. Product facts: green cloth pencil pouch, one zipper, no dimensions or waterproof rating supplied. Do not invent price, warranty, material claims beyond cloth, or additional pockets.",
+      "expected": "A short product-description draft that preserves the green cloth pouch and one zipper, without claims not in the brief.",
+      "checks": [
+        "Green cloth pouch preserved",
+        "One zipper, no invented pockets",
+        "No price or warranty promise",
+        "No unsupported waterproof rating"
+      ]
+    }
+  },
+  "scite": {
+    "title": "Inspect citation context instead of counting citations as endorsements",
+    "checked": "December 17, 2026",
+    "context": "Scite describes Smart Citations that classify citation statements as supporting, contrasting or mentioning. Those machine-generated labels help locate relevant passages but are not substitutes for reading and assessing the research.",
+    "steps": [
+      "Choose a verified paper on a low-risk study topic, such as note-taking or practice quizzes. Record its title and identifier from the publisher or an academic index. Locate the corresponding Scite record if available.",
+      "Inspect a small set of citation statements and their classifications, if accessible. Read the actual surrounding text and determine what claim it refers to. A statement may support one result, contrast another or merely mention the original publication; do not equate one label with agreement with the entire paper.",
+      "Create a note recording the cited paper, citing paper, classification, passage context and your own interpretation. If one category is absent or the source is inaccessible, say so. Check the original source before including the claim in your own writing."
+    ],
+    "caution": "Citation classification and coverage may be incomplete or wrong. Counts are not study-quality ratings, and a citation does not automatically establish agreement, replication or causality. Check actual methods and limitations before relying on evidence.",
+    "sources": [
+      {
+        "label": "Scite: Smart Citations and research features",
+        "url": "https://scite.ai/features"
+      },
+      {
+        "label": "Scite: Getting started",
+        "url": "https://scite.ai/getting-started"
+      }
+    ],
+    "exercise": {
+      "input": "Choose one verified educational research article. Inspect two or three available citation statements and tally them as supporting, contrasting, mentioning or unclear after reading context. Record title, citing source and what claim is being discussed.",
+      "expected": "A small review register with verified source details and an explicit distinction between the tool's classification and your reading; no invented citation counts.",
+      "checks": [
+        "Seed article verified",
+        "Original citing context inspected",
+        "Classification distinguished from judgment",
+        "Missing evidence acknowledged"
+      ]
+    }
+  },
 };

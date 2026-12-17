@@ -1070,7 +1070,7 @@ const TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'mistral-le-chat',
-    name: 'Mistral Le Chat',
+    name: 'Mistral Vibe (formerly Le Chat)',
     summary: 'An AI assistant for research, writing, coding and document-based tasks.',
     description: 'An AI assistant for research, writing, coding and document-based tasks. HABARI guide covers typical use cases, a suggested starting workflow, strengths and practical questions to check before use.',
     category: 'ai',

@@ -454,8 +454,8 @@ export const routeMeta: Record<string, RouteMetadata> = {
     "description": "Grok: independent AI service guide. A conversational AI assistant with search and information features."
   },
   "/tools/mistral-le-chat": {
-    "title": "Mistral Le Chat — AI Tool Guide | HABARI",
-    "description": "Mistral Le Chat: independent AI service guide. An AI assistant for research, writing, coding and document-based tasks."
+    "title": "Mistral Vibe (formerly Le Chat) — AI Tool Guide | HABARI",
+    "description": "Independent guide to Mistral Vibe, formerly Le Chat, with a source-checking exercise and current provider documentation."
   },
   "/tools/deepseek": {
     "title": "DeepSeek — AI Tool Guide | HABARI",
@@ -832,5 +832,25 @@ export const routeMeta: Record<string, RouteMetadata> = {
   "/guides/use-a-focus-timer-for-a-study-block": {
     "title": "Use a focus timer for a study block | HABARI",
     "description": "Work through a timed study session with a short retrieval exercise, an interruption plan, measured completion evidence and a later review."
+  },
+  "/guides/improve-precision-with-advanced-synonyms": {
+    "title": "Improve precision with advanced synonyms | HABARI",
+    "description": "Practice three groups of near-synonyms with original contrasting sentences, a context-selection test and a repeatable vocabulary error log."
+  },
+  "/guides/create-meaningful-practice-quizzes": {
+    "title": "Create meaningful practice quizzes | HABARI",
+    "description": "Design a five-question practice quiz with original distractors, a scoring rubric, worked corrections and a later transfer test."
+  },
+  "/guides/practice-arithmetic-and-diagnose-mistakes": {
+    "title": "Practice arithmetic and diagnose mistakes | HABARI",
+    "description": "Solve an original eight-problem whole-number arithmetic exercise, check solutions using a second method, and turn error categories into targeted practice."
+  },
+  "/guides/turn-messy-notes-into-an-ai-ready-prompt": {
+    "title": "Turn messy notes into an AI-ready prompt | HABARI",
+    "description": "Transform a fictional set of planning notes into a structured prompt, specify constraints and unknowns, and check a sample output against the source."
+  },
+  "/guides/evaluate-ai-answers-against-source-material": {
+    "title": "Evaluate AI answers against source material | HABARI",
+    "description": "Audit a fictional AI-generated summary claim by claim, use a reproducible evidence rubric, and correct assertions that are contradicted or unsupported."
   }
 };

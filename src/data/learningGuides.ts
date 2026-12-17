@@ -1224,5 +1224,421 @@ export const LEARNING_GUIDES: LearningGuide[] = [
         "https://ctl.wustl.edu/learningcenter/resources/improve-your-processing-improve-your-studying/"
       ]
     ]
+  },
+  {
+    "slug": "improve-precision-with-advanced-synonyms",
+    "category": "Study & learning",
+    "title": "Improve precision with advanced synonyms",
+    "description": "Practice three groups of near-synonyms with original contrasting sentences, a context-selection test and a repeatable vocabulary error log.",
+    "intro": "Choosing an advanced synonym is not simply trading a familiar word for a longer one. Words that share a dictionary meaning can suggest different degrees of certainty, motives, kinds of evidence or levels of formality. This guide uses three groups of English words that are useful for reading and writing: meticulous and scrupulous; equivocal and tentative; corroborate and substantiate. You will choose words for fictional work and study situations, explain the choice, and use the HABARI English Vocabulary Quiz and Flashcard Study tools to continue practicing. The examples are original; they are not reported exam questions or a claim to measure your general English proficiency.",
+    "sections": [
+      {
+        "heading": "Treat a synonym as a possibility, not a direct replacement",
+        "paragraphs": [
+          "Imagine a coworker asks you to improve the sentence 'The reviewer was careful.' Before replacing careful, ask what the reviewer did. Did they inspect twenty individual line items? Did they refuse to hide a discrepancy? Did they achieve unusually accurate measurements? Each answer points toward a somewhat different description of care. A sentence can be grammatically correct with several adjectives while communicating different things. Your task is to preserve the intended distinction, not find the most elaborate term.",
+          "Build a small word record with five fields: word, part of speech, central meaning in your own words, one useful context and one context where another term would be clearer. Read a reliable dictionary entry to check spelling, register and sense. Cambridge Dictionary's entries are useful reference points for these exercises. Avoid assuming two words are always interchangeable just because a thesaurus lists them together. Usage changes with the surrounding phrase, region and intended emphasis.",
+          "Use the following pairs as a practice set. They overlap, and the suggested answer is the word that best expresses the emphasis made explicit by each fictional situation. Other acceptable wording may exist. If you can explain a reasonable alternative without changing the facts, that is stronger evidence of understanding than memorizing a list of supposed one-to-one replacements."
+        ]
+      },
+      {
+        "heading": "Careful in detail or careful about doing the right thing?",
+        "paragraphs": [
+          "Meticulous can describe attention to small details. Scrupulous can also describe extreme care, and it can carry an important sense of integrity or conscientious adherence to a rule. In ordinary writing these senses overlap. To see the difference, imagine a volunteer checks an event packet against a schedule. She compares every room number, punctuation mark and row heading on all six pages. The packet is accurate because she examines the details carefully. Calling the review meticulous emphasizes that detailed process.",
+          "Now imagine a second volunteer notices that an attendance report contains an unconfirmed participant count. Even though the larger count would make the event look successful, he records only the confirmed count and clearly labels the rest as unknown. Calling this scrupulous reporting emphasizes the commitment to correctness and honesty, not merely the number of details checked. A meticulous review could be accurate in form and still deliberately misleading if it selected only favorable facts. Scrupulous in its ethical sense directs attention to a different aspect of the situation.",
+          "Try completing two sentences. A: 'The technician made a ___ inventory, checking the label on every cable.' B: 'The auditor was ___ about disclosing the missing receipt even though no one had noticed it.' Our preferred terms are meticulous for A and scrupulous for B. Scrupulous could also describe the inventory if the emphasis were exact procedure; meticulous could describe the auditor's record-keeping. The reason matters more than asserting that one word is impossible in the other sentence."
+        ]
+      },
+      {
+        "heading": "Is the wording unclear or is the decision provisional?",
+        "paragraphs": [
+          "Equivocal describes language or evidence that does not point clearly toward one interpretation or conclusion. Tentative describes a position or arrangement that is provisional, not definite or confidently settled. A tentative statement may be perfectly clear about being provisional. An equivocal statement may leave its audience unsure which interpretation was intended. Neither word automatically tells you why the speaker used it; do not infer deliberate dishonesty from ambiguity alone.",
+          "Consider a project meeting. The secretary asks whether Friday's training session will take place. The reply is 'We will see what works; perhaps the usual approach.' This does not say clearly whether Friday is confirmed or canceled. An observer could call the reply equivocal. In a different meeting the coordinator says, 'Friday at 10 am is our proposed time, but the room has not yet been approved.' This answer is specific about the proposal and the remaining condition; it is tentative because it is not a final commitment.",
+          "Choose the better descriptor for two practice sentences. C: 'The response was ___: it did not establish whether either proposal had been accepted.' D: 'The time is ___ until the building manager confirms access.' The preferred answers are equivocal and tentative. Then rewrite each in plain English without using either term. The reply is open to different interpretations; the time is proposed but unconfirmed. If the rewrite changes uncertain into already approved, revisit the distinction before choosing a more sophisticated adjective."
+        ]
+      },
+      {
+        "heading": "Additional evidence or adequate evidence for a claim?",
+        "paragraphs": [
+          "Corroborate is often used when independent or additional information adds support to an existing account. Substantiate is often used when evidence gives grounds for a claim, especially when a person is asked to support an assertion with facts. The words overlap because additional evidence can both corroborate and help substantiate something. Choosing between them depends on what the sentence highlights. Neither word should be used to suggest a claim has been conclusively proved when the evidence merely supports it.",
+          "In an invented example, a library's sign-in sheet records thirteen attendees. A separate door counter also records thirteen entries during the same session, although you would still need to understand what those entries count. You can say the second record corroborates the first count if the two genuinely provide independent supporting information. Next suppose a volunteer claims a materials purchase cost forty dollars. The coordinator asks for an itemized receipt to substantiate the claim. Here the emphasis is providing evidence for the assertion rather than adding a separate supporting account.",
+          "Try sentence E: 'The second independently maintained log helped ___ the dates in the first log.' Try F: 'Please attach the itemized receipt to ___ the reimbursement request.' Our preferred answers are corroborate and substantiate respectively. To practice precision, explain what evidence actually exists in each situation. A sentence that says the logs conclusively prove the accuracy of every recorded detail goes beyond the fictional facts."
+        ]
+      },
+      {
+        "heading": "Create a self-check that tests context rather than recognition",
+        "paragraphs": [
+          "Close this page and reconstruct the six fictional situations in your own notes. For each one, write the chosen word and a short reason before looking at the suggested answer. Score one point for choosing a reasonable word that expresses the intended emphasis and another point for explaining the distinction without changing the facts. The six items have twelve possible points. If you chose five of the preferred terms but gave only four adequate explanations, your score under this rubric is nine of twelve, or 75 percent. This is a small formative exercise, not a standardized assessment.",
+          "Now create two new contexts that do not reuse the same nouns. A laboratory assistant checks each sample label versus a committee member insists that all conflicting evidence be disclosed. A proposed delivery date is clear but not confirmed versus an answer leaves the customer unsure if delivery was offered. For each new context, say which feature of meaning determines the choice. If you cannot produce a different example, you may remember the original sentence rather than understand the word.",
+          "Open HABARI English Vocabulary Quiz and select Advanced or Expert. The interface includes everyday, advanced and expert banks, with ten- or twenty-question rounds, explanations and review of missed questions. The exact randomized round may not contain every word from this article. After each mistake, record the word, your chosen answer, the correct answer offered and a reason. The built-in score measures answers in that round, not your ability to write or speak in every context."
+        ]
+      },
+      {
+        "heading": "Use the error log to build a second practice round",
+        "paragraphs": [
+          "Use HABARI Flashcard Study to create cards whose fronts contain the contrasting situation and whose backs contain both the preferred word and the reason. For example, enter 'A decision is stated plainly as provisional | Tentative: not final, though the statement itself is clear' using the vertical bar as the separator. Create a reversed card that asks for a new sentence using tentative. Review the first prompt from memory before revealing its answer, and test the reverse by writing the sentence rather than silently recognizing the word.",
+          "Set aside a later practice session with a different selection of examples. If your error log shows that you repeatedly choose a word based only on its length or formality, compare a plain-English rewrite with the advanced alternative. If you repeatedly confuse a provisional decision with an ambiguous message, write a minimal pair whose only difference is which kind of uncertainty is present. Use the quiz's missed-word review as another opportunity to inspect the explanation, not just as a chance to memorize the option order.",
+          "Finally, apply this method to a real sentence you are permitted to edit. Identify the claim, the evidence and the intended audience, then choose the simplest term that preserves the meaning. Check a dictionary when a nuance is uncertain. If the advanced synonym makes the sentence harder to understand without adding precision, the familiar word may be the better choice. The point of richer vocabulary is clearer thinking and communication, not complexity for its own sake."
+        ]
+      }
+    ],
+    "tools": [
+      [
+        "english-vocabulary-quiz",
+        "English Vocabulary Quiz"
+      ],
+      [
+        "flashcard-study",
+        "Flashcard Study Tool"
+      ],
+      [
+        "online-notepad",
+        "Online Notepad"
+      ]
+    ],
+    "sources": [
+      [
+        "Oxford Advanced Learner's Dictionary — meticulous",
+        "https://www.oxfordlearnersdictionaries.com/us/definition/english/meticulous"
+      ],
+      [
+        "Cambridge Dictionary — scrupulous",
+        "https://dictionary.cambridge.org/dictionary/english/scrupulous"
+      ],
+      [
+        "Cambridge Dictionary — equivocal",
+        "https://dictionary.cambridge.org/dictionary/english/equivocal"
+      ],
+      [
+        "Cambridge Dictionary — tentative",
+        "https://dictionary.cambridge.org/dictionary/english/tentative"
+      ],
+      [
+        "Cambridge Dictionary — corroborate",
+        "https://dictionary.cambridge.org/dictionary/english/corroborate"
+      ],
+      [
+        "Cambridge Dictionary — substantiate",
+        "https://dictionary.cambridge.org/dictionary/english/substantiate"
+      ]
+    ]
+  },
+  {
+    "slug": "create-meaningful-practice-quizzes",
+    "category": "Study & learning",
+    "title": "Create meaningful practice quizzes",
+    "description": "Design a five-question practice quiz with original distractors, a scoring rubric, worked corrections and a later transfer test.",
+    "intro": "A practice quiz is most useful when it tells you something about what a learner understands, not simply how many answers they selected correctly. A weak quiz can reward recognition of familiar wording or guessing from badly written options. A stronger quiz begins with a small learning objective, asks questions with a clear answer, and uses mistakes to choose the next practice activity. This guide builds an original five-question quiz about a fictional library booking notice and simple record-keeping tasks. You can reproduce it with HABARI's Online Notepad and Flashcard Study Tool, then compare its design with the site's built-in vocabulary and arithmetic practice.",
+    "sections": [
+      {
+        "heading": "Write a narrow learning objective and a source",
+        "paragraphs": [
+          "Imagine a new volunteer will help staff organize a fictional reading room. The learner needs to interpret an event notice, calculate remaining places and follow the correct process if a detail is missing. The aim is not to test every piece of knowledge about libraries. Write three objectives: identify the date and deadline, distinguish a proposed time from a confirmed time, and calculate remaining available places using verified counts. These objectives let you decide which questions contribute to the exercise.",
+          "Create the following source note: The Monday reading session starts at 3 pm. Registration closes Sunday at noon. The room has 16 places; 11 are confirmed reserved. A Wednesday session at 4 pm is proposed but not approved. The volunteer must check with the coordinator before announcing an unapproved session. Keep the note unchanged as the answer reference. These are fictional facts; no real library notice or participant data are needed.",
+          "The US Department of Education's What Works Clearinghouse practice guide on organizing study recommends using quizzing to support learning and alternating worked examples with independent problem solving. This original exercise applies those suggestions to a small source. The quiz is a learning tool with a defined scope. It is not a validated measure of a learner's overall ability, and its results should not be used for consequential decisions about someone without an appropriate assessment process."
+        ]
+      },
+      {
+        "heading": "Design the first two questions around clear retrieval",
+        "paragraphs": [
+          "Question 1 asks: 'When does registration close for the confirmed Monday session?' Offer four options: Sunday at noon; Monday at noon; Sunday at 3 pm; Monday at 3 pm. The correct option is Sunday at noon. Each alternative uses a detail that someone might confuse with the deadline, rather than a fanciful answer that no one would pick. The question identifies which session it means, preventing an avoidable ambiguity about the proposed Wednesday session.",
+          "Question 2 asks: 'Which statement accurately describes the Wednesday session?' Offer these options: it is confirmed for 4 pm; 4 pm is proposed but not approved; it was canceled; registration for it closes Sunday at noon. The second option is correct. The distractors represent three different possible mistakes: assuming the proposal is final, treating missing approval as cancellation, and transferring Monday's condition to another session. A good explanation identifies those specific differences instead of simply repeating the correct letter.",
+          "Answer both items with the source covered. After revealing the answers, compare the words that explain the decision: Monday versus Wednesday, confirmed versus proposed, and deadline versus start time. If a learner chose the deadline incorrectly, ask them to locate it in the reference and articulate why the start time is not the same thing. Do not award credit only because the selected time appears somewhere in the note. It must answer the question asked."
+        ]
+      },
+      {
+        "heading": "Design the next three items to test application",
+        "paragraphs": [
+          "Question 3 asks: 'If the room holds 16 people and 11 places are confirmed reserved, how many places remain?' Options: 5; 11; 16; 27. The correct answer is 5, calculated as 16 minus 11. The other numbers represent copying the reserved count, copying capacity or adding the two quantities. Ask for the calculation as well as the answer during review. A correctly guessed 5 without a reason may call for more practice even though it earns the question's point.",
+          "Question 4 changes the situation: 'Two additional people are confirmed reserved for Monday, and there are no cancellations. How many places remain now?' The options are 3; 5; 7; 13. The correct answer is 3: confirmed reservations become 13, and 16 minus 13 is 3. A learner who selects 5 may have retained the earlier answer without applying the new information. A learner who selects 13 has calculated the new reserved count, but answered a different question. These distractors help you distinguish the mistakes during feedback, although a chosen option alone cannot prove why someone selected it.",
+          "Question 5 asks what to do when a friend requests a Wednesday announcement: publish the proposed time as confirmed; announce cancellation; ask the coordinator and describe the status as unapproved until verified; copy the Monday deadline into the Wednesday notice. The third option follows the source. This item checks whether the learner can use a rule in a realistic next step rather than repeat one isolated phrase. Its difficulty comes from applying the condition, not from making the wording deliberately confusing."
+        ]
+      },
+      {
+        "heading": "Check that the quiz has one defensible answer per item",
+        "paragraphs": [
+          "Review the questions before using them. Every question should have a clearly identifiable task, and every keyed answer should follow from the stated source. Check that the options use comparable grammar and levels of detail when practical; otherwise the presentation can hint at the answer. Avoid trick wording, irrelevant reading burden or two choices that both satisfy the condition. In a self-study exercise, write a free-response answer before reading the choices if you want to reduce reliance on recognition.",
+          "Consider a flawed version of Question 2: 'Is the Wednesday event happening?' Options yes and no. The source only says it is proposed and not approved, which does not resolve whether it will eventually happen. The question forces a choice the source cannot support. The revised version explicitly asks about current status and offers the correct provisional interpretation. This is a change in question quality, not simply a change in difficulty.",
+          "Ask another authorized reader to attempt the quiz without the key if practical. If they identify two equally reasonable choices, inspect the wording and source before interpreting their result as a learning mistake. For accessibility, keep the text readable, provide any necessary diagrams or descriptions, and avoid relying only on color to distinguish options. These small editorial checks reduce avoidable ambiguity."
+        ]
+      },
+      {
+        "heading": "Interpret a score and produce a targeted correction",
+        "paragraphs": [
+          "In the fictional first attempt, the learner answers Questions 1, 2 and 5 correctly, chooses 27 for Question 3, and 13 for Question 4. A one-point-per-question score is three of five, or 60 percent. The result does not mean that the learner understands 60 percent of all volunteering knowledge. It is a score on five particular questions. The error pattern suggests that capacity and remaining places need attention, and the selected options provide a starting point for discussing the calculation.",
+          "Provide a worked correction: available places equal total capacity minus confirmed reserved places. Start with 16 minus 11 equals 5. Then add two to reservations, giving 13; subtract 13 from 16 to get 3. Ask the learner to explain which count changes and which remains constant. Next create a new practice item with 24 places, 19 reserved and no other changes; the expected remaining count is 5. A further confirmed reservation leaves 4. These changed values help reveal whether the learner can apply the method, rather than recall the earlier numbers.",
+          "If the learner also misunderstood the status question, give a minimal example contrasting a confirmed location with one awaiting approval. Ask them to state what can be announced now and what requires verification. Record whether the learner can explain the distinction on the next attempt. Avoid using speed as a substitute for understanding unless the task genuinely requires a timing constraint and you have a fair way to measure it."
+        ]
+      },
+      {
+        "heading": "Build a repeatable practice routine using the browser tools",
+        "paragraphs": [
+          "HABARI's Online Notepad can hold the fictional source, questions and answer key. Keep the answer key separate from the open question sheet during retrieval. The Flashcard Study Tool supports your own prompt-and-answer cards: type a question, a vertical bar and its answer on each line. It is helpful for revisiting the five ideas, but it is not a custom multiple-choice authoring system or a full assessment platform. You can create a card asking for the capacity formula and another asking how to label an unapproved proposal.",
+          "Try the HABARI English Vocabulary Quiz to see an existing multiple-choice exercise with explanations and a missed-question review. The Math Practice utility presents ten randomly generated whole-number problems with immediate feedback. Neither tool loads the exact fictional quiz from this article. Use them to complement your self-authored questions rather than assume their scores are interchangeable with your five-item result. If you answer a new round, note the difficulty and number of questions before comparing scores.",
+          "Return to the quiz after a suitable gap and use at least one unfamiliar situation. Save the new score, the conditions and any remaining error categories in your own note, since the tools do not provide a comprehensive longitudinal assessment record. The goal is a feedback loop: identify a specific concept, pose a fair question, inspect the answer and its reasoning, then practice a related problem. A useful quiz makes the next learning step clearer."
+        ]
+      }
+    ],
+    "tools": [
+      [
+        "online-notepad",
+        "Online Notepad"
+      ],
+      [
+        "flashcard-study",
+        "Flashcard Study Tool"
+      ],
+      [
+        "english-vocabulary-quiz",
+        "English Vocabulary Quiz"
+      ],
+      [
+        "math-practice",
+        "Math Practice"
+      ]
+    ],
+    "sources": [
+      [
+        "IES What Works Clearinghouse — organizing instruction and study",
+        "https://ies.ed.gov/ncee/WWC/PracticeGuide/1/Published"
+      ]
+    ]
+  },
+  {
+    "slug": "practice-arithmetic-and-diagnose-mistakes",
+    "category": "Study & learning",
+    "title": "Practice arithmetic and diagnose mistakes",
+    "description": "Solve an original eight-problem whole-number arithmetic exercise, check solutions using a second method, and turn error categories into targeted practice.",
+    "intro": "Arithmetic practice is more useful when you understand why a wrong answer occurred. A score can identify that you missed a question, but not whether you confused the operation, lost a place value, copied a number incorrectly or forgot to check the result. This guide uses an original eight-problem whole-number exercise based on a fictional stationery supply table. You will solve the questions, inspect worked answers, keep a simple error register and use HABARI's Math Practice tool to reinforce the operation that needs attention. The example counts are hypothetical and are not a standardized achievement test.",
+    "sections": [
+      {
+        "heading": "Identify the operation before starting the calculation",
+        "paragraphs": [
+          "Suppose a community workshop has a supply room with pencils, note cards and folders. Staff receive a new delivery, distribute items and arrange some items into equal groups. When reading each practice question, identify the quantity requested and how it relates to the quantities given. Adding a delivery increases a total; removing distributed items decreases the total; several equal groups can be combined with multiplication; and sharing a total into equal groups calls for division. A keyword alone is not always sufficient, so visualize the relationship.",
+          "Write an equation before calculating. If the question asks how many items remain, write initial inventory minus the number distributed equals remaining inventory. If the question asks for the number in each equal group, write total divided by number of groups equals items per group. Make sure the units in your final sentence answer the requested quantity, such as pencils rather than boxes of pencils. A plausible-looking number may still refer to the wrong quantity.",
+          "The What Works Clearinghouse practice guide on organizing instruction and study discusses alternating solved examples with independent practice. The exercise below follows that approach: attempt every item yourself, inspect the worked solution, and then solve a changed version to see whether the method transfers. Do not rely only on rereading the answers. You can use paper or an online note to record the equations and the reasoning."
+        ]
+      },
+      {
+        "heading": "Try the eight-problem sample without checking the answers",
+        "paragraphs": [
+          "Use the following fictional questions. Problem 1: the supply room contains 38 pencils, and a delivery adds 27. How many are there now? Problem 2: a carton has 84 note cards, and volunteers distribute 39. How many are left? Problem 3: six tables each receive 14 pencils. How many pencils are distributed in total? Problem 4: 96 blank cards are placed in eight equal stacks. How many cards are in each stack?",
+          "Problem 5: one desk has 57 folders and another has 48. What is their combined count? Problem 6: from a stack of 92 handouts, 56 are distributed. How many remain? Problem 7: nine packets each contain 12 stickers. How many stickers are inside the packets? Problem 8: 105 pencils are divided evenly among seven groups. How many pencils does each group receive? Each question has a whole-number solution and no negative count.",
+          "For each, write the operation and the answer. Mark an uncertain answer with a small question mark so that you can revisit the concept even if the result turns out to be correct. Do not look at the worked solutions until you have attempted every problem. The practice has two questions from each of four basic operations, which makes it convenient to notice a pattern across this small set."
+        ]
+      },
+      {
+        "heading": "Work through addition and subtraction with a place-value check",
+        "paragraphs": [
+          "For Problem 1, break 27 into 20 and 7. Add 20 to 38 to get 58, then add 7 to reach 65. You can check by subtracting the newly delivered 27 from 65; the result should be the initial 38. For Problem 5, combine the tens and ones: 57 plus 48 equals 50 plus 40 plus 7 plus 8, which is 90 plus 15, or 105. The ten carried from the fifteen ones matters. The result should be greater than either original positive count.",
+          "Suppose you answered 95 for Problem 5 by adding 7 and 8 but failing to carry the extra ten. The error is not choosing addition; the chosen operation was correct. It is a place-value or regrouping error. Write the exact intermediate step where the ten was lost and solve a similar fresh question: 46 plus 38 equals 84. Verify using decomposition, 40 plus 30 plus 6 plus 8 equals 70 plus 14. This correction targets the actual mistake rather than repeatedly practicing unrelated addition facts.",
+          "For Problem 2, calculate 84 minus 39 as 84 minus 40 plus 1, giving 45. Check by adding 39 to 45 and recovering 84. For Problem 6, 92 minus 56 can be calculated as 92 minus 50 minus 6, yielding 36. If you got 44 by subtracting the smaller digit from the larger digit independently in each column, notice that the ones calculation requires regrouping. Check using the inverse: 36 plus 56 equals 92. A difference of 44 would give 100 when added back to 56, revealing the error."
+        ]
+      },
+      {
+        "heading": "Work through equal groups using multiplication and division",
+        "paragraphs": [
+          "Problem 3 has six groups of fourteen. Multiply 6 by 14 by separating 14 into 10 plus 4: 60 plus 24 equals 84. For Problem 7, nine groups of twelve contain 9 times 12, or 108. One way to check is 9 times 10 plus 9 times 2, which is 90 plus 18. Adding the group number to the group size would produce 20 for Problem 3 or 21 for Problem 7, but those operations would not count all the repeated groups.",
+          "Problem 4 asks for the number of cards in each stack, so divide 96 by 8. Think of the missing factor: 8 times what equals 96? Since 8 times 12 is 96, each stack has 12 cards. Problem 8 divides 105 by 7, giving 15. Check by multiplying 15 by 7: 70 plus 35 equals 105. If you obtain 14, multiply it back by 7 and notice you get 98 rather than 105. The check reveals that seven pencils are not accounted for.",
+          "Distinguish the number of groups from the number in each group. In an actual sharing problem you might have a remainder, but this exercise and the HABARI Math Practice division questions use whole-number results without a remainder. A new problem involving 106 pencils and seven groups would require a separate interpretation of the leftover item. Do not learn a rule from these divisible examples that says all division problems have whole-number answers."
+        ]
+      },
+      {
+        "heading": "Record the mistake rather than only the score",
+        "paragraphs": [
+          "Place eight rows in a small error register with problem number, chosen operation, first answer, correct answer, error category and correction. The answer key is 65, 45, 84, 12, 105, 36, 108 and 15. Suppose a fictional learner records 65, 45, 20, 12, 95, 44, 108 and 14. Four answers are correct, so the score is four of eight, or 50 percent. It is more useful to examine the four missed questions individually than to infer a general lack of mathematical ability.",
+          "Problem 3 could involve selecting addition rather than multiplication; Problem 5 could be a missing carry; Problem 6 could involve invalid subtraction regrouping; and Problem 8 could be an incomplete division calculation. These are candidate explanations based on the example, not proof of the learner's thought process. A real learner should inspect their own working or explain the steps to determine what happened. If you copied 92 as 29, the category is transcription, not subtraction knowledge.",
+          "Choose one new problem for each category: seven groups of 13 equal 91; 46 plus 38 equals 84; 81 minus 57 equals 24; 126 divided by 9 equals 14. Check these using the inverse operation or decomposition. Notice whether the new work shows that the mistaken step is corrected. Even if all four answers are correct, revisit the concepts later using different numbers to check whether the correction persists."
+        ]
+      },
+      {
+        "heading": "Use HABARI Math Practice for a targeted second round",
+        "paragraphs": [
+          "Open Math Practice and choose Addition, Subtraction, Multiplication, Division or Mixed. The utility generates ten random whole-number questions on your device and lets you choose Easy or Challenge. Its addition and subtraction use bounded positive integers; subtraction avoids negative answers, and division problems are constructed with whole-number solutions. It checks your entered integer and displays the answer when a response is incorrect. It does not automatically classify the mathematical reason for an error or show your written reasoning.",
+          "If your log indicates subtraction regrouping needs attention, select Subtraction rather than choosing Mixed immediately. Work the problems without a time limit, record any mistaken intermediate steps in your own note and verify one or two answers with the inverse operation. After finishing the ten-question round, record the operation, difficulty and first-attempt score. Try a later round with comparable settings and note that the questions are newly randomized; two results may differ partly because the problem set differs.",
+          "Return to a mixed practice session after you can explain the relevant operation in more than one context. The built-in tool is one convenient source of new arithmetic exercises, while the original supply-room problems give you examples of deciding which operation fits the question. Use both. A productive practice session ends with the corrected equation, the rule or reasoning you used to check it, and an appropriate next question, rather than a score alone."
+        ]
+      }
+    ],
+    "tools": [
+      [
+        "math-practice",
+        "Math Practice"
+      ],
+      [
+        "online-notepad",
+        "Online Notepad"
+      ],
+      [
+        "flashcard-study",
+        "Flashcard Study Tool"
+      ]
+    ],
+    "sources": [
+      [
+        "IES What Works Clearinghouse — study strategies and worked examples",
+        "https://ies.ed.gov/ncee/WWC/PracticeGuide/1/Published"
+      ]
+    ]
+  },
+  {
+    "slug": "turn-messy-notes-into-an-ai-ready-prompt",
+    "category": "Digital workflows",
+    "title": "Turn messy notes into an AI-ready prompt",
+    "description": "Transform a fictional set of planning notes into a structured prompt, specify constraints and unknowns, and check a sample output against the source.",
+    "intro": "A messy note often mixes facts, ideas, questions and personal reminders. Pasting it into an AI service with a request to 'make this better' can produce a fluent answer that quietly turns an unconfirmed plan into a promise. A more useful prompt states the task, separates source information from instructions, specifies the intended output, and tells the model how to handle unknown details. This guide uses a fictional neighborhood repair workshop and HABARI's AI Prompt Builder to demonstrate a complete workflow. The example is reproducible without private data, and the sample responses are constructed for review practice, not outputs measured from a particular AI service.",
+    "sections": [
+      {
+        "heading": "Sort the note into facts, proposals and unresolved questions",
+        "paragraphs": [
+          "Suppose your source note reads: 'Repair cafe next month. Sat 10–12 confirmed by organizer. 12 workstations. Maybe extra room, ask manager. Sign-up closes Thu 6 pm. Bring one item. What about fees? not decided. Need short public message, staff reminder separate. Maybe say all repairs guaranteed? no, cannot promise.' The note mixes valid details with a suggestion that should not appear as a guarantee. The date next month is imprecise and the actual calendar date has not been supplied.",
+          "Before asking a model to write anything, classify the information. Confirmed facts: the event is Saturday from 10 am to noon; there are 12 workstations; registration closes Thursday at 6 pm; each participant should bring one item. Proposals: an extra room may be available. Unresolved details: exact calendar date, fee status and extra room approval. A prohibited claim: that all repairs are guaranteed. The writer's task is a short public notice plus a separate staff reminder. These categories become the basis for a checkable prompt.",
+          "Real notes may include private names, phone numbers, credentials, account details or internal material. Use fictional or appropriately authorized information in a model service, and follow applicable privacy and organizational rules rather than pasting in everything you have. Retain an approved source copy outside the generated output. A model may not know which of your notes are safe to disclose simply because you ask it to be careful."
+        ]
+      },
+      {
+        "heading": "Convert the sorted note into six structured fields",
+        "paragraphs": [
+          "Open the HABARI AI Prompt Builder and load the Writing template if you want a starting structure. The tool has a role field, task or goal, context and source information, desired output, constraints, and review and verification checks. It combines the text you enter into a prompt; it does not run an AI model, generate a response or validate whether the statements are true. The role is optional, and the task must contain text for the tool to assemble the result.",
+          "In Role, write 'A careful editor of community event notices.' In Task, write 'Draft a short public notice and a separate staff-only verification checklist from the supplied source.' The role establishes the writing perspective, but it does not establish actual professional credentials. The task defines the deliverable. If you want only the public notice, omit the staff checklist from the task rather than assuming the service knows which parts to provide.",
+          "In Context, enter the confirmed facts from the first section and then clearly label the unresolved details. Preserve Saturday and Thursday rather than inventing a calendar date. Write: 'Fee not decided; additional room not approved; calendar date not supplied. The information about guaranteed repairs is a rejected idea, not an event fact.' This separation identifies which statements can and cannot be used in the public deliverable. OpenAI's prompting guidance recommends clear, specific instructions and sufficient context, with refinement based on observed responses. The structure is useful even if you choose a different provider."
+        ]
+      },
+      {
+        "heading": "Specify the output, constraints and acceptance checks",
+        "paragraphs": [
+          "In Desired output, enter: 'Two clearly labeled sections. First: a public notice of no more than 65 words. Second: a staff-only checklist of unresolved questions.' The length is an example constraint intended for this task, not a general rule for writing notices. Specify which details are necessary for the audience rather than using an arbitrary length for every request. If the notice is supposed to fit a sign, you may need to inspect the actual layout separately.",
+          "In Constraints, enter: 'Use only supplied facts. Do not invent the exact date, location, fee or extra room. Do not claim all repairs are guaranteed. Clearly identify any detail that needs confirmation and keep the staff questions separate from the public notice.' This is more useful than a vague instruction to be accurate because the prohibited transformations are concrete. A model can still fail these instructions, so you must verify the result independently.",
+          "In Review and verification checks, enter: 'Check Saturday 10 am–noon, Thursday 6 pm registration deadline, 12 workstations and one item per participant. Check that a proposed room and undecided fee are not presented as confirmed. Flag exact date, location and fee for staff confirmation; do not omit the no-guarantee constraint.' The generated prompt will assemble the nonempty fields under labeled sections. Review that text before copying it; the tool cannot detect whether a crucial fact was omitted from your input."
+        ]
+      },
+      {
+        "heading": "Use a sample output to learn what failure looks like",
+        "paragraphs": [
+          "Here is a deliberately flawed fictional response: 'Join our free repair cafe on Saturday, May 8, from 10 am to noon. We have 12 workstations plus an extra room. Register by Thursday at 6 pm and bring one item. Every repair is guaranteed.' The hours, registration deadline and item count match the note. The calendar date is invented, the free claim converts uncertainty into a commitment, the additional room is unapproved, and the guarantee contradicts the source. Its confident tone makes it unsuitable for release even though some facts are correct.",
+          "Construct a corrected candidate: 'Join our repair cafe on Saturday, 10 am to noon. There are 12 workstations. Register by Thursday at 6 pm and bring one item. Further event details will be confirmed.' Then create a staff checklist: confirm the calendar date, location, fee policy and room arrangement before release; confirm how the organizer wants to communicate that repairs are not guaranteed. The corrected text does not yet constitute a complete public event notice because the actual date and location are absent. Treat it as a review draft, not ready-to-publish copy.",
+          "Use HABARI Word Counter if the final notice must meet a word limit, but distinguish formatting compliance from factual correctness. A short draft can still contain unsupported information. Count only the text that belongs in the public notice, not the staff section or labels unless those are intended for publication. In the original sample, the date ambiguity is a publication blocker even if the candidate satisfies the 65-word limit."
+        ]
+      },
+      {
+        "heading": "Refine one specific instruction after reviewing the result",
+        "paragraphs": [
+          "If a model repeatedly turns the proposed extra room into a confirmed detail, strengthen the source labels and the constraints rather than adding pages of unrelated instructions. For example: 'Only statements listed under Confirmed may appear as event facts. Do not include items under Proposals or Unresolved as confirmed; place them in the staff checklist.' Keep the facts constant and compare the revised responses. This is a small controlled prompt experiment, not proof that the change improves all models or tasks.",
+          "If a response invents a date, consider changing the requested format to include an explicit field labeled 'Exact date: to be confirmed.' If the model still fabricates it, correct the output from the source or stop using the model for that portion. If the response omits the information that the fee is unknown, mark fee as an unresolved checklist item yourself. You do not have to accept generated wording if manual editing is clearer and safer.",
+          "Record a review register with five columns: requested field, source value, output value, result and action. A recorded fee of free should receive unsupported and be removed; a time of 10 am to noon should receive supported; an omitted exact date should receive unresolved and be confirmed. Keep the prompt and the reviewed output labeled with versions so that you do not accidentally reuse a prior flawed answer."
+        ]
+      },
+      {
+        "heading": "Apply the same method to an authorized real task",
+        "paragraphs": [
+          "Start with a low-risk task such as reorganizing a public meeting agenda, editing a fictional notice or summarizing non-sensitive study notes. Choose the smallest set of source details required, identify the requested deliverable, set explicit boundaries, and decide what would make the answer wrong. HABARI's prompt builder helps organize the fields, but the facts, permissions and final approval remain your responsibility. Do not treat a prompt instruction as a security control or a guarantee of factual correctness.",
+          "Before sending or publishing a resulting document, review the actual output against the authoritative source rather than relying on another generated assurance. Where important details are unavailable, leave them open or ask the responsible person. The repeatable workflow is concrete: sort the notes, specify the task, label the facts and unknowns, assemble the prompt, review the result and revise only what needs revision. This transforms a vague draft request into a deliverable that a human can meaningfully check."
+        ]
+      }
+    ],
+    "tools": [
+      [
+        "ai-prompt-builder",
+        "AI Prompt Builder"
+      ],
+      [
+        "online-notepad",
+        "Online Notepad"
+      ],
+      [
+        "word-counter",
+        "Word Counter"
+      ],
+      [
+        "text-diff-checker",
+        "Text Diff Checker"
+      ]
+    ],
+    "sources": [
+      [
+        "OpenAI Help — prompt engineering best practices",
+        "https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt"
+      ],
+      [
+        "OpenAI Help — creating a good prompt",
+        "https://help.openai.com/en/articles/4936848-how-do-i-create-a-good-prompt-for-an-ai-model"
+      ]
+    ]
+  },
+  {
+    "slug": "evaluate-ai-answers-against-source-material",
+    "category": "Digital workflows",
+    "title": "Evaluate AI answers against source material",
+    "description": "Audit a fictional AI-generated summary claim by claim, use a reproducible evidence rubric, and correct assertions that are contradicted or unsupported.",
+    "intro": "An AI answer can sound convincing while changing a date, confusing a planned action with a completed result or adding a claim the source does not support. Checking whether the answer reads smoothly is not enough. A practical review separates the answer into individual claims and compares each with its evidence. This guide walks through a fictional community survey memo, a deliberately flawed synthetic summary and an original scoring rubric. It uses HABARI's Online Notepad and Text Diff Checker as optional aids. No external AI account or real survey data are required to complete the practice exercise.",
+    "sections": [
+      {
+        "heading": "Establish the scope of the evidence before reading the answer",
+        "paragraphs": [
+          "Imagine an organizer asks for a short summary of a survey memo about a community room. The entire fictional source is as follows. 'A survey invitation was sent to 40 registered members. Twenty-four members responded. Of those 24 respondents, 15 preferred evening sessions, 6 preferred morning sessions and 3 selected no preference. The organizer proposed a trial of two evening sessions. The committee will discuss the proposal on January 12; it has neither voted on nor approved the proposal. The memo provides no operating cost estimate.' These are invented counts and a meeting date, not real research.",
+          "Before checking a summary, write which facts the memo does and does not establish. It describes invitations, responses and reported preferences among respondents. It records a proposed trial and a planned discussion. It does not establish how all registered members prefer to attend, how all community residents would respond, whether a trial has been approved, when it will run or its cost. The limits matter because a summary that omits them can make a small descriptive source seem like stronger evidence than it is.",
+          "The NIST Generative AI Profile identifies confidently presented erroneous content and fabricated support as important risks. The exercise below provides an inexpensive way to practice detecting these problems with a fixed source and explicit claims. It does not prove that a checking method works for every domain, nor does it replace professional review on consequential matters. When a detail matters, return to the authoritative source and verify it yourself."
+        ]
+      },
+      {
+        "heading": "Split a fluent answer into individual testable claims",
+        "paragraphs": [
+          "Consider this deliberately flawed sample answer, written for this exercise rather than generated in a reported model test: 'The survey reached 40 members and received 24 responses. Seventy-five percent of members preferred evenings. Six respondents preferred mornings and three had no preference. The committee approved two evening sessions on January 12. The trial will cost $150.' A fluent reading might leave you with a general impression that the paragraph contains a sensible plan. The review method asks you to inspect each independent assertion instead.",
+          "Record eight claims in a separate note. Claim 1: invitations went to 40 members. Claim 2: 24 members responded. Claim 3: 75 percent of members preferred evening sessions. Claim 4: 6 respondents preferred mornings. Claim 5: 3 respondents indicated no preference. Claim 6: the committee approved the trial. Claim 7: approval occurred on January 12. Claim 8: the trial will cost 150 dollars. The sixth and seventh claims are related, but they assert different things about status and timing and must both be checked.",
+          "Define four review outcomes. Supported means the source establishes the assertion. Contradicted means the source explicitly states something incompatible. Unsupported means the source provides insufficient information to establish the assertion even if it could be true later. Ambiguous means the wording permits multiple interpretations and requires clarification before you can make a defensible judgment. These categories are a local review scheme for the exercise, not a standard certification. If an answer contains multiple assertions in one sentence, split them as needed."
+        ]
+      },
+      {
+        "heading": "Verify quantities and the population they describe",
+        "paragraphs": [
+          "Claims 1 and 2 are supported by the source note, assuming reach means the invitation was sent and not that every person actually read it. To avoid that ambiguity, the corrected answer should say invitations were sent. Claims 4 and 5 are also supported: the source gives exactly six morning preferences and three no-preference responses. Claim 3 is wrong in two ways: the value and the population described. Fifteen out of 24 respondents is 62.5 percent. Fifteen out of the 40 invited members is 37.5 percent, but that latter figure describes the known evening preference reports relative to all invitations, not the actual preference rate of the entire invited group.",
+          "Check the total of the preference counts: 15 plus 6 plus 3 equals 24, matching the number of respondents. The response rate is 24 divided by 40, or 60 percent. The six morning responses are 25 percent of respondents, and three no-preference responses are 12.5 percent. The three respondent percentages add to 100 percent. Those derived quantities are valid for this fictional source; they do not establish that the respondents represent members who did not answer.",
+          "Classify Claim 3 as contradicted by the available counts when read as a statement about measured preferences, and separately flag the use of members rather than respondents as an unsupported generalization. To resolve it, rewrite the population and the amount: fifteen of the twenty-four respondents, or 62.5 percent, reported an evening preference. In a larger document, write the numerator, denominator and relevant units beside each percentage. That is often more useful than asking a model whether its calculation is correct."
+        ]
+      },
+      {
+        "heading": "Verify proposed actions, dates and unsupported estimates",
+        "paragraphs": [
+          "Claim 6 says the committee approved two evening sessions. The memo explicitly says the proposal has not been voted on or approved, so this claim is contradicted. Claim 7 says the approval happened on January 12. The memo identifies January 12 as a planned discussion date, not as an approval date. The assertion that approval occurred is contradicted by the recorded proposal status; the date of any later approval is unknown. Do not infer that a discussion date is automatically the date of a decision.",
+          "Claim 8 assigns a 150-dollar trial cost. The memo provides no cost estimate. The claim is unsupported, not a figure you can correct by selecting another plausible cost. A later budget might happen to produce that number, but the available evidence does not establish it. The appropriate action is to omit the amount or explicitly state that the memo provides no estimate. Ask an authorized source for a budget if it is needed for the final decision.",
+          "Keep a review register. For each claim, record the exact wording, source location, classification, reason and correction. Here four claims are supported, three are contradicted and one is unsupported under the stated interpretation of reach. A simple support score is four divided by eight, or 50 percent. Do not hide the contradicted and unsupported counts within the percentage: an incorrect approval status could matter much more than a minor omitted detail."
+        ]
+      },
+      {
+        "heading": "Prepare and audit a corrected summary",
+        "paragraphs": [
+          "Write this candidate: 'Invitations went to 40 registered members and 24 responded. Of the respondents, 15 (62.5 percent) preferred evenings, six preferred mornings and three indicated no preference. The organizer proposed two evening sessions. The committee is scheduled to discuss the proposal on January 12; it has not approved it. The memo gives no operating cost estimate.' This candidate preserves the source's scope and does not present a preference among respondents as a measured preference of everyone invited.",
+          "Review the corrected candidate independently, not just by comparing it with the flawed answer. Reconcile every number and check the state of the proposal. If the memo does not actually say the committee approved it, the phrase has not approved it is supported by the explicit statement that it has not approved the proposal. If a real source contained less information, you might need to phrase it as 'approval is not documented' instead. A careful review should not overstate a negative claim any more than a positive one.",
+          "Paste the flawed and corrected versions into HABARI's Text Diff Checker if useful. Put each sentence or assertion on a comparable line so the comparison highlights wording changes. The tool compares text lines, not evidence, and cannot tell you if the new sentence is factually correct. Its role is to help locate changed material; the source register establishes whether the revised wording is justified. Save the actual source, reviewed candidate and register as separate authorized documents."
+        ]
+      },
+      {
+        "heading": "Use a decision gate rather than treating a score as approval",
+        "paragraphs": [
+          "Suppose a more polished answer receives seven supported claims out of eight but still claims the committee voted to spend money that it did not approve. The score is 87.5 percent, yet the summary remains unsuitable for release because the remaining error changes an important decision. Set a gate for this exercise: every numeric claim must reconcile, proposal and approval status must be correct, and missing information must be identified or omitted. Mark the document ready only after these conditions are individually checked.",
+          "For later practice, change the fictional source to 30 respondents and 18 evening preferences while leaving the invitation count at 40. Recalculate the respondent evening rate: 18 divided by 30 equals 60 percent. Do not reuse 62.5 percent from the first memo. Specify new preference counts for the other categories before calculating their rates, and change the committee status only if your new source actually says so. This controlled variation helps you test whether the reviewer follows the current source instead of memorizing an earlier answer.",
+          "In real work, obtain permission to use documents, verify citations by opening the original publication or authoritative record, and handle conflicting sources explicitly. Seek qualified review for legal, financial, medical or other consequential claims. The important habit is to separate what sounds reasonable from what the supplied evidence establishes. A trustworthy output is a checked deliverable, not simply an answer that appears confident or contains a large number of citations."
+        ]
+      }
+    ],
+    "tools": [
+      [
+        "online-notepad",
+        "Online Notepad"
+      ],
+      [
+        "text-diff-checker",
+        "Text Diff Checker"
+      ],
+      [
+        "ai-prompt-builder",
+        "AI Prompt Builder"
+      ]
+    ],
+    "sources": [
+      [
+        "NIST — Generative AI risk management profile",
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+      ]
+    ]
   }
 ];

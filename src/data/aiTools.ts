@@ -239,10 +239,10 @@ export const AI_TOOL_DIRECTORY: AIToolDirectoryItem[] = [
     "featured": false
   },
   {
-    "name": "Mistral Le Chat",
+    "name": "Mistral Vibe (formerly Le Chat)",
     "slug": "mistral-le-chat",
     "category": "AI assistants",
-    "description": "Mistral Le Chat is an AI assistant for research, writing, coding and document-based tasks. This guide explains where it can fit into a practical workflow and what to review before depending on its output.",
+    "description": "Mistral Vibe, formerly Le Chat, offers a unified chat and productivity experience for migrated accounts. Learn to check a source-based answer and verify current features and migration details.",
     "bestFor": "General assistance and analysis.",
     "access": "Check provider for current free access and limits",
     "url": "https://chat.mistral.ai",

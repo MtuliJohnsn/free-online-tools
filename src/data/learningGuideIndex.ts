@@ -315,5 +315,113 @@ export const LEARNING_GUIDE_INDEX = [
         "Online Notepad"
       ]
     ]
+  },
+  {
+    "slug": "improve-precision-with-advanced-synonyms",
+    "category": "Study & learning",
+    "title": "Improve precision with advanced synonyms",
+    "description": "Practice three groups of near-synonyms with original contrasting sentences, a context-selection test and a repeatable vocabulary error log.",
+    "tools": [
+      [
+        "english-vocabulary-quiz",
+        "English Vocabulary Quiz"
+      ],
+      [
+        "flashcard-study",
+        "Flashcard Study Tool"
+      ],
+      [
+        "online-notepad",
+        "Online Notepad"
+      ]
+    ]
+  },
+  {
+    "slug": "create-meaningful-practice-quizzes",
+    "category": "Study & learning",
+    "title": "Create meaningful practice quizzes",
+    "description": "Design a five-question practice quiz with original distractors, a scoring rubric, worked corrections and a later transfer test.",
+    "tools": [
+      [
+        "online-notepad",
+        "Online Notepad"
+      ],
+      [
+        "flashcard-study",
+        "Flashcard Study Tool"
+      ],
+      [
+        "english-vocabulary-quiz",
+        "English Vocabulary Quiz"
+      ],
+      [
+        "math-practice",
+        "Math Practice"
+      ]
+    ]
+  },
+  {
+    "slug": "practice-arithmetic-and-diagnose-mistakes",
+    "category": "Study & learning",
+    "title": "Practice arithmetic and diagnose mistakes",
+    "description": "Solve an original eight-problem whole-number arithmetic exercise, check solutions using a second method, and turn error categories into targeted practice.",
+    "tools": [
+      [
+        "math-practice",
+        "Math Practice"
+      ],
+      [
+        "online-notepad",
+        "Online Notepad"
+      ],
+      [
+        "flashcard-study",
+        "Flashcard Study Tool"
+      ]
+    ]
+  },
+  {
+    "slug": "turn-messy-notes-into-an-ai-ready-prompt",
+    "category": "Digital workflows",
+    "title": "Turn messy notes into an AI-ready prompt",
+    "description": "Transform a fictional set of planning notes into a structured prompt, specify constraints and unknowns, and check a sample output against the source.",
+    "tools": [
+      [
+        "ai-prompt-builder",
+        "AI Prompt Builder"
+      ],
+      [
+        "online-notepad",
+        "Online Notepad"
+      ],
+      [
+        "word-counter",
+        "Word Counter"
+      ],
+      [
+        "text-diff-checker",
+        "Text Diff Checker"
+      ]
+    ]
+  },
+  {
+    "slug": "evaluate-ai-answers-against-source-material",
+    "category": "Digital workflows",
+    "title": "Evaluate AI answers against source material",
+    "description": "Audit a fictional AI-generated summary claim by claim, use a reproducible evidence rubric, and correct assertions that are contradicted or unsupported.",
+    "tools": [
+      [
+        "online-notepad",
+        "Online Notepad"
+      ],
+      [
+        "text-diff-checker",
+        "Text Diff Checker"
+      ],
+      [
+        "ai-prompt-builder",
+        "AI Prompt Builder"
+      ]
+    ]
   }
 ] as const;
