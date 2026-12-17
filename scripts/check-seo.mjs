@@ -8,7 +8,7 @@ const expected=Object.keys(routes).map(p=>origin+p).sort();
 for(const file of ['public/sitemap.xml','dist/sitemap.xml']) assert.deepEqual(urls(readFileSync(file,'utf8')),expected,file);
 const tools=readFileSync('src/data/tools.ts','utf8');
 for(const [,slug] of tools.matchAll(/\bslug:\s*['"]([a-z0-9-]+)['"]/g)) assert.ok(routes['/tools/'+slug], 'Missing tool '+slug);
-for(const path of ['/free-movies','/tools/random-number-generator','/tools/regex-tester','/tools/veed','/tools/humata-ai']) assert.ok(routes[path],path);
+for(const path of ['/tools/focus-timer','/tools/flashcard-study','/tools/typing-speed-test','/tools/daily-task-planner','/free-movies','/tools/random-number-generator','/tools/regex-tester','/tools/veed','/tools/humata-ai']) assert.ok(routes[path],path);
 const guideSource=readFileSync('src/data/toolGuideDetails.ts','utf8');
 const guideSlugs=[...guideSource.matchAll(/^\s{2}['"]([a-z0-9-]+)['"]:\s*\{/gm)].map(m=>m[1]);
 assert.ok(guideSlugs.length>0,'No guide entries found');

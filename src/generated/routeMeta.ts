@@ -1,6 +1,22 @@
 /** HTML metadata for public routes listed in sitemap.xml. Keep in sync when routes change. */
 export interface RouteMetadata { title: string; description: string }
 export const routeMeta: Record<string, RouteMetadata> = {
+  "/tools/focus-timer": {
+    "title": "Focus & Break Timer — Free Online Tool | HABARI",
+    "description": "Run adjustable focus and break sessions with pause, resume and a completed-session count. Free, no account needed."
+  },
+  "/tools/flashcard-study": {
+    "title": "Flashcard Study Tool — Free Online Tool | HABARI",
+    "description": "Create your own study cards, reveal answers, revisit missed cards and optionally save your deck in this browser. Free, no account needed."
+  },
+  "/tools/typing-speed-test": {
+    "title": "Typing Speed & Accuracy Test — Free Online Tool | HABARI",
+    "description": "Practise typing original passages and track words per minute, matching accuracy and elapsed time. Free, no account needed."
+  },
+  "/tools/daily-task-planner": {
+    "title": "Daily Task Planner — Free Online Tool | HABARI",
+    "description": "Build a prioritized daily checklist, track completed tasks, filter open items and optionally save your planner locally. Free, no account needed."
+  },
   "/tools/image-to-pdf": {
     "title": "Image to PDF Converter — Free Online Tool | HABARI",
     "description": "Combine JPEG and PNG pictures into a printable PDF with adjustable paper size, order and margins. Includes instructions and a practical example."

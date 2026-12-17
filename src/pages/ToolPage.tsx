@@ -23,6 +23,30 @@ const CATEGORY_HERO: Record<ToolDefinition['category'], { background: string; ic
 type ToolGuide = { intro: string; steps: string[]; example: string; note: string };
 
 const TOOL_GUIDES: Record<string, ToolGuide> = {
+  'focus-timer': {
+    intro: "Use a timed focus session to protect a block of work, then take a break before deciding whether to start again.",
+    steps: ["Select Focus, Short break or Long break.","Choose a duration, then start the timer and work on one task.","Pause if interrupted or reset to begin again.","When the countdown reaches zero, choose your next session when ready."],
+    example: "Select a 25-minute focus session. After it finishes, choose the five-minute short break. Completing a focus session increases the page’s focus counter by one.",
+    note: "Keep the page open. Countdown uses elapsed wall-clock time; browser throttling may delay completion feedback. Refreshing or closing the page resets the timer and count. No audible background alarm is guaranteed.",
+  },
+  'flashcard-study': {
+    intro: "Practise active recall using a deck you create yourself, then compare your memory with the answer before deciding whether to revisit a card.",
+    steps: ["Enter each question and answer on one line separated by a vertical bar (|), or load the sample.","Start studying and try to recall the answer before revealing it.","Mark cards you remember as known. Cards marked Study again move to the end of the queue.","Optionally save the deck on this device to reuse later."],
+    example: "Enter “largest planet | Jupiter” and “7 × 8 | 56” on separate lines. Mark the first card known and the second Study again. The second card returns until you mark it known.",
+    note: "Maximum 100 cards, 300 characters per side. Progress is self-rated and resets on leaving. Only an explicitly saved deck is stored locally; browser data clearing removes it. Avoid confidential content on shared devices.",
+  },
+  'typing-speed-test': {
+    intro: "Improve keyboard familiarity using short passages with everyday words, punctuation and numbers. Compare your own results across practice rounds, not as a formal qualification.",
+    steps: ["Select a practice passage.","Type the displayed text into the input. Your first keystroke starts the clock.","Watch matching characters and accuracy; correct mistakes before reaching the end.","When finished, compare the results with another attempt."],
+    example: "Typing 100 correctly matched characters in 30 seconds corresponds to an estimated 40 words per minute, since five characters count as one word. If 90 of 100 characters match, accuracy is 90%.",
+    note: "WPM uses correctly matched characters divided by five and elapsed minutes. Accuracy measures the typed text after corrections, not every original keystroke. Paste is disabled. Timing includes time spent away from the page; informal practice only.",
+  },
+  'daily-task-planner': {
+    intro: "Break a busy day into a small set of specific tasks, mark urgent work as high priority, and track which tasks are still open.",
+    steps: ["Add tasks with a short description and Normal or High priority.","Check completed tasks and switch between All, Open and Done.","Clear completed tasks when ready to plan another day.","Save the current planner on this device if you want to return to it."],
+    example: "Add three tasks: review notes, send a draft, and prepare tomorrow’s bag. Set the draft to High. Mark two tasks complete: the overview shows three total, two complete and one remaining.",
+    note: "Maximum 100 tasks. Save is manual and local to this browser; edits require another save. No cloud sync, date calendar, reminders or automatic daily reset. Avoid sensitive task descriptions on shared devices.",
+  },
   'image-to-pdf': {
     intro: "Combine photographs of notes or receipts into a single document with one image on each page without uploading files.",
     steps: ["Select up to 15 JPEG or PNG images.", "Arrange the file list in the desired page order.", "Choose page size, orientation and margins, then create and download the PDF.", "Open the saved document and inspect every page."],
@@ -341,6 +365,10 @@ function getFallbackFaqs(tool: ToolDefinition): GuideFaq[] {
 }
 
 const PRACTICE: Record<string, { task: string; input: string; expected: string; next: string; nextLabel: string }> = {
+  'focus-timer': { task: "Try a short focus session.", input: "Focus mode, session length 1 minute.", expected: "After one minute, the timer shows 00:00 and the completed focus count is one.", next: "daily-task-planner", nextLabel: "Plan your next tasks" },
+  'flashcard-study': { task: "Create two cards and repeat the one you miss.", input: "Largest planet | Jupiter\n7 × 8 | 56", expected: "Mark the first known, then the second Study again. One card remains. Mark it known to complete the deck.", next: "focus-timer", nextLabel: "Start a focused study session" },
+  'typing-speed-test': { task: "Try the everyday passage and correct any mistakes before finishing.", input: "Select Everyday and type the entire displayed passage.", expected: "At completion the progress count equals the passage length; if every character matches, accuracy is 100%.", next: "flashcard-study", nextLabel: "Practise with flashcards" },
+  'daily-task-planner': { task: "Create three tasks, then complete two.", input: "Review notes (Normal); send a draft (High); prepare bag (Normal).", expected: "The counters show three tasks, two completed and one remaining. Select Open to see the unfinished task.", next: "focus-timer", nextLabel: "Focus on your next task" },
   'seller-profit-calculator': { task: 'Check the impact of an unexpected shipping increase.', input: 'Selling price: $20; product: $5.50; shipping: $6; ads: $2; fixed fee: $0.30; percentage fee: 3%; allowance: 5%. Then increase shipping to $9.', expected: 'Contribution drops from $4.60 (23%) to $1.60 (8%). The price is unchanged, but the extra $3 shipping is deducted from every order.', next: 'percentage-calculator', nextLabel: 'Check the change in margin' },
   'word-counter': { task: 'Check a short announcement against a five-word limit.', input: 'Bring your notebook on Monday.', expected: 'Five words. Adding “please” makes six, so revise before submitting.', next: 'text-diff-checker', nextLabel: 'Compare your original and revised announcement' },
   'text-diff-checker': { task: 'Review a change to an appointment before sending it.', input: 'Original: Meet on Tuesday at 9.\nRevised: Meet on Thursday at 10.', expected: 'The day and hour both changed. Verify both against the calendar; highlighting alone cannot confirm which version is correct.', next: 'word-counter', nextLabel: 'Check the length of your final message' },

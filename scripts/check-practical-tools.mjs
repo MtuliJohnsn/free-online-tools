@@ -14,6 +14,7 @@ try {
  compile('src/lib/pdfTools.ts','pdfTools.mjs');
  compile('src/lib/expandedTools.ts','expandedTools.mjs');
  compile('src/lib/imagePdf.ts','imagePdf.mjs');
+ compile('src/lib/engagementTools.ts','engagementTools.mjs');
  const f=await import(pathToFileURL(resolve(temp,'practicalTools.mjs')).href);
  const {processPdfs}=await import(pathToFileURL(resolve(temp,'pdfTools.mjs')).href);
  const x=await import(pathToFileURL(resolve(temp,'expandedTools.mjs')).href);
@@ -105,5 +106,27 @@ try {
  const pixel=Uint8Array.from(Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=','base64'));
  const built=await imagesToPdf([{bytes:pixel,type:'image/png'},{bytes:pixel,type:'image/png'}],'letter','landscape',24);
  const imageDoc=await PDFDocument.load(built);assert.equal(imageDoc.getPageCount(),2);assert.equal(imageDoc.getPage(0).getWidth(),792);
+ const z=await import(pathToFileURL(resolve(temp,'engagementTools.mjs')).href);
+ assert.equal(z.secondsRemaining(60000,1001),59);
+ assert.equal(z.secondsRemaining(60000,61000),0);
+ assert.equal(z.timerLabel(1500),'25:00');
+ assert.equal(z.timerLabel(9),'00:09');
+ assert.deepEqual(z.parseDeck('A | B\nC | D').cards,[{front:'A',back:'B'},{front:'C',back:'D'}]);
+ assert.match(z.parseDeck('invalid').error,/Line 1/);
+ assert.match(z.parseDeck('Q |').error,/answer/);
+ assert.equal(z.parseDeck(z.SAMPLE_DECK).cards.length,4);
+ assert.match(z.parseDeck(Array(101).fill('A | B').join('\n')).error,/100 cards/);
+ assert.deepEqual(z.rateCard([0,1],0,true),{queue:[1,0],known:0});
+ assert.deepEqual(z.rateCard([0,1],0,false),{queue:[1],known:1});
+ assert.deepEqual(z.rateCard([],2,true),{queue:[],known:2});
+ assert.deepEqual(z.typingStats('abcdefghij','abcdxxxxxx',30),{correct:4,accuracy:40,wpm:2});
+ assert.deepEqual(z.typingStats('abcdefghij','abcdefghij',30),{correct:10,accuracy:100,wpm:4});
+ assert.deepEqual(z.typingStats('abc','',0),{correct:0,accuracy:0,wpm:0});
+ const tasks=[{id:1,title:'Review notes',priority:'High',done:false},{id:2,title:'Send draft',priority:'Normal',done:true}];
+ assert.deepEqual(z.parseSavedTasks(JSON.stringify(tasks)),tasks);
+ assert.deepEqual(z.summarizeTasks(tasks),{total:2,done:1,remaining:1});
+ assert.deepEqual(z.parseSavedTasks(JSON.stringify([tasks[0],tasks[0]])),[]);
+ assert.deepEqual(z.parseSavedTasks('bad json'),[]);
+ console.log('Focus, flashcard, typing and planner logic tests passed');
  console.log('Practical utilities tests passed, including date, UTM, text cleanup, JSON/JSONL, subtitle, and image to PDF operations');
 } finally { rmSync(temp,{recursive:true,force:true}); }
