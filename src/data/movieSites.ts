@@ -28,9 +28,9 @@ export const MOVIE_SITES: MovieSite[] = [
   },
   {
     name: 'YouTube Free Movies',
-    url: 'https://www.youtube.com',
-    description: 'Look for official, rights-holder-authorized free films on YouTube. Availability, sign-in requirements and advertising vary by region and title.',
-    access: 'Free with account',
+    url: 'https://www.youtube.com/movies',
+    description: 'Browse the official Movies catalog and look for free ad-supported titles. Rentals and purchases are separate; the free collection varies by country and title.',
+    access: 'Ad-supported',
   },
   {
     name: 'Plex',

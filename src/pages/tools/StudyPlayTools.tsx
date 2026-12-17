@@ -14,8 +14,8 @@ export function GpaCalculator(){
     <p className="text-slate-600">Calculate a credit-weighted GPA using the displayed 4.0 letter-grade scale. Choose your grades and course credits.</p>
     <div className="space-y-3">{courses.map((c,index)=><div key={c.id} className="grid gap-2 rounded-2xl border border-slate-200 p-4 sm:grid-cols-[1fr_100px_100px_auto] sm:items-end">
       <label className={label}>Course {index+1}<input className={field+' mt-1'} value={c.name} maxLength={100} onChange={e=>update(c.id,'name',e.target.value)} /></label>
-      <label className={label}>Grade<select className={field+' mt-1'} value={c.grade} onChange={e=>update(c.id,'grade',e.target.value)}>{Object.entries(GPA_POINTS).map(([grade,point])=><option key={grade} value={grade}>{grade} ({point.toFixed(1)})</option>)}</select></label>
-      <label className={label}>Credits<input className={field+' mt-1'} value={c.credits} inputMode="decimal" maxLength={6} onChange={e=>update(c.id,'credits',e.target.value)}/></label>
+      <label className={label}>Grade<select aria-label={`Grade for course ${index+1}`} className={field+' mt-1'} value={c.grade} onChange={e=>update(c.id,'grade',e.target.value)}>{Object.entries(GPA_POINTS).map(([grade,point])=><option key={grade} value={grade}>{grade} ({point.toFixed(1)})</option>)}</select></label>
+      <label className={label}>Credits<input aria-label={`Credits for course ${index+1}`} className={field+' mt-1'} value={c.credits} inputMode="decimal" maxLength={6} onChange={e=>update(c.id,'credits',e.target.value)}/></label>
       <button type="button" className={secondary} disabled={courses.length===1} aria-label={'Remove course '+(index+1)} onClick={()=>setCourses(previous=>previous.filter(item=>item.id!==c.id))}>Remove</button>
     </div>)}</div>
     <button type="button" className={primary} disabled={courses.length>=30} onClick={()=>setCourses(previous=>[...previous,{id:Math.max(...previous.map(c=>c.id))+1,name:'',grade:'A',credits:'3'}])}>Add course</button>

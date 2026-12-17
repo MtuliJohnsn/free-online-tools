@@ -406,11 +406,11 @@ const TOOLS: ToolDefinition[] = [
   {
     slug: 'qr-code-generator',
     name: "QR Code Generator",
-    summary: "Create QR codes for websites, text, Wi-Fi, WhatsApp and contact cards, with custom colors and optional logos.",
-    description: "Create downloadable static QR codes for websites, text, Wi-Fi networks, WhatsApp messages and vCard contacts. Customize the colors, PNG size and logo in your browser without tracking links.",
+    summary: "Create QR codes for websites, text, Wi-Fi, WhatsApp and contact cards with custom colors and optional company or personal names.",
+    description: "Create downloadable static QR codes for websites, text, Wi-Fi networks, WhatsApp messages and vCard contacts. Customize colors, PNG size and an optional company or personal name in your browser without tracking links.",
     category: 'productivity',
     icon: QrCode,
-    keywords: ["qr", "barcode", "scan", "link", "url", "png", "poster", "wifi", "wi-fi", "whatsapp", "contact", "vcard", "business card", "logo", "colors"],
+    keywords: ["qr", "barcode", "scan", "link", "url", "png", "poster", "wifi", "wi-fi", "whatsapp", "contact", "vcard", "business card", "colors", "company name", "personal name", "caption"],
     component: lazy(() => import('@/pages/tools/QrCodeGenerator').then(m => ({ default: m.QrCodeGenerator }))),
   },
   {

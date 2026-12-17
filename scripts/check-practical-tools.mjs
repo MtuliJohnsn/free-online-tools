@@ -70,7 +70,7 @@ try {
  assert.equal(f.fittedImageSize(10000,10000,1600),null);
  const qr=QRCode.create('https://habari.uk',{errorCorrectionLevel:'M'});assert.ok(qr.modules.size>=21);
  assert.match(await QRCode.toDataURL('https://habari.uk',{width:384,margin:4}),/^data:image\/png;base64,/);
- // QR content modes, safe appearance and logo placement on actual QR matrices.
+ // QR content modes, safe appearance and quiet zones on actual QR matrices.
  const q=await import(pathToFileURL(resolve(temp,'qrTools.mjs')).href);
  const qFields={...q.initialQrFields};
  assert.equal(q.makeQrPayload('website',qFields).value,'https://habari.uk');
@@ -89,13 +89,20 @@ try {
  assert.equal(q.qrColorsReadable('#000000','#ffffff'),true);
  assert.equal(q.qrColorsReadable('#ffffff','#000000'),false);
  assert.equal(q.qrColorsReadable('#999999','#aaaaaa'),false);
+ const measureCaption = (text,fontSize) => Array.from(text).length * fontSize;
+ assert.equal(q.qrCaptionLayout('   ',384,measureCaption).height,0);
+ assert.equal(q.normalizeQrCaption('  Habari   Company  '),'Habari Company');
+ assert.equal(Array.from(q.normalizeQrCaption('🙂'.repeat(100))).length,80);
+ const shortCaption=q.qrCaptionLayout('HABARI',384,measureCaption);
+ assert.deepEqual(shortCaption.lines,['HABARI']);assert.ok(shortCaption.height>0);
+ const longCaption=q.qrCaptionLayout('ABCDEFGHIJKLMNOPQRSTUVWXYZ'.repeat(3),256,measureCaption);
+ assert.ok(longCaption.lines.length>1);
+ assert.equal(longCaption.lines.join(''),'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.repeat(3));
+ for(const line of longCaption.lines) assert.ok(measureCaption(line,longCaption.fontSize)<=256-2*longCaption.padding);
  for(const sample of ['https://habari.uk',contact,'WIFI:T:WPA;S:Guest;P:example;;','https://wa.me/15551234567?text=Hi','longer content '.repeat(30)]) {
    const m=QRCode.create(sample,{errorCorrectionLevel:'H'}).modules;
    const geom=q.qrGeometry(m.size,512);
    assert.ok(geom.offset>=4*geom.cell && 512-geom.offset-geom.span>=4*geom.cell);
-   const placement=q.qrLogoPlacement(m.size,m.reservedBit);
-   assert.ok(placement, 'a logo-safe area exists for sample');
-   for(let row=placement.row;row<placement.row+placement.cells;row++) for(let col=placement.col;col<placement.col+placement.cells;col++) assert.equal(m.reservedBit[row*m.size+col],0);
    assert.match(await QRCode.toDataURL(sample,{width:512,margin:4,errorCorrectionLevel:'H'}),/^data:image\/png;base64,/);
  }
  // Build real synthetic PDFs and verify merge order, extraction and rotation.

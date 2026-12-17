@@ -127,7 +127,7 @@ export function ContactPage() {
           {(!formAvailable || staticPage) ? (
             <div className="space-y-4">
               <h2 className="text-xl font-bold text-navy-900">Contact by email</h2>
-              <p className="text-slate-600">{formAvailable ? 'You can send your question or report by email. Enable JavaScript to use the online form.' : 'Online form submission is not configured. Send your question or report by email instead.'}</p>
+              <p className="text-slate-600">{formAvailable ? 'You can send your question or report by email. Enable JavaScript to use the online form.' : 'Send your question, correction or feature request to our support email. Include the affected page link and any non-sensitive example.'}</p>
               <a href="mailto:support@habari.uk" className="inline-flex rounded-lg bg-primary-700 px-5 py-3 font-semibold text-white">Email HABARI</a>
             </div>
           ) : status === 'success' ? (

@@ -1,5 +1,6 @@
 type ReviewedWorkflow = {
   title: string;
+  checked?: string;
   context: string;
   steps: string[];
   caution: string;
@@ -555,6 +556,152 @@ export const REVIEWED_WORKFLOWS: Record<string, ReviewedWorkflow> = {
         "Study scope supported by the abstract or original paper",
         "Citation count not treated as proof",
         "Unclear details marked as unknown"
+      ]
+    }
+  },
+  "microsoft-copilot": {
+    "title": "Draft a customer update without inventing promises",
+    "checked": "December 17, 2026",
+    "context": "Microsoft documents a prompt structure that separates the requested goal, background, source material and output expectations. Use a fictional short status update, then compare the draft against the supplied facts.",
+    "steps": [
+      "Open Copilot and paste the exercise. Provide the intended audience and tell it to use only the stated information.",
+      "Ask for a three-sentence update in a polite tone, with any unknown date explicitly left unconfirmed.",
+      "Compare the output with the exercise. Remove any promised delivery, time or compensation not present in the facts."
+    ],
+    "caution": "Do not connect workplace mail or files simply to try this exercise. Available features and data rules depend on account type.",
+    "sources": [
+      {
+        "label": "Microsoft: Writing prompts in Copilot",
+        "url": "https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-writing-prompts-in-microsoft-365-copilot"
+      }
+    ],
+    "exercise": {
+      "input": "Write a three-sentence email to a customer. The team received their repair request on Monday, a technician is reviewing it, and an appointment date has not been confirmed. Be courteous; do not promise a completion date or refund.",
+      "expected": "A courteous update includes the confirmed receipt and review status, describes the appointment as unconfirmed, and makes no new commitment.",
+      "checks": [
+        "Monday receipt and review preserved",
+        "No invented appointment or completion date",
+        "No promised refund or compensation"
+      ]
+    }
+  },
+  "quillbot": {
+    "title": "Compare a light edit with a stronger paraphrase",
+    "checked": "December 17, 2026",
+    "context": "QuillBot's documented paraphrasing modes make different levels of edits. A sample with a condition and a specific deadline makes it easy to see whether a rewrite keeps the intended meaning.",
+    "steps": [
+      "Paste the exercise into the paraphraser and pick an available mode focused on fluency.",
+      "Copy the result and try an available general rewriting mode. Compare the two versions with the original using a simple side-by-side note.",
+      "Highlight the deadline, amount and exception in each version. Keep only wording that preserves all three."
+    ],
+    "caution": "A rewrite can shift meaning. Do not use paraphrasing to disguise another person's work or bypass academic citation requirements; mode and usage limits may differ.",
+    "sources": [
+      {
+        "label": "QuillBot: Paraphraser workflow",
+        "url": "https://help.quillbot.com/hc/en-us/articles/35854222679319-How-to-use-the-Quillbot-Paraphraser"
+      },
+      {
+        "label": "QuillBot: Available paraphrasing modes",
+        "url": "https://help.quillbot.com/hc/en-us/articles/35854318883351-What-are-modes-in-the-Quillbot-Paraphraser-and-how-do-I-use-them"
+      }
+    ],
+    "exercise": {
+      "input": "The community workshop costs $15. Registration closes on Friday at noon, unless the twelve places sell out sooner. Rewrite in smoother language without changing the conditions.",
+      "expected": "Both the cost and deadline are unchanged; the earlier sell-out exception is retained. No additional reservation or refund policy is introduced.",
+      "checks": [
+        "$15 remains unchanged",
+        "Friday noon deadline retained",
+        "Twelve-place exception retained"
+      ]
+    }
+  },
+  "languagetool": {
+    "title": "Proofread a notice while preserving names and times",
+    "checked": "December 17, 2026",
+    "context": "LanguageTool's web editor offers writing suggestions including spelling, grammar and style. Review each suggestion independently instead of accepting every replacement.",
+    "steps": [
+      "Paste the fictional notice in the editor and select the appropriate English variant if offered.",
+      "Review the grammar and spelling suggestions one at a time; leave proper names and intentional vocabulary unchanged.",
+      "Read the corrected notice aloud, compare names and times with the source, and confirm the final sentence says what you mean."
+    ],
+    "caution": "Suggestions are not authoritative. An unfamiliar person's name or a regional spelling may be valid. Use fictional rather than sensitive text for evaluation.",
+    "sources": [
+      {
+        "label": "LanguageTool: Web editor and available integrations",
+        "url": "https://help.languagetool.org/hc/en-us/articles/39254499177623-How-to-use-and-install-LanguageTool"
+      },
+      {
+        "label": "LanguageTool: Editor features",
+        "url": "https://help.languagetool.org/hc/en-us/articles/39254517614999-What-is-the-LanguageTool-Editor"
+      }
+    ],
+    "exercise": {
+      "input": "The volunteers was asked to arrive at 8:30 am. Amina and Jo has the sign-in sheets. Please bring your own water bottle.",
+      "expected": "Fix the two subject–verb disagreements without changing the arrival time, names or instruction about water.",
+      "checks": [
+        "Subject–verb agreement corrected",
+        "Amina and Jo preserved",
+        "8:30 am and water instruction preserved"
+      ]
+    }
+  },
+  "veed": {
+    "title": "Check generated captions against a short recording",
+    "checked": "December 17, 2026",
+    "context": "VEED describes automatic caption generation from uploaded speech and export options for subtitle files. Use a recording you own, short enough to review word by word.",
+    "steps": [
+      "Record the fictional sentence below, including its amount and time, then upload the recording to a new editor project.",
+      "Generate captions using the language actually spoken. Play the sentence back slowly and correct names, numbers and timing in the subtitle panel.",
+      "If subtitle export is available on your plan, save an SRT and inspect its start/end times. HABARI's Subtitle to Transcript Converter can extract the text for a final comparison."
+    ],
+    "caution": "Recognition and timing can be inaccurate, especially with accents or background noise. Some export and translation options have usage limits; never upload someone else's recording without permission.",
+    "sources": [
+      {
+        "label": "VEED: Automatic subtitles",
+        "url": "https://support.veed.io/en/articles/11172739-how-to-add-subtitles-to-your-video-automatically"
+      },
+      {
+        "label": "VEED: SRT format and subtitle exports",
+        "url": "https://support.veed.io/en/articles/11884721-how-srt-files-work"
+      }
+    ],
+    "exercise": {
+      "input": "Record yourself saying: The library workshop starts at nine thirty on Tuesday. Entry is free, but bring two pencils. Create captions, then inspect them at normal playback speed.",
+      "expected": "The caption preserves Tuesday, 9:30, free entry and two pencils. It appears when the sentence is spoken, with no invented wording.",
+      "checks": [
+        "Time and day correct",
+        "Free entry and two pencils correct",
+        "Captions synchronized with speech"
+      ]
+    }
+  },
+  "photoroom": {
+    "title": "Evaluate a cutout before publishing a product photo",
+    "checked": "December 17, 2026",
+    "context": "Photoroom's web background remover separates the main subject from its original surroundings. Fine details such as handles, laces and translucent edges are good places to check the result.",
+    "steps": [
+      "Take your own photo of a mug with a visible handle against a busy background. Upload it to the background removal tool.",
+      "Inspect the handle opening, rim and base after removing the background. Try a simple neutral background if your intended marketplace requires one.",
+      "Download the result if available and compare it with the original at full size. Use HABARI's Image Compressor & Resizer only after checking that the cutout is accurate."
+    ],
+    "caution": "Do not use background removal to hide defects or misrepresent a product. Export limits and platform requirements may vary.",
+    "sources": [
+      {
+        "label": "Photoroom: Background Remover in the web app",
+        "url": "https://help.photoroom.com/en/articles/13713828-remove-the-background-of-a-photo-with-background-remover-web-app"
+      },
+      {
+        "label": "Photoroom: Restore or remove original background",
+        "url": "https://help.photoroom.com/en/articles/12990701-restore-or-remove-the-original-background-web-app"
+      }
+    ],
+    "exercise": {
+      "input": "Photograph a plain mug with a handle on a patterned table. Remove the background, keeping the entire mug and the hole inside its handle. Compare the cutout with the original.",
+      "expected": "The mug's silhouette and handle are intact, the hole is clear of unwanted background, and the item retains its real color and appearance.",
+      "checks": [
+        "Mug rim, handle and base intact",
+        "Handle opening clean",
+        "No misleading alteration to the product"
       ]
     }
   },

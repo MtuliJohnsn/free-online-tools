@@ -34,3 +34,12 @@ jobs:
 
       - name: Production build
         run: npm run build
+      
+      - name: Install browser smoke-test dependencies
+        run: npm install --no-save --package-lock=false playwright@1.66.0 jsqr@1.4.0 pngjs@5.0.0
+
+      - name: Install Chromium for browser tests
+        run: npx playwright install --with-deps chromium
+
+      - name: Desktop and mobile utility smoke tests
+        run: node scripts/check-browser.mjs

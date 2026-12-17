@@ -12,13 +12,18 @@ for(const path of ['/tools/pdf-to-image-converter','/tools/word-to-pdf-converter
 const guideSource=readFileSync('src/data/toolGuideDetails.ts','utf8');
 const guideSlugs=[...guideSource.matchAll(/^\s{2}['"]([a-z0-9-]+)['"]:\s*\{/gm)].map(m=>m[1]);
 assert.ok(guideSlugs.length>0,'No guide entries found');
-const titles=new Set();
+const titles=new Set(), descriptions=new Set();
+const publisher=readFileSync('dist/ads.txt','utf8').match(/^google\.com,\s*(pub-\d+),\s*DIRECT,\s*f08c47fec0942fa0\s*$/m)?.[1];
+assert.ok(publisher,'Missing Google ads.txt declaration');
+assert.match(readFileSync('src/lib/ads.ts','utf8'),new RegExp('ca-'+publisher));
 for(const [path,data] of Object.entries(routes)){
  const html=readFileSync(path==='/'?'dist/index.html':'dist'+path+'.html','utf8');
  const canonical=[...html.matchAll(/<link\b[^>]*rel="canonical"[^>]*href="([^"]+)"[^>]*>/gi)];
  assert.equal(canonical.length,1,path);
  assert.equal(canonical[0][1],origin+path,path);
  assert.ok(data.description.trim().length>40,path);
+ assert.ok(!descriptions.has(data.description),'Duplicate description: '+path); descriptions.add(data.description);
+ assert.match(html,new RegExp('name="google-adsense-account" content="ca-'+publisher+'"'),path+' publisher verification');
  const root = html.slice(html.indexOf('<div id="root">'));
  assert.match(root, /<main\b[^>]*id="main"/,path);
  assert.equal((root.match(/<h1\b/g)||[]).length,1,path+' must contain exactly one H1');
@@ -39,20 +44,21 @@ for(const [path,data] of Object.entries(routes)){
 }
 const reviewedGuideSource=readFileSync('src/data/reviewedAIWorkflows.ts','utf8');
 const reviewedGuideSlugs=[...reviewedGuideSource.matchAll(/^  ['"]?([a-z0-9-]+)['"]?: \{$/gm)].map(match=>match[1]);
-assert.equal(reviewedGuideSlugs.length,27,'Expected twenty-seven documentation-reviewed AI guides');
+assert.equal(reviewedGuideSlugs.length,32,'Expected thirty-two documentation-reviewed AI guides');
 const directoryHtml=readFileSync('dist/ai-tools.html','utf8');
-assert.match(directoryHtml,/Guides with reviewed documentation and exercises \(<!-- -->27<!-- -->\)/);
-assert.equal((directoryHtml.match(/Official sources and practice exercise/g)||[]).length,27,'Reviewed guide directory labels');
+assert.match(directoryHtml,/Guides with reviewed documentation and exercises \(<!-- -->32<!-- -->\)/);
+assert.equal((directoryHtml.match(/Official sources and practice exercise/g)||[]).length,32,'Reviewed guide directory labels');
 for(const slug of reviewedGuideSlugs){
  const path='/tools/'+slug;
  assert.ok(routes[path],path);
  const html=readFileSync('dist'+path+'.html','utf8');
  assert.match(html,/Official documentation<\/h3>/,path);
- assert.match(html,/Documentation checked December 16, 2026/,path);
+ assert.match(html,/Documentation checked (?:<!-- -->)?December (?:16|17), 2026/,path);
  assert.match(html,/Try a HABARI evaluation exercise/,path);
  assert.match(html,/0<!-- --> of <!-- -->[34]<!-- --> checks met/,path);
  assert.match(html,/Copy exercise/,path);
 }
+assert.match(readFileSync('dist/tools/qr-code-generator.html','utf8'),/company or personal name/i);
 assert.match(readFileSync('dist/robots.txt','utf8'),/Sitemap: https:\/\/habari\.uk\/sitemap\.xml/);
 // Check literal internal navigation targets in source and generated fallback HTML.
 function walk(dir) {
