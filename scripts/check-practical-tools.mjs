@@ -19,6 +19,7 @@ try {
  compile('src/lib/propertyTools.ts','propertyTools.mjs');
  compile('src/lib/personalFinanceTools.ts','personalFinanceTools.mjs');
  compile('src/lib/everydayPlus.ts','everydayPlus.mjs');
+ compile('src/lib/qrTools.ts','qrTools.mjs');
  const f=await import(pathToFileURL(resolve(temp,'practicalTools.mjs')).href);
  const {processPdfs}=await import(pathToFileURL(resolve(temp,'pdfTools.mjs')).href);
  const x=await import(pathToFileURL(resolve(temp,'expandedTools.mjs')).href);
@@ -69,6 +70,34 @@ try {
  assert.equal(f.fittedImageSize(10000,10000,1600),null);
  const qr=QRCode.create('https://habari.uk',{errorCorrectionLevel:'M'});assert.ok(qr.modules.size>=21);
  assert.match(await QRCode.toDataURL('https://habari.uk',{width:384,margin:4}),/^data:image\/png;base64,/);
+ // QR content modes, safe appearance and logo placement on actual QR matrices.
+ const q=await import(pathToFileURL(resolve(temp,'qrTools.mjs')).href);
+ const qFields={...q.initialQrFields};
+ assert.equal(q.makeQrPayload('website',qFields).value,'https://habari.uk');
+ assert.ok(q.makeQrPayload('website',{...qFields,website:'javascript:alert(1)'}).error);
+ assert.ok(q.makeQrPayload('website',{...qFields,website:'https://user:password@example.com'}).error);
+ assert.equal(q.makeQrPayload('text',{...qFields,text:' hello\nworld '}).value,' hello\nworld ');
+ assert.equal(q.makeQrPayload('wifi',{...qFields,ssid:'Cafe;East',wifiPassword:'P:a\\ss,word',hidden:true}).value,'WIFI:T:WPA;S:Cafe\\;East;P:P\\:a\\\\ss\\,word;H:true;;');
+ assert.equal(q.makeQrPayload('wifi',{...qFields,ssid:'Guest',security:'nopass',wifiPassword:'ignored'}).value,'WIFI:T:nopass;S:Guest;;');
+ assert.ok(q.makeQrPayload('wifi',{...qFields,ssid:'Private'}).error);
+ assert.equal(q.makeQrPayload('whatsapp',{...qFields,whatsappPhone:'+1 (555) 123-4567',whatsappMessage:'Hi & welcome!'}).value,'https://wa.me/15551234567?text=Hi%20%26%20welcome!');
+ assert.ok(q.makeQrPayload('whatsapp',{...qFields,whatsappPhone:'0123456789'}).error);
+ const contact=q.makeQrPayload('contact',{...qFields,given:'Jane',family:'Doe',company:'A;B, Co',email:'jane@example.com',phone:'+15551234567'}).value;
+ assert.equal(contact,'BEGIN:VCARD\r\nVERSION:3.0\r\nN:Doe;Jane;;;\r\nFN:Jane Doe\r\nORG:A\\;B\\, Co\r\nTEL;TYPE=CELL:+15551234567\r\nEMAIL;TYPE=INTERNET:jane@example.com\r\nEND:VCARD');
+ assert.ok(q.makeQrPayload('contact',{...qFields,given:'Jane',email:'bad'}).error);
+ assert.ok(q.makeQrPayload('text',{...qFields,text:'🙂'.repeat(400)}).error);
+ assert.equal(q.qrColorsReadable('#000000','#ffffff'),true);
+ assert.equal(q.qrColorsReadable('#ffffff','#000000'),false);
+ assert.equal(q.qrColorsReadable('#999999','#aaaaaa'),false);
+ for(const sample of ['https://habari.uk',contact,'WIFI:T:WPA;S:Guest;P:example;;','https://wa.me/15551234567?text=Hi','longer content '.repeat(30)]) {
+   const m=QRCode.create(sample,{errorCorrectionLevel:'H'}).modules;
+   const geom=q.qrGeometry(m.size,512);
+   assert.ok(geom.offset>=4*geom.cell && 512-geom.offset-geom.span>=4*geom.cell);
+   const placement=q.qrLogoPlacement(m.size,m.reservedBit);
+   assert.ok(placement, 'a logo-safe area exists for sample');
+   for(let row=placement.row;row<placement.row+placement.cells;row++) for(let col=placement.col;col<placement.col+placement.cells;col++) assert.equal(m.reservedBit[row*m.size+col],0);
+   assert.match(await QRCode.toDataURL(sample,{width:512,margin:4,errorCorrectionLevel:'H'}),/^data:image\/png;base64,/);
+ }
  // Build real synthetic PDFs and verify merge order, extraction and rotation.
  const doc=await PDFDocument.create();doc.addPage([100,150]);doc.addPage([200,300]);doc.addPage([300,450]);const bytes=await doc.save();
  const doc2=await PDFDocument.create();doc2.addPage([400,600]);const bytes2=await doc2.save();

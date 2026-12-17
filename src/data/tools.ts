@@ -406,11 +406,11 @@ const TOOLS: ToolDefinition[] = [
   {
     slug: 'qr-code-generator',
     name: "QR Code Generator",
-    summary: "Generate a scannable QR PNG from a URL or plain text without tracking links.",
-    description: "Generate a scannable QR PNG from a URL or plain text without tracking links. Includes a worked example, instructions and limitations.",
+    summary: "Create QR codes for websites, text, Wi-Fi, WhatsApp and contact cards, with custom colors and optional logos.",
+    description: "Create downloadable static QR codes for websites, text, Wi-Fi networks, WhatsApp messages and vCard contacts. Customize the colors, PNG size and logo in your browser without tracking links.",
     category: 'productivity',
     icon: QrCode,
-    keywords: ["qr", "barcode", "scan", "link", "url", "png", "poster"],
+    keywords: ["qr", "barcode", "scan", "link", "url", "png", "poster", "wifi", "wi-fi", "whatsapp", "contact", "vcard", "business card", "logo", "colors"],
     component: lazy(() => import('@/pages/tools/QrCodeGenerator').then(m => ({ default: m.QrCodeGenerator }))),
   },
   {
