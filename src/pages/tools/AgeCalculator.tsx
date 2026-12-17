@@ -22,7 +22,7 @@ export function AgeCalculator() {
   const birthError = birthDate && !parsedBirth
     ? 'Enter a valid birth date from 1900 onwards.'
     : parsedBirth && parsedAsOf && !result
-      ? 'The birth date must be before the comparison date.'
+      ? 'The birth date must not be after the comparison date.'
       : undefined;
   const asOfError = asOfDate && !parsedAsOf
     ? 'Enter a valid comparison date from 1900 onwards.'
@@ -47,6 +47,7 @@ export function AgeCalculator() {
         </Button>
       </div>
 
+      <p className="text-sm text-slate-600">Calendar months use the last available day when a month is shorter. For leap-day birthdays in non-leap years, this calculator uses February 28.</p>
       <div aria-live="polite">
         {result ? (
           <div className="space-y-6 animate-fade-in-up">

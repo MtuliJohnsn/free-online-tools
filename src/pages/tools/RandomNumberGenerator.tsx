@@ -50,6 +50,8 @@ export function RandomNumberGenerator() {
 
   function update<K extends keyof RandomSettings>(key: K, value: RandomSettings[K]) {
     setSettings((current) => ({ ...current, [key]: value }));
+    setResults(null);
+    setSubmitted(false);
   }
 
   function handleGenerate() {

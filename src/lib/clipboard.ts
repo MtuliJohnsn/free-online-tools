@@ -8,6 +8,7 @@ export async function copyText(text: string): Promise<boolean> {
     // Fall back to the selection-based copy below when the Clipboard API is blocked.
   }
 
+  const previous=document.activeElement instanceof HTMLElement?document.activeElement:null;
   const textarea = document.createElement('textarea');
   textarea.value = text;
   textarea.setAttribute('readonly', '');
@@ -21,5 +22,6 @@ export async function copyText(text: string): Promise<boolean> {
     return false;
   } finally {
     textarea.remove();
+    previous?.focus({preventScroll:true});
   }
 }

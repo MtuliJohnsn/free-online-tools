@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense, useEffect, useState, type ErrorInfo, type ReactNode } from 'react';
+import { Component, lazy, Suspense, useEffect, useRef, useState, type ErrorInfo, type ReactNode } from 'react';
 import { Layout } from '@/components/layout/Layout';
 import { toolRouteKind } from '@/data/routeKinds';
 import { useLocation } from '@/lib/router';
@@ -140,6 +140,8 @@ function BackToTop() {
 
 export default function App() {
   const { pathname } = useLocation();
+  const previousPath=useRef(pathname);
+  useEffect(()=>{if(previousPath.current!==pathname){previousPath.current=pathname;document.getElementById('main')?.focus({preventScroll:true});}},[pathname]);
   useEffect(() => {
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
     if (connection?.saveData || /(^|-)2g$|^3g$/.test(connection?.effectiveType ?? '')) return;

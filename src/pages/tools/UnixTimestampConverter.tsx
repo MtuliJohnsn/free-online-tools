@@ -20,9 +20,8 @@ export function UnixTimestampConverter() {
     return dateToTimestamp(dateInput, unit);
   }, [dateInput, unit]);
 
-  const nowMs = Date.now();
-
   function useNow() {
+    const nowMs=Date.now();
     const ts = unit === 's' ? Math.floor(nowMs / 1000) : nowMs;
     setTimestamp(String(ts));
   }

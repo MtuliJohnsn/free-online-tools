@@ -83,7 +83,7 @@ export function calculateAge(birth: CalendarDate, asOf: CalendarDate): AgeResult
   if (birthMs > asOfMs) return null;
 
   let totalMonths = (asOf.year - birth.year) * 12 + (asOf.month - birth.month);
-  if (asOf.day < birth.day) totalMonths -= 1;
+  if (utcMs(addMonthsClamped(birth,totalMonths)) > asOfMs) totalMonths -= 1;
   const anchor = addMonthsClamped(birth, totalMonths);
   const days = Math.round((asOfMs - utcMs(anchor)) / DAY_MS);
 
@@ -108,7 +108,7 @@ export function calculateAge(birth: CalendarDate, asOf: CalendarDate): AgeResult
 }
 
 export function calculatePercentOf(percent: number, value: number): number {
-  return (value * percent) / 100;
+  return value * (percent / 100);
 }
 
 export function calculateWhatPercent(part: number, whole: number): number | null {
@@ -124,7 +124,9 @@ export function calculatePercentChange(from: number, to: number): number | null 
 function calculateMonthlyPayment(principal: number, annualRatePercent: number, termMonths: number): number {
   const monthlyRate = annualRatePercent / 1200;
   if (monthlyRate === 0) return principal / termMonths;
-  return (principal * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -termMonths));
+  // Equivalent annuity formula, stable even for rates very close to zero.
+  const denominator=-Math.expm1(-termMonths*Math.log1p(monthlyRate));
+  return principal*(monthlyRate/denominator);
 }
 
 export function buildLoanSchedule(principal: number, annualRatePercent: number, termMonths: number): LoanResult {

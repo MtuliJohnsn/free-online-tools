@@ -24,7 +24,7 @@ function parsePercent(value: string): number | null {
 
 function validate(form: DiscountForm) {
   const price = form.price.trim() === '' ? null : Number(form.price);
-  if (price === null || !Number.isFinite(price) || price < 0) return { error: 'Enter the original price as a number of zero or more.' };
+  if (price === null || !Number.isFinite(price) || price < 0 || price>1e12) return { error: 'Enter the original price between zero and 1 trillion.' };
   const discount = parsePercent(form.discount);
   const secondDiscount = parsePercent(form.secondDiscount);
   const tax = parsePercent(form.tax);
