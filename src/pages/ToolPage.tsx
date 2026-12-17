@@ -23,6 +23,36 @@ const CATEGORY_HERO: Record<ToolDefinition['category'], { background: string; ic
 type ToolGuide = { intro: string; steps: string[]; example: string; note: string };
 
 const TOOL_GUIDES: Record<string, ToolGuide> = {
+  'resume-builder': {
+    intro: "Build a straightforward résumé for a specific job by organizing your contact details, relevant achievements, training and skills. The preview updates as you type.",
+    steps: ["Enter your name, professional headline and the contact details you want employers to see.","Write a concise summary targeted to the role. Add work entries with job title, dates and specific achievements.","Add relevant education and skills; verify every claim and remove outdated details.","Download the text version or open the print view and choose Save as PDF in your browser."],
+    example: "Write “Alex Morgan” as the name, “Customer service specialist” as the headline and “Handled scheduling for a team of six” in experience. Check that those exact details appear in the preview. Replace the example with truthful personal details before applying.",
+    note: "This is a manual résumé template, not AI writing or an applicant-tracking-system certification. The draft is not stored; download or print before leaving. Print and PDF options depend on your browser. Avoid unnecessary personal information such as identity numbers.",
+  },
+  'habit-tracker': {
+    intro: "Use a small number of realistic habits and record each day you complete them. The weekly view makes it easy to see where your routines fit into ordinary life.",
+    steps: ["Add a short habit name such as Read for 10 minutes.","Tap the square under each day when you complete that habit; tap again to undo.","Review each habit’s completed days and the total weekly progress.","Save the week to this browser if desired. To change weeks, choose a date and start a new week; this resets marks but keeps habit names."],
+    example: "Add Read and Organize desk. Complete Read on Monday and Tuesday, and Organize desk on Wednesday. Your tracker shows three completed habit-days out of fourteen possible.",
+    note: "Tracks one Monday–Sunday week and up to 20 habits. Starting a new week resets the day marks. Save explicitly to keep the current week in your browser; there is no backup, history, reminder or device sync.",
+  },
+  'grocery-list': {
+    intro: "Prepare a shopping list before leaving for the store and check items off as you find them. Quantity labels help you distinguish six apples from one bag of apples.",
+    steps: ["Enter each item and an optional quantity, then add it.","Check each item as you buy it; switch between All, To buy and Bought.","Clear bought items if you want to reuse the list for another trip.","Download a text checklist or save it explicitly to your current browser."],
+    example: "Add Apples with quantity 6, Milk with quantity 1 carton and Rice with quantity 1 kg. Mark Milk bought. The overview shows two still to buy and one bought.",
+    note: "Up to 100 items. The list does not fetch store prices, inventory or nutrition data. Saving is manual and device-local; downloads are plain text.",
+  },
+  'bill-splitter': {
+    intro: "Split an equal-share restaurant or group bill without losing track of rounding. The calculator adds an optional tip to the entered total and distributes the final cents evenly.",
+    steps: ["Enter the total bill amount including any tax or existing fees.","Choose the currency for display and an optional tip percentage.","Enter how many people will share the bill equally.","Check the total and individual amounts. When a cent cannot be divided evenly, follow the two displayed share amounts."],
+    example: "A $60.00 bill with a 15% tip totals $69.00, or $23.00 each for three people. A $10.00 bill without tip split three ways results in one person paying $3.34 and two paying $3.33.",
+    note: "Supports 1–100 people, 0–100% optional tip and amounts with two decimal places. Assumes equal shares, does not handle individual orders or convert currencies. Add tax or service fees before calculating and check whether a gratuity is already included.",
+  },
+  'math-practice': {
+    intro: "Build confidence with short rounds of whole-number arithmetic. Select one operation for targeted practice or mix the operations together, then try a fresh round.",
+    steps: ["Choose an operation and Easy or Challenge difficulty.","Start a round of ten random questions. Enter a whole-number answer and check it.","Read the immediate feedback. If your answer was incorrect, compare it with the shown correct answer.","Continue through all ten questions and review the final score. Begin another round to practice again."],
+    example: "For a question such as 6 × 7, enter 42. Correct answers increase the score by one. Seven correct answers in a ten-question round produce a score of 7/10 or 70%.",
+    note: "Random whole-number questions have no time limit. Division always has a whole-number answer and subtraction is nonnegative. Scores reflect this informal practice round only and are not saved.",
+  },
   'focus-timer': {
     intro: "Use a timed focus session to protect a block of work, then take a break before deciding whether to start again.",
     steps: ["Select Focus, Short break or Long break.","Choose a duration, then start the timer and work on one task.","Pause if interrupted or reset to begin again.","When the countdown reaches zero, choose your next session when ready."],
@@ -365,6 +395,11 @@ function getFallbackFaqs(tool: ToolDefinition): GuideFaq[] {
 }
 
 const PRACTICE: Record<string, { task: string; input: string; expected: string; next: string; nextLabel: string }> = {
+  'resume-builder': {"task":"Enter sample content and check the live preview.","input":"Name: Alex Morgan; headline: Customer service specialist; skills: Scheduling, spreadsheets.","expected":"The preview shows the name, headline and skills. Empty sections are omitted. The text download contains only the entered details.","next":"daily-task-planner","nextLabel":"Plan your job applications"},
+  'habit-tracker': {"task":"Set up two sample habits and check the weekly totals.","input":"Read: Monday and Tuesday. Organize desk: Wednesday.","expected":"Three out of fourteen habit-days completed. Read shows 2/7 and Organize desk shows 1/7.","next":"focus-timer","nextLabel":"Make time for a habit"},
+  'grocery-list': {"task":"Make a three-item sample shopping list.","input":"Apples (6), Milk (1 carton), Rice (1 kg). Mark Milk as bought.","expected":"Two items remain to buy, one is bought; To buy shows Apples and Rice.","next":"discount-calculator","nextLabel":"Check a store discount"},
+  'bill-splitter': {"task":"Check a split with an indivisible final cent.","input":"Amount: 10.00; tip: 0%; people: 3; currency: USD.","expected":"Total $10.00. One person pays $3.34, and two people pay $3.33. The shares add to exactly $10.00.","next":"percentage-calculator","nextLabel":"Work out another percentage"},
+  'math-practice': {"task":"Try an addition-only round.","input":"Operation: Addition; difficulty: Easy; complete ten questions.","expected":"Each question displays two positive whole numbers and a plus sign. Every answer receives feedback, and the final score is out of ten.","next":"flashcard-study","nextLabel":"Practice with your own flashcards"},
   'focus-timer': { task: "Try a short focus session.", input: "Focus mode, session length 1 minute.", expected: "After one minute, the timer shows 00:00 and the completed focus count is one.", next: "daily-task-planner", nextLabel: "Plan your next tasks" },
   'flashcard-study': { task: "Create two cards and repeat the one you miss.", input: "Largest planet | Jupiter\n7 × 8 | 56", expected: "Mark the first known, then the second Study again. One card remains. Mark it known to complete the deck.", next: "focus-timer", nextLabel: "Start a focused study session" },
   'typing-speed-test': { task: "Try the everyday passage and correct any mistakes before finishing.", input: "Select Everyday and type the entire displayed passage.", expected: "At completion the progress count equals the passage length; if every character matches, accuracy is 100%.", next: "flashcard-study", nextLabel: "Practise with flashcards" },

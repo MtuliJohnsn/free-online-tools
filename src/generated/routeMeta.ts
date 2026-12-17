@@ -1,6 +1,26 @@
 /** HTML metadata for public routes listed in sitemap.xml. Keep in sync when routes change. */
 export interface RouteMetadata { title: string; description: string }
 export const routeMeta: Record<string, RouteMetadata> = {
+  "/tools/resume-builder": {
+    "title": "Resume Builder — Free Online Tool | HABARI",
+    "description": "Create a clean résumé with a live preview, text download and printable PDF view. Free, no account needed."
+  },
+  "/tools/habit-tracker": {
+    "title": "Weekly Habit Tracker — Free Online Tool | HABARI",
+    "description": "Track habits across a seven-day week, see progress and optionally save your current week on this device. Free, no account needed."
+  },
+  "/tools/grocery-list": {
+    "title": "Grocery List Maker — Free Online Tool | HABARI",
+    "description": "Make a shopping checklist with quantities, mark items bought, download your list and optionally save it locally. Free, no account needed."
+  },
+  "/tools/bill-splitter": {
+    "title": "Bill Splitter & Tip Calculator — Free Online Tool | HABARI",
+    "description": "Divide a shared bill and optional tip into fair per-person amounts, including leftover cents. Free, no account needed."
+  },
+  "/tools/math-practice": {
+    "title": "Math Practice Quiz — Free Online Tool | HABARI",
+    "description": "Practice addition, subtraction, multiplication and division in ten-question rounds with immediate feedback. Free, no account needed."
+  },
   "/tools/focus-timer": {
     "title": "Focus & Break Timer — Free Online Tool | HABARI",
     "description": "Run adjustable focus and break sessions with pause, resume and a completed-session count. Free, no account needed."

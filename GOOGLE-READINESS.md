@@ -54,3 +54,7 @@ Eight additional provider guides—Grammarly, Notion AI, LM Studio, Midjourney, 
 ## Four free practice and planning utilities
 
 Focus & Break Timer, Flashcard Study Tool, Typing Speed & Accuracy Test and Daily Task Planner are browser-based tools with original examples and no AI API, account, or external processing. Deck and planner saving is explicit, local-only, and removable; no automatic cross-device sync. Timer and practice progress reset on page exit. The utilities are intended to support real work and learning, not artificial time-on-site. Monitor anonymized aggregate engagement before claiming traffic or retention improvements. The four routes are in the sitemap and homepage/directory. Automated tests cover calculation, card parsing and repeat-queue behavior, score metrics, and planner validation.
+
+## Five everyday utilities
+
+Résumé Builder, Weekly Habit Tracker, Grocery List Maker, Bill Splitter & Tip Calculator and Math Practice Quiz run in the browser without external processing or API keys. The résumé template is manual and exports text or opens a browser print view. Explicitly saved shopping lists and habit weeks are local-only and removable; one week at a time. The bill splitter distributes rounding cents exactly; math practice generates whole-number questions with feedback. Each tool has a specific worked exercise, instructions, limitations, FAQs and sitemap metadata. No claim of AdSense approval or improved retention is made.
