@@ -264,8 +264,8 @@ export function AIToolsPage() {
         <label className="mt-5 flex cursor-pointer items-start gap-3 rounded-xl border border-violet-100 bg-white p-4">
           <input type="checkbox" checked={reviewedOnly} onChange={event => setReviewedOnly(event.target.checked)} className="mt-1 h-4 w-4 accent-violet-700" />
           <span>
-            <span className="block font-semibold text-slate-900">Guides with reviewed documentation and exercises ({REVIEWED_COUNT})</span>
-            <span className="mt-1 block text-sm text-slate-600">Find guides with official help links and a practice task you can score yourself.</span>
+            <span className="block font-semibold text-slate-900">Guides with reviewed sources and exercises ({REVIEWED_COUNT})</span>
+            <span className="mt-1 block text-sm text-slate-600">Find guides with provider sources and an original practice task, plus an archived migration guide where service access is unverified.</span>
           </span>
         </label>
 
@@ -295,7 +295,7 @@ export function AIToolsPage() {
                 <div className="mt-4 flex items-center gap-2 text-xs font-semibold text-emerald-700">
                   <Check className="h-4 w-4" /> {tool.access}
                 </div>
-                {Object.prototype.hasOwnProperty.call(REVIEWED_WORKFLOWS, tool.slug) && <p className="mt-3 flex items-center gap-2 text-xs font-semibold text-violet-700"><BookOpen className="h-4 w-4" aria-hidden="true" /> Official sources and practice exercise</p>}
+                {Object.prototype.hasOwnProperty.call(REVIEWED_WORKFLOWS, tool.slug) && <p className="mt-3 flex items-center gap-2 text-xs font-semibold text-violet-700"><BookOpen className="h-4 w-4" aria-hidden="true" /> {REVIEWED_WORKFLOWS[tool.slug]?.archive ? 'Archived guide and migration exercise' : 'Provider sources and practice exercise'}</p>}
                 <Link to={tool.guideUrl} className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-slate-950 to-violet-950 px-4 py-3 text-sm font-bold text-white shadow-md shadow-violet-200/60 transition hover:from-violet-700 hover:to-indigo-700 focus:outline-none focus:ring-4 focus:ring-violet-200">
                   Read {tool.name} guide <ArrowRight className="h-4 w-4" />
                 </Link>

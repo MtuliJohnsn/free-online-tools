@@ -45,16 +45,22 @@ for(const [path,data] of Object.entries(routes)){
 }
 const reviewedGuideSource=readFileSync('src/data/reviewedAIWorkflows.ts','utf8');
 const reviewedGuideSlugs=[...reviewedGuideSource.matchAll(/^  ['"]?([a-z0-9-]+)['"]?: \{$/gm)].map(match=>match[1]);
-assert.equal(reviewedGuideSlugs.length,54,'Expected fifty-four documentation-reviewed AI guides');
+assert.equal(reviewedGuideSlugs.length,100,'Expected one hundred source-reviewed AI guide workflows');
 const directoryHtml=readFileSync('dist/ai-tools.html','utf8');
-assert.match(directoryHtml,/Guides with reviewed documentation and exercises \(<!-- -->54<!-- -->\)/);
-assert.equal((directoryHtml.match(/Official sources and practice exercise/g)||[]).length,54,'Reviewed guide directory labels');
+assert.match(directoryHtml,/Guides with reviewed sources and exercises \(<!-- -->100<!-- -->\)/);
+assert.equal((directoryHtml.match(/Provider sources and practice exercise/g)||[]).length,99,'Provider source guide directory labels');
+assert.equal((directoryHtml.match(/Archived guide and migration exercise/g)||[]).length,1,'Archived migration guide directory label');
 for(const slug of reviewedGuideSlugs){
  const path='/tools/'+slug;
  assert.ok(routes[path],path);
  const html=readFileSync('dist'+path+'.html','utf8');
- assert.match(html,/Official documentation<\/h3>/,path);
- assert.match(html,/Documentation checked (?:<!-- -->)?December (?:16|17), 2026/,path);
+ assert.match(html,slug==='playht'?/Third-party availability report<\/h3>/:/Official documentation and provider sources<\/h3>/,path);
+ assert.match(html,/(?:Provider sources|Third-party source) checked (?:<!-- -->)?December (?:16|17), 2026/,path);
+ assert.match(html,/HABARI Editorial Team/,path);
+ if(slug==='playht'){
+  assert.match(html,/Current access is unverified/);
+  assert.doesNotMatch(html,/>Visit PlayHT /);
+ }
  assert.match(html,/Try a HABARI evaluation exercise/,path);
  assert.match(html,/0<!-- --> of <!-- -->[34]<!-- --> checks met/,path);
  assert.match(html,/Copy exercise/,path);
@@ -88,6 +94,7 @@ for(const guide of learningGuides){
  for(const [slug] of guide.tools)assert.ok(readFileSync('dist/tools/'+slug+'.html','utf8').includes('href="'+path+'"'),path+' missing crosslink from '+slug);
 }
 assert.equal(Object.keys(routes).filter(path=>path.startsWith('/guides/')).length,learningGuides.length,'Only complete guides may be public');
+for(const guide of learningGuides) assert.match(readFileSync('dist/guides/'+guide.slug+'.html','utf8'),/HABARI Editorial Team/,guide.slug);
 console.log('Editorial guide content checks passed for '+learningGuides.length+' articles');
 
 // Editorial triage is deliberately non-destructive. This is an approximate visible
@@ -110,6 +117,8 @@ const editorialTriage=Object.keys(routes).filter(path=>path.startsWith('/tools/'
 console.log('Editorial triage (AI guides, approximate visible words; not an automatic deletion list):');
 for(const row of editorialTriage)if(row.words<600||!row.documented)console.log(row.path+' | '+row.words+' approximate words | '+(row.documented?'documentation reviewed':'needs documentation review'));
 console.log('AI guide candidates under 600 approximate words: '+editorialTriage.filter(row=>row.words<600).length+' of '+editorialTriage.length);
+assert.equal(editorialTriage.length,100,'Preserve all AI guide routes');
+assert.equal(editorialTriage.filter(row=>row.words<600).length,0,'Internal editorial triage target, not an AdSense word-count requirement');
 
 // Check literal internal navigation targets in source and generated fallback HTML.
 function walk(dir) {

@@ -54,7 +54,7 @@ This branch proposes thirty full-length guides in seven editorial batches. They 
 
 ## Existing pages and pruning
 
-A public URL count is not an article count. The existing 82 utilities, 100 third-party AI guides and 10 top-level pages have different purposes. Do not indiscriminately remove interactive tools, legal pages, directories or the Free Movies guide. First assess the 46 AI guides not labeled as documentation-reviewed: evaluate substantive original workflow, provider source links, distinct task examples, duplicate content and current claims. Improve useful guide pages; only propose unpublishing confirmed placeholders or thin duplicates, with a URL-by-URL rationale and redirect/noindex plan where appropriate. The current sprint does not unpublish any route.
+A public URL count is not an article count. The existing 82 utilities, 100 third-party AI guides and 10 top-level pages have different purposes. Do not indiscriminately remove interactive tools, legal pages, directories or the Free Movies guide. The Phase 8 proposed patch adds distinct workflows and independently checkable fictional exercises to the remaining 46 guides. The draft has 99 guides with first-party provider sources and one archived PlayHT migration guide with a third-party shutdown report and explicit unverified availability. All 100 remain accessible. The internal target is at least 600 approximate visible words per AI guide, not a Google requirement or a measure of originality. Human review of all exercises, facts, provider links and useful substance remains necessary. Only propose unpublishing confirmed placeholders or thin duplicates with a URL-by-URL rationale and redirect/noindex plan. The current sprint does not unpublish any route.
 
 ## Launch and approval gates
 

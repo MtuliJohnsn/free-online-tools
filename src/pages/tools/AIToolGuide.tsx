@@ -618,14 +618,15 @@ const GUIDES: Record<string, Guide> = {
   'playht': {
     name: 'PlayHT',
     url: 'https://play.ht',
-    overview: 'PlayHT is a text-to-speech platform for generating natural-sounding voice content. This guide explains where it can fit into a practical workflow and what to review before depending on its output.',
-    bestFor: 'Text-to-speech and audio narration.',
-    workflow: ['Choose the relevant audio workflow and prepare the script, musical brief or source material.', 'Generate a preview, listen closely and adjust pronunciation, pacing, sound or arrangement.', 'Check voice permissions, music rights and the provider\'s current commercial-use terms before publishing or monetizing.'],
-    strengths: ['Purpose-built audio or voice workflow', 'Useful for creating and refining audio drafts', 'Can support creator and production tasks'],
+    overview: 'PlayHT was a hosted text-to-speech service. A shutdown has been reported; HABARI could not verify current service availability directly. This archive preserves the existing guide URL and helps readers plan a migration rather than directing them to assume the old service is operational.',
+    bestFor: 'Reviewing archived text-to-speech projects, backups and migration requirements.',
+    accessNotes: 'Current first-party availability was not confirmed on December 17, 2026. Do not purchase access or enter credentials through unofficial sites claiming to restore the service.',
+    workflow: ['List the original scripts, locally saved audio and evidence of voice permissions.', 'Review documented features and terms of an alternative with a small fictional script; compare the actual result against your requirements.', 'Test error handling and an export before authorizing any replacement integration.'],
+    strengths: ['Preserves a familiar reference URL for existing readers', 'Provides a migration inventory and acceptance checklist', 'Explains uncertainty without implying live access'],
     questions: [
-      { question: 'Can I use generated audio in monetized content?', answer: 'Check the current plan and license terms for the specific audio, voice and use case before monetizing.' },
-      { question: 'Can I imitate or clone someone\'s voice?', answer: 'Only use voice cloning or likeness features when you have the person\'s explicit authorization and comply with applicable laws and platform rules.' },
-      { question: 'Are generations unlimited?', answer: 'Credits, minutes, downloads and commercial rights can vary by plan. Confirm current limits with the provider.' }
+      { question: 'Can I generate audio with PlayHT now?', answer: 'A shutdown has been reported, and current first-party access has not been confirmed. Do not assume that generation or account recovery works.' },
+      { question: 'Can I recover an old recording?', answer: 'Check your authorized local backups first. Recovery from a retired service is not guaranteed.' },
+      { question: 'Can I reuse a voice on a different service?', answer: 'Review actual voice permissions and the new provider terms before transferring or reusing any voice material.' }
     ]
   },
   'aiva': {
@@ -1345,7 +1346,7 @@ function getPracticalExample(slug: string): PracticalExample {
     languagetool: { task: 'Proofread a multilingual customer notice', prompt: 'Review this [language] notice for grammar, spelling, punctuation and consistency. Preserve the intended meaning and regional vocabulary. Explain each substantive correction and flag wording that may be ambiguous. Text: [notice]', review: 'Have a fluent human review regional usage and legal or technical wording. Do not accept automated corrections to names, product terms or quoted material without checking.' },
     writesonic: { task: 'Prepare a search-focused article outline', prompt: 'Create an outline for an original article answering [specific reader question]. Define the intended reader, search intent, a useful angle, section headings, examples to include and primary sources to consult. Do not invent keyword volume, rankings or citations.', review: 'Check search intent against actual search results and validate facts with primary sources. Add first-hand examples and remove repetitive sections written only to repeat keywords.' },
     'murf-ai': { task: 'Produce narration for a training slide deck', prompt: 'Write voiceover narration for a [number]-slide training deck about [topic]. Keep each slide’s narration under [time] seconds, use plain language, include pronunciation notes for specialist terms and mark pauses between sections.', review: 'Listen alongside the slides. Correct pronunciation, pacing and emphasis, check that narration matches on-screen content, and confirm voice and commercial-use permissions.' },
-    playht: { task: 'Create an accessible audio version of an announcement', prompt: 'Prepare a spoken version of this public announcement for clear listening. Use short sentences, expand uncommon abbreviations, write numbers as they should be spoken and include pronunciation guidance for names. Announcement: [approved text]', review: 'Listen to the full recording, check names and numbers carefully, assess intelligibility at normal speed, and confirm consent and rights for the selected voice.' },
+    playht: { task: 'Inventory an archived narration project', prompt: 'List the original script, local audio backup, export format, voice permission and any missing items for this fictional speech project. Identify what a replacement service must support. Do not request credentials or upload a voice sample.', review: 'Check that each recovered item is actually present and each missing item remains marked unknown. Confirm permissions before transferring a project.' },
     aiva: { task: 'Develop a background-score brief for a short film', prompt: 'Propose an instrumental score brief for a [duration]-minute film scene about [scene]. Describe the emotional arc, tempo changes, instrumentation, transitions and moments that should remain quiet. Avoid referencing a specific living composer or existing soundtrack.', review: 'Check that the music supports rather than obscures dialogue, review the generated arrangement, and confirm the current license covers the intended distribution and monetization.' },
     udio: { task: 'Explore an original song concept', prompt: 'Develop an original song concept about [theme] in a broad [genre] direction. Suggest a mood, tempo range, instrumentation and a verse-chorus structure. Write fresh lyrics using these ideas: [ideas]; do not imitate a named artist or existing song.', review: 'Listen for unintended similarity, unwanted vocal artifacts and lyrical errors. Check platform terms, rights and disclosure requirements before release or monetization.' },
     replit: { task: 'Prototype a small task-tracking web app', prompt: 'Plan a simple task tracker with task title, due date, status and a filter for completed items. First explain the file structure and data model, then implement the smallest working version. Include validation, empty states and tests; do not add authentication or external services unless requested.', review: 'Run the app and tests, inspect generated files, validate inputs and test empty and invalid states. Never expose API keys; review dependencies and deployment settings before publishing.' },
@@ -1499,7 +1500,7 @@ export function AIToolGuide() {
   const learningGuides=LEARNING_GUIDE_INDEX.filter(guide=>guide.tools.some(([toolSlug])=>toolSlug===slug));
 
   useDocumentMeta({
-    title: guide ? `${name} AI Tool Guide: Uses and How to Get Started` : 'AI Tool Guide',
+    title: guide ? (reviewed?.archive ? `${name} Archive and Migration Guide` : `${name} AI Tool Guide: Uses and How to Get Started`) : 'AI Tool Guide',
     description: guide?.overview ?? 'Explore HABARI AI tool guides to learn what each service does, how to get started and what to check before using it.',
   });
 
@@ -1513,6 +1514,7 @@ export function AIToolGuide() {
         <nav aria-label="Guide breadcrumb" className="flex flex-wrap items-center gap-2 text-xs font-semibold text-indigo-100"><Link to="/ai-tools" className="hover:text-white hover:underline">AI directory</Link><span aria-hidden="true">/</span><span aria-current="page">{navigation?.category??'Independent guide'}</span></nav>
         <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-5xl">{name}</h1>
         <p className="mt-3 max-w-2xl leading-7 text-slate-300">{guide.bestFor}</p>
+        <p className="mt-3 text-sm text-indigo-100">By <Link to="/about" className="font-semibold underline">HABARI Editorial Team</Link></p>
       </header>
 
       {navigation&&<nav aria-label="Related guides and free tools" className="habari-paper rounded-2xl p-5 sm:p-6">
@@ -1537,7 +1539,7 @@ export function AIToolGuide() {
 
       <p className="text-sm leading-6 text-slate-600">Independent educational guide, not an endorsement or a live pricing comparison. Features and terms may change.</p>
       <section>
-        <div className="flex items-center gap-2"><ListChecks className="h-5 w-5 text-violet-700" /><h2 className="text-xl font-bold text-slate-900">How to use {name}</h2></div>
+        <div className="flex items-center gap-2"><ListChecks className="h-5 w-5 text-violet-700" /><h2 className="text-xl font-bold text-slate-900">{reviewed?.archive ? 'How to plan a migration' : 'How to use ' + name}</h2></div>
         <ol className="mt-4 space-y-3">
           {guide.workflow.map((step, index) => <li key={step} className="flex gap-3 rounded-xl border border-slate-200 p-4"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-violet-100 text-sm font-bold text-violet-800">{index + 1}</span><span className="leading-7 text-slate-700">{step}</span></li>)}
         </ol>
@@ -1570,9 +1572,9 @@ export function AIToolGuide() {
               {reviewed.steps.map(step => <li key={step}>{step}</li>)}
             </ol>
             <p className="mt-4 rounded-lg bg-amber-50 p-3 text-sm leading-6 text-amber-950"><strong>Before you rely on the result:</strong> {reviewed.caution}</p>
-            <h3 className="mt-5 font-semibold text-slate-900">Official documentation</h3>
+            <h3 className="mt-5 font-semibold text-slate-900">{reviewed.archive ? 'Third-party availability report' : 'Official documentation and provider sources'}</h3>
             <ul className="mt-2 space-y-2">{reviewed.sources.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-violet-700 hover:underline">{source.label}<ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" /></a></li>)}</ul>
-            <p className="mt-3 text-xs leading-5 text-slate-500">Documentation checked {reviewed.checked ?? 'December 16, 2026'}. Feature availability may vary; this is not a claim of hands-on provider testing.</p>
+            <p className="mt-3 text-xs leading-5 text-slate-500">{reviewed.archive ? 'Third-party source checked ' : 'Provider sources checked '}{reviewed.checked ?? 'December 16, 2026'}. Feature availability may vary; this is not a claim of hands-on provider testing.</p>
           </section>
           <GuideExercise key={slug} exercise={reviewed.exercise} />
         </>
@@ -1615,10 +1617,10 @@ export function AIToolGuide() {
         <div className="flex items-start gap-3"><ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" /><div><h2 className="font-bold text-amber-950">Check AI-generated results</h2><p className="mt-1 text-sm leading-6 text-amber-900">AI outputs can be incomplete or incorrect. Verify important facts, review generated media and code, and check the provider’s terms before publishing or relying on results.</p></div></div>
       </aside>
 
-      <div className="flex flex-col gap-3 border-t border-slate-200 pt-6 sm:flex-row sm:items-center sm:justify-between">
+      {reviewed?.archive ? <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-amber-950"><h2 className="font-bold">Archived guide</h2><p className="mt-1 text-sm">Current access is unverified. <Link to="/ai-tools" className="font-semibold underline">Compare other AI services</Link> before choosing a replacement.</p></div> : <div className="flex flex-col gap-3 border-t border-slate-200 pt-6 sm:flex-row sm:items-center sm:justify-between">
         <div><h2 className="font-bold text-slate-900">Ready to try {name}?</h2><p className="mt-1 text-sm text-slate-600">Open the provider’s official website in a new tab.</p></div>
         <a href={guide.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-700 px-5 py-3 font-bold text-white transition hover:bg-indigo-800">Visit {name} <ExternalLink className="h-4 w-4" /><ArrowUpRight className="h-4 w-4" /></a>
-      </div>
+      </div>}
 
       <nav aria-label="More HABARI tools" className="flex flex-wrap gap-x-6 gap-y-2 border-t border-slate-200 pt-5 text-sm font-semibold text-violet-700">
         <Link to="/ai-tools" className="hover:underline">Browse all AI tools</Link>

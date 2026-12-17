@@ -47,7 +47,7 @@ function GuideArticle({ guide }: { guide: LearningGuide }) {
         <nav aria-label="Guide breadcrumb" className="text-sm text-indigo-100"><Link to="/guides" className="underline">Learning guides</Link><span aria-hidden="true"> / </span>{guide.category}</nav>
         <h1 className="mt-4 max-w-4xl text-3xl font-extrabold tracking-tight sm:text-5xl">{guide.title}</h1>
         <p className="mt-3 max-w-3xl leading-7 text-slate-200">{guide.description}</p>
-        <p className="mt-5 text-sm text-indigo-100">HABARI · About {Math.ceil(wordCount(guide) / 220)} min read · Documentation consulted December 17, 2026</p>
+        <p className="mt-5 text-sm text-indigo-100">By <Link to="/about" className="font-semibold underline">HABARI Editorial Team</Link> · About {Math.ceil(wordCount(guide) / 220)} min read · Documentation consulted December 17, 2026</p>
       </header>
       <div className="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_17rem]">
         <article className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 leading-8 text-slate-700 sm:p-8">
@@ -65,7 +65,7 @@ function GuideArticle({ guide }: { guide: LearningGuide }) {
           <section className="mt-9 border-t border-slate-200 pt-6" aria-labelledby="source-title">
             <h2 id="source-title" className="text-xl font-bold text-navy-900">Sources and further reading</h2>
             <ul className="mt-3 space-y-2">{guide.sources.map(([label, url]) => <li key={url}><a className="break-words text-indigo-700 underline" href={url}>{label}</a></li>)}</ul>
-            <p className="mt-5 text-sm leading-6 text-slate-600">Prepared for HABARI. Examples are for practice and have not been presented as personal experience or measured performance. To suggest a correction, <Link to="/contact" className="text-indigo-700 underline">contact HABARI</Link> with this guide’s title and the relevant detail.</p>
+            <p className="mt-5 text-sm leading-6 text-slate-600">Prepared by the HABARI Editorial Team. Examples are for practice and have not been presented as personal experience or measured performance. To suggest a correction, <Link to="/contact" className="text-indigo-700 underline">contact HABARI</Link> with this guide’s title and the relevant detail.</p>
           </section>
         </article>
         <aside className="space-y-5 lg:sticky lg:top-24">

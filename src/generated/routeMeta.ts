@@ -562,8 +562,8 @@ export const routeMeta: Record<string, RouteMetadata> = {
     "description": "Murf AI: independent AI service guide. A voice-generation platform for producing narration and voiceovers from text."
   },
   "/tools/playht": {
-    "title": "PlayHT — AI Tool Guide | HABARI",
-    "description": "PlayHT: independent AI service guide. A text-to-speech platform for generating natural-sounding voice content."
+    "title": "PlayHT Archive and Migration Guide | HABARI",
+    "description": "PlayHT archive: reported shutdown, current availability unverified, and a practical speech-project migration checklist."
   },
   "/tools/aiva": {
     "title": "AIVA — AI Tool Guide | HABARI",
