@@ -54,7 +54,7 @@ try {
  await audit(mobile,[...mainRoutes,...utilities],true);
  await audit(desktop,[...mainRoutes,...utilities]);
  console.log('Browser page render checks passed:',checked.length,'page/viewport combinations;',utilities.length,'utilities at mobile and desktop widths');
- // Surface mobile overflow with actionable paths without masking runtime tests.
+ // Reject mobile page-wide overflow and inspect the named routes.
  assert.deepEqual(overflow,[],'Mobile viewport overflow; inspect named routes');
  const page=await desktop.newPage();
  const runtimeErrors=[];
@@ -155,6 +155,16 @@ try {
  await navigation.getByLabel('Company or personal name (optional)',{exact:true}).fill('Mobile name');
  await navigation.getByRole('img',{name:'Generated QR code with name: Mobile name'}).waitFor();
  console.log('Mobile menu, tool directory search and navigation passed');
+ await navigation.goto(BASE+'/tools/habit-tracker');
+ await navigation.getByTestId('habari-interactive-tool').waitFor();
+ await navigation.getByLabel('New habit',{exact:true}).fill('Sample walk');
+ await navigation.getByRole('button',{name:'Add habit'}).click();
+ const habitCheck=navigation.getByRole('button',{name:/Sample walk, Mon/});
+ await habitCheck.click();
+ assert.equal(await habitCheck.getAttribute('aria-pressed'),'true');
+ const mobileHabitLayout=await navigation.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,tableWidth:document.querySelector('[aria-label="Weekly habit table"]')?.clientWidth}));
+ assert.ok(mobileHabitLayout.scroll<=mobileHabitLayout.width+4 && mobileHabitLayout.tableWidth<=mobileHabitLayout.width,'Populated habit table must not extend beyond the mobile viewport');
+ console.log('Mobile habit tracking and contained table passed');
  await mobile.close();await desktop.close();
 } finally {
  await browser?.close();

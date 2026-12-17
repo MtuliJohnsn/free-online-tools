@@ -165,9 +165,7 @@ export function FreeMoviesPage() {
                       <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white backdrop-blur">
                         <Clapperboard className="h-6 w-6" aria-hidden="true" />
                       </span>
-                      <span className="rounded-full border border-white/20 bg-black/20 px-3 py-1 text-xs font-semibold text-white/90">
-                        PICK YOUR PLATFORM
-                      </span>
+                      
                     </div>
                   </div>
                   <div className="flex flex-1 flex-col p-6">
@@ -212,7 +210,14 @@ export function FreeMoviesPage() {
           <div className="flex items-start gap-3">
             <ShieldCheck className="mt-0.5 h-6 w-6 shrink-0 text-success-600" aria-hidden="true" />
             <div>
-              <h3 className="font-bold text-navy-900">Watch safely and legally</h3>
+              <h3 className="font-bold text-navy-900">Choose an official free option</h3>
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-600">
+                <li>For instant streaming, start with an ad-supported service and check how it labels paid rentals or subscriptions.</li>
+                <li>If you have a participating library card, check Kanopy or Hoopla for borrowing limits and regional availability.</li>
+                <li>For YouTube, open its movies catalog and select a title from the free collection rather than a paid rental. <a href="https://support.google.com/youtube/answer/16618963" target="_blank" rel="noopener noreferrer" className="font-semibold underline">YouTube’s official free-movies information</a> explains where the collection is offered.</li>
+                <li>Check the rights statement on each archive item; a file being available online does not establish permission to download or redistribute it.</li>
+              </ul>
+              <h3 className="mt-5 font-bold text-navy-900">Watch safely and legally</h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
                 HABARI does not host, upload, or stream movies. We provide links to third-party services. Always use their official websites,
                 check availability in your country, and review their terms before creating an account.
