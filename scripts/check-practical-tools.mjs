@@ -15,6 +15,7 @@ try {
  compile('src/lib/expandedTools.ts','expandedTools.mjs');
  compile('src/lib/imagePdf.ts','imagePdf.mjs');
  compile('src/lib/engagementTools.ts','engagementTools.mjs');
+ compile('src/lib/everydayTools.ts','everydayTools.mjs');
  const f=await import(pathToFileURL(resolve(temp,'practicalTools.mjs')).href);
  const {processPdfs}=await import(pathToFileURL(resolve(temp,'pdfTools.mjs')).href);
  const x=await import(pathToFileURL(resolve(temp,'expandedTools.mjs')).href);
@@ -127,6 +128,39 @@ try {
  assert.deepEqual(z.summarizeTasks(tasks),{total:2,done:1,remaining:1});
  assert.deepEqual(z.parseSavedTasks(JSON.stringify([tasks[0],tasks[0]])),[]);
  assert.deepEqual(z.parseSavedTasks('bad json'),[]);
+ const y=await import(pathToFileURL(resolve(temp,'everydayTools.mjs')).href);
+ const draft={...y.EMPTY_RESUME,name:'Alex Morgan',headline:'Customer service',skills:'Scheduling'};
+ assert.equal(y.resumeText(draft),'Alex Morgan\nCustomer service\n\nSKILLS\nScheduling\n');
+ assert.deepEqual(y.resumeSections(draft),[{title:'Skills',content:'Scheduling'}]);
+ assert.equal(y.mondayDate('2026-12-16'),'2026-12-14');
+ assert.equal(y.mondayDate('2026-01-01'),'2025-12-29');
+ assert.equal(y.mondayDate('2026-02-30'),'');
+ assert.equal(y.dateAtOffset('2026-12-28',6),'2027-01-03');
+ const week={week:'2026-12-14',habits:[{id:1,name:'Read',days:[true,true,false,false,false,false,false]},{id:2,name:'Organize desk',days:[false,false,true,false,false,false,false]}]};
+ assert.deepEqual(y.parseHabitWeek(JSON.stringify(week)),week);
+ assert.deepEqual(y.habitProgress(week.habits),{done:3,total:14});
+ assert.equal(y.parseHabitWeek(JSON.stringify({...week,week:'2026-12-15'})),null);
+ assert.equal(y.parseHabitWeek(JSON.stringify({...week,habits:[week.habits[0],week.habits[0]]})),null);
+ const groceries=[{id:1,name:'Apples',quantity:'6',done:false},{id:2,name:'Milk',quantity:'1 carton',done:true}];
+ assert.deepEqual(y.parseGroceries(JSON.stringify(groceries)),groceries);
+ assert.deepEqual(y.parseGroceries(JSON.stringify([{...groceries[0],done:'no'}])),[]);
+ assert.deepEqual(y.parseGroceries('garbage'),[]);
+ assert.deepEqual(y.splitBill(60,15,3),{baseCents:6000,tipCents:900,totalCents:6900,eachCents:2300,extraCount:0});
+ assert.deepEqual(y.splitBill(10,0,3),{baseCents:1000,tipCents:0,totalCents:1000,eachCents:333,extraCount:1});
+ assert.equal(y.splitBill(10,-1,3),null);
+ assert.equal(y.splitBill(10,0,0),null);
+ assert.equal(y.splitBill(Infinity,0,3),null);
+ for(let total=0;total<=100;total++) for(let n=1;n<=100;n++) {
+   const result=y.splitBill(total/100,17,n);
+   assert.equal(result.eachCents*n+result.extraCount,result.totalCents);
+   assert.ok(result.extraCount<n);
+ }
+ for (const operation of ['Mixed','Addition','Subtraction','Multiplication','Division']) for (const difficulty of ['Easy','Challenge']) for(let i=0;i<100;i++) {
+   const q=y.makeMathQuestion(operation,difficulty);
+   const expected=q.symbol==='+'?q.left+q.right:q.symbol==='−'?q.left-q.right:q.symbol==='×'?q.left*q.right:q.left/q.right;
+   assert.equal(q.answer,expected);assert.ok(Number.isInteger(q.answer)&&q.answer>=0);
+ }
+ console.log('Resume, habit tracker, shopping list, bill split and arithmetic logic tests passed');
  console.log('Focus, flashcard, typing and planner logic tests passed');
  console.log('Practical utilities tests passed, including date, UTM, text cleanup, JSON/JSONL, subtitle, and image to PDF operations');
 } finally { rmSync(temp,{recursive:true,force:true}); }

@@ -14,6 +14,11 @@ import { Link } from '@/lib/router';
 import { useDocumentMeta } from '@/lib/useDocumentMeta';
 
 const QUICK_TOOL_SLUGS = [
+  'resume-builder',
+  'habit-tracker',
+  'grocery-list',
+  'bill-splitter',
+  'math-practice',
   'focus-timer',
   'flashcard-study',
   'typing-speed-test',

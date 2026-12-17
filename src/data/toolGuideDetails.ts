@@ -8,6 +8,36 @@ export interface ToolGuideDetail {
 // Written for the actual task each HABARI guide supports. Review provider features and
 // calculator behavior whenever the underlying tool changes.
 export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
+  'resume-builder': {
+    overview: "Build a straightforward résumé for a specific job by organizing your contact details, relevant achievements, training and skills. The preview updates as you type.",
+    example: "Write “Alex Morgan” as the name, “Customer service specialist” as the headline and “Handled scheduling for a team of six” in experience. Check that those exact details appear in the preview. Replace the example with truthful personal details before applying.",
+    check: "This is a manual résumé template, not AI writing or an applicant-tracking-system certification. The draft is not stored; download or print before leaving. Print and PDF options depend on your browser. Avoid unnecessary personal information such as identity numbers.",
+    faqs: [{"question":"Is an account or AI API required?","answer":"No. You write your own content in the browser."},{"question":"Can I get a PDF?","answer":"Open the print view in a new tab, then choose Save as PDF if your device's print dialog offers it. A plain text download is also available."},{"question":"Does this tool save my résumé?","answer":"No. The current draft is temporary. Download or print it before leaving."}],
+  },
+  'habit-tracker': {
+    overview: "Use a small number of realistic habits and record each day you complete them. The weekly view makes it easy to see where your routines fit into ordinary life.",
+    example: "Add Read and Organize desk. Complete Read on Monday and Tuesday, and Organize desk on Wednesday. Your tracker shows three completed habit-days out of fourteen possible.",
+    check: "Tracks one Monday–Sunday week and up to 20 habits. Starting a new week resets the day marks. Save explicitly to keep the current week in your browser; there is no backup, history, reminder or device sync.",
+    faqs: [{"question":"Can I undo a check?","answer":"Yes. Tap the same day again."},{"question":"What happens when I start a new week?","answer":"Habit names remain but all completion marks reset. Previously saved data is replaced only when you save again."},{"question":"Can I track on another device?","answer":"No. Saved weeks are local to the browser."}],
+  },
+  'grocery-list': {
+    overview: "Prepare a shopping list before leaving for the store and check items off as you find them. Quantity labels help you distinguish six apples from one bag of apples.",
+    example: "Add Apples with quantity 6, Milk with quantity 1 carton and Rice with quantity 1 kg. Mark Milk bought. The overview shows two still to buy and one bought.",
+    check: "Up to 100 items. The list does not fetch store prices, inventory or nutrition data. Saving is manual and device-local; downloads are plain text.",
+    faqs: [{"question":"Can I add units like kilograms?","answer":"Yes. The optional quantity field accepts text such as 1 kg, 6 or 2 packs."},{"question":"Can I filter unfinished shopping?","answer":"Yes. Choose To buy to hide checked items."},{"question":"Can I reuse the list?","answer":"Save your current list in the browser or download a text copy."}],
+  },
+  'bill-splitter': {
+    overview: "Split an equal-share restaurant or group bill without losing track of rounding. The calculator adds an optional tip to the entered total and distributes the final cents evenly.",
+    example: "A $60.00 bill with a 15% tip totals $69.00, or $23.00 each for three people. A $10.00 bill without tip split three ways results in one person paying $3.34 and two paying $3.33.",
+    check: "Supports 1–100 people, 0–100% optional tip and amounts with two decimal places. Assumes equal shares, does not handle individual orders or convert currencies. Add tax or service fees before calculating and check whether a gratuity is already included.",
+    faqs: [{"question":"Does the calculator require a tip?","answer":"No. Select 0% if no additional tip is needed."},{"question":"How are leftover cents handled?","answer":"If the total does not divide evenly, a specified number of people pay one cent extra."},{"question":"Does selecting a currency convert the bill?","answer":"No; currency selection only changes formatting."}],
+  },
+  'math-practice': {
+    overview: "Build confidence with short rounds of whole-number arithmetic. Select one operation for targeted practice or mix the operations together, then try a fresh round.",
+    example: "For a question such as 6 × 7, enter 42. Correct answers increase the score by one. Seven correct answers in a ten-question round produce a score of 7/10 or 70%.",
+    check: "Random whole-number questions have no time limit. Division always has a whole-number answer and subtraction is nonnegative. Scores reflect this informal practice round only and are not saved.",
+    faqs: [{"question":"Can I practice one operation?","answer":"Yes. Choose addition, subtraction, multiplication or division—or Mixed."},{"question":"What if I answer incorrectly?","answer":"You'll see the correct answer and can continue to the next question."},{"question":"Does this tool track scores over time?","answer":"No. Scores reset when a new round begins or when you leave."}],
+  },
   'focus-timer': {
     overview: "Use a timed focus session to protect a block of work, then take a break before deciding whether to start again.",
     example: "Select a 25-minute focus session. After it finishes, choose the five-minute short break. Completing a focus session increases the page’s focus counter by one.",
