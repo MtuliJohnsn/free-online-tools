@@ -14,6 +14,10 @@ import { Link } from '@/lib/router';
 import { useDocumentMeta } from '@/lib/useDocumentMeta';
 
 const QUICK_TOOL_SLUGS = [
+  'wholesale-deal-calculator',
+  'house-flip-profit-calculator',
+  'rental-cash-flow-calculator',
+  'renovation-budget-planner',
   'resume-builder',
   'habit-tracker',
   'grocery-list',
