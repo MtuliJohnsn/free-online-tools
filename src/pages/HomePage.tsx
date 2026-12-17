@@ -14,6 +14,21 @@ import { Link } from '@/lib/router';
 import { useDocumentMeta } from '@/lib/useDocumentMeta';
 
 const QUICK_TOOL_SLUGS = [
+  'pdf-to-image-converter',
+  'word-to-pdf-converter',
+  'photo-collage-maker',
+  'gpa-calculator',
+  'english-vocabulary-quiz',
+  'sudoku',
+  'memory-game',
+  'online-notepad',
+  'calendar-generator',
+  'signature-maker',
+  'mortgage-calculator',
+  'savings-goal-calculator',
+  'debt-payoff-calculator',
+  'fuel-cost-calculator',
+  'car-payment-calculator',
   'wholesale-deal-calculator',
   'house-flip-profit-calculator',
   'rental-cash-flow-calculator',

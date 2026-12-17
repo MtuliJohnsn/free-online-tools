@@ -23,3 +23,6 @@ dist-ssr
 .env
 
 .prerender
+
+# Locally bundled PDF.js fonts, mappings and decoders
+/public/pdfjs/

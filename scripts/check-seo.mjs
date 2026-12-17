@@ -8,7 +8,7 @@ const expected=Object.keys(routes).map(p=>origin+p).sort();
 for(const file of ['public/sitemap.xml','dist/sitemap.xml']) assert.deepEqual(urls(readFileSync(file,'utf8')),expected,file);
 const tools=readFileSync('src/data/tools.ts','utf8');
 for(const [,slug] of tools.matchAll(/\bslug:\s*['"]([a-z0-9-]+)['"]/g)) assert.ok(routes['/tools/'+slug], 'Missing tool '+slug);
-for(const path of ['/tools/wholesale-deal-calculator','/tools/house-flip-profit-calculator','/tools/rental-cash-flow-calculator','/tools/renovation-budget-planner','/tools/resume-builder','/tools/habit-tracker','/tools/grocery-list','/tools/bill-splitter','/tools/math-practice','/tools/focus-timer','/tools/flashcard-study','/tools/typing-speed-test','/tools/daily-task-planner','/free-movies','/tools/random-number-generator','/tools/regex-tester','/tools/veed','/tools/humata-ai']) assert.ok(routes[path],path);
+for(const path of ['/tools/pdf-to-image-converter','/tools/word-to-pdf-converter','/tools/photo-collage-maker','/tools/gpa-calculator','/tools/english-vocabulary-quiz','/tools/sudoku','/tools/memory-game','/tools/online-notepad','/tools/calendar-generator','/tools/signature-maker','/tools/mortgage-calculator','/tools/savings-goal-calculator','/tools/debt-payoff-calculator','/tools/fuel-cost-calculator','/tools/car-payment-calculator','/tools/wholesale-deal-calculator','/tools/house-flip-profit-calculator','/tools/rental-cash-flow-calculator','/tools/renovation-budget-planner','/tools/resume-builder','/tools/habit-tracker','/tools/grocery-list','/tools/bill-splitter','/tools/math-practice','/tools/focus-timer','/tools/flashcard-study','/tools/typing-speed-test','/tools/daily-task-planner','/free-movies','/tools/random-number-generator','/tools/regex-tester','/tools/veed','/tools/humata-ai']) assert.ok(routes[path],path);
 const guideSource=readFileSync('src/data/toolGuideDetails.ts','utf8');
 const guideSlugs=[...guideSource.matchAll(/^\s{2}['"]([a-z0-9-]+)['"]:\s*\{/gm)].map(m=>m[1]);
 assert.ok(guideSlugs.length>0,'No guide entries found');
@@ -76,4 +76,5 @@ for(const path of Object.keys(routes)){
 assert.match(readFileSync('dist/404.html','utf8'), /name="robots" content="noindex, follow"/);
 assert.match(readFileSync('dist/contact.html','utf8'), /mailto:support@habari.uk/);
 assert.match(readFileSync('dist/tools/seller-profit-calculator.html','utf8'), /22\.26/);
+for(const folder of ['cmaps','standard_fonts','wasm','iccs']) assert.ok(existsSync('dist/pdfjs/'+folder),'Missing locally hosted PDF resource '+folder);
 console.log('SEO checks passed for '+expected.length+' routes');
