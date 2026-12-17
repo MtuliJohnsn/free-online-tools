@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { chromium } from 'playwright';
 import jsQR from 'jsqr';
+import QRCode from 'qrcode';
 import pngjs from 'pngjs';
 import { PDFDocument, StandardFonts } from 'pdf-lib';
 const { PNG }=pngjs;
@@ -79,14 +80,37 @@ try {
  await page.getByLabel('Company or personal name (optional)',{exact:true}).fill('HABARI Studio');
  await page.getByRole('img',{name:'Generated QR code with name: HABARI Studio',exact:true}).waitFor();
  png=await qrRead('https://habari.uk');
- assert.equal(png.width,384);assert.ok(png.height>384);
- assert.ok(png.data.subarray(384*384*4).some((channel,i)=>i%4!==3&&channel<128),'The downloaded caption contains visible text');
+ assert.equal(png.width,384);assert.equal(png.height,384);
+ assert.equal(await page.getByLabel('Error correction').inputValue(),'H');
+ assert.equal(await page.getByLabel('Error correction').isEnabled(),false);
+ const decodedNamed=jsQR(new Uint8ClampedArray(png.data),png.width,png.height);
+ const namedMatrix=QRCode.create('https://habari.uk',{version:decodedNamed.version,errorCorrectionLevel:'H'}).modules;
+ const namedCell=Math.floor(png.width/(namedMatrix.size+8)),namedOffset=Math.floor((png.width-namedMatrix.size*namedCell)/2);
+ let changed=0;
+ for(let r=0;r<namedMatrix.size;r++)for(let c=0;c<namedMatrix.size;c++){
+  const x=namedOffset+c*namedCell+Math.floor(namedCell/2),y=namedOffset+r*namedCell+Math.floor(namedCell/2);
+  const dark=png.data[(y*png.width+x)*4]<128;
+  if(dark!==Boolean(namedMatrix.get(r,c))){
+   changed++;
+   assert.ok(Math.abs(r-(namedMatrix.size-1)/2)<=Math.ceil(namedMatrix.size*.17/2)&&Math.abs(c-(namedMatrix.size-1)/2)<=Math.ceil(namedMatrix.size*.43/2),'Name modifications must be confined to center');
+   assert.equal(namedMatrix.reservedBit[r*namedMatrix.size+c],0,'Centered name must not overwrite functional modules');
+  }
+ }
+ assert.ok(changed>0,'Printed name must visibly modify the center of the QR matrix');
+ await page.getByLabel('PNG size').selectOption('256');
+ await page.getByLabel('Company or personal name (optional)',{exact:true}).fill('HABARI');
+ png=await qrRead('https://habari.uk');assert.equal(png.width,256);assert.equal(png.height,256);
+ await page.getByLabel('PNG size').selectOption('512');
+ await page.getByLabel('Company or personal name (optional)',{exact:true}).fill('Ocean View Property Services');
+ png=await qrRead('https://habari.uk');assert.equal(png.width,512);assert.equal(png.height,512);
+ await page.getByLabel('PNG size').selectOption('384');
+ await page.getByLabel('Company or personal name (optional)',{exact:true}).fill('HABARI Studio');
  assert.equal(await page.locator('input[type="file"]').count(),0,'QR generator must not offer photo, logo or PDF uploads');
  await page.getByLabel('Foreground color').fill('#ffffff');
  await page.getByText('Choose a darker foreground and a lighter background with strong contrast.',{exact:true}).waitFor();
  assert.equal(await page.getByRole('link',{name:'Download QR PNG'}).count(),0);
  await page.getByLabel('Foreground color').fill('#000000');
- await page.getByLabel('Company or personal name (optional)',{exact:true}).fill('');
+ await page.getByLabel('Company or personal name (optional)',{exact:true}).fill('HABARI');
  await page.getByLabel('QR code type').selectOption('text');
  await page.getByLabel('Text',{exact:true}).fill('Original sample text');
  await qrRead('Original sample text');
@@ -104,7 +128,7 @@ try {
  await page.getByLabel('Last name',{exact:true}).fill('Example');
  await page.getByLabel('Company (optional)',{exact:true}).fill('Habari');
  await qrRead('BEGIN:VCARD\r\nVERSION:3.0\r\nN:Example;Sam;;;\r\nFN:Sam Example\r\nORG:Habari\r\nEND:VCARD');
- console.log('All five QR payloads, caption in downloaded PNG, no file uploads, and contrast rejection decoded or verified');
+ console.log('All five QR payloads, centered name in square downloaded PNG, no file uploads, and contrast rejection decoded or verified');
  await tool('mortgage-calculator');
  await page.getByText('$1,838.92',{exact:true}).waitFor();
  await page.getByLabel('Down payment',{exact:true}).fill('30000');
