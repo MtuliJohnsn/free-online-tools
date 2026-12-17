@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import type { ToolDefinition } from '@/data/tools';
 import { categoryName } from '@/data/tools';
+import { workflowFor } from '@/data/toolWorkflows';
 import { Link } from '@/lib/router';
 
 const CATEGORY_STYLES: Record<ToolDefinition['category'], { icon: string; label: string; border: string }> = {
@@ -15,16 +16,17 @@ const CATEGORY_STYLES: Record<ToolDefinition['category'], { icon: string; label:
 export function ToolCard({ tool }: { tool: ToolDefinition }) {
   const Icon = tool.icon;
   const style = CATEGORY_STYLES[tool.category];
+  const workflow=workflowFor(tool.slug);
   return (
     <Link
       to={`/tools/${tool.slug}`}
       className={`group relative flex h-full min-w-0 flex-col overflow-hidden rounded-[1.4rem] border border-slate-200 bg-white p-5 shadow-[0_8px_22px_rgba(39,43,85,.055)] transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${style.border}`}
     >
-      <span className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${style.icon}`} aria-hidden="true" />
-      <span className={`flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${style.icon} text-white shadow-md transition-transform duration-300 group-hover:scale-110`}>
+      <span className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${style.icon}`} style={workflow?{background:workflow.accent}:undefined} aria-hidden="true" />
+      <span className={`flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${style.icon} text-white shadow-md transition-transform duration-300 group-hover:scale-110`} style={workflow?{background:workflow.accent}:undefined}>
         <Icon className="h-6 w-6" aria-hidden="true" />
       </span>
-      <p className={`mt-4 w-fit rounded-md px-2 py-1 text-xs font-semibold ${style.label}`}>{categoryName(tool.category)}</p>
+      <p className={`mt-4 w-fit rounded-md px-2 py-1 text-xs font-semibold ${style.label}`} style={workflow?{color:workflow.accent,background:workflow.wash}:undefined}>{workflow?.label??categoryName(tool.category)}</p>
       <h3 className="mt-3 text-lg font-extrabold tracking-tight text-navy-900">{tool.name}</h3>
       <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">{tool.summary}</p>
       <span className="mt-4 flex items-center justify-between gap-2 border-t border-slate-200 pt-4 text-sm font-semibold text-primary-700">

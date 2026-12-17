@@ -1,10 +1,11 @@
-import { BookOpen, ChevronRight } from 'lucide-react';
-import { Suspense } from 'react';
-import { CATEGORIES, categoryName, searchTools, type ToolDefinition } from '@/data/tools';
+import { ArrowRight, BookOpen, ChevronRight, Compass } from 'lucide-react';
+import { Suspense, type CSSProperties } from 'react';
+import { CATEGORIES, findTool, type ToolDefinition } from '@/data/tools';
 import { Link } from '@/lib/router';
 import { useDocumentMeta } from '@/lib/useDocumentMeta';
 import { ToolCard } from '@/components/ToolCard';
 import { AdSlot } from '@/components/AdSlot';
+import { workflowFor, relatedUtilitySlugs, workflowGuidePicks } from '@/data/toolWorkflows';
 import { TOOL_GUIDE_DETAILS } from '@/data/toolGuideDetails';
 
 interface ToolPageProps {
@@ -546,6 +547,12 @@ const PRACTICE: Record<string, { task: string; input: string; expected: string; 
   'discount-calculator': { task: 'Compare a sale with a fixed spending limit.', input: 'Original price: 80; discount: 25%.', expected: 'Savings: 20; sale price: 60 before taxes and shipping. A budget of 60 may still be insufficient at checkout.', next: 'percentage-calculator', nextLabel: 'Check the percentage savings independently' },
 };
 
+export function UtilityRoute({slug}:{slug:string}) {
+  const tool=findTool(slug);
+  if(!tool||tool.category==='ai')throw new Error('Tool route is missing its catalog entry.');
+  return <ToolPage tool={tool}/>;
+}
+
 export function ToolPage({ tool }: ToolPageProps) {
   useDocumentMeta({
     title: `${tool.name} — Free Online Tool | HABARI`,
@@ -559,13 +566,13 @@ export function ToolPage({ tool }: ToolPageProps) {
   const style = CATEGORY_HERO[tool.category];
   const fallbackGuide = getFallbackGuide(tool);
   const guideFaqs = TOOL_GUIDE_DETAILS[tool.slug]?.faqs ?? getFallbackFaqs(tool);
-  const related = searchTools('', tool.category)
-    .filter((item) => item.slug !== tool.slug)
-    .slice(0, 3);
+  const workflow=workflowFor(tool.slug);
+  const related=relatedUtilitySlugs(tool.slug).map(findTool).filter((item):item is ToolDefinition=>Boolean(item));
+  const theme=workflow?{'--tool-accent':workflow.accent,'--tool-wash':workflow.wash} as CSSProperties:undefined;
 
   return (
     <div>
-      <div data-category={tool.category} className="habari-tool-hero border-b border-slate-200">
+      <div data-category={tool.category} data-workflow={workflow?.id} style={theme} className="habari-tool-hero border-b border-slate-200">
         <div className="mx-auto max-w-6xl px-4 pb-12 pt-6 sm:px-6 sm:pb-16 sm:pt-9">
           <nav aria-label="Breadcrumb">
             <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-slate-600 sm:text-sm">
@@ -582,7 +589,7 @@ export function ToolPage({ tool }: ToolPageProps) {
                 <Icon className="h-6 w-6 sm:h-8 sm:w-8" aria-hidden="true" />
               </span>
               <div className="min-w-0">
-                <Link to={`/tools?category=${tool.category}`} className={`inline-block text-xs font-bold uppercase tracking-[0.14em] hover:underline ${style.eyebrow}`}>{categoryLabel}</Link>
+                <Link to={workflow?'/tools?workflow='+workflow.id:'/tools?category='+tool.category} style={workflow?{color:workflow.accent}:undefined} className={`inline-block text-xs font-bold uppercase tracking-[0.14em] hover:underline ${style.eyebrow}`}>{workflow?.label??categoryLabel}</Link>
                 <h1 className="mt-1 text-[1.85rem] font-extrabold leading-[1.12] tracking-tight text-navy-900 sm:text-4xl lg:text-[2.75rem]">{tool.name}</h1>
                 <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600 sm:mt-3 sm:text-base sm:leading-7">{tool.summary}</p>
               </div>
@@ -598,6 +605,12 @@ export function ToolPage({ tool }: ToolPageProps) {
             <p className="text-slate-600">Read the instructions and worked example below. Enable JavaScript to use the interactive tool; calculations and generated values run on your device.</p>
            ) : <Suspense fallback={<p role="status" className="text-slate-600">Loading interactive tool…</p>}><div data-testid="habari-interactive-tool"><Tool /></div></Suspense>}
         </div>
+
+        {workflow&&related.length>0&&<nav aria-label="Continue this workflow" className="habari-paper mt-5 rounded-2xl p-4 sm:p-5" style={theme}>
+          <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="flex items-center gap-2 text-sm font-bold text-slate-900"><Compass size={17} style={{color:workflow.accent}} aria-hidden="true"/> Continue with {workflow.label.toLowerCase()}</h2><Link to={'/tools?workflow='+workflow.id} className="text-sm font-semibold text-indigo-700 hover:underline">View collection <ArrowRight className="inline h-4 w-4" aria-hidden="true"/></Link></div>
+          <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">{related.map(item=><Link key={item.slug} to={'/tools/'+item.slug} className="habari-related-link min-w-0 rounded-xl border border-slate-200 px-3 py-3 text-sm font-semibold text-slate-800 hover:border-indigo-300 hover:bg-indigo-50"><item.icon size={18} className="shrink-0 text-indigo-700" aria-hidden="true"/><span className="min-w-0 flex-1">{item.name}</span><ArrowRight size={15} className="shrink-0 text-slate-500" aria-hidden="true"/></Link>)}</div>
+          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-slate-100 pt-3"><span className="text-xs font-semibold text-slate-500">Independent AI guides:</span>{workflowGuidePicks(workflow.id).map(item=><Link key={item.slug} to={'/tools/'+item.slug} className="text-xs font-semibold text-indigo-700 hover:underline">{item.name}</Link>)}</div>
+        </nav>}
 
         {practice && (
           <section className="habari-paper mt-8 rounded-[1.5rem] p-5 sm:p-8" aria-labelledby="practice-title">
@@ -649,12 +662,12 @@ export function ToolPage({ tool }: ToolPageProps) {
         {related.length > 0 ? (
           <div className="mt-16">
             <div className="flex flex-wrap items-end justify-between gap-4">
-              <h2 className="text-2xl font-bold text-navy-900">More {categoryName(tool.category)}</h2>
-              <Link to={`/tools?category=${tool.category}`} className="text-sm font-semibold text-primary-700 hover:text-primary-800">
-                See all in this category
+              <h2 className="text-2xl font-bold text-navy-900">Related tools for {workflow?.label.toLowerCase()??categoryLabel.toLowerCase()}</h2>
+              <Link to={workflow?`/tools?workflow=${workflow.id}`:`/tools?category=${tool.category}`} className="text-sm font-semibold text-primary-700 hover:text-primary-800">
+                Browse similar tools
               </Link>
             </div>
-            <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {related.map((item) => (
                 <li key={item.slug}><ToolCard tool={item} /></li>
               ))}

@@ -145,3 +145,19 @@
 .habari-flashcard:focus-visible{outline:3px solid #6366f1;outline-offset:4px}
 @media(min-width:640px){.habari-guide-page>section:not([class*="bg-"]){padding:2rem}}
 @media print{.habari-site{background:#fff}.habari-workspace,.habari-paper{box-shadow:none}}
+
+/* Distinguish task collections while keeping form interactions consistent. */
+.habari-tool-hero[data-workflow]{--tool-glow:color-mix(in srgb,var(--tool-accent) 13%,transparent)}
+.habari-tool-hero[data-workflow="study"]::before{background-size:36px 36px;mask-image:linear-gradient(to left,black,transparent 55%)}
+.habari-tool-hero[data-workflow="documents"]::before{background-image:repeating-linear-gradient(0deg,transparent 0 22px,var(--tool-glow) 22px 23px)}
+.habari-tool-hero[data-workflow="visual"]::before{background-image:radial-gradient(var(--tool-glow) 1.5px,transparent 1.5px);background-size:20px 20px}
+.habari-tool-hero[data-workflow="money"]::before,.habari-tool-hero[data-workflow="property"]::before{background-size:54px 28px}
+.habari-tool-hero[data-workflow="writing"]::before{background-image:repeating-linear-gradient(0deg,transparent 0 28px,var(--tool-glow) 28px 29px)}
+.habari-tool-hero[data-workflow="games"]::before{background-size:27px 27px}
+.habari-tool-hero[data-workflow="code"]::before,.habari-tool-hero[data-workflow="ai-prep"]::before{background-image:radial-gradient(var(--tool-glow) 1px,transparent 1px);background-size:16px 16px}
+.habari-related-link{display:flex;align-items:center;gap:.55rem;overflow-wrap:anywhere}
+.habari-ai-guide-hero[data-ai-workflow="visual"]{background:radial-gradient(ellipse at 95% 5%,#702d69a0,transparent 60%),linear-gradient(120deg,#191329,#172b3f)}
+.habari-ai-guide-hero[data-ai-workflow="writing"],.habari-ai-guide-hero[data-ai-workflow="documents"]{background:radial-gradient(ellipse at 90% 0%,#4338ca99,transparent 55%),linear-gradient(120deg,#181e38,#263756)}
+.habari-ai-guide-hero[data-ai-workflow="code"],.habari-ai-guide-hero[data-ai-workflow="ai-prep"]{background:radial-gradient(ellipse at 95% 0%,#155e7599,transparent 65%),linear-gradient(120deg,#11172b,#242654)}
+.habari-ai-guide-hero[data-ai-workflow="daily"],.habari-ai-guide-hero[data-ai-workflow="business"],.habari-ai-guide-hero[data-ai-workflow="study"]{background:radial-gradient(ellipse at 95% 0%,#04785788,transparent 65%),linear-gradient(120deg,#122439,#172e3d)}
+@media(max-width:640px){.habari-site header.sticky{backdrop-filter:none;background:#11172b}.habari-site .backdrop-blur-xl{backdrop-filter:none}}

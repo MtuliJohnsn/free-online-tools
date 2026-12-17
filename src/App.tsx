@@ -1,12 +1,13 @@
 import { Component, lazy, Suspense, useEffect, useState, type ErrorInfo, type ReactNode } from 'react';
 import { Layout } from '@/components/layout/Layout';
-import { findTool } from '@/data/tools';
+import { toolRouteKind } from '@/data/routeKinds';
 import { useLocation } from '@/lib/router';
 import { claimChunkReload, isChunkLoadError } from '@/lib/deploymentRecovery';
 
 import { AdSenseAutoAds } from '@/components/AdSenseAutoAds';
 
-const HomePage = lazy(() => import('@/pages/HomePage').then((m) => ({ default: m.HomePage })));
+const loadHomePage = () => import('@/pages/HomePage').then((m) => ({ default: m.HomePage }));
+const HomePage = lazy(loadHomePage);
 const loadAboutPage = () => import('@/pages/AboutPage').then((m) => ({ default: m.AboutPage }));
 const AboutPage = lazy(loadAboutPage);
 const loadAIToolsPage = () => import('@/pages/AIToolsPage').then((m) => ({ default: m.AIToolsPage }));
@@ -27,7 +28,7 @@ const loadPrivacyPage = () => import('@/pages/PrivacyPage').then((m) => ({ defau
 const PrivacyPage = lazy(loadPrivacyPage);
 const loadTermsPage = () => import('@/pages/TermsPage').then((m) => ({ default: m.TermsPage }));
 const TermsPage = lazy(loadTermsPage);
-const loadToolPage = () => import('@/pages/ToolPage').then((m) => ({ default: m.ToolPage }));
+const loadToolPage = () => import('@/pages/ToolPage').then((m) => ({ default: m.UtilityRoute }));
 const ToolPage = lazy(loadToolPage);
 const loadToolFinderPage = () => import('@/pages/ToolFinderPage').then((m) => ({ default: m.ToolFinderPage }));
 const ToolFinderPage = lazy(loadToolFinderPage);
@@ -74,11 +75,11 @@ function renderRoute(pathname: string) {
   if (segments.length === 0) return <HomePage />;
   if (segments[0] === 'tools' && segments.length === 1) return <AllToolsPage />;
   if (segments[0] === 'tools' && segments.length === 2) {
-    const tool = findTool(segments[1]);
-    if (!tool) return <NotFoundPage />;
-    return tool.category === 'ai'
-      ? <AIToolGuide key={tool.slug} />
-      : <ToolPage key={tool.slug} tool={tool} />;
+    const kind = toolRouteKind(segments[1]);
+    if (!kind) return <NotFoundPage />;
+    return kind === 'ai'
+      ? <AIToolGuide key={segments[1]} />
+      : <ToolPage key={segments[1]} slug={segments[1]} />;
   }
   if (segments.length === 1) {
     switch (segments[0]) {
@@ -105,15 +106,16 @@ function renderRoute(pathname: string) {
 
 function prefetchPage(path: string) {
   const routes: Record<string, () => Promise<unknown>> = {
-    '/tools': loadAllToolsPage, '/about': loadAboutPage, '/ai-tools': loadAIToolsPage,
+    '/': loadHomePage, '/tools': loadAllToolsPage, '/about': loadAboutPage, '/ai-tools': loadAIToolsPage,
     '/ai-creative-tools': loadAICreativeToolsPage, '/contact': loadContactPage,
     '/free-movies': loadFreeMoviesPage, '/privacy': loadPrivacyPage,
     '/terms': loadTermsPage, '/tool-finder': loadToolFinderPage,
   };
   const slug = /^\/tools\/([^/]+)\/?$/.exec(path)?.[1];
-  const tool = slug ? findTool(slug) : undefined;
-  const load = tool ? (tool.category === 'ai' ? loadAIToolGuide : loadToolPage) : routes[path.replace(/\/$/, '')];
+  const kind = slug ? toolRouteKind(slug) : undefined;
+  const load = kind ? (kind === 'ai' ? loadAIToolGuide : loadToolPage) : routes[path.replace(/\/$/, '') || '/'];
   if (load) void load().catch(() => { /* Navigation retains its normal error handling. */ });
+  if(kind==='utility'&&slug) void import('@/data/tools').then(m=>m.preloadTool(slug)).catch(()=>undefined);
 }
 
 function BackToTop() {

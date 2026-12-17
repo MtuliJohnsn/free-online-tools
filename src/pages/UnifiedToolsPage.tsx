@@ -3,7 +3,8 @@ import { ArrowRight, AudioLines, Bot, Code2, ExternalLink, Image, Layers3, Searc
 import { CATEGORIES, searchTools, type CategoryId, type ToolDefinition } from '@/data/tools';
 import { AI_TOOL_DIRECTORY, type AIToolDirectoryItem } from '@/data/aiTools';
 import { loadAICreativeTools, type AICreativeTool } from '@/data/aiCreativeTools';
-import { Link, useLocation } from '@/lib/router';
+import { Link, navigate, useLocation } from '@/lib/router';
+import { TOOL_WORKFLOWS, workflowById, workflowFor } from '@/data/toolWorkflows';
 import { useDocumentMeta } from '@/lib/useDocumentMeta';
 
 type DirectoryTab = 'habari' | 'ai' | 'creative';
@@ -29,25 +30,31 @@ export function UnifiedToolsPage() {
 
   const { search: locationSearch } = useLocation();
   const requestedCategory = new URLSearchParams(locationSearch).get('category');
+  const requestedWorkflow = workflowById(new URLSearchParams(locationSearch).get('workflow'));
+  const [workflow,setWorkflow]=useState(requestedWorkflow);
   const [tab, setTab] = useState<DirectoryTab>(requestedCategory === 'ai' ? 'ai' : 'habari');
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<string | null>(requestedCategory === 'ai' ? null : requestedCategory);
   const [creativeTools, setCreativeTools] = useState<AICreativeTool[]>([]);
+  const [creativeFailed,setCreativeFailed]=useState(false);
 
   useEffect(() => {
     const nextCategory = new URLSearchParams(locationSearch).get('category');
     setTab(nextCategory === 'ai' ? 'ai' : 'habari');
     setCategory(nextCategory === 'ai' ? null : nextCategory);
+    setWorkflow(workflowById(new URLSearchParams(locationSearch).get('workflow')));
     setQuery('');
   }, [locationSearch]);
 
   useEffect(() => {
-    let active = true;
-    loadAICreativeTools().then((items) => active && setCreativeTools(items)).catch(() => undefined);
-    return () => { active = false; };
-  }, []);
+    if(tab!=='creative'||creativeTools.length)return;
+    let active=true;
+    setCreativeFailed(false);
+    loadAICreativeTools().then(items=>{if(active)setCreativeTools(items);}).catch(()=>{if(active)setCreativeFailed(true);});
+    return ()=>{active=false;};
+  },[tab,creativeTools.length]);
 
-  const habariTools = useMemo(() => searchTools(query, (category as CategoryId | null) ?? null).filter(tool => tool.category !== 'ai'), [query, category]);
+  const habariTools = useMemo(() => searchTools(query, (category as CategoryId | null) ?? null).filter(tool => tool.category !== 'ai' && (!workflow || workflow.slugs.includes(tool.slug))), [query, category, workflow]);
   const aiTools = useMemo(() => {
     const term = query.trim().toLowerCase();
     return AI_TOOL_DIRECTORY.filter((tool) => (!category || tool.category === category) && (!term || [tool.name, tool.category, tool.description, tool.bestFor].join(' ').toLowerCase().includes(term)));
@@ -70,11 +77,14 @@ export function UnifiedToolsPage() {
     setTab(nextTab);
     setQuery('');
     setCategory(null);
+    setWorkflow(undefined);
   }
 
   function clearFilters() {
     setQuery('');
     setCategory(null);
+    setWorkflow(undefined);
+    if(workflow)navigate('/tools');
   }
 
   return (
@@ -119,6 +129,8 @@ export function UnifiedToolsPage() {
             </div>
           </div>
 
+          {tab==='habari'&&<section aria-labelledby="task-collections" className="mt-6 rounded-3xl border border-white/10 bg-white/[0.045] p-4 sm:p-6"><div className="flex flex-wrap items-center justify-between gap-2"><h2 id="task-collections" className="text-lg font-bold text-white">Browse by task</h2>{workflow&&<Link to="/tools" className="text-sm font-semibold text-cyan-200 hover:underline">All collections</Link>}</div><div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">{TOOL_WORKFLOWS.map(group=><Link key={group.id} to={'/tools?workflow='+group.id} aria-current={group.id===workflow?.id?'true':undefined} className={`flex items-center gap-2 rounded-xl border p-3 text-sm font-semibold transition-colors ${group.id===workflow?.id?'border-cyan-300 bg-cyan-300/15 text-white':'border-white/10 bg-black/10 text-slate-200 hover:border-cyan-300/40'}`}><span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{background:group.wash}} aria-hidden="true"/><span className="flex-1">{group.label}</span><span className="text-xs text-slate-400">{group.slugs.length}</span></Link>)}</div></section>}
+
           {tab === 'creative' ? <CreativeFeature counts={categories} total={total} /> : null}
 
           <section className="mt-7">
@@ -127,12 +139,13 @@ export function UnifiedToolsPage() {
             <div className="relative rounded-[28px] border border-white/[0.13] bg-white/[0.055] p-4 shadow-[0_24px_80px_rgba(0,0,0,.22)] backdrop-blur-xl transition duration-300 hover:border-cyan-300/15 hover:shadow-[0_28px_90px_rgba(34,211,238,.07)] sm:p-6">
               <div className="grid gap-5 lg:grid-cols-[minmax(260px,.75fr)_1.25fr] lg:items-end">
                 <label className="block"><span className="mb-2 block text-xs font-bold uppercase tracking-[0.14em] text-slate-400">Search the collection</span><span className="relative block"><Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-500 transition-colors duration-300 peer-focus:text-cyan-300" /><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={tab === 'habari' ? 'Try percentage, clock, JSON…' : tab === 'ai' ? 'Try writing, research, video…' : 'Try ComfyUI, Flux, upscaler…'} className="peer w-full cursor-text rounded-2xl border border-white/[0.09] bg-[#0a0c1b] py-4 pl-12 pr-4 text-sm text-white outline-none transition duration-300 placeholder:text-slate-600 hover:border-white/20 focus:border-cyan-300/50 focus:shadow-[0_0_0_4px_rgba(34,211,238,.07),0_0_32px_rgba(34,211,238,.06)]" /></span></label>
-                <div><div className="mb-2 flex items-center justify-between"><p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-400">Filter by category</p>{(query || category) ? <button type="button" onClick={clearFilters} className="cursor-pointer rounded-lg px-2 py-1 text-xs font-bold text-cyan-300 transition hover:bg-cyan-300/10 hover:text-cyan-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300">Clear filters</button> : null}</div><div className="flex gap-2 overflow-x-auto pb-1"><button type="button" aria-pressed={!category} onClick={() => setCategory(null)} className={`shrink-0 cursor-pointer rounded-full border px-4 py-2 text-xs font-bold transition-all duration-300 hover:-translate-y-0.5 ${!category ? 'border-violet-300/40 bg-violet-400/15 text-violet-100 shadow-[0_0_24px_rgba(139,92,246,.12)]' : 'border-white/[0.08] bg-white/[0.025] text-slate-400 hover:border-cyan-300/30 hover:bg-cyan-300/10 hover:text-cyan-100'}`}>All <span className="ml-1 text-slate-500">{total}</span></button>{categories.map((item) => <CategoryChip key={item.value} label={item.name} count={item.count} active={category === item.value} onClick={() => setCategory(category === item.value ? null : item.value)} />)}</div></div>
+                <div><div className="mb-2 flex items-center justify-between"><p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-400">Filter by category</p>{(query || category || workflow) ? <button type="button" onClick={clearFilters} className="cursor-pointer rounded-lg px-2 py-1 text-xs font-bold text-cyan-300 transition hover:bg-cyan-300/10 hover:text-cyan-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300">Clear filters</button> : null}</div><div className="flex gap-2 overflow-x-auto pb-1"><button type="button" aria-pressed={!category} onClick={() => setCategory(null)} className={`shrink-0 cursor-pointer rounded-full border px-4 py-2 text-xs font-bold transition-all duration-300 hover:-translate-y-0.5 ${!category ? 'border-violet-300/40 bg-violet-400/15 text-violet-100 shadow-[0_0_24px_rgba(139,92,246,.12)]' : 'border-white/[0.08] bg-white/[0.025] text-slate-400 hover:border-cyan-300/30 hover:bg-cyan-300/10 hover:text-cyan-100'}`}>All <span className="ml-1 text-slate-500">{total}</span></button>{categories.map((item) => <CategoryChip key={item.value} label={item.name} count={item.count} active={category === item.value} onClick={() => setCategory(category === item.value ? null : item.value)} />)}</div></div>
               </div>
             </div>
 
-            <div className="mt-8 flex items-end justify-between gap-4"><div><p className="text-2xl font-black tracking-tight transition-colors duration-300 hover:text-cyan-100">{tab === 'habari' ? 'Essential tools' : tab === 'ai' ? 'AI selection' : 'Creative universe'}</p><p className="mt-1 text-sm text-slate-500">Showing <span className="font-bold text-cyan-200">{count}</span> of {total}</p></div>{tab === 'creative' ? <Link to="/ai-creative-tools" className="hidden items-center gap-2 text-sm font-bold text-cyan-300 transition duration-300 hover:-translate-y-0.5 hover:text-cyan-100 sm:inline-flex">Full experience <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></Link> : null}</div>
+            <div className="mt-8 flex items-end justify-between gap-4"><div><p className="text-2xl font-black tracking-tight transition-colors duration-300 hover:text-cyan-100">{tab === 'habari' ? (workflow?.label??'Essential tools') : tab === 'ai' ? 'AI selection' : 'Creative universe'}</p><p className="mt-1 text-sm text-slate-500">Showing <span className="font-bold text-cyan-200">{count}</span> of {total}</p></div>{tab === 'creative' ? <Link to="/ai-creative-tools" className="hidden items-center gap-2 text-sm font-bold text-cyan-300 transition duration-300 hover:-translate-y-0.5 hover:text-cyan-100 sm:inline-flex">Full experience <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></Link> : null}</div>
 
+            {tab==='creative'&&!creativeTools.length?<div role="status" className="mt-6 rounded-2xl border border-white/10 p-5 text-sm text-slate-200">{creativeFailed?<>Creative listings could not load. <Link to="/ai-creative-tools" className="underline">Open the full creative directory</Link>.</>:'Loading creative listings…'}</div>:count===0?<div role="status" className="mt-6 rounded-2xl border border-white/10 p-5 text-sm text-slate-200">No matching tools. <button type="button" onClick={clearFilters} className="font-semibold text-cyan-200 underline">Clear filters</button> or <Link to="/tool-finder" className="text-cyan-200 underline">try Tool Finder</Link>.</div>:null}
             {tab === 'habari' && <DirectoryGrid>{habariTools.map((tool) => <li key={tool.slug}><HabariCard tool={tool} /></li>)}</DirectoryGrid>}
             {tab === 'ai' && <DirectoryGrid>{aiTools.map((tool) => <li key={tool.slug}><AiCard tool={tool} /></li>)}</DirectoryGrid>}
             {tab === 'creative' && <DirectoryGrid>{creativeResults.map((tool) => <li key={tool.slug}><CreativeCard tool={tool} /></li>)}</DirectoryGrid>}
@@ -166,7 +179,7 @@ function CardShell({ name, category, description, icon: Icon, href, action, exte
 
 function HabariCard({ tool }: { tool: ToolDefinition }) {
   const Icon = tool.icon;
-  return <CardShell name={tool.name} category={CATEGORIES.find((item) => item.id === tool.category)?.name ?? ''} description={tool.summary} icon={Icon} href={`/tools/${tool.slug}`} action="Open tool" />;
+  return <CardShell name={tool.name} category={workflowFor(tool.slug)?.label??CATEGORIES.find((item) => item.id === tool.category)?.name??''} description={tool.summary} icon={Icon} href={`/tools/${tool.slug}`} action="Open tool" />;
 }
 
 function AiCard({ tool }: { tool: AIToolDirectoryItem }) {

@@ -9,6 +9,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { CATEGORIES, findTool, searchTools, type CategoryId } from '@/data/tools';
+import { TOOL_WORKFLOWS } from '@/data/toolWorkflows';
 import { AI_TOOL_DIRECTORY } from '@/data/aiTools';
 import { Link } from '@/lib/router';
 import { useDocumentMeta } from '@/lib/useDocumentMeta';
@@ -189,6 +190,8 @@ export function HomePage() {
           <Link to="/tools/discount-calculator" className="mt-5 inline-block text-sm font-semibold text-cyan-200">Explore the full discount calculator</Link>
         </div>
       </section>
+
+      <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6" aria-labelledby="task-collections-home"><div className="flex flex-wrap items-end justify-between gap-3"><div><h2 id="task-collections-home" className="text-2xl font-bold tracking-tight text-white sm:text-3xl">Find tools for what you do</h2><p className="mt-2 text-sm text-slate-300">Browse connected utilities by task, not just by category.</p></div><Link to="/tools" className="inline-flex items-center gap-2 text-sm font-semibold text-cyan-200 hover:underline">All tools <ArrowRight size={16} aria-hidden="true"/></Link></div><div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">{TOOL_WORKFLOWS.map(group=><Link key={group.id} to={'/tools?workflow='+group.id} className="group min-w-0 rounded-2xl border border-white/10 bg-white/[0.045] p-4 hover:border-cyan-300/30 hover:bg-white/[0.075]"><span className="flex items-center justify-between gap-2"><span className="h-2.5 w-2.5 rounded-full" style={{background:group.wash}} aria-hidden="true"/><span className="text-xs text-slate-400">{group.slugs.length} tools</span></span><h3 className="mt-2 text-sm font-bold text-white sm:text-base">{group.label}</h3><p className="mt-1 text-xs leading-5 text-slate-400 hidden sm:block">{group.description}</p></Link>)}</div></section>
 
       <section id="tools" className="scroll-mt-24 px-4 pb-24 sm:px-6 sm:pb-28" aria-labelledby="tools-heading">
         <div className="mx-auto max-w-7xl">
