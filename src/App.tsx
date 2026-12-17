@@ -6,6 +6,8 @@ import { claimChunkReload, isChunkLoadError } from '@/lib/deploymentRecovery';
 
 import { AdSenseAutoAds } from '@/components/AdSenseAutoAds';
 
+const loadGuidesPage = () => import('@/pages/GuidesPage').then((m) => ({ default: m.GuidesPage }));
+const GuidesPage = lazy(loadGuidesPage);
 const loadHomePage = () => import('@/pages/HomePage').then((m) => ({ default: m.HomePage }));
 const HomePage = lazy(loadHomePage);
 const loadAboutPage = () => import('@/pages/AboutPage').then((m) => ({ default: m.AboutPage }));
@@ -73,6 +75,7 @@ function renderRoute(pathname: string) {
   const segments = pathname.split('/').filter(Boolean);
 
   if (segments.length === 0) return <HomePage />;
+  if (segments[0] === 'guides' && segments.length <= 2) return <GuidesPage key={pathname} slug={segments[1]} />;
   if (segments[0] === 'tools' && segments.length === 1) return <AllToolsPage />;
   if (segments[0] === 'tools' && segments.length === 2) {
     const kind = toolRouteKind(segments[1]);
@@ -109,11 +112,11 @@ function prefetchPage(path: string) {
     '/': loadHomePage, '/tools': loadAllToolsPage, '/about': loadAboutPage, '/ai-tools': loadAIToolsPage,
     '/ai-creative-tools': loadAICreativeToolsPage, '/contact': loadContactPage,
     '/free-movies': loadFreeMoviesPage, '/privacy': loadPrivacyPage,
-    '/terms': loadTermsPage, '/tool-finder': loadToolFinderPage,
+    '/terms': loadTermsPage, '/tool-finder': loadToolFinderPage, '/guides': loadGuidesPage,
   };
   const slug = /^\/tools\/([^/]+)\/?$/.exec(path)?.[1];
   const kind = slug ? toolRouteKind(slug) : undefined;
-  const load = kind ? (kind === 'ai' ? loadAIToolGuide : loadToolPage) : routes[path.replace(/\/$/, '') || '/'];
+  const load = path.startsWith('/guides/') ? loadGuidesPage : kind ? (kind === 'ai' ? loadAIToolGuide : loadToolPage) : routes[path.replace(/\/$/, '') || '/'];
   if (load) void load().catch(() => { /* Navigation retains its normal error handling. */ });
   if(kind==='utility'&&slug) void import('@/data/tools').then(m=>m.preloadTool(slug)).catch(()=>undefined);
 }

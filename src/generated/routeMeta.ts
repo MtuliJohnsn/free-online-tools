@@ -768,5 +768,21 @@ export const routeMeta: Record<string, RouteMetadata> = {
   "/tools/photoroom": {
     "title": "Photoroom — AI Tool Guide | HABARI",
     "description": "Photoroom: independent AI service guide. Image editing platform with AI tools for product photos, backgrounds and marketing visuals."
+  },
+  "/guides": {
+    "title": "Practical Digital Skills Guides | HABARI",
+    "description": "Learn practical digital skills through original worked examples, source-linked explanations and exercises using HABARI’s free browser tools."
+  },
+  "/guides/qr-codes-that-scan": {
+    "title": "Make a QR code that still scans after printing | HABARI",
+    "description": "A practical QR code printing workflow with original sizing examples, a reproducible scan-test matrix and guidance for static links and centered names."
+  },
+  "/guides/json-validation-with-real-examples": {
+    "title": "Validate JSON without losing important data | HABARI",
+    "description": "Use original sample records to understand JSON syntax, types, duplicate keys, large identifiers, formatting and schema checks before importing data."
+  },
+  "/guides/build-a-vocabulary-flashcard-system": {
+    "title": "Build a vocabulary flashcard system that tests understanding | HABARI",
+    "description": "An original seven-day vocabulary practice routine with example cards, context challenges, review intervals and a reproducible self-check worksheet."
   }
 };

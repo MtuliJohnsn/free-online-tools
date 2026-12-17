@@ -1,0 +1,61 @@
+# HABARI editorial improvement plan — December 17, 2026
+
+## Purpose and publication policy
+
+Single niche: practical digital productivity and free browser tools. Preserve all existing utilities and games, and keep the legal Free Movies guide available. Do not publish incomplete content or delete a functional tool because it contains fewer than 600 words. The requested 1,200-word article target is an internal editorial goal, not Google policy. Quality, originality, accuracy and user usefulness are more important than a word count.
+
+This branch proposes the first three full-length guides. They are prepared with original fictional examples and source links; they are not independently human-reviewed, and no personal experience or credentials are asserted. Until the owner approves publication, treat these as review candidates. The remaining topics below are an internal editorial queue, not live placeholder pages. Drafts must not be added to the sitemap.
+
+## 30-article roadmap
+
+| # | Article | Original contribution required | Status |
+|--:|---|---|---|
+| 1 | Plan a focused workday with a daily task planner | Three competing deadlines and priority-allocation worksheet | Planned |
+| 2 | Build a reliable digital document workflow | Original folder/filename scheme, before-and-after checklist | Planned |
+| 3 | Convert Word files to PDF and verify page layout | Synthetic document test with tables, different margins and page breaks | Planned |
+| 4 | Merge PDF pages without mixing confidential documents | Synthetic file order test; distinguish merging from secure redaction | Planned |
+| 5 | Create a readable PDF from phone photos | Original sample page ordering and size comparison | Planned |
+| 6 | Prepare a presentation with a word and time budget | Worked script budget, rehearsal log and sample changes | Planned |
+| 7 | Organize grocery lists and compare unit costs | Fictional shopping list and clearly computed price comparison | Planned |
+| 8 | Track a recurring habit without misleading yourself | Sample habit log, denominators, and missed-day interpretation | Planned |
+| 9 | Build a vocabulary flashcard system that tests understanding | Original six-card deck, seven-day plan and context test | Draft in branch |
+| 10 | Improve precision with advanced synonyms | Original contrasting contexts and answer rationale | Planned |
+| 11 | Create meaningful practice quizzes | Original question design, distractors, and score interpretation | Planned |
+| 12 | Use a focus timer for a study block | Sample scheduling constraints and study-session log | Planned |
+| 13 | Evaluate a GPA scenario accurately | Worked fictional credits and institutional policy limitations | Planned |
+| 14 | Practice arithmetic and diagnose mistakes | Original problem set, worked solutions and error categories | Planned |
+| 15 | Compare sale prices including fees and shipping | Original checkout comparison, sensitivity examples | Planned |
+| 16 | Compare fixed-rate loan terms | Synthetic amortization example with authoritative definitions | Planned |
+| 17 | Plan a savings goal with a realistic timeline | Original contribution-change worksheet; no investment promises | Planned |
+| 18 | Estimate break-even pricing for a small online store | Original unit cost and shipping stress test | Planned |
+| 19 | Calculate net shift hours across midnight | Original time cards, unpaid breaks and policy caveats | Planned |
+| 20 | Explore property renovation costs without overpromising | Fictional itemized cost and uncertainty ranges; no deal recommendation | Planned |
+| 21 | Turn messy notes into an AI-ready prompt | Original non-sensitive prompt, expected output checklist | Planned |
+| 22 | Remove sensitive details before using an AI service | Synthetic examples, limitations and manual inspection | Planned |
+| 23 | Estimate an AI API budget with your own rates | Calculated scenario and input/output assumptions | Planned |
+| 24 | Evaluate AI answers against source material | Fictional reading and explicit scoring rubric | Planned |
+| 25 | Compare creative AI workflows on limited hardware | Documented requirements and reproducible workload, no invented benchmarks | Planned |
+| 26 | Make a QR code that still scans after printing | Original sizing calculations and six-cell scan worksheet | Draft in branch |
+| 27 | Validate JSON without losing important data | Original inventory fixtures, precision and reconciliation exercise | Draft in branch |
+| 28 | Compress an image while preserving readability | Original visual quality checklist and measurable sample file sizes | Planned |
+| 29 | Convert CSV to structured JSON without changing identifiers | Original data fixture with leading zeros, commas and blank values | Planned |
+| 30 | Compare two drafts without missing meaningful changes | Original amendments and a semantic review checklist | Planned |
+
+## Gate for every article
+
+- [ ] Clear task supporting the digital productivity niche; no empty tag or placeholder.
+- [ ] Aim for at least 1,200 words of genuinely useful original material (no templates inflated with filler).
+- [ ] Primary documentation for factual/technical claims; verify links and current details.
+- [ ] Worked example with reproducible expected behavior; distinguish observed tests from hypothetical examples.
+- [ ] No invented authors, qualifications, personal experiences, provider testing or user testimonials.
+- [ ] Verify tool links, accessible headings, mobile layout, unique metadata, pre-rendered HTML, canonical and sitemap.
+- [ ] Review financial, legal, technical safety or security claims carefully before publication.
+- [ ] Confirm human editorial review and permission before publishing.
+
+## Existing pages and pruning
+
+A public URL count is not an article count. The existing 82 utilities, 100 third-party AI guides and 10 top-level pages have different purposes. Do not indiscriminately remove interactive tools, legal pages, directories or the Free Movies guide. First assess the 68 AI guides not labeled as documentation-reviewed: evaluate substantive original workflow, provider source links, distinct task examples, duplicate content and current claims. Improve useful guide pages; only propose unpublishing confirmed placeholders or thin duplicates, with a URL-by-URL rationale and redirect/noindex plan where appropriate. The current sprint does not unpublish any route.
+
+## Launch and approval gates
+
+Current work is for a draft PR; no production merge/deployment, ad activation, or AdSense request is authorized by this branch. After editorial approval, rerun the build, desktop/mobile browser validation and internal link checks. Verify live routes including Free Movies and tools, and the AdSense verification and consent setup, separately. Google may still reject the site; no word count or automated report guarantees acceptance.

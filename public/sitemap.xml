@@ -552,4 +552,16 @@
   <url>
     <loc>https://habari.uk/tools/signature-maker</loc>
   </url>
+  <url>
+    <loc>https://habari.uk/guides</loc>
+  </url>
+  <url>
+    <loc>https://habari.uk/guides/qr-codes-that-scan</loc>
+  </url>
+  <url>
+    <loc>https://habari.uk/guides/json-validation-with-real-examples</loc>
+  </url>
+  <url>
+    <loc>https://habari.uk/guides/build-a-vocabulary-flashcard-system</loc>
+  </url>
 </urlset>
