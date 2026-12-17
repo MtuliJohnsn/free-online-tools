@@ -84,8 +84,7 @@ export function QrCodeGenerator() {
         </div>}
         {mode === 'whatsapp' && <div className="space-y-3">
           <Input id="qr-whatsapp-phone" label="WhatsApp phone number with country code" type="tel" value={fields.whatsappPhone} maxLength={28} onChange={e => update('whatsappPhone', e.target.value)} placeholder="+1 555 123 4567" />
-          <Textarea id="qr-whatsapp-message" label="Prefilled message (optional)" value={fields.whatsappMessage} maxLength={300} onChange={e => update('whatsappMessage', e.target.value)} rows={3} />
-          <p className="text-sm text-slate-600">The link opens a WhatsApp chat; it does not send a message automatically.</p>
+          <p className="text-sm text-slate-600">Enter an international phone number to create a direct WhatsApp chat link.</p>
         </div>}
         {mode === 'contact' && <div className="space-y-3">
           <div className="grid gap-3 sm:grid-cols-2">

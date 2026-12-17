@@ -96,8 +96,9 @@ try {
  await qrRead('WIFI:T:WPA;S:Guest;P:sample123;;');
  await page.getByLabel('QR code type').selectOption('whatsapp');
  await page.getByLabel('WhatsApp phone number with country code').fill('+1 202 555 0100');
- await page.getByLabel('Prefilled message (optional)').fill('Hello!');
- await qrRead('https://wa.me/12025550100?text=Hello!');
+ assert.equal(await page.getByLabel('Prefilled message (optional)').count(),0,'WhatsApp QR must not offer a prefilled message');
+ assert.equal(await page.locator('textarea').count(),0,'WhatsApp QR accepts the phone number only');
+ await qrRead('https://wa.me/12025550100');
  await page.getByLabel('QR code type').selectOption('contact');
  await page.getByLabel('First name',{exact:true}).fill('Sam');
  await page.getByLabel('Last name',{exact:true}).fill('Example');
