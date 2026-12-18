@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync, mkdirSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 const source=readFileSync('src/generated/routeMeta.ts','utf8');
 const routes=JSON.parse(source.slice(source.indexOf('= {')+2).trim().replace(/;$/,''));
@@ -46,7 +46,7 @@ for(const [path,data] of Object.entries(routes)){
 const reviewedGuideSource=readFileSync('src/data/reviewedAIWorkflows.ts','utf8');
 const reviewedGuideSlugs=[...reviewedGuideSource.matchAll(/^  ['"]?([a-z0-9-]+)['"]?: \{$/gm)].map(match=>match[1]);
 assert.equal(reviewedGuideSlugs.length,100,'Expected one hundred source-reviewed AI guide workflows');
-const worksheetSlugs=['ollama','udio','elevenlabs','claude','deepl-write','perplexity','capcut','runway','grammarly','n8n','notebooklm','chatgpt','google-gemini','github-copilot','canva','julius-ai','adobe-firefly','word-counter','loan-calculator','world-time-converter','live-digital-clock'];
+const worksheetSlugs=['languagetool','descript','bolt-new','quillbot','cursor','replit','microsoft-copilot','adcreative-ai','ollama','udio','elevenlabs','claude','deepl-write','perplexity','capcut','runway','grammarly','n8n','notebooklm','chatgpt','google-gemini','github-copilot','canva','julius-ai','adobe-firefly','word-counter','loan-calculator','world-time-converter','live-digital-clock'];
 for (const slug of worksheetSlugs) {
  const html=readFileSync('dist/tools/'+slug+'.html','utf8');
  assert.match(html,new RegExp('data-editorial-worksheet="'+slug+'"'),slug+' original worksheet');
@@ -72,7 +72,7 @@ for(const slug of reviewedGuideSlugs){
   }
  }
  assert.match(html,slug==='playht'?/Third-party availability report<\/h3>/:/Official documentation and provider sources<\/h3>/,path);
- assert.match(html,/(?:Provider sources|Third-party source) checked (?:<!-- -->)?December (?:16|17), 2026/,path);
+ assert.match(html,/(?:Provider sources|Third-party source) checked (?:<!-- -->)?December (?:16|17|18), 2026/,path);
  assert.match(html,/HABARI Editorial Team/,path);
  if(slug==='playht'){
   assert.match(html,/Current access is unverified/);
@@ -160,6 +160,26 @@ for(const row of editorialTriage)if(row.words<600||!row.documented)console.log(r
 console.log('AI guide candidates under 600 approximate words: '+editorialTriage.filter(row=>row.words<600).length+' of '+editorialTriage.length);
 assert.equal(editorialTriage.length,100,'Preserve all AI guide routes');
 assert.equal(editorialTriage.filter(row=>row.words<600).length,0,'Internal editorial triage target, not an AdSense word-count requirement');
+// Produce evidence for manual editorial review and Search Console sampling.
+// All rows describe our built HTML, NOT Google's indexing decisions.
+const readinessInventory=Object.keys(routes).map(path=>{
+ const html=readFileSync(path==='/'?'dist/index.html':'dist'+path+'.html','utf8');
+ const reviewed=html.match(/<section\b[^>]*data-editorial-reviewed="[^"]+"[^>]*>([\s\S]*?)<\/section>/i)?.[1];
+ const worksheet=html.match(/<section\b[^>]*data-editorial-worksheet="[^"]+"[^>]*>([\s\S]*?)<\/section>/i)?.[1];
+ const guide=learningGuides.find(item=>path==='/guides/'+item.slug);
+ return {path,canonical:origin+path,robots:'index, follow',approximateMainWords:approximateWords(html),
+  type:guide?'article':reviewed?'ai-guide':utilityCatalog.has(path)?'utility':'other',
+  ...(guide?{manuscriptWords:[guide.intro,...guide.sections.flatMap(section=>[section.heading,...section.paragraphs])].join(' ').trim().split(/\s+/).length,sources:guide.sources.length}:{}),
+  ...(reviewed?{reviewedSectionWords:approximateWords('<main>'+reviewed+'</main>'),hasWorksheet:Boolean(worksheet),worksheetWords:worksheet?approximateWords('<main>'+worksheet+'</main>'):0}:{})};
+});
+const priority=readinessInventory.filter(row=>row.type==='ai-guide'&&!row.hasWorksheet).sort((a,b)=>a.reviewedSectionWords-b.reviewedSectionWords).slice(0,15).map(row=>row.path);
+mkdirSync('artifacts/editorial',{recursive:true});
+writeFileSync('artifacts/editorial/content-indexing-inventory.json',JSON.stringify({
+ scope:'Built HTML, canonical and robots checks; approximate markup-derived word counts are internal review aids, not Google requirements, originality measures or indexed-page status.',
+ routes:readinessInventory,priorityForManualReview:priority,searchConsoleSample:['/','/guides','/guides/qr-codes-that-scan','/guides/evaluate-ai-answers-against-source-material','/tools/languagetool','/tools/loan-calculator','/free-movies','/privacy','/terms']
+},null,2)+'\n');
+console.log('Wrote 224-route content/indexing inventory with priority for manual review; not an index-status report');
+
 
 // Check literal internal navigation targets in source and generated fallback HTML.
 function walk(dir) {
@@ -182,6 +202,18 @@ for(const path of Object.keys(routes)){
 }
 assert.match(readFileSync('dist/404.html','utf8'), /name="robots" content="noindex, follow"/);
 assert.match(readFileSync('dist/contact.html','utf8'), /mailto:support@habari.uk/);
+const movieHtml=readFileSync('dist/free-movies.html','utf8');
+assert.equal((movieHtml.match(/data-movie-service="/g)||[]).length,10,'Keep all ten movie services');
+assert.equal((movieHtml.match(/data-movie-provider="/g)||[]).length,10,'Every service has an official gateway');
+assert.equal((movieHtml.match(/data-movie-source="/g)||[]).length,10,'Every service has provider information');
+assert.match(movieHtml,/https:\/\/archive\.org\/details\/prelinger/,'Narrow archive gateway to curated Prelinger films');
+assert.doesNotMatch(movieHtml,/https:\/\/archive\.org\/details\/feature_films/,'Do not send users to a mixed-rights collection');
+assert.match(movieHtml,/https:\/\/help\.archive\.org\/help\/rights\//);
+assert.match(movieHtml,/Before watching/);
+assert.match(movieHtml,/not a title-by-title rights audit or a playback test/);
+assert.doesNotMatch(movieHtml,/<(?:iframe|video)\b|class="adsbygoogle/,'Movie guide is a directory, not a player or manual ad surface');
+assert.match(readFileSync('src/lib/ads.ts','utf8'),/export const ADSENSE_ENABLED = false;/,'Do not activate advertising during readiness work');
+
 assert.match(readFileSync('dist/tools/seller-profit-calculator.html','utf8'), /22\.26/);
 for(const folder of ['cmaps','standard_fonts','wasm','iccs']) assert.ok(existsSync('dist/pdfjs/'+folder),'Missing locally hosted PDF resource '+folder);
 

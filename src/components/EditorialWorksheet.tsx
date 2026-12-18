@@ -12,6 +12,214 @@ type Worksheet = {
 };
 
 const WORKSHEETS: Record<string, Worksheet> = {
+  "languagetool": {
+    "title": "Separate copyediting from changes to the meaning",
+    "scenario": "Use this invented message: “Hi Amira, the three binders is ready for pick-up on 19 May. Please do not bring the blue folder. Room B has changed to Room D.” Keep a copy of the original, then review corrections one at a time. Record which edits fix a sentence and which might change a fact.",
+    "rows": [
+      [
+        "The three binders is ready",
+        "The three binders are ready",
+        "Subject–verb agreement changes, but the quantity stays three."
+      ],
+      [
+        "Please do not bring the blue folder",
+        "Negation preserved",
+        "Reject a revision that turns the instruction into a request to bring the folder."
+      ],
+      [
+        "19 May; Room B → Room D",
+        "Date and new destination retained",
+        "Check whether the rewritten message preserves the move rather than restoring the old room."
+      ]
+    ],
+    "explanation": "Score the edited notice on four independent details: quantity, date, prohibited item and final room. The intended correction passes all four; a more fluent notice that says Room B fails even if it has no grammar errors. Use a text comparison to locate changes, then read the complete sentence around each change. Names and unusual place labels may be legitimate words in your context even when an automated editor flags them. Do not submit a real workplace notice containing private details to a provider for this practice.",
+    "question": "Should an editor change “pick-up” to “pickup” automatically?",
+    "answer": "It may suggest a style or dialect preference. Choose a consistent form for your audience; prioritize factual and grammatical corrections over subjective preferences.",
+    "slug": "text-diff-checker",
+    "link": "Compare the original notice with a revised copy"
+  },
+  "descript": {
+    "title": "Check a time-coded transcript before changing the cut",
+    "scenario": "Record your own brief synthetic narration or use this paper timing plan: 00–04 seconds “Five green labels”; 04–09 seconds “Put them in tray two”; 09–12 seconds “Do not seal it yet.” The goal is to correct a written transcript without accidentally removing spoken material.",
+    "rows": [
+      [
+        "0–4 seconds",
+        "Five green labels",
+        "Check the number and color against your recorded source."
+      ],
+      [
+        "4–9 seconds",
+        "Put them in tray two",
+        "Confirm the tray number and 5-second interval."
+      ],
+      [
+        "9–12 seconds",
+        "Do not seal it yet",
+        "Preserve the negative instruction and final 3-second interval."
+      ]
+    ],
+    "explanation": "The planning total is 4 + 5 + 3 = 12 seconds. After recording, the actual timing may differ; use the audio as the authority. Keep a copy of the original project, make text-only corrections where the interface supports them, and compare the post-edit duration and all three utterances. If a text operation changes audio or clips the last word, reject the result and restore the copy. Export captions only after checking the actual media. These are expected practice results, not a claim that Descript has been used or timed here.",
+    "question": "Is a plain transcript enough for publishing a caption file?",
+    "answer": "No. A transcript can confirm wording, but captions also need valid time ranges, readable line breaks, synchronized audio and the correct file format.",
+    "slug": "subtitle-to-transcript",
+    "link": "Compare exported subtitle text with the original transcript"
+  },
+  "bolt-new": {
+    "title": "Use a small acceptance test before publishing a generated app",
+    "scenario": "Ask for a fictional browser-only donation-counter prototype that starts at 0, adds whole nonnegative play units, and has a reset button. Use no actual donation processing, analytics, authentication or backend. Keep the expected behavior separately rather than asking the same generator to declare its implementation correct.",
+    "rows": [
+      [
+        "Initial screen",
+        "0 units",
+        "Reload in a fresh browser session; no placeholder amount or real donation prompt."
+      ],
+      [
+        "Add 4, then add 7",
+        "11 units",
+        "Confirm the addition is cumulative rather than replacing the first value."
+      ],
+      [
+        "Enter −2 or 1.5, then reset",
+        "Reject both invalid counts; reset to 0",
+        "Inspect the display and verify invalid input does not change the previous total."
+      ]
+    ],
+    "explanation": "A working preview is different from an accepted implementation. Write down the exact steps, expected total and any console errors. Run the same three cases at phone and desktop widths and use keyboard focus as well as clicks. Inspect the generated source for unexpected network requests, secret keys and dependencies before deploying anything. The arithmetic is the independently calculated oracle for this exercise. It does not establish that a provider can generate secure production payment code.",
+    "question": "Is a preview link proof of a production-ready app?",
+    "answer": "No. A preview establishes only that a sample can run. Verify the full behavior, error paths, permissions, deployment configuration and dependencies separately.",
+    "slug": "online-notepad",
+    "link": "Write a manual acceptance-test checklist"
+  },
+  "quillbot": {
+    "title": "Test paraphrases for meaning, not only for different words",
+    "scenario": "Compare two revisions of this invented announcement: “The trial room may open on Friday if the replacement lock arrives. No appointment has been confirmed. Participants can bring up to two folders.” Keep the source visible. Treat each variant as a proposed edit rather than a new source of facts.",
+    "rows": [
+      [
+        "May open Friday if the lock arrives",
+        "Conditional, not confirmed",
+        "Reject any version that promises Friday opening."
+      ],
+      [
+        "No appointment has been confirmed",
+        "Still unconfirmed",
+        "The rewrite must not turn uncertainty into a scheduled appointment."
+      ],
+      [
+        "Up to two folders",
+        "At most two, not exactly two",
+        "Check the numeric boundary, including that bringing one is allowed."
+      ]
+    ],
+    "explanation": "Give each variant a pass or fail for all three conditions. A revision can have a very different vocabulary and still be less accurate. If the first variant loses one condition and the second preserves all of them, choose the second even if it is less stylistically striking. Highlight changed phrases in a text comparison and review the complete paragraph for unintended implications. For factual or attributed source material, maintain the original citation and obtain permission when needed; paraphrasing is not a substitute for attribution.",
+    "question": "Does replacing most words prove that a passage is original?",
+    "answer": "No. Originality requires independent contribution and proper handling of source material. Review the underlying ideas, attribution and intended use, not a superficial word-change percentage.",
+    "slug": "text-diff-checker",
+    "link": "Inspect whether a paraphrase changes the source"
+  },
+  "cursor": {
+    "title": "Review a generated code change with boundary tests",
+    "scenario": "In a disposable local file, write the contract for a function that converts integer minutes into whole hours and remaining minutes. Nonnegative integers only. Ask the assistant for an implementation and three tests. Decide the expected values separately; do not grant broad repository or shell permissions just for this exercise.",
+    "rows": [
+      [
+        "0 and 59 minutes",
+        "0h 0m and 0h 59m",
+        "Check empty duration and the maximum remainder."
+      ],
+      [
+        "60 and 125 minutes",
+        "1h 0m and 2h 5m",
+        "Compare integer division and remainder to manual arithmetic."
+      ],
+      [
+        "−5 and 3.5 minutes",
+        "Explicit validation errors",
+        "Invalid values must not silently round or become misleading durations."
+      ]
+    ],
+    "explanation": "The independently checked rule is hours = floor(minutes / 60), remaining minutes = minutes modulo 60. For 125, two full hours consume 120 minutes and leave five. Review the diff to ensure the assistant edited only the intended file and did not introduce unrelated dependencies. Run the boundary tests and examine failure paths after inspecting all generated code. Keep a separate record of failed suggestions rather than claiming every generated test validates the implementation.",
+    "question": "What if the generated tests repeat the same mistake as the code?",
+    "answer": "Tests and implementation can share a flawed assumption. Derive expectations from the written contract, then add a case that distinguishes a correct implementation from a plausible wrong one.",
+    "slug": "json-formatter",
+    "link": "Record structured input and expected-output fixtures"
+  },
+  "replit": {
+    "title": "Check a generated study planner without creating a backend",
+    "scenario": "Create a disposable browser-only study-list prototype. Its task is adding a text item, marking it complete and clearing all entries with an explicit action. Use fictional content and no database or account data. Decide exactly what the counts mean before opening the preview.",
+    "rows": [
+      [
+        "Add “Read chapter” and “Review cards”",
+        "2 total; 0 complete",
+        "Both distinct items remain visible."
+      ],
+      [
+        "Complete “Read chapter”",
+        "2 total; 1 complete",
+        "The remaining task is unchanged and the completed item can be identified without relying on color alone."
+      ],
+      [
+        "Clear the list",
+        "0 total; 0 complete",
+        "The empty state explains how to start; nothing is automatically restored from a demo."
+      ]
+    ],
+    "explanation": "Treat the counts as different measurements: total includes completed entries; complete includes only marked entries. A prototype showing one total after completion has conflated remaining tasks with all tasks. Use keyboard Tab, Enter and pointer/touch interaction, then check that a long task wraps without horizontal scrolling on a small viewport. Repeat from a fresh session. Inspect the generated source before executing or publishing, and avoid adding any live storage or secret configuration to a disposable exercise.",
+    "question": "Can a tool’s successful generated test replace manual checks?",
+    "answer": "No. Compare the real screen with independent expected results, inspect the code and test error or empty states that weren’t included in generated tests.",
+    "slug": "daily-task-planner",
+    "link": "Compare how a HABARI planner handles task state"
+  },
+  "microsoft-copilot": {
+    "title": "Validate a status email against a short decision log",
+    "scenario": "Use this fictional record: “Order A17: 6 boxes inspected, 5 accepted, one held for review. Delivery date unknown. Reviewer is Imani; update by 16:00.” Ask for a short internal email and a table of confirmed versus unknown facts. Keep the fictional note separate from the generated mail.",
+    "rows": [
+      [
+        "6 inspected, 5 accepted",
+        "1 held",
+        "Reconcile 5 accepted + 1 held = 6 inspected; never imply all boxes cleared."
+      ],
+      [
+        "Delivery date unknown",
+        "No promised arrival",
+        "Reject any deadline that is not in the record."
+      ],
+      [
+        "Imani; update by 16:00",
+        "Owner and update time preserved",
+        "Differentiate a status update deadline from a delivery appointment."
+      ]
+    ],
+    "explanation": "Evaluate the draft against these three controls before copying it into a real message. If the system creates a plausible delivery date, remove the invented detail and restate it as unknown. A neatly formatted mail can hide incorrect facts, so compare the shorter message to the original note even when the tone is appropriate. Do not connect an organizational inbox, share customer data or send an email while doing this hypothetical worksheet. The expected reconciliation comes from the supplied numbers.",
+    "question": "Should the draft apologize or promise a replacement automatically?",
+    "answer": "Only if that commitment is actually authorized. Keep possible remedies or questions separate from verified actions and confirm them with the responsible person.",
+    "slug": "text-diff-checker",
+    "link": "Compare a short status email to its evidence"
+  },
+  "adcreative-ai": {
+    "title": "Score an original poster for factual accuracy before export",
+    "scenario": "Draw a fictional three-compartment desk tray on paper, then write a small creative brief: square layout, visible three spaces, headline “Three spaces. One tidy tray.”, no price, claims or endorsement. Compare two mock-ups using the same brief, either manually or with an authorized design account. No real ad account is needed.",
+    "rows": [
+      [
+        "Product depiction",
+        "Exactly 3 compartments",
+        "Count the visible compartments; reject extra or missing features."
+      ],
+      [
+        "Export at 1080 × 1080 pixels",
+        "Square; headline readable",
+        "A 1:1 preview should not crop any headline when inspected at smaller size."
+      ],
+      [
+        "Copy and image rights",
+        "No unsupported claims or unlicensed imagery",
+        "Compare against the fictional brief and record any material or benefit claims that were invented."
+      ]
+    ],
+    "explanation": "Use three separate pass/fail checks instead of a single attractive-design score. For instance, a bright variant that depicts four compartments fails even if its typography is better. A quiet variant with the correct tray but clipped headline also fails. Test the final image at the intended resolution and at a phone-sized preview, and keep the input brief and your notes. This exercise measures agreement with a specification, not predicted clicks or sales. Check any real product facts, account terms and media licenses before use.",
+    "question": "Can a model’s predicted conversion score establish that an ad will sell?",
+    "answer": "No. Only appropriately measured real campaign outcomes could establish observed performance, and results still depend on audience and conditions. This exercise does not create or publish an advertisement.",
+    "slug": "image-compressor",
+    "link": "Inspect the output image size before publication"
+  },
   ollama: {
     title: 'Compare local model reliability with a three-run worksheet',
     scenario: 'Use the fictional tickets “Cannot sign in”, “Wrong item arrived” and “Invoice copy please” from the exercise above. Record the exact model, whether execution is local, and each response. Use a new session for each of three runs. Do not change the prompt or choose a different model between runs.',
