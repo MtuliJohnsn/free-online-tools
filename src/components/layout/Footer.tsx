@@ -36,7 +36,7 @@ export function Footer() {
           <div className="text-white">
             <Logo />
           </div>
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-200">
             Free browser tools, games and practical guides.
           </p>
         </div>
@@ -76,7 +76,7 @@ export function Footer() {
       </div>
 
       <div className="relative border-t border-white/[0.07]">
-        <p className="mx-auto max-w-7xl px-4 py-6 text-center text-xs tracking-wide text-slate-400 sm:px-6">
+        <p className="mx-auto max-w-7xl px-4 py-6 text-center text-xs tracking-wide text-slate-200 sm:px-6">
           © 2026 HABARI. All rights reserved.
         </p>
       </div>
