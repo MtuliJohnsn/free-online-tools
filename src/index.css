@@ -160,7 +160,7 @@
 .habari-ai-guide-hero[data-ai-workflow="writing"],.habari-ai-guide-hero[data-ai-workflow="documents"]{background:radial-gradient(ellipse at 90% 0%,#4338ca99,transparent 55%),linear-gradient(120deg,#181e38,#263756)}
 .habari-ai-guide-hero[data-ai-workflow="code"],.habari-ai-guide-hero[data-ai-workflow="ai-prep"]{background:radial-gradient(ellipse at 95% 0%,#155e7599,transparent 65%),linear-gradient(120deg,#11172b,#242654)}
 .habari-ai-guide-hero[data-ai-workflow="daily"],.habari-ai-guide-hero[data-ai-workflow="business"],.habari-ai-guide-hero[data-ai-workflow="study"]{background:radial-gradient(ellipse at 95% 0%,#04785788,transparent 65%),linear-gradient(120deg,#122439,#172e3d)}
-@media(max-width:640px){.habari-site header.sticky{backdrop-filter:none;background:#fff}.habari-site .backdrop-blur-xl{backdrop-filter:none}}
+@media(max-width:640px){.habari-site header.sticky{backdrop-filter:none}.habari-site .backdrop-blur-xl{backdrop-filter:none}}
 
 /* The homepage uses the selected palette; tool-specific semantic colors stay intact. */
 .habari-home-hero {
