@@ -66,6 +66,14 @@ for(const slug of reviewedGuideSlugs){
  assert.match(html,/Copy exercise/,path);
 }
 assert.match(readFileSync('dist/tools/qr-code-generator.html','utf8'),/company or personal name/i);
+const liveClockHtml=readFileSync('dist/tools/live-digital-clock.html','utf8');
+assert.match(liveClockHtml,/Live Digital &amp; Analog World Clock/);
+assert.match(liveClockHtml,/Dar es Salaam/);
+assert.match(liveClockHtml,/Kathmandu/);
+assert.match(liveClockHtml,/daylight/i);
+assert.ok(liveClockHtml.includes('href="/tools/world-time-converter"'),'Live clock should link to the date-specific converter');
+assert.equal(Object.keys(routes).filter(path=>path==='/tools/live-digital-clock').length,1,'Preserve the live clock canonical URL');
+
 assert.match(readFileSync('dist/robots.txt','utf8'),/Sitemap: https:\/\/habari\.uk\/sitemap\.xml/);
 // Learning guides have actual, independently written paragraphs, source links, valid tool
 // targets and a lightweight index matching the manuscript. Word count is an editorial
