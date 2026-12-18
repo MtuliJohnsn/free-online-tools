@@ -158,7 +158,7 @@ export function getClockZones(): string[] {
 }
 
 export function clockCityName(zone: string): string {
-  return (zone.split('/').pop() ?? zone).replaceAll('_', ' ');
+  return (zone.split('/').pop() ?? zone).replace(/_/g, ' ');
 }
 
 export function searchClockZones(zones: readonly string[], query: string): string[] {
