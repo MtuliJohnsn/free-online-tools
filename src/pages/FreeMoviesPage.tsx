@@ -45,7 +45,7 @@ export function FreeMoviesPage() {
   }, [search, activeFilter]);
 
   return (
-    <div>
+    <div className="habari-content-page">
       <PageHeader
         eyebrow="HABARI movie guide"
         title="Find your next movie night."
@@ -156,8 +156,8 @@ export function FreeMoviesPage() {
             {filteredSites.map((site) => {
               const originalIndex = MOVIE_SITES.findIndex((item) => item.name === site.name);
               return (
-                <li key={site.name} className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
-                  <div className={`relative flex min-h-40 items-end overflow-hidden bg-gradient-to-br ${CARD_ACCENTS[originalIndex % CARD_ACCENTS.length]} p-6`}>
+                <li key={site.name} className="habari-card group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+                  <div className={`relative flex min-h-28 items-end overflow-hidden bg-gradient-to-br ${CARD_ACCENTS[originalIndex % CARD_ACCENTS.length]} p-6`}>
                     <div className="absolute -right-5 -top-8 h-36 w-36 rounded-full border-[18px] border-white/5" />
                     <div className="absolute right-6 top-5 text-white/10">
                       <Film className="h-24 w-24" aria-hidden="true" />

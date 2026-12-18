@@ -182,40 +182,39 @@ export function ToolFinderPage() {
   }), [allTools, category, query]);
 
   return (
-    <div className="min-h-screen bg-[#100f15] text-white">
-      <section className="habari-masthead relative overflow-hidden px-4 py-12 text-center text-white sm:px-6 sm:py-16">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_12%_10%,rgba(99,102,241,0.34),transparent_44%),radial-gradient(ellipse_at_88%_85%,rgba(34,211,238,0.16),transparent_36%)]" />
+    <div className="habari-directory min-h-screen text-slate-900">
+      <section className="habari-home-hero habari-directory-hero relative overflow-hidden px-4 py-12 text-center text-slate-900 sm:px-6 sm:py-16">
         <div className="mx-auto max-w-4xl">
-          <span className="inline-flex items-center gap-2 rounded-full border border-cyan-200/20 bg-white/[0.07] px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-cyan-100">
+          <span className="inline-flex items-center gap-2 rounded-full border habari-border bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] habari-accent-text">
             <Compass className="h-4 w-4" aria-hidden="true" /> HABARI Tool Finder & Help Center
           </span>
           <h1 className="mt-6 text-4xl font-extrabold tracking-tight sm:text-5xl">Find the right tool for your task</h1>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
             Search by what you want to do, not just by a tool’s name. Explore practical guides, learn how each tool works and find answers to common questions.
           </p>
           <label htmlFor="tool-finder-search" className="sr-only">Describe what you want to do or search for a tool</label>
           <div className="relative mx-auto mt-8 max-w-2xl">
-            <Search className="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-violet-500" aria-hidden="true" />
-            <input id="tool-finder-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="For example: calculate a loan, compare text, convert time..." className="w-full rounded-2xl border border-white/20 bg-white py-4 pl-14 pr-5 text-base text-slate-900 shadow-xl outline-none placeholder:text-slate-400 focus:border-cyan-400 focus:ring-4 focus:ring-cyan-300/25" />
+            <Search className="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 habari-accent-text" aria-hidden="true" />
+            <input id="tool-finder-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="For example: calculate a loan, compare text, convert time..." className="w-full rounded-2xl border habari-border bg-white py-4 pl-14 pr-5 text-base text-slate-900 shadow-sm outline-none placeholder:text-slate-400 focus:ring-4" />
           </div>
-          <p className="mt-3 text-sm text-slate-400">Try: “make a strong password”, “count words”, “convert a time zone” or “format JSON”.</p>
+          <p className="mt-3 text-sm text-slate-600">Try: “make a strong password”, “count words”, “convert a time zone” or “format JSON”.</p>
         </div>
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6" aria-labelledby="finder-results-title">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-violet-300">Explore the collection</p>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] habari-accent-text">Explore the collection</p>
             <h2 id="finder-results-title" className="mt-2 text-2xl font-extrabold sm:text-3xl">Tools and practical guides</h2>
-            <p className="mt-2 text-sm text-slate-400" aria-live="polite">Showing {results.length} of {allTools.length} tools</p>
+            <p className="mt-2 text-sm text-slate-600" aria-live="polite">Showing {results.length} of {allTools.length} tools</p>
           </div>
-          <Link to="/tools" className="inline-flex items-center gap-2 font-semibold text-violet-300 hover:text-white">Open the simple tool list <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+          <Link to="/tools" className="inline-flex items-center gap-2 font-semibold habari-accent-text">Open the simple tool list <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
         </div>
 
         <div className="mt-6 flex flex-wrap gap-2" aria-label="Filter tools by category">
-          <button type="button" onClick={() => setCategory('all')} aria-pressed={category === 'all'} className={'rounded-full border px-4 py-2 text-sm font-semibold ' + (category === 'all' ? 'border-violet-400 bg-violet-500 text-white' : 'border-white/15 bg-white/5 text-slate-300 hover:bg-white/10')}>All categories</button>
+          <button type="button" onClick={() => setCategory('all')} aria-pressed={category === 'all'} className={'rounded-full border px-4 py-2 text-sm font-semibold ' + (category === 'all' ? 'habari-border habari-primary-action text-white' : 'habari-border bg-white text-slate-600 habari-hover-wash')}>All categories</button>
           {CATEGORIES.map((item) => (
-            <button key={item.id} type="button" onClick={() => setCategory(item.id)} aria-pressed={category === item.id} className={'rounded-full border px-4 py-2 text-sm font-semibold ' + (category === item.id ? 'border-violet-400 bg-violet-500 text-white' : 'border-white/15 bg-white/5 text-slate-300 hover:bg-white/10')}>
+            <button key={item.id} type="button" onClick={() => setCategory(item.id)} aria-pressed={category === item.id} className={'rounded-full border px-4 py-2 text-sm font-semibold ' + (category === item.id ? 'habari-border habari-primary-action text-white' : 'habari-border bg-white text-slate-600 habari-hover-wash')}>
               {item.name}
             </button>
           ))}
@@ -229,113 +228,113 @@ export function ToolFinderPage() {
               const guide = TOOL_GUIDE_DETAILS[tool.slug];
               const faqs = guide?.faqs.length ? guide.faqs : getFallbackFaqs(tool);
               return (
-                <article key={tool.slug} id={tool.slug} className="scroll-mt-24 rounded-3xl border border-white/10 bg-[#211f28] p-6 sm:p-7">
+                <article key={tool.slug} id={tool.slug} className="scroll-mt-24 rounded-3xl border habari-border habari-surface p-6 sm:p-7">
                   <div className="flex items-start gap-4">
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-fuchsia-500"><Icon className="h-6 w-6" aria-hidden="true" /></span>
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl habari-wash habari-accent-text"><Icon className="h-6 w-6" aria-hidden="true" /></span>
                     <div className="min-w-0 flex-1">
-                      <p className="text-xs font-bold uppercase tracking-[0.14em] text-violet-300">{tool.category.replace('-', ' ')}</p>
+                      <p className="text-xs font-bold uppercase tracking-[0.14em] habari-accent-text">{tool.category.replace('-', ' ')}</p>
                       <h3 className="mt-1 text-xl font-extrabold">{tool.name}</h3>
-                      <p className="mt-2 text-sm leading-6 text-slate-300">{tool.description}</p>
+                      <p className="mt-2 text-sm leading-6 text-slate-600">{tool.description}</p>
                     </div>
                   </div>
-                  <div className="mt-5 rounded-2xl bg-white/[0.04] p-4">
-                    <h4 className="font-bold text-white">When should I use it?</h4>
-                    <p className="mt-2 text-sm leading-6 text-slate-300">{whenToUse(tool)}</p>
+                  <div className="mt-5 rounded-2xl bg-white p-4">
+                    <h4 className="font-bold text-slate-900">When should I use it?</h4>
+                    <p className="mt-2 text-sm leading-6 text-slate-600">{whenToUse(tool)}</p>
                   </div>
                   <div className="mt-5">
-                    <h4 className="font-bold text-white">How to use {tool.name}</h4>
-                    <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-6 text-slate-300">
+                    <h4 className="font-bold text-slate-900">How to use {tool.name}</h4>
+                    <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-6 text-slate-600">
                       {steps.map((step, index) => <li key={index}>{step}</li>)}
                     </ol>
                   </div>
                   {guide ? (
-                    <section className="mt-5 space-y-5 rounded-2xl border border-violet-300/15 bg-violet-400/[0.06] p-4 sm:p-5" aria-label={tool.name + ' practical guide'}>
+                    <section className="mt-5 space-y-5 rounded-2xl border habari-border habari-wash p-4 sm:p-5" aria-label={tool.name + ' practical guide'}>
                       <div>
-                        <h4 className="font-bold text-white">What this tool helps you do</h4>
-                        <p className="mt-2 text-sm leading-6 text-slate-300">{guide.overview}</p>
+                        <h4 className="font-bold text-slate-900">What this tool helps you do</h4>
+                        <p className="mt-2 text-sm leading-6 text-slate-600">{guide.overview}</p>
                       </div>
                       <div>
-                        <h4 className="font-bold text-white">Practical example</h4>
-                        <p className="mt-2 text-sm leading-6 text-slate-300">{guide.example}</p>
+                        <h4 className="font-bold text-slate-900">Practical example</h4>
+                        <p className="mt-2 text-sm leading-6 text-slate-600">{guide.example}</p>
                       </div>
                       <div>
-                        <h4 className="font-bold text-white">Important things to check</h4>
-                        <p className="mt-2 text-sm leading-6 text-slate-300">{guide.check}</p>
+                        <h4 className="font-bold text-slate-900">Important things to check</h4>
+                        <p className="mt-2 text-sm leading-6 text-slate-600">{guide.check}</p>
                       </div>
                     </section>
                   ) : null}
-                  <details className="mt-5 rounded-2xl border border-white/10 p-4">
-                    <summary className="cursor-pointer font-semibold text-violet-200">Questions and answers about {tool.name}</summary>
+                  <details className="mt-5 rounded-2xl border habari-border p-4">
+                    <summary className="cursor-pointer font-semibold habari-accent-text">Questions and answers about {tool.name}</summary>
                     <div className="mt-4 space-y-4 text-sm leading-6">
                       {faqs.map((faq) => (
                         <div key={faq.question}>
-                          <h5 className="font-bold text-white">{faq.question}</h5>
-                          <p className="mt-1 text-slate-300">{faq.answer}</p>
+                          <h5 className="font-bold text-slate-900">{faq.question}</h5>
+                          <p className="mt-1 text-slate-600">{faq.answer}</p>
                         </div>
                       ))}
                     </div>
                   </details>
                   <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
                     <p className="text-xs text-slate-500">Also searched as: {tool.keywords.join(', ')}</p>
-                    <Link to={'/tools/' + tool.slug} className="inline-flex items-center gap-2 rounded-xl bg-violet-500 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-violet-400">Try this tool <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+                    <Link to={'/tools/' + tool.slug} className="inline-flex items-center gap-2 rounded-xl habari-primary-action px-4 py-2.5 text-sm font-bold text-white transition">Try this tool <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
                   </div>
                 </article>
               );
             })}
           </div>
         ) : (
-          <div className="mt-8 rounded-3xl border border-dashed border-white/20 px-6 py-14 text-center">
-            <HelpCircle className="mx-auto h-9 w-9 text-violet-300" aria-hidden="true" />
+          <div className="mt-8 rounded-3xl border border-dashed habari-border px-6 py-14 text-center">
+            <HelpCircle className="mx-auto h-9 w-9 habari-accent-text" aria-hidden="true" />
             <h3 className="mt-4 text-lg font-bold">No matching tools found</h3>
-            <p className="mt-2 text-sm text-slate-400">Try a shorter search or choose another category. You can also browse all tools.</p>
-            <button type="button" onClick={() => { setQuery(''); setCategory('all'); }} className="mt-5 rounded-xl bg-violet-500 px-4 py-2.5 text-sm font-bold text-white hover:bg-violet-400">Clear search</button>
+            <p className="mt-2 text-sm text-slate-600">Try a shorter search or choose another category. You can also browse all tools.</p>
+            <button type="button" onClick={() => { setQuery(''); setCategory('all'); }} className="mt-5 rounded-xl habari-primary-action px-4 py-2.5 text-sm font-bold text-white">Clear search</button>
           </div>
         )}
       </section>
 
-      <section className="border-y border-white/10 bg-[#191720]">
+      <section className="border-y habari-border habari-wash">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.1fr_0.9fr]">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-violet-300">About the website</p>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] habari-accent-text">About the website</p>
             <h2 className="mt-3 text-3xl font-extrabold">What is HABARI?</h2>
-            <p className="mt-5 leading-7 text-slate-300">HABARI is an online collection of practical digital tools designed to help people complete everyday tasks in one convenient place. The collection includes calculators, text utilities, date and time tools, productivity helpers and developer utilities.</p>
-            <p className="mt-4 leading-7 text-slate-300">The aim is to make useful online tasks easier to find and understand. Visitors can search by task, read a guide, open a tool and review the result. Tool availability and features may change as the website is maintained.</p>
+            <p className="mt-5 leading-7 text-slate-600">HABARI is an online collection of practical digital tools designed to help people complete everyday tasks in one convenient place. The collection includes calculators, text utilities, date and time tools, productivity helpers and developer utilities.</p>
+            <p className="mt-4 leading-7 text-slate-600">The aim is to make useful online tasks easier to find and understand. Visitors can search by task, read a guide, open a tool and review the result. Tool availability and features may change as the website is maintained.</p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link to="/about" className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/10">Read About HABARI <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-              <Link to="/contact" className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/10">Contact us <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+              <Link to="/about" className="inline-flex items-center gap-2 rounded-xl border habari-border px-4 py-2.5 text-sm font-semibold text-slate-900 habari-hover-wash">Read About HABARI <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+              <Link to="/contact" className="inline-flex items-center gap-2 rounded-xl border habari-border px-4 py-2.5 text-sm font-semibold text-slate-900 habari-hover-wash">Contact us <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
             </div>
           </div>
-          <div className="rounded-3xl border border-white/10 bg-[#211f28] p-7">
-            <div className="flex items-center gap-3"><Sparkles className="h-6 w-6 text-fuchsia-300" aria-hidden="true" /><h3 className="text-xl font-bold">How HABARI works</h3></div>
+          <div className="rounded-3xl border habari-border habari-surface p-7">
+            <div className="flex items-center gap-3"><Sparkles className="h-6 w-6 habari-accent-text" aria-hidden="true" /><h3 className="text-xl font-bold">How HABARI works</h3></div>
             <ol className="mt-6 space-y-5">
-              <li className="flex gap-3"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-violet-500 font-bold">1</span><div><h4 className="font-bold">Describe your task</h4><p className="mt-1 text-sm leading-6 text-slate-300">Search using everyday words, such as “work out a discount” or “compare two text files”.</p></div></li>
-              <li className="flex gap-3"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-violet-500 font-bold">2</span><div><h4 className="font-bold">Read the guide</h4><p className="mt-1 text-sm leading-6 text-slate-300">See what the tool does, when it may help and the basic steps to use it.</p></div></li>
-              <li className="flex gap-3"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-violet-500 font-bold">3</span><div><h4 className="font-bold">Open and check the result</h4><p className="mt-1 text-sm leading-6 text-slate-300">Use the tool, review the output and verify important results before relying on them.</p></div></li>
+              <li className="flex gap-3"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full habari-primary-action font-bold">1</span><div><h4 className="font-bold">Describe your task</h4><p className="mt-1 text-sm leading-6 text-slate-600">Search using everyday words, such as “work out a discount” or “compare two text files”.</p></div></li>
+              <li className="flex gap-3"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full habari-primary-action font-bold">2</span><div><h4 className="font-bold">Read the guide</h4><p className="mt-1 text-sm leading-6 text-slate-600">See what the tool does, when it may help and the basic steps to use it.</p></div></li>
+              <li className="flex gap-3"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full habari-primary-action font-bold">3</span><div><h4 className="font-bold">Open and check the result</h4><p className="mt-1 text-sm leading-6 text-slate-600">Use the tool, review the output and verify important results before relying on them.</p></div></li>
             </ol>
           </div>
         </div>
       </section>
 
       <section className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
-        <div className="flex items-center gap-3"><HelpCircle className="h-6 w-6 text-violet-300" aria-hidden="true" /><h2 className="text-2xl font-extrabold sm:text-3xl">HABARI questions and answers</h2></div>
+        <div className="flex items-center gap-3"><HelpCircle className="h-6 w-6 habari-accent-text" aria-hidden="true" /><h2 className="text-2xl font-extrabold sm:text-3xl">HABARI questions and answers</h2></div>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
-          <article className="rounded-2xl border border-white/10 bg-[#211f28] p-5"><h3 className="font-bold">Are the tools free to use?</h3><p className="mt-2 text-sm leading-6 text-slate-300">HABARI’s built-in online tools are available to use without a HABARI account. AI services listed in the directory are provided by third parties; some offer free access, while others require a paid plan or limit features. Check each provider’s current pricing and terms before signing up.</p></article>
-          <article className="rounded-2xl border border-white/10 bg-[#211f28] p-5"><h3 className="font-bold">Do I need an account?</h3><p className="mt-2 text-sm leading-6 text-slate-300">You can browse the website and open its tools without creating a HABARI account.</p></article>
-          <article className="rounded-2xl border border-white/10 bg-[#211f28] p-5"><h3 className="font-bold">How do I choose the right tool?</h3><p className="mt-2 text-sm leading-6 text-slate-300">Search for the task you want to complete, read the guide and choose the tool that matches your needs.</p></article>
-          <article className="rounded-2xl border border-white/10 bg-[#211f28] p-5"><h3 className="font-bold">What if a tool does not work?</h3><p className="mt-2 text-sm leading-6 text-slate-300">Refresh the page, check your entries and try a current browser. If the issue continues, use the Contact page and describe what happened.</p></article>
-          <article className="rounded-2xl border border-white/10 bg-[#211f28] p-5"><h3 className="font-bold">Does a calculator give an official quote?</h3><p className="mt-2 text-sm leading-6 text-slate-300">No. Calculator results are estimates based on the values entered. Check official terms, fees and conditions with the relevant provider.</p></article>
-          <article className="rounded-2xl border border-white/10 bg-[#211f28] p-5"><h3 className="font-bold">How can I send feedback?</h3><p className="mt-2 text-sm leading-6 text-slate-300">Visit the Contact page to send a question, report a problem or suggest an improvement.</p></article>
+          <article className="rounded-2xl border habari-border habari-surface p-5"><h3 className="font-bold">Are the tools free to use?</h3><p className="mt-2 text-sm leading-6 text-slate-600">HABARI’s built-in online tools are available to use without a HABARI account. AI services listed in the directory are provided by third parties; some offer free access, while others require a paid plan or limit features. Check each provider’s current pricing and terms before signing up.</p></article>
+          <article className="rounded-2xl border habari-border habari-surface p-5"><h3 className="font-bold">Do I need an account?</h3><p className="mt-2 text-sm leading-6 text-slate-600">You can browse the website and open its tools without creating a HABARI account.</p></article>
+          <article className="rounded-2xl border habari-border habari-surface p-5"><h3 className="font-bold">How do I choose the right tool?</h3><p className="mt-2 text-sm leading-6 text-slate-600">Search for the task you want to complete, read the guide and choose the tool that matches your needs.</p></article>
+          <article className="rounded-2xl border habari-border habari-surface p-5"><h3 className="font-bold">What if a tool does not work?</h3><p className="mt-2 text-sm leading-6 text-slate-600">Refresh the page, check your entries and try a current browser. If the issue continues, use the Contact page and describe what happened.</p></article>
+          <article className="rounded-2xl border habari-border habari-surface p-5"><h3 className="font-bold">Does a calculator give an official quote?</h3><p className="mt-2 text-sm leading-6 text-slate-600">No. Calculator results are estimates based on the values entered. Check official terms, fees and conditions with the relevant provider.</p></article>
+          <article className="rounded-2xl border habari-border habari-surface p-5"><h3 className="font-bold">How can I send feedback?</h3><p className="mt-2 text-sm leading-6 text-slate-600">Visit the Contact page to send a question, report a problem or suggest an improvement.</p></article>
         </div>
       </section>
 
       <section className="mx-auto max-w-5xl px-4 pb-16 sm:px-6">
-        <div className="rounded-3xl border border-violet-300/20 bg-gradient-to-br from-[#302044] to-[#201b2b] p-7 sm:p-9">
-          <div className="flex items-center gap-3"><BookOpen className="h-6 w-6 text-fuchsia-200" aria-hidden="true" /><h2 className="text-2xl font-extrabold">Need more help?</h2></div>
-          <p className="mt-3 max-w-2xl leading-7 text-violet-100/80">Browse the full collection, read more about the project or contact HABARI if you have a question or notice an issue.</p>
+        <div className="rounded-3xl border habari-border habari-wash p-7 sm:p-9">
+          <div className="flex items-center gap-3"><BookOpen className="h-6 w-6 habari-accent-text" aria-hidden="true" /><h2 className="text-2xl font-extrabold">Need more help?</h2></div>
+          <p className="mt-3 max-w-2xl leading-7 habari-accent-text">Browse the full collection, read more about the project or contact HABARI if you have a question or notice an issue.</p>
           <div className="mt-5 flex flex-wrap gap-4">
-            <Link to="/tools" className="font-semibold text-fuchsia-200 hover:text-white">All tools <ArrowRight className="ml-1 inline h-4 w-4" aria-hidden="true" /></Link>
-            <Link to="/about" className="font-semibold text-fuchsia-200 hover:text-white">About HABARI <ArrowRight className="ml-1 inline h-4 w-4" aria-hidden="true" /></Link>
-            <Link to="/contact" className="font-semibold text-fuchsia-200 hover:text-white">Contact <ArrowRight className="ml-1 inline h-4 w-4" aria-hidden="true" /></Link>
+            <Link to="/tools" className="font-semibold habari-accent-text">All tools <ArrowRight className="ml-1 inline h-4 w-4" aria-hidden="true" /></Link>
+            <Link to="/about" className="font-semibold habari-accent-text">About HABARI <ArrowRight className="ml-1 inline h-4 w-4" aria-hidden="true" /></Link>
+            <Link to="/contact" className="font-semibold habari-accent-text">Contact <ArrowRight className="ml-1 inline h-4 w-4" aria-hidden="true" /></Link>
           </div>
         </div>
       </section>

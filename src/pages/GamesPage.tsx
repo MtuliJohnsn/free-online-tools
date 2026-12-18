@@ -11,8 +11,8 @@ export function GamesPage() {
   });
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
-      <header className="habari-masthead rounded-3xl p-6 text-white sm:p-10">
+    <div className="habari-content-page mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+      <header className="habari-masthead relative overflow-hidden rounded-3xl p-6 text-white sm:p-10">
         <div className="flex items-center gap-2 text-sm font-semibold text-amber-200"><Gamepad2 aria-hidden="true" className="h-5 w-5" /> HABARI Games</div>
         <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-5xl">Free Online Games</h1>
         <p className="mt-4 max-w-2xl leading-7 text-slate-200">Play ten free games in your browser. Challenge a computer opponent, share a board with someone beside you, or solve a puzzle on your own. No account, download or payment required.</p>
@@ -33,13 +33,13 @@ export function GamesPage() {
                 const tool = findTool(game.slug);
                 const Icon = tool?.icon ?? Gamepad2;
                 return (
-                  <li key={game.slug} data-game-card={game.slug} className="flex min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                  <li key={game.slug} data-game-card={game.slug} className="habari-card flex min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                     <div className="flex items-start gap-3">
                       <span className="shrink-0 rounded-xl bg-amber-100 p-3 text-amber-800"><Icon className="h-6 w-6" aria-hidden="true" /></span>
                       <div className="min-w-0"><h4 className="text-lg font-bold text-navy-900">{game.name}</h4><p className="mt-1 text-sm text-slate-600">{game.mode}</p></div>
                     </div>
                     <p className="mt-4 flex-1 leading-6 text-slate-700">{game.summary}</p>
-                    <Link to={'/tools/' + game.slug} className="mt-5 inline-flex min-h-11 items-center justify-between gap-2 rounded-xl bg-indigo-700 px-4 py-3 font-semibold text-white hover:bg-indigo-800">Play {game.name} <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></Link>
+                    <Link to={'/tools/' + game.slug} className="mt-5 inline-flex min-h-11 items-center justify-between gap-2 rounded-xl habari-primary-action px-4 py-3 font-semibold text-white">Play {game.name} <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></Link>
                     <Link to={'/guides#game-guide-' + game.slug} className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold text-indigo-700 hover:underline"><BookOpen className="h-4 w-4 shrink-0" aria-hidden="true" /> {game.name} strategy</Link>
                   </li>
                 );

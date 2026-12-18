@@ -28,7 +28,7 @@ export function AboutPage() {
   });
 
   return (
-    <div>
+    <div className="habari-content-page">
       <PageHeader
         eyebrow="About us"
         title="Simple tools for everyday life"
@@ -36,7 +36,7 @@ export function AboutPage() {
       />
 
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <div className="max-w-3xl space-y-6 text-lg leading-relaxed text-slate-700">
+        <div className="habari-reading-paper habari-paper max-w-4xl space-y-6 rounded-3xl p-5 text-base leading-8 text-slate-700 sm:p-9 sm:text-lg">
           <h2 className="text-2xl font-bold text-navy-900">Why HABARI?</h2>
           <p>
             In Swahili, "habari" means news and is also the everyday greeting "how are you?". We chose the name because our goal is simple: give people
@@ -94,7 +94,7 @@ export function AboutPage() {
           {VALUES.map((value) => {
             const Icon = value.icon;
             return (
-              <article key={value.title} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <article key={value.title} className="habari-card rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary-50 text-primary-700">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </span>

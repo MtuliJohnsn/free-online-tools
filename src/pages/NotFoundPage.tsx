@@ -9,7 +9,7 @@ export function NotFoundPage() {
   });
 
   return (
-    <section className="mx-auto flex max-w-2xl flex-col items-center px-4 py-24 text-center sm:px-6 animate-fade-in-up">
+    <section className="habari-home-hero habari-border mx-auto my-8 flex max-w-2xl flex-col items-center rounded-3xl border px-5 py-16 text-center sm:my-12 sm:px-8">
       <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary-50 text-primary-700">
         <Compass className="h-8 w-8" aria-hidden="true" />
       </span>
@@ -17,7 +17,7 @@ export function NotFoundPage() {
       <h1 className="mt-3 text-3xl font-bold text-navy-900 sm:text-4xl">We could not find that page</h1>
       <p className="mt-4 text-lg text-slate-600">The link may be broken or the page may have moved. Try one of our free tools instead.</p>
       <div className="mt-10 flex flex-wrap justify-center gap-3">
-        <Link to="/" className="inline-flex items-center gap-2 rounded-lg bg-primary-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary-700">
+        <Link to="/" className="inline-flex items-center gap-2 rounded-lg habari-primary-action px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors">
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Back to home
         </Link>

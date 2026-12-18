@@ -110,10 +110,10 @@ export function AIToolsPage() {
   }, [category, query, reviewedOnly]);
 
   return (
-    <div className="min-h-screen bg-[#f5f6ff]">
+    <div className="habari-content-page min-h-screen">
       <section className="habari-masthead relative overflow-hidden text-white">
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_12%_18%,rgba(124,58,237,0.55),transparent_38%),radial-gradient(ellipse_at_88%_75%,rgba(6,182,212,0.34),transparent_35%),radial-gradient(ellipse_at_50%_110%,rgba(236,72,153,0.18),transparent_45%)]" />
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 md:grid-cols-[1.2fr_0.8fr] md:items-center md:py-28">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.2fr_0.8fr] md:items-center md:py-16">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-indigo-100">
               <Sparkles className="h-4 w-4" /> THE HABARI AI EDITION

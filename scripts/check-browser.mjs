@@ -137,6 +137,43 @@ try {
   await homeContext.close();
  }
  console.log('Homepage redesign: 320–1366px, one six-color cycle, actual accent styles, persistence, search, category filtering, recent tools, and worked price example passed');
+
+ // Verify the selected palette affects real page surfaces across every page family.
+ const themedRoutes=['/tools','/tools?tab=ai','/tools?tab=creative','/tool-finder','/guides',
+   mainRoutes.find(path=>path.startsWith('/guides/')),'/games','/free-movies','/about','/contact',
+   '/privacy','/terms','/ai-tools','/ai-creative-tools','/tools/discount-calculator',aiRoutes[0]];
+ const heroSelector='main .habari-home-hero, main .habari-masthead, main .habari-tool-hero';
+ for(const width of [320,390,768,1280,1366]){
+  const context=await browser.newContext({viewport:{width,height:844},isMobile:width<=390,hasTouch:width<=390,reducedMotion:'reduce'});
+  const themed=await context.newPage();
+  for(const path of themedRoutes){
+   assert.ok(path,'A representative theme route must exist');
+   await themed.goto(BASE+path,{waitUntil:'domcontentloaded'});
+   await themed.locator('main h1').waitFor({state:'visible'});
+   const hero=themed.locator(heroSelector).first();
+   await hero.waitFor();
+   const colorButton=themed.getByRole('button',{name:'Change website color',exact:true});
+   assert.equal(await colorButton.count(),1,path);
+   const root=themed.locator('[data-habari-color]');
+   const original=await root.getAttribute('data-habari-color');
+   const before=await hero.evaluate(el=>getComputedStyle(el).backgroundImage);
+   await colorButton.focus();
+   assert.ok(await colorButton.evaluate(el=>el===document.activeElement),path+' keyboard focus');
+   await themed.keyboard.press('Enter');
+   assert.notEqual(await root.getAttribute('data-habari-color'),original,path+' color cycle');
+   await themed.waitForFunction(({selector,before})=>{
+     const element=document.querySelector(selector);
+     return element&&getComputedStyle(element).backgroundImage!==before;
+   },{selector:heroSelector,before},{timeout:3000});
+   const layout=await themed.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
+   assert.ok(layout.scroll<=layout.width+4,path+' sitewide design overflow at '+width+': '+JSON.stringify(layout));
+   if(path.startsWith('/tools?tab=')){
+    assert.equal(await themed.getByRole('tab',{selected:true}).count(),1);
+   }
+  }
+  await context.close();
+ }
+ console.log('Site-wide actual palette surfaces, keyboard color cycling, active tabs and layout checked across '+themedRoutes.length+' page families at five widths');
  // Check the dedicated games navigation and reciprocal guide links at both viewport sizes.
  for(const context of [desktop,mobile]){
   const gamePage=await context.newPage();

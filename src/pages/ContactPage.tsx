@@ -97,15 +97,15 @@ export function ContactPage() {
   const staticPage = typeof window === 'undefined';
 
   return (
-    <div>
+    <div className="habari-content-page">
       <PageHeader
         eyebrow="Contact us"
         title="We would love to hear from you"
         description="Ask a question, report a problem, suggest a tool or talk to us about advertising and partnerships."
       />
 
-      <section className="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1.4fr]">
-        <aside className="space-y-8">
+      <section className="mx-auto grid max-w-6xl items-start gap-6 px-4 py-10 sm:px-6 lg:grid-cols-[1fr_1.4fr]">
+        <aside className="habari-paper space-y-8 rounded-3xl p-5 sm:p-7">
           <div>
             <h2 className="text-xl font-bold text-navy-900">What can we help with?</h2>
             <ul className="mt-4 space-y-3">
@@ -127,7 +127,7 @@ export function ContactPage() {
           </div>
         </aside>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+        <div className="habari-paper rounded-3xl p-5 sm:p-8">
           {(!formAvailable || staticPage) ? (
             <div className="space-y-4">
               <h2 className="text-xl font-bold text-navy-900">Contact by email</h2>
