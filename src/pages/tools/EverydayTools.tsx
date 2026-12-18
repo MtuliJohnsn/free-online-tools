@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { MathChallenge } from './MathChallenge';
 import { EMPTY_RESUME, resumeSections, resumeText, mondayDate, dateAtOffset, parseHabitWeek, habitProgress, parseGroceries, splitBill, makeMathQuestion, type ResumeDraft, type HabitWeek, type Grocery, type MathMode, type Difficulty, type MathQuestion } from '@/lib/everydayTools';
 
 const primary = 'min-h-11 rounded-xl bg-indigo-700 px-5 py-2.5 font-semibold text-white hover:bg-indigo-800 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700';
@@ -196,7 +197,7 @@ export function BillSplitter() {
   </div>;
 }
 
-export function MathPractice() {
+function ArithmeticPractice() {
   const [mode,setMode] = useState<MathMode>('Mixed');
   const [difficulty,setDifficulty] = useState<Difficulty>('Easy');
   const [question,setQuestion] = useState<MathQuestion|null>(null);
@@ -235,4 +236,9 @@ export function MathPractice() {
     {question && <button type="button" className={secondary} onClick={() => { setQuestion(null);setAnswered(0);setCorrect(0);setFeedback(null);setInput(''); }}>End round</button>}
     <p className="text-sm text-slate-600">Practice whole-number arithmetic. Division always has a whole-number answer; subtraction avoids negative answers. Questions are randomly generated on your device; scores reset when you leave.</p>
   </div>;
+}
+
+export function MathPractice() {
+  const [practiceMode, setPracticeMode] = useState<"adaptive" | "arithmetic">("adaptive");
+  return <div className="space-y-5"><div role="group" aria-label="Math practice mode" className="mx-auto flex max-w-2xl flex-wrap gap-2"><button type="button" aria-pressed={practiceMode === "adaptive"} className={practiceMode === "adaptive" ? primary : secondary} onClick={() => setPracticeMode("adaptive")}>Adaptive challenge</button><button type="button" aria-pressed={practiceMode === "arithmetic"} className={practiceMode === "arithmetic" ? primary : secondary} onClick={() => setPracticeMode("arithmetic")}>Arithmetic practice</button></div>{practiceMode === "adaptive" ? <MathChallenge/> : <ArithmeticPractice/>}</div>;
 }
