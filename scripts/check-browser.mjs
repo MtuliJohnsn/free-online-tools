@@ -174,19 +174,34 @@ try {
    const colorButton=themed.getByRole('button',{name:'Change website color',exact:true});
    assert.equal(await colorButton.count(),1,path);
    const root=themed.locator('[data-habari-color]');
+   await themed.waitForFunction(()=>{const root=document.querySelector('[data-habari-color]');return root?.getAttribute('data-habari-color')===(localStorage.getItem('habari.color.v1')||'default');});
    const original=await root.getAttribute('data-habari-color');
-   const before=await hero.evaluate(el=>getComputedStyle(el).backgroundImage);
+   const chromeColors={
+    default:['#e0e7ff','#312e81','#18203e'],blue:['#dbeafe','#1e40af','#132c4e'],green:['#d1fae5','#065f46','#123b32'],
+    purple:['#ede9fe','#6b21a8','#30204f'],orange:['#ffedd5','#9a3412','#482819'],rose:['#ffe4e6','#9f1239','#462335']
+   };
+   const expectedChrome=id=>{const [canvas,header,footer]=chromeColors[id];return [canvas,canvas,header,footer].map(hex=>'rgb('+[1,3,5].map(pos=>parseInt(hex.slice(pos,pos+2),16)).join(', ')+')');};
    const readChrome=()=>themed.evaluate(()=>['.habari-site','main','.habari-global-header','.habari-global-footer'].map(selector=>getComputedStyle(document.querySelector(selector)).backgroundColor));
+   const waitChrome=expected=>themed.waitForFunction(expected=>['.habari-site','main','.habari-global-header','.habari-global-footer'].every((selector,i)=>getComputedStyle(document.querySelector(selector)).backgroundColor===expected[i]),expected,{timeout:3000});
+   await waitChrome(expectedChrome(original));
+   const before=await hero.evaluate(el=>getComputedStyle(el).backgroundImage);
    const beforeChrome=await readChrome();
    await colorButton.focus();
    assert.ok(await colorButton.evaluate(el=>el===document.activeElement),path+' keyboard focus');
    await themed.keyboard.press('Enter');
-   assert.notEqual(await root.getAttribute('data-habari-color'),original,path+' color cycle');
+   const paletteIds=Object.keys(chromeColors);
+   const nextColor=paletteIds[(paletteIds.indexOf(original)+1)%paletteIds.length];
+   await themed.waitForFunction(id=>document.querySelector('[data-habari-color]')?.getAttribute('data-habari-color')===id,nextColor,{timeout:3000});
+   assert.equal(await root.getAttribute('data-habari-color'),nextColor,path+' color cycle');
    await themed.waitForFunction(({selector,before})=>{
      const element=document.querySelector(selector);
      return element&&getComputedStyle(element).backgroundImage!==before;
    },{selector:heroSelector,before},{timeout:3000});
+   const selected=await root.getAttribute('data-habari-color');
+   const wanted=expectedChrome(selected);
+   await waitChrome(wanted);
    const afterChrome=await readChrome();
+   assert.deepEqual(afterChrome,wanted,path+' complete page palette');
    for(let i=0;i<beforeChrome.length;i++)assert.notEqual(afterChrome[i],beforeChrome[i],path+' page surface '+i+' did not change');
    assert.equal(afterChrome[0],afterChrome[1],path+' main canvas fills the page');
    const layout=await themed.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
