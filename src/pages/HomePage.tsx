@@ -341,7 +341,7 @@ export function HomePage() {
             <article className="rounded-2xl border border-white/10 bg-white/[0.035] p-6">
               <h3 className="text-base font-semibold text-white">Dates, time and planning</h3>
               <p className="mt-3 text-sm leading-7 text-slate-400">
-                Use the age calculator for calendar-date comparisons, the live clock for your device time, and the world time converter to compare locations. Confirm time zones and daylight-saving changes before scheduling important events.
+                Use the age calculator for calendar-date comparisons, the live digital and analog world clock to compare current times, and the world time converter for a particular date and time. Confirm time zones and daylight-saving changes before scheduling important events.
               </p>
               <Link to="/tools?category=datetime" className="mt-4 inline-flex text-sm font-semibold text-cyan-200 hover:text-white">Browse date and time tools <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" /></Link>
             </article>
