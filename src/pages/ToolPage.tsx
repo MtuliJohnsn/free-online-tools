@@ -583,6 +583,7 @@ export function ToolPage({ tool }: ToolPageProps) {
   const fallbackGuide = getFallbackGuide(tool);
   const guideFaqs = TOOL_GUIDE_DETAILS[tool.slug]?.faqs ?? getFallbackFaqs(tool);
   const workflow=workflowFor(tool.slug);
+  const isGame=workflow?.id==='games'&&tool.slug!=='random-number-generator'&&tool.slug!=='choice-wheel';
   const related=relatedUtilitySlugs(tool.slug).map(findTool).filter((item):item is ToolDefinition=>Boolean(item));
   const theme=workflow?{'--tool-accent':workflow.accent,'--tool-wash':workflow.wash} as CSSProperties:undefined;
 
@@ -594,7 +595,7 @@ export function ToolPage({ tool }: ToolPageProps) {
             <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-slate-600 sm:text-sm">
               <li><Link to="/" className="hover:text-primary-700 hover:underline">Home</Link></li>
               <li aria-hidden="true"><ChevronRight className="h-4 w-4" /></li>
-              <li><Link to="/tools" className="hover:text-primary-700 hover:underline">All Tools</Link></li>
+              <li>{isGame ? <Link to="/games" className="hover:text-primary-700 hover:underline">Free Games</Link> : <Link to="/tools" className="hover:text-primary-700 hover:underline">All Tools</Link>}</li>
               <li aria-hidden="true"><ChevronRight className="h-4 w-4" /></li>
               <li aria-current="page" className="font-semibold text-navy-900">{tool.name}</li>
             </ol>
@@ -610,6 +611,7 @@ export function ToolPage({ tool }: ToolPageProps) {
                 <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600 sm:mt-3 sm:text-base sm:leading-7">{tool.summary}</p>
               </div>
             </div>
+            {isGame && <Link to={'/guides#game-guide-'+tool.slug} className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-xl border border-slate-200 bg-white/90 px-3.5 py-2 text-sm font-semibold text-indigo-700 hover:border-indigo-300"><BookOpen className="h-4 w-4" aria-hidden="true" /> Strategy &amp; worked example</Link>}
             <a href="#tool-guide-title" className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-xl border border-slate-200 bg-white/90 px-3.5 py-2 text-sm font-semibold text-slate-700 shadow-sm hover:border-indigo-300 hover:text-indigo-800"><BookOpen className="h-4 w-4" aria-hidden="true" /> Guide &amp; examples</a>
           </div>
         </div>
