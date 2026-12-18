@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { EditorialWorksheet } from '@/components/EditorialWorksheet';
 import { CopyButton } from '@/components/ui/CopyButton';
 import { guideNavigation } from '@/data/guideNavigation';
 import { REVIEWED_WORKFLOWS } from '@/data/reviewedAIWorkflows';
@@ -1297,6 +1298,14 @@ const GUIDES: Record<string, Guide> = {
 
 type PracticalExample = { task: string; prompt: string; review: string };
 
+// Exact shared workflow/feature arrays are general category preparation, not
+// unique provider findings. Keep all of them available, but place provider-specific
+// reviewed tutorials first and make shared advice explicitly secondary.
+function hasSharedAdvice(guide: Guide, key: 'workflow' | 'strengths') {
+  const value=JSON.stringify(guide[key]);
+  return Object.values(GUIDES).filter(item=>JSON.stringify(item[key])===value).length>1;
+}
+
 function getPracticalExample(slug: string): PracticalExample {
   const examples: Record<string, PracticalExample> = {
     chatgpt: { task: 'Turn rough notes into a clear one-page project plan', prompt: 'Act as a project-planning assistant. Turn these notes into a one-page plan with a goal, tasks in priority order, realistic milestones, risks and unanswered questions. Do not invent details; mark anything I need to confirm. Notes: [paste non-sensitive notes]', review: 'Check dates, assumptions and every factual claim. Replace generic suggestions with decisions that fit your actual project.' },
@@ -1508,6 +1517,15 @@ export function AIToolGuide() {
     return <div className="space-y-3"><h2 className="text-xl font-bold text-slate-900">AI tool guide</h2><p className="text-slate-600">This guide could not be found. Return to Tool Finder and choose an AI tool from the list.</p></div>;
   }
 
+  const workflowAdvice=<section className="pt-2">
+    <div className="flex items-center gap-2"><ListChecks className="h-5 w-5 text-violet-700" /><h2 className="text-xl font-bold text-slate-900">{reviewed?.archive ? 'How to plan a migration' : 'How to use ' + name}</h2></div>
+    <ol className="mt-4 space-y-3">{guide.workflow.map((step, index) => <li key={step} className="flex gap-3 rounded-xl border border-slate-200 p-4"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-violet-100 text-sm font-bold text-violet-800">{index + 1}</span><span className="leading-7 text-slate-700">{step}</span></li>)}</ol>
+  </section>;
+  const strengthAdvice=<section className="pt-2">
+    <h2 className="text-xl font-bold text-slate-900">Key features and uses</h2>
+    <ul className="mt-4 grid gap-3 sm:grid-cols-2">{guide.strengths.map(strength=><li key={strength} className="flex items-start gap-2 rounded-xl bg-slate-50 p-4 text-slate-700"><CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600"/>{strength}</li>)}</ul>
+  </section>;
+
   return (
     <div className="habari-guide-page mx-auto max-w-5xl space-y-7 px-4 py-8 sm:px-6 sm:py-10">
       <header data-ai-workflow={navigation?.workflow?.id} className="habari-masthead habari-ai-guide-hero relative overflow-hidden rounded-[1.65rem] p-6 text-white shadow-xl shadow-indigo-950/10 sm:p-10">
@@ -1517,11 +1535,6 @@ export function AIToolGuide() {
         <p className="mt-3 text-sm text-indigo-100">By <Link to="/about" className="font-semibold underline">HABARI Editorial Team</Link></p>
       </header>
 
-      {navigation&&<nav aria-label="Related guides and free tools" className="habari-paper rounded-2xl p-5 sm:p-6">
-        <h2 className="font-bold text-slate-950">Keep exploring {navigation.category.toLowerCase()}</h2>
-        <div className="mt-3 flex flex-wrap gap-2">{navigation.alternatives.map(item=><Link key={item.slug} to={'/tools/'+item.slug} className="rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-2 text-sm font-semibold text-indigo-800 hover:bg-indigo-100">{item.name} guide</Link>)}</div>
-        {navigation.utilities.length>0&&<><h3 className="mt-5 text-sm font-bold text-slate-800">Free HABARI tools for this workflow</h3><div className="mt-2 flex flex-wrap gap-2">{navigation.utilities.map(item=><Link key={item.slug} to={'/tools/'+item.slug} className="rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">{item.name}</Link>)}<Link to={'/tools?workflow='+navigation.workflow?.id} className="rounded-xl px-3 py-2 text-sm font-semibold text-indigo-700 hover:underline">View collection</Link></div></>}
-      </nav>}
       <section>
         <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-violet-700"><Lightbulb className="h-4 w-4" /> About this AI tool</div>
         <p className="mt-3 text-base leading-7 text-slate-700">{guide.overview}</p>
@@ -1538,13 +1551,29 @@ export function AIToolGuide() {
       </section>
 
       <p className="text-sm leading-6 text-slate-600">Independent educational guide, not an endorsement or a live pricing comparison. Features and terms may change.</p>
-      <section>
-        <div className="flex items-center gap-2"><ListChecks className="h-5 w-5 text-violet-700" /><h2 className="text-xl font-bold text-slate-900">{reviewed?.archive ? 'How to plan a migration' : 'How to use ' + name}</h2></div>
-        <ol className="mt-4 space-y-3">
-          {guide.workflow.map((step, index) => <li key={step} className="flex gap-3 rounded-xl border border-slate-200 p-4"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-violet-100 text-sm font-bold text-violet-800">{index + 1}</span><span className="leading-7 text-slate-700">{step}</span></li>)}
-        </ol>
-      </section>
+      {reviewed && (
+        <>
+          <section data-editorial-reviewed={slug} className="rounded-2xl border border-slate-200 p-6">
+            <h2 className="text-xl font-bold text-slate-900">{reviewed.title}</h2>
+            <p className="mt-3 leading-7 text-slate-700">{reviewed.context}</p>
+            <ol className="mt-4 list-decimal space-y-2 pl-6 leading-7 text-slate-700">
+              {reviewed.steps.map(step => <li key={step}>{step}</li>)}
+            </ol>
+            <p className="mt-4 rounded-lg bg-amber-50 p-3 text-sm leading-6 text-amber-950"><strong>Before you rely on the result:</strong> {reviewed.caution}</p>
+            <h3 className="mt-5 font-semibold text-slate-900">{reviewed.archive ? 'Third-party availability report' : 'Official documentation and provider sources'}</h3>
+            <ul className="mt-2 space-y-2">{reviewed.sources.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-violet-700 hover:underline">{source.label}<ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" /></a></li>)}</ul>
+            <p className="mt-3 text-xs leading-5 text-slate-500">{reviewed.archive ? 'Third-party source checked ' : 'Provider sources checked '}{reviewed.checked ?? 'December 16, 2026'}. Feature availability may vary; this is not a claim of hands-on provider testing.</p>
+          </section>
+          <GuideExercise key={slug} exercise={reviewed.exercise} />
+        </>
+      )}
 
+      <EditorialWorksheet slug={slug} />
+
+      {hasSharedAdvice(guide,'workflow') ? <details data-shared-editorial-advice="workflow" className="habari-paper rounded-xl border border-slate-200 p-5">
+        <summary className="cursor-pointer font-semibold text-slate-950">General workflow preparation</summary>
+        {workflowAdvice}
+      </details> : workflowAdvice}
 
       {practicalExample && (
         <section className="rounded-2xl border border-cyan-100 bg-gradient-to-br from-cyan-50 to-violet-50 p-6 sm:p-7">
@@ -1561,23 +1590,6 @@ export function AIToolGuide() {
             <p className="mt-1 text-sm leading-6 text-slate-700">{practicalExample.review}</p>
           </div>
         </section>
-      )}
-
-      {reviewed && (
-        <>
-          <section className="rounded-2xl border border-slate-200 p-6">
-            <h2 className="text-xl font-bold text-slate-900">{reviewed.title}</h2>
-            <p className="mt-3 leading-7 text-slate-700">{reviewed.context}</p>
-            <ol className="mt-4 list-decimal space-y-2 pl-6 leading-7 text-slate-700">
-              {reviewed.steps.map(step => <li key={step}>{step}</li>)}
-            </ol>
-            <p className="mt-4 rounded-lg bg-amber-50 p-3 text-sm leading-6 text-amber-950"><strong>Before you rely on the result:</strong> {reviewed.caution}</p>
-            <h3 className="mt-5 font-semibold text-slate-900">{reviewed.archive ? 'Third-party availability report' : 'Official documentation and provider sources'}</h3>
-            <ul className="mt-2 space-y-2">{reviewed.sources.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-violet-700 hover:underline">{source.label}<ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" /></a></li>)}</ul>
-            <p className="mt-3 text-xs leading-5 text-slate-500">{reviewed.archive ? 'Third-party source checked ' : 'Provider sources checked '}{reviewed.checked ?? 'December 16, 2026'}. Feature availability may vary; this is not a claim of hands-on provider testing.</p>
-          </section>
-          <GuideExercise key={slug} exercise={reviewed.exercise} />
-        </>
       )}
 
       {learningGuides.length > 0 && <section className="habari-paper rounded-2xl p-5 sm:p-6" aria-labelledby="ai-learning-guides-title"><h2 id="ai-learning-guides-title" className="text-xl font-bold text-slate-900">Learn with a detailed guide</h2><ul className="mt-4 space-y-3">{learningGuides.map(guide=><li key={guide.slug}><Link className="font-semibold text-indigo-700 underline" to={'/guides/'+guide.slug}>{guide.title}</Link><p className="mt-1 text-sm leading-6 text-slate-600">{guide.description}</p></li>)}</ul></section>}
@@ -1597,13 +1609,10 @@ export function AIToolGuide() {
         </section>
       )}
 
-      <section>
-        <h2 className="text-xl font-bold text-slate-900">Key features and uses</h2>
-        <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-          {guide.strengths.map((strength) => <li key={strength} className="flex items-start gap-2 rounded-xl bg-slate-50 p-4 text-slate-700"><CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />{strength}</li>)}
-        </ul>
-      </section>
-
+      {hasSharedAdvice(guide,'strengths') ? <details data-shared-editorial-advice="strengths" className="habari-paper rounded-xl border border-slate-200 p-5">
+        <summary className="cursor-pointer font-semibold text-slate-950">General category capabilities</summary>
+        {strengthAdvice}
+      </details> : strengthAdvice}
 
       <section>
         <div className="flex items-center gap-2"><HelpCircle className="h-5 w-5 text-violet-700" /><h2 className="text-xl font-bold text-slate-900">Questions and answers about {name}</h2></div>
@@ -1621,6 +1630,12 @@ export function AIToolGuide() {
         <div><h2 className="font-bold text-slate-900">Ready to try {name}?</h2><p className="mt-1 text-sm text-slate-600">Open the provider’s official website in a new tab.</p></div>
         <a href={guide.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-700 px-5 py-3 font-bold text-white transition hover:bg-indigo-800">Visit {name} <ExternalLink className="h-4 w-4" /><ArrowUpRight className="h-4 w-4" /></a>
       </div>}
+
+      {navigation&&<nav aria-label="Related guides and free tools" className="habari-paper rounded-2xl p-5 sm:p-6">
+        <h2 className="font-bold text-slate-950">Keep exploring {navigation.category.toLowerCase()}</h2>
+        <div className="mt-3 flex flex-wrap gap-2">{navigation.alternatives.map(item=><Link key={item.slug} to={'/tools/'+item.slug} className="rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-2 text-sm font-semibold text-indigo-800 hover:bg-indigo-100">{item.name} guide</Link>)}</div>
+        {navigation.utilities.length>0&&<><h3 className="mt-5 text-sm font-bold text-slate-800">Free HABARI tools for this workflow</h3><div className="mt-2 flex flex-wrap gap-2">{navigation.utilities.map(item=><Link key={item.slug} to={'/tools/'+item.slug} className="rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">{item.name}</Link>)}<Link to={'/tools?workflow='+navigation.workflow?.id} className="rounded-xl px-3 py-2 text-sm font-semibold text-indigo-700 hover:underline">View collection</Link></div></>}
+      </nav>}
 
       <nav aria-label="More HABARI tools" className="flex flex-wrap gap-x-6 gap-y-2 border-t border-slate-200 pt-5 text-sm font-semibold text-violet-700">
         <Link to="/ai-tools" className="hover:underline">Browse all AI tools</Link>

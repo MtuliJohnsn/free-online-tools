@@ -70,7 +70,16 @@ try {
   const home=await homeContext.newPage();
   const errors=[];home.on('pageerror',error=>errors.push(error.message));
   await home.goto(BASE);
-  await home.getByRole('heading',{name:'Everything you need. In one place.',level:1}).waitFor();
+  await home.getByRole('heading',{name:'Learn. Create. Solve.',level:1}).waitFor();
+  await home.locator('#featured-guide-heading').waitFor({state:'visible'});
+  const editorialOrder=await home.evaluate(()=>({
+    featured:document.querySelector('#featured-guide-heading').compareDocumentPosition(document.querySelector('#featured-tools-heading')),
+    guides:document.querySelector('#home-guides-heading').compareDocumentPosition(document.querySelector('#tools-heading')),
+  }));
+  assert.ok(editorialOrder.featured & 4,'Lead tutorial before featured tools');
+  assert.ok(editorialOrder.guides & 4,'Guide collection before directory');
+  assert.equal(await home.locator('header a[href="/free-movies"]').count(),0);
+  await home.locator('footer a[href="/free-movies"]').waitFor({state:'visible'});
   const root=home.locator('[data-habari-color]');
   const button=home.getByRole('button',{name:'Change website color',exact:true});
   const checkLayout=async label=>{
@@ -154,7 +163,7 @@ try {
   assert.deepEqual(errors,[],'Homepage browser errors at '+width);
   await homeContext.close();
  }
- console.log('Homepage redesign: 320–1366px, one six-color cycle, actual accent styles, persistence, search, category filtering, recent tools, and worked price example passed');
+ console.log('Editorial-first homepage and secondary movie navigation: 320–1366px, one six-color cycle, actual accent styles, persistence, search, category filtering, recent tools, and worked price example passed');
 
  // Verify the selected palette affects real page surfaces across every page family.
  const themedRoutes=['/tools','/tools?tab=ai','/tools?tab=creative','/tool-finder','/guides',

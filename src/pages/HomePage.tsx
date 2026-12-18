@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import {
-  ArrowRight, BookOpen, Briefcase, Calculator, CalendarClock, Clapperboard,
+  ArrowRight, BookOpen, Briefcase, Calculator, CalendarClock,
   Code2, FileText, Gamepad2, GraduationCap, History, House, LockKeyhole,
   QrCode, Search, Sparkles, Type, X, Zap, type LucideIcon,
 } from 'lucide-react';
@@ -19,7 +19,8 @@ const QUICK_LINKS = [
   { slug:'qr-code-generator', label:'QR code' }, { slug:'pdf-tools',label:'PDF tools' },
   { slug:'math-practice',label:'Math quiz' }, { slug:'live-digital-clock',label:'World clock' },
 ];
-const GUIDE_SLUGS = ['qr-codes-that-scan','build-a-vocabulary-flashcard-system','compare-sale-prices-with-shipping-and-fees'];
+const GUIDE_SLUGS = ['build-a-vocabulary-flashcard-system','compare-sale-prices-with-shipping-and-fees','evaluate-ai-answers-against-source-material'];
+const LEAD_GUIDE = LEARNING_GUIDE_INDEX.find(guide=>guide.slug==='qr-codes-that-scan')!;
 const FEATURED_AI_TOOLS = AI_TOOL_DIRECTORY.filter(tool => tool.featured).slice(0,6);
 const WORKFLOW_ICONS: Record<string, LucideIcon> = {
   study: GraduationCap, documents: FileText, visual: QrCode, writing: Type, money: Calculator,
@@ -65,8 +66,8 @@ function SectionHeading({id,title,description,to,label}:{id:string;title:string;
 
 export function HomePage() {
   useDocumentMeta({
-    title: 'Free Online Tools, Calculators & AI Guides',
-    description: 'Use free browser-based calculators, text and developer tools, or compare AI services through practical guides, workflows and official links.',
+    title: 'Practical Digital Skills, AI Guides & Free Tools',
+    description: 'Learn practical digital skills with original step-by-step tutorials, worked examples and independent AI guides, then practice with free browser tools and games.',
   });
 
   const [searchQuery,setSearchQuery] = useState('');
@@ -95,8 +96,9 @@ export function HomePage() {
     <section className={wrap+' pt-5 sm:pt-8'} aria-labelledby="home-heading">
       <div className={'habari-home-hero relative isolate rounded-[1.6rem] border border-[var(--habari-line)] p-5 sm:rounded-[2rem] sm:p-10 lg:p-12 '+(!searching?'grid gap-7 lg:grid-cols-[1.1fr_.9fr] lg:items-center':'')}>
         <div className="min-w-0">
-          <h1 id="home-heading" className="max-w-3xl text-[2.4rem] font-extrabold leading-[1.07] tracking-[-.045em] text-slate-950 sm:text-5xl lg:text-[3.9rem]">Everything you need. <span className="block text-[var(--habari-accent)]">In one place.</span></h1>
-          <p className="mt-4 max-w-xl text-[15px] leading-7 text-slate-700 sm:text-lg">Explore {FREE_COUNT} free browser tools, games, {LEARNING_GUIDE_INDEX.length} practical guides and {AI_TOOL_DIRECTORY.length} independent AI guides.</p>
+          <h1 id="home-heading" className="max-w-3xl text-[2.4rem] font-extrabold leading-[1.07] tracking-[-.045em] text-slate-950 sm:text-5xl lg:text-[3.9rem]">Learn. Create. <span className="block text-[var(--habari-accent)]">Solve.</span></h1>
+          <p className="mt-4 max-w-xl text-[15px] leading-7 text-slate-700 sm:text-lg">Build practical digital skills with {LEARNING_GUIDE_INDEX.length} in-depth tutorials, original worked examples and free interactive tools.</p>
+          <div className="mt-5 flex flex-wrap gap-2"><Link to="/guides" className={primary}>Explore practical guides <ArrowRight size={17} aria-hidden="true"/></Link><Link to="/tools" className={outline}>Browse free tools</Link></div>
           <div className="mt-6 max-w-2xl">
             <label htmlFor="home-tool-search" className="sr-only">Search tools</label>
             <div className="group flex min-w-0 items-center gap-3 rounded-2xl border border-slate-200 bg-white p-2 shadow-[0_10px_35px_rgba(30,41,59,.08)] focus-within:border-[var(--habari-accent)] focus-within:ring-2 focus-within:ring-[var(--habari-line)]">
@@ -111,13 +113,17 @@ export function HomePage() {
             <li className="flex items-center gap-2"><LockKeyhole size={15} className="text-[var(--habari-accent)]" aria-hidden="true"/> No account needed</li>
           </ul>
         </div>
-        {!searching&&<div className="min-w-0 rounded-2xl border border-white bg-white/85 p-4 shadow-[0_16px_42px_rgba(30,41,59,.10)] sm:p-5">
-          <h2 className="mb-3 text-base font-bold text-slate-950">Featured tools</h2>
-          <div className="space-y-2">{HERO_SLUGS.map(slug=>{const tool=findTool(slug);if(!tool)return null;return <Link key={slug} to={'/tools/'+slug} className="habari-home-tile group flex min-w-0 items-center gap-3 rounded-xl border border-slate-200 bg-white p-3">
-            <ToolIcon tool={tool}/><div className="min-w-0 flex-1"><h3 className="break-words text-sm font-bold text-slate-950">{tool.name}</h3><p className="mt-0.5 text-xs leading-5 text-slate-600">{slug==='math-practice'?'Seven adaptive difficulty levels':slug==='live-digital-clock'?'Digital and analog world time':'Build and study your own deck'}</p></div><ArrowRight size={17} className="shrink-0 text-slate-400 group-hover:text-[var(--habari-accent)]" aria-hidden="true"/>
-          </Link>;})}</div>
-          <Link to="/tool-finder" className="mt-3 flex min-h-11 items-center justify-between gap-2 rounded-xl bg-[var(--habari-ink)] px-4 py-3 text-sm font-bold text-white hover:bg-[var(--habari-deep)]">Find the right tool <ArrowRight size={16} aria-hidden="true"/></Link>
-        </div>}
+        {!searching&&<article className="habari-home-tile min-w-0 rounded-2xl border border-[var(--habari-line)] p-5 shadow-[0_16px_42px_rgba(30,41,59,.10)] sm:p-7" aria-labelledby="featured-guide-heading">
+          <p className="flex items-center gap-2 text-sm font-semibold text-[var(--habari-accent)]"><BookOpen size={19} aria-hidden="true"/> Featured tutorial · {LEAD_GUIDE.category}</p>
+          <h2 id="featured-guide-heading" className="mt-3 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">{LEAD_GUIDE.title}</h2>
+          <p className="mt-3 text-sm leading-7 text-slate-700">{LEAD_GUIDE.description}</p>
+          <div className="mt-5 rounded-xl border border-[var(--habari-line)] bg-[var(--habari-wash)] p-4">
+            <h3 className="font-semibold text-slate-950">A print test you can repeat</h3>
+            <p className="mt-2 text-sm leading-6 text-slate-700">Print an unmodified QR code at two sizes, then compare a version with a centered name. Test in normal lighting with two devices. Record whether each scan reaches the intended address before sharing the final design.</p>
+          </div>
+          <p className="mt-4 text-xs font-medium text-slate-600">HABARI Editorial Team</p>
+          <Link to={'/guides/'+LEAD_GUIDE.slug} className={primary+' mt-4'}>Read the QR code guide <ArrowRight size={17} aria-hidden="true"/></Link>
+        </article>}
       </div>
       <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Filter tools by category">
         {[{id:'all' as const,name:'All tools'},...CATEGORIES].map(category=><button type="button" key={category.id} aria-pressed={selectedCategory===category.id} onClick={()=>{setSelectedCategory(category.id);setShowAll(false);}} className={'min-h-10 rounded-full border px-3.5 py-2 text-xs font-semibold sm:text-sm '+(selectedCategory===category.id?'border-[var(--habari-accent)] bg-[var(--habari-accent)] text-white':'border-slate-200 bg-white text-slate-700 hover:border-[var(--habari-accent)] hover:text-[var(--habari-accent)]')}>{category.name}</button>)}
@@ -131,10 +137,27 @@ export function HomePage() {
       {matching.length>12&&<button type="button" onClick={()=>setShowAll(!showAll)} className={outline+' mt-4'}>{showAll?'Show fewer results':'Show all '+matching.length+' results'}</button>}
     </section>}
 
+    <section className={wrap+' pt-9 sm:pt-12'} aria-labelledby="home-guides-heading">
+      <SectionHeading id="home-guides-heading" title="Learn by doing" description="Original examples and step-by-step practical guides from the HABARI Editorial Team." to="/guides" label={'View all '+LEARNING_GUIDE_INDEX.length+' guides'}/>
+      <div className="grid gap-3 sm:grid-cols-3">{GUIDE_SLUGS.map(slug=>{const guide=LEARNING_GUIDE_INDEX.find(item=>item.slug===slug);if(!guide)return null;return <article key={slug} className={surface+' flex min-w-0 flex-col p-5'}><div className="flex items-center gap-2 text-xs font-bold text-[var(--habari-accent)]"><BookOpen size={17} aria-hidden="true"/>{guide.category}</div><h3 className="mt-3 text-lg font-bold leading-snug text-slate-950">{guide.title}</h3><p className="mt-2 flex-1 text-sm leading-6 text-slate-600">{guide.description}</p><Link to={'/guides/'+guide.slug} className={textLink+' mt-3'}>Read guide <ArrowRight size={16} aria-hidden="true"/></Link></article>;})}</div>
+      <Link to="/guides#game-guides" className={textLink+' mt-3'}>Game strategies and guides <ArrowRight size={16} aria-hidden="true"/></Link>
+    </section>
+
+
     {!searching&&recent.length>0&&<section className={wrap+' pt-8'} aria-labelledby="home-recent-heading">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2"><h2 id="home-recent-heading" className="flex items-center gap-2 text-lg font-bold text-slate-950"><History size={19} className="text-[var(--habari-accent)]" aria-hidden="true"/> Recently used</h2><button type="button" onClick={clearRecent} className="min-h-10 text-sm font-semibold text-slate-600 underline-offset-4 hover:underline">Clear recent tools</button></div>
       <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">{recent.map(slug=>{const tool=findTool(slug);return tool?<li key={slug} className="min-w-0"><Link to={'/tools/'+slug} className="habari-home-tile flex min-h-16 h-full items-center gap-2 rounded-xl border border-slate-200 bg-white p-3"><tool.icon size={19} className="shrink-0 text-[var(--habari-accent)]" aria-hidden="true"/><span className="min-w-0 break-words text-xs font-bold text-slate-800 sm:text-sm">{tool.name}</span></Link></li>:null;})}</ul>
     </section>}
+
+    <section className={wrap+' pt-9 sm:pt-12'} aria-labelledby="featured-tools-heading">
+      <SectionHeading id="featured-tools-heading" title="Featured tools" description="Put your new skills into practice." to="/tools" label="Browse all tools"/>
+        <div className="min-w-0">
+          <div className="grid gap-3 sm:grid-cols-3">{HERO_SLUGS.map(slug=>{const tool=findTool(slug);if(!tool)return null;return <Link key={slug} to={'/tools/'+slug} className="habari-home-tile group flex min-w-0 items-center gap-3 rounded-xl border border-slate-200 bg-white p-3">
+            <ToolIcon tool={tool}/><div className="min-w-0 flex-1"><h3 className="break-words text-sm font-bold text-slate-950">{tool.name}</h3><p className="mt-0.5 text-xs leading-5 text-slate-600">{slug==='math-practice'?'Seven adaptive difficulty levels':slug==='live-digital-clock'?'Digital and analog world time':'Build and study your own deck'}</p></div><ArrowRight size={17} className="shrink-0 text-slate-400 group-hover:text-[var(--habari-accent)]" aria-hidden="true"/>
+          </Link>;})}</div>
+          <Link to="/tool-finder" className="mt-3 flex min-h-11 items-center justify-between gap-2 rounded-xl bg-[var(--habari-ink)] px-4 py-3 text-sm font-bold text-white hover:bg-[var(--habari-deep)]">Find the right tool <ArrowRight size={16} aria-hidden="true"/></Link>
+        </div>
+    </section>
 
     <section className={wrap+' pt-9 sm:pt-12'} aria-labelledby="task-collections-home">
       <SectionHeading id="task-collections-home" title="Explore HABARI" description="Find tools by what you want to do." to="/tools" label="All tools"/>
@@ -154,22 +177,8 @@ export function HomePage() {
       <ul className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 lg:grid-cols-4">{FEATURED_SLUGS.map(slug=>{const tool=findTool(slug);return tool?<li className="min-w-0" key={slug}><ToolTile tool={tool}/></li>:null;})}</ul>
     </section>
 
-    <section className={wrap+' pt-9 sm:pt-12'} aria-label="Games and movies">
-      <div className="grid gap-3 md:grid-cols-2">
-        <div className="habari-home-feature rounded-2xl border border-[var(--habari-line)] bg-[var(--habari-wash)] p-5 sm:p-6">
-          <div className="flex gap-3"><span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-[var(--habari-accent)]"><Gamepad2 size={26} aria-hidden="true"/></span><div className="min-w-0"><h2 id="free-games-home" className="text-xl font-bold text-slate-950 sm:text-2xl">Free Games</h2><p className="mt-1 text-sm leading-6 text-slate-700">Play chess, puzzles and original mini-games directly in your browser.</p></div></div>
-          <div className="mt-4 flex flex-wrap gap-2">{['chess','chase-game','four-in-a-row','sudoku','trail-garden'].map(slug=>{const game=findTool(slug);return game?<Link key={slug} to={'/tools/'+slug} className="inline-flex min-h-10 items-center rounded-lg border border-[var(--habari-line)] bg-white px-3 text-xs font-bold text-[var(--habari-deep)] hover:bg-[var(--habari-wash)]">{game.name}</Link>:null;})}</div>
-          <Link to="/games" className={primary+' mt-4'}>Browse games <ArrowRight size={16} aria-hidden="true"/></Link>
-        </div>
-        <div className="flex flex-col justify-between rounded-2xl bg-[var(--habari-ink)] p-5 text-white sm:p-6"><div className="flex gap-3"><span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/20 bg-white/10"><Clapperboard size={24} aria-hidden="true"/></span><div><h2 className="text-xl font-bold sm:text-2xl">Free Movies</h2><p className="mt-1 text-sm leading-6 text-slate-200">Discover our curated guide to legal free movie websites and streaming services.</p><p className="mt-2 text-xs leading-5 text-slate-300">Availability varies by provider and region.</p></div></div><Link to="/free-movies" className="mt-5 inline-flex min-h-11 w-fit items-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-bold text-[var(--habari-deep)] hover:bg-[var(--habari-wash)]">Explore free movies <ArrowRight size={16} aria-hidden="true"/></Link></div>
-      </div>
-    </section>
 
-    <section className={wrap+' pt-9 sm:pt-12'} aria-labelledby="home-guides-heading">
-      <SectionHeading id="home-guides-heading" title="Learn by doing" description="Original examples and step-by-step practical guides from the HABARI Editorial Team." to="/guides" label={'View all '+LEARNING_GUIDE_INDEX.length+' guides'}/>
-      <div className="grid gap-3 sm:grid-cols-3">{GUIDE_SLUGS.map(slug=>{const guide=LEARNING_GUIDE_INDEX.find(item=>item.slug===slug);if(!guide)return null;return <article key={slug} className={surface+' flex min-w-0 flex-col p-5'}><div className="flex items-center gap-2 text-xs font-bold text-[var(--habari-accent)]"><BookOpen size={17} aria-hidden="true"/>{guide.category}</div><h3 className="mt-3 text-lg font-bold leading-snug text-slate-950">{guide.title}</h3><p className="mt-2 flex-1 text-sm leading-6 text-slate-600">{guide.description}</p><Link to={'/guides/'+guide.slug} className={textLink+' mt-3'}>Read guide <ArrowRight size={16} aria-hidden="true"/></Link></article>;})}</div>
-      <Link to="/guides#game-guides" className={textLink+' mt-3'}>Game strategies and guides <ArrowRight size={16} aria-hidden="true"/></Link>
-    </section>
+
 
     <section className={wrap+' pt-9 sm:pt-12'} aria-labelledby="workflows-heading">
       <SectionHeading id="workflows-heading" title="Try a practical example" description="Compare your results with these worked answers before using your own data."/>
@@ -208,8 +217,19 @@ export function HomePage() {
       <p className="mt-4 text-xs leading-6 text-slate-600">HABARI tools are for general practical use. Results depend on your inputs and each tool’s stated limitations. Verify important financial, legal, security or technical decisions with an appropriate authoritative source.</p>
     </section>
 
+    <section className={wrap+' pt-9 sm:pt-12'} aria-label="Free games">
+        <div className="habari-home-feature rounded-2xl border border-[var(--habari-line)] bg-[var(--habari-wash)] p-5 sm:p-6">
+          <div className="flex gap-3"><span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-[var(--habari-accent)]"><Gamepad2 size={26} aria-hidden="true"/></span><div className="min-w-0"><h2 id="free-games-home" className="text-xl font-bold text-slate-950 sm:text-2xl">Free Games</h2><p className="mt-1 text-sm leading-6 text-slate-700">Play chess, puzzles and original mini-games directly in your browser.</p></div></div>
+          <div className="mt-4 flex flex-wrap gap-2">{['chess','chase-game','four-in-a-row','sudoku','trail-garden'].map(slug=>{const game=findTool(slug);return game?<Link key={slug} to={'/tools/'+slug} className="inline-flex min-h-10 items-center rounded-lg border border-[var(--habari-line)] bg-white px-3 text-xs font-bold text-[var(--habari-deep)] hover:bg-[var(--habari-wash)]">{game.name}</Link>:null;})}</div>
+          <Link to="/games" className={primary+' mt-4'}>Browse games <ArrowRight size={16} aria-hidden="true"/></Link>
+        </div>
+    </section>
+
     <section className={wrap+' pt-9 sm:pt-12'} aria-labelledby="why-heading">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--habari-line)] bg-[var(--habari-wash)] p-5 sm:p-7"><div className="min-w-0 max-w-2xl"><h2 id="why-heading" className="text-xl font-bold text-slate-950">About HABARI</h2><p className="mt-2 text-sm leading-6 text-slate-700">HABARI brings free browser-based utilities and independent guides together. Our tools are built for everyday tasks, without requiring a HABARI account.</p></div><Link to="/about" className={outline}>About us <ArrowRight size={16} aria-hidden="true"/></Link></div>
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--habari-line)] bg-[var(--habari-wash)] p-5 sm:p-7"><div className="min-w-0 max-w-2xl"><h2 id="why-heading" className="text-xl font-bold text-slate-950">About HABARI</h2><p className="mt-2 text-sm leading-6 text-slate-700">HABARI publishes practical digital skills guides with worked examples and free tools for everyday tasks. The editorial team explains how to reproduce examples and check results. No HABARI account is required to use the browser tools.</p></div><Link to="/about" className={outline}>About us <ArrowRight size={16} aria-hidden="true"/></Link></div>
+    </section>
+    <section className={wrap+' pt-6'} aria-label="More HABARI resources">
+      <p className="text-sm text-slate-600">Looking for entertainment? <Link to="/free-movies" className="font-semibold text-[var(--habari-accent)] underline">Explore the legal Free Movies guide</Link>, with availability by provider and region.</p>
     </section>
   </div>;
 }

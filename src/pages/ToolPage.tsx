@@ -1,5 +1,6 @@
 import { ArrowRight, BookOpen, ChevronRight, Compass } from 'lucide-react';
 import { Suspense, type CSSProperties } from 'react';
+import { EditorialWorksheet } from '@/components/EditorialWorksheet';
 import { CATEGORIES, findTool, type ToolDefinition } from '@/data/tools';
 import { Link } from '@/lib/router';
 import { useDocumentMeta } from '@/lib/useDocumentMeta';
@@ -676,6 +677,8 @@ export function ToolPage({ tool }: ToolPageProps) {
               </div>
             </div>
         </section>
+
+        <div className="mt-8 empty:hidden"><EditorialWorksheet slug={tool.slug} /></div>
 
         {learningGuides.length > 0 && <section className="habari-paper mt-8 rounded-2xl p-5 sm:p-8" aria-labelledby="learning-guides-title"><h2 id="learning-guides-title" className="text-xl font-bold text-navy-900">Learn with a detailed guide</h2><ul className="mt-4 space-y-3">{learningGuides.map(guide => <li key={guide.slug}><Link className="font-semibold text-indigo-700 underline" to={'/guides/' + guide.slug}>{guide.title}</Link><p className="mt-1 text-sm leading-6 text-slate-600">{guide.description}</p></li>)}</ul></section>}
         {related.length > 0 ? (

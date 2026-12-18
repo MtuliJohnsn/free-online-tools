@@ -6,13 +6,12 @@ import { Logo } from '@/components/layout/Logo';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Home' },
-  { to: '/tools', label: 'All tools' },
   { to: '/guides', label: 'Guides' },
-  { to: '/games', label: 'Free Games' },
+  { to: '/tools', label: 'All tools' },
   { to: '/ai-tools', label: 'AI directory' },
+  { to: '/games', label: 'Free Games' },
   { to: '/ai-creative-tools', label: 'Creative AI' },
   { to: '/tool-finder', label: 'Tool finder' },
-  { to: '/free-movies', label: 'Free Movies' },
   { to: '/about', label: 'About' },
 ];
 
