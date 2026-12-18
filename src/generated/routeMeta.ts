@@ -310,8 +310,8 @@ export const routeMeta: Record<string, RouteMetadata> = {
     "description": "Free random number generator. Pick random whole numbers between any minimum and maximum, with optional unique results. Includes instructions and practical tips."
   },
   "/tools/live-digital-clock": {
-    "title": "Live Digital Clock — Free Online Tool | HABARI",
-    "description": "Free live digital clock. See the current time and date in your time zone, updating every second, in 12 or 24-hour format. Includes instructions and practical tips."
+    "title": "Live Digital & Analog World Clock — Free Online Tool | HABARI",
+    "description": "Free digital and analog world clock with searchable time zones, live seconds, date, UTC offset, 12/24-hour formats and comparison clocks. Includes instructions and worked examples."
   },
   "/tools/world-time-converter": {
     "title": "World Time Converter — Free Online Tool | HABARI",
