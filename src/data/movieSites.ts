@@ -49,7 +49,7 @@ export const MOVIE_SITES: MovieSite[] = [
   },
   {
     name: 'Plex',
-    url: 'https://www.plex.tv',
+    url: 'https://watch.plex.tv/',
     description: 'Watch Plex’s ad-supported on-demand collection. Personal media, optional paid features and rentals are separate.',
     access: 'Free with account',
     sourceUrl: 'https://support.plex.tv/articles/frequently-asked-questions-vod/',
@@ -58,7 +58,7 @@ export const MOVIE_SITES: MovieSite[] = [
   },
   {
     name: 'The Roku Channel',
-    url: 'https://therokuchannel.roku.com/',
+    url: 'https://app.roku.com/',
     description: 'Explore free ad-supported movies and shows where the service is available; premium content is separate.',
     access: 'Ad-supported',
     sourceUrl: 'https://support.roku.com/article/watch-free-movies-and-tv-shows',
