@@ -41,7 +41,7 @@ export const WORLD_TIME_ZONES = [
 ];
 
 export function getLocalTimeZone(): string {
-  return Intl.DateTimeFormat().resolvedOptions().timeZone;
+  return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
 }
 
 export function getWallTime(epochMs: number, timeZone: string): WallTime {
@@ -133,4 +133,60 @@ export function parseWallTimeInput(value: string): Omit<WallTime, 'second'> | nu
 
 export function dayOrdinal(wall: Pick<WallTime, 'year' | 'month' | 'day'>): number {
   return Date.UTC(wall.year, wall.month - 1, wall.day) / 86_400_000;
+}
+
+export type ClockHourFormat = '12' | '24';
+
+// The target browser supplies its time-zone database. Include common aliases and
+// cities not always listed by supportedValuesOf (while verifying Intl support).
+export function getClockZones(): string[] {
+  const intl = Intl as typeof Intl & { supportedValuesOf?: (key: 'timeZone') => string[] };
+  let supported: string[] = [];
+  try { supported = intl.supportedValuesOf?.('timeZone') ?? []; } catch { /* Older browsers use the fallback list. */ }
+  const candidates = [...new Set([
+    'UTC', getLocalTimeZone(), ...WORLD_TIME_ZONES, ...supported,
+    'Africa/Dar_es_Salaam', 'Africa/Addis_Ababa', 'Africa/Kampala',
+    'Africa/Accra', 'Africa/Kigali', 'Africa/Harare', 'Africa/Lusaka',
+    'Africa/Mogadishu', 'Africa/Bujumbura', 'Africa/Khartoum',
+    'Asia/Kathmandu', 'Asia/Kolkata', 'Asia/Jerusalem', 'Asia/Manila',
+    'Asia/Jakarta', 'Asia/Riyadh', 'Australia/Adelaide', 'Australia/Darwin',
+    'Pacific/Chatham', 'Pacific/Kiritimati', 'America/Toronto', 'America/Mexico_City',
+  ])];
+  return candidates.filter(zone => {
+    try { new Intl.DateTimeFormat('en-US', { timeZone: zone }); return true; } catch { return false; }
+  }).sort((a, b) => a === 'UTC' ? -1 : b === 'UTC' ? 1 : a.localeCompare(b));
+}
+
+export function clockCityName(zone: string): string {
+  return (zone.split('/').pop() ?? zone).replaceAll('_', ' ');
+}
+
+export function searchClockZones(zones: readonly string[], query: string): string[] {
+  const normalize = (value: string) => value.toLowerCase().replace(/[_/]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const words = normalize(query).split(' ').filter(Boolean);
+  return zones.filter(zone => {
+    const name = normalize(zone + ' ' + clockCityName(zone));
+    return words.every(word => name.includes(word));
+  });
+}
+
+export function getClockSnapshot(epochMs: number, timeZone: string, format: ClockHourFormat) {
+  const wall = getWallTime(epochMs, timeZone);
+  const pad = (value: number) => String(value).padStart(2, '0');
+  const clockHour = format === '12' ? wall.hour % 12 || 12 : wall.hour;
+  const time = pad(clockHour) + ':' + pad(wall.minute) + ':' + pad(wall.second) + (format === '12' ? (wall.hour < 12 ? ' AM' : ' PM') : '');
+  const date = new Intl.DateTimeFormat('en-US', { timeZone, weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }).format(epochMs);
+  const abbreviation = new Intl.DateTimeFormat('en-US', { timeZone, timeZoneName: 'short' }).formatToParts(epochMs).find(part => part.type === 'timeZoneName')?.value ?? timeZone;
+  // Interpret the wall-clock components as UTC, then compare with the instant.
+  // This naturally includes the target zone's effective DST and non-hour offsets.
+  const minutes = Math.round((Date.UTC(wall.year, wall.month - 1, wall.day, wall.hour, wall.minute, wall.second) - Math.floor(epochMs / 1000) * 1000) / 60_000);
+  const magnitude = Math.abs(minutes);
+  const offset = 'UTC' + (minutes < 0 ? '-' : '+') + pad(Math.floor(magnitude / 60)) + ':' + pad(magnitude % 60);
+  const dayOfYear = dayOrdinal(wall) - dayOrdinal({ year: wall.year, month: 1, day: 1 }) + 1;
+  return {
+    wall, time, date, abbreviation, offset, minutes, dayOfYear,
+    hourAngle: (wall.hour % 12) * 30 + wall.minute / 2 + wall.second / 120,
+    minuteAngle: wall.minute * 6 + wall.second / 10,
+    secondAngle: wall.second * 6,
+  };
 }
