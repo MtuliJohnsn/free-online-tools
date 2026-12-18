@@ -94,6 +94,89 @@ try {
   await gamePage.close();
  }
  console.log('Dedicated Games navigation, all ten strategy exercises, game instructions and legacy collection passed on desktop and mobile');
+ // Exercise the world clock on desktop and mobile. Read all cards atomically
+ // so the comparison uses one captured epoch instead of racing a second tick.
+ for(const context of [desktop,mobile]){
+  const clockPage=await context.newPage();
+  await clockPage.goto(BASE+'/tools/live-digital-clock');
+  const mainClock=clockPage.getByTestId('clock-primary');
+  await mainClock.waitFor({state:'visible'});
+  const initialZone=await mainClock.getAttribute('data-clock-zone');
+  const search=clockPage.getByRole('searchbox',{name:'Search time zones'});
+  const select=clockPage.getByLabel('Time zone',{exact:true});
+  const setMain=clockPage.getByRole('button',{name:'Set main clock',exact:true});
+  const addClock=clockPage.getByRole('button',{name:'Add comparison clock',exact:true});
+  async function chooseZone(query,zone){
+    await search.fill(query);
+    await select.selectOption(zone);
+  }
+  async function verifyClockCards(format,count){
+    const cards=await clockPage.locator('[data-clock-zone]').evaluateAll(nodes=>nodes.map(node=>({
+      zone:node.getAttribute('data-clock-zone'),epoch:Number(node.getAttribute('data-clock-epoch')),
+      format:node.getAttribute('data-clock-format'),time:node.querySelector('[data-testid="clock-digital"]').textContent,
+      date:node.querySelector('[data-testid="clock-date"]').textContent,
+      offset:node.querySelector('[data-testid="clock-offset"]').textContent,
+      hands:['hour','minute','second'].map(hand=>node.querySelector('[data-hand="'+hand+'"]').getAttribute('transform'))
+    })));
+    assert.equal(cards.length,count);
+    assert.equal(new Set(cards.map(card=>card.zone)).size,count,'No duplicate comparison clocks');
+    assert.equal(new Set(cards.map(card=>card.epoch)).size,1,'All clock faces share one timestamp');
+    for(const card of cards){
+      assert.equal(card.format,format);
+      const parts=new Intl.DateTimeFormat('en-US',{timeZone:card.zone,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'}).formatToParts(card.epoch);
+      const part=type=>Number(parts.find(item=>item.type===type).value);
+      const hour=part('hour'),minute=part('minute'),second=part('second'),pad=n=>String(n).padStart(2,'0');
+      const text=pad(format==='12'?(hour%12||12):hour)+':'+pad(minute)+':'+pad(second)+(format==='12'?(hour<12?' AM':' PM'):'');
+      assert.equal(card.time,text,card.zone+' digital reading');
+      assert.equal(card.date,new Intl.DateTimeFormat('en-US',{timeZone:card.zone,weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(card.epoch));
+      const offset=Math.round((Date.UTC(part('year'),part('month')-1,part('day'),hour,minute,second)-Math.floor(card.epoch/1000)*1000)/60_000);
+      const total=Math.abs(offset);
+      assert.equal(card.offset,'UTC'+(offset<0?'-':'+')+pad(Math.floor(total/60))+':'+pad(total%60));
+      const expected=[(hour%12)*30+minute/2+second/120,minute*6+second/10,second*6];
+      card.hands.forEach((hand,index)=>{const number=Number(/^rotate\(([-\d.]+)/.exec(hand)?.[1]);assert.ok(Math.abs(number-expected[index])<1e-9,card.zone+' analog hand '+index);});
+    }
+    return cards[0].epoch;
+  }
+  await verifyClockCards('24',1);
+  await search.fill('not-a-real-city');
+  assert.ok(await select.isDisabled());
+  assert.ok(await setMain.isDisabled());
+  assert.ok(await addClock.isDisabled());
+  await chooseZone('Kathmandu','Asia/Kathmandu');
+  await setMain.click();
+  await clockPage.locator('[data-testid="clock-primary"][data-clock-zone="Asia/Kathmandu"]').waitFor();
+  await mainClock.getByText('UTC+05:45',{exact:true}).waitFor();
+  assert.ok(await addClock.isDisabled(),'Cannot duplicate main clock');
+  for(const [query,zone] of [['New York','America/New_York'],['Dar es Salaam','Africa/Dar_es_Salaam'],['Tokyo','Asia/Tokyo'],['UTC','UTC']]){
+    await chooseZone(query,zone);
+    await addClock.click();
+    await clockPage.locator('[data-testid="clock-comparison"][data-clock-zone="'+zone+'"]').waitFor();
+    assert.ok(await addClock.isDisabled(),'Cannot duplicate comparison clock');
+  }
+  await verifyClockCards('24',5);
+  await chooseZone('London','Europe/London');
+  assert.ok(await addClock.isDisabled(),'Four comparison clock cap');
+  await clockPage.getByRole('button',{name:'Remove New York clock',exact:true}).click();
+  await addClock.click();
+  await clockPage.locator('[data-testid="clock-comparison"][data-clock-zone="Europe/London"]').waitFor();
+  await clockPage.getByText('12-hour',{exact:true}).click();
+  assert.ok(await clockPage.getByRole('radio',{name:'12-hour',exact:true}).isChecked());
+  const priorEpoch=await verifyClockCards('12',5);
+  await clockPage.waitForFunction(previous=>Number(document.querySelector('[data-testid="clock-primary"]').getAttribute('data-clock-epoch'))>previous,priorEpoch);
+  await verifyClockCards('12',5);
+  if(context===mobile){
+    const layout=await clockPage.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
+    assert.ok(layout.scroll<=layout.width+4,'Multi-clock layout overflows mobile viewport');
+  }
+  await clockPage.getByRole('button',{name:'Use my local time',exact:true}).click();
+  await clockPage.locator('[data-testid="clock-primary"][data-clock-zone="'+initialZone+'"]').waitFor();
+  await clockPage.getByRole('button',{name:'Reset clocks',exact:true}).click();
+  assert.equal(await clockPage.getByTestId('clock-comparison').count(),0);
+  assert.ok(await clockPage.getByRole('radio',{name:'24-hour',exact:true}).isChecked());
+  await verifyClockCards('24',1);
+  await clockPage.close();
+ }
+ console.log('Live world clock passed desktop and mobile: local detection, worldwide search, 12/24 hour digital and analog sync, non-hour offset, add/remove, cap, live ticks and reset');
  const page=await desktop.newPage();
  const runtimeErrors=[];
  page.on('pageerror',e=>runtimeErrors.push(e.message));
