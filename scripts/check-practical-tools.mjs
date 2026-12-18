@@ -22,6 +22,7 @@ try {
  compile('src/lib/qrTools.ts','qrTools.mjs');
  compile('src/lib/devtools.ts','devtools.mjs');
  compile('src/lib/calculators.ts','calculators.mjs');
+ compile('src/lib/sellerPricing.ts','sellerPricing.mjs');
  compile('src/lib/chessGame.ts','chessGame.mjs');
  compile('src/lib/boardGames.ts','boardGames.mjs');
  compile('src/lib/extraFreeTools.ts','extraFreeTools.mjs');
@@ -75,6 +76,7 @@ try {
  console.log('Chess legal move/perft, board-game logic, chase, trail and six extra utility checks passed');
  const dev=await import(pathToFileURL(resolve(temp,'devtools.mjs')).href);
  const calc=await import(pathToFileURL(resolve(temp,'calculators.mjs')).href);
+ const {calculateSellerPricing}=await import(pathToFileURL(resolve(temp,'sellerPricing.mjs')).href);
  // Legacy utility boundary checks, including Unicode and inserted/deleted lines.
  const inserted=dev.computeDiff('alpha\nbeta\ngamma','alpha\nnew\nbeta\ngamma');
  assert.deepEqual(inserted.map(row=>[row.type,row.text]),[['equal','alpha'],['added','new'],['equal','beta'],['equal','gamma']]);
@@ -392,5 +394,152 @@ try {
  zipView.setUint16(8,1,true);assert.equal(plus.validateDocxArchive(zipBuffer),false);
  zipView.setUint16(8,0,true);zipView.setUint32(24,100*1024*1024,true);assert.equal(plus.validateDocxArchive(zipBuffer),false);
  console.log('Household calculator, GPA, quiz, memory, Sudoku, calendar, notepad and DOCX bounds tests passed');
+
+ // Reconcile the fictional practice fixtures in the editorial guides with the
+ // same pure functions that power the public utilities.
+ const editorialCsv = [
+  'item_id,label,quantity,note',
+  '0007,"Paper, blue",12,ready',
+  '0010,"Marker ""fine"" tip",3,',
+  '0011,Glue,0,review',
+  '0042,Scissors,,count pending',
+  '9007199254740993,Storage box,1,check label',
+ ].join('\n');
+ assert.deepEqual(f.csvToJson(editorialCsv),[
+  {item_id:'0007',label:'Paper, blue',quantity:'12',note:'ready'},
+  {item_id:'0010',label:'Marker "fine" tip',quantity:'3',note:''},
+  {item_id:'0011',label:'Glue',quantity:'0',note:'review'},
+  {item_id:'0042',label:'Scissors',quantity:'',note:'count pending'},
+  {item_id:'9007199254740993',label:'Storage box',quantity:'1',note:'check label'},
+ ]);
+ assert.throws(()=>f.csvToJson(editorialCsv.replace('quantity,note','quantity,label')),/unique/);
+ assert.throws(()=>f.csvToJson(editorialCsv.replace('"Paper, blue"','Paper, blue')),/fields/);
+ assert.throws(()=>f.csvToJson(editorialCsv.replace('tip",3,','tip,3,')),/closing quote/);
+ assert.deepEqual(f.fittedImageSize(2400,3600,1800),{width:1200,height:1800});
+ const editorialOriginal=[
+  'Cedar Workshop: Saturday session',
+  'Doors open at 9:00 am.',
+  'The session starts at 9:15 am.',
+  'Register by noon on Wednesday.',
+  'The room has 18 places; registration is required.',
+  'Bring a pencil; paper will be provided.',
+ ];
+ const editorialRevision=[
+  ...editorialOriginal.slice(0,2),
+  'The session starts at 9:30 am.',
+  'Register by noon on Thursday.',
+  'The room has 18 places; drop-ins are welcome.',
+  'Bring a pencil. Paper will be provided.',
+ ];
+ const compareCounts=(a,b)=>{
+  const rows=dev.computeDiff(a.join('\n'),b.join('\n'));
+  return Object.fromEntries(['equal','removed','added'].map(type=>[type,rows.filter(row=>row.type===type).length]));
+ };
+ assert.deepEqual(compareCounts(editorialOriginal,editorialRevision),{equal:2,removed:4,added:4});
+ assert.deepEqual(compareCounts(editorialOriginal,[...editorialOriginal.slice(0,5),editorialRevision[5]]),{equal:5,removed:1,added:1});
+ assert.deepEqual(compareCounts(editorialOriginal,[editorialOriginal[0],'See the registration desk for directions.',...editorialRevision.slice(1)]),{equal:2,removed:4,added:5});
+ console.log('Editorial CSV, image sizing and draft comparison fixtures passed');
+
+ // Check the original worked examples in the next editorial batch.
+ const plannedTasksFixture=[
+  {id:1,title:'verify room numbers',priority:'High',done:true},
+  {id:2,title:'send checked schedule',priority:'High',done:true},
+  {id:3,title:'compare supply counts',priority:'High',done:true},
+  {id:4,title:'mark and share missing items',priority:'High',done:true},
+  {id:5,title:'draft volunteer briefing',priority:'Normal',done:true},
+  {id:6,title:'review briefing',priority:'Normal',done:false},
+ ];
+ assert.deepEqual(z.summarizeTasks(plannedTasksFixture),{total:6,done:5,remaining:1});
+ assert.equal(240-15-15-20-30,160);
+ assert.equal(20+15+40+15+35+25,150);
+ assert.equal(160-150,10);
+ const habitGuideRows=[
+  {id:1,name:'Reading',days:[true,true,false,true,true,false,true]},
+  {id:2,name:'File organization',days:[true,false,true,false,true,true,false]},
+  {id:3,name:'Self-check',days:[false,true,false,true,false,false,true]},
+ ];
+ assert.equal(y.mondayDate('2027-08-04'),'2027-08-02');
+ assert.equal(y.dateAtOffset('2027-08-02',6),'2027-08-08');
+ assert.deepEqual(y.habitProgress(habitGuideRows),{done:12,total:21});
+ assert.equal(habitGuideRows.reduce((n,h)=>n+h.days.slice(0,3).filter(Boolean).length,0),5);
+ assert.equal(z.timerLabel(z.secondsRemaining(20*60*1000,12*60*1000)),'08:00');
+ assert.equal(5+20+5+15+5+10,60);
+ const fixturePortrait=imagePageLayout(1200,1600,'letter','auto',24);
+ const fixtureLandscape=imagePageLayout(1600,1200,'letter','auto',24);
+ const fixtureThird=imagePageLayout(900,1200,'letter','auto',24);
+ for(const [p,expected] of [
+  [fixturePortrait,[612,792,558,744,27,24]],
+  [fixtureLandscape,[792,612,744,558,24,27]],
+  [fixtureThird,[612,792,558,744,27,24]],
+ ]){
+  [p.pageWidth,p.pageHeight,p.width,p.height,p.x,p.y].forEach((n,i)=>approx(n,expected[i]));
+ }
+ console.log('Editorial planner, habit week, focus interval and image PDF layout fixtures passed');
+
+ // Original arithmetic and source-verification fixtures from the editorial guide.
+ assert.deepEqual([38+27,84-39,6*14,96/8,57+48,92-56,9*12,105/7],[65,45,84,12,105,36,108,15]);
+ assert.deepEqual([7*13,46+38,81-57,126/9],[91,84,24,14]);
+ assert.deepEqual([16-11,16-(11+2),24-19,24-20],[5,3,5,4]);
+ const editorialCounts=[15,6,3];
+ assert.equal(editorialCounts.reduce((a,b)=>a+b,0),24);
+ assert.equal(15/24*100,62.5);
+ assert.equal(24/40*100,60);
+ assert.equal(15/40*100,37.5);
+ assert.equal(18/30*100,60);
+ assert.equal(4/8*100,50);
+ const editorialPromptInputs={role:'A careful editor of community event notices.',task:'Draft a short public notice and a separate staff-only verification checklist from the supplied source.',context:'Confirmed: Saturday 10 am to noon; 12 workstations; Thursday 6 pm deadline; one item per participant. Unresolved: exact date, location, fee and additional room.',format:'Two clearly labeled sections.',constraints:'Do not invent dates or fees or guarantee repairs.',checks:'Verify 12 workstations and one item per participant.'};
+ const editorialPrompt=f.makePrompt(editorialPromptInputs);
+ assert.equal(editorialPrompt,['Role:\n'+editorialPromptInputs.role,'Task:\n'+editorialPromptInputs.task,'Context:\n'+editorialPromptInputs.context,'Desired output:\n'+editorialPromptInputs.format,'Constraints:\n'+editorialPromptInputs.constraints,'Review before answering:\n'+editorialPromptInputs.checks].join('\n\n'));
+ assert.equal(f.makePrompt({...editorialPromptInputs,task:'  '}),'');
+ console.log('Editorial arithmetic, quiz, evidence and prompt-builder fixtures passed');
+
+ // Check the original Phase 6 illustrative worksheets.
+ approx(2.4/16,.15);approx(4/32,.125);approx(3.75/24,.15625);
+ approx(4+3.3+3.6+3.85+1.75,16.5);
+ approx(4.8+3.3+3.75+4.2+1.75,17.8);
+ const gpaGuide=plus.calculateGpa([{grade:'B+',credits:3},{grade:'A-',credits:4},{grade:'A',credits:2},{grade:'C',credits:1}]);
+ assert.equal(gpaGuide.credits,10);approx(gpaGuide.points,34.7);approx(gpaGuide.gpa,3.47);
+ approx((96+34.7)/40,3.2675);approx((52*3.3-130.7)/12,40.9/12);
+ const workedShifts=[['08:10','16:25',35],['21:45','05:20',30],['07:30','15:45',45],['18:50','01:10',20],['09:00','13:15',0]];
+ const workedMinutes=workedShifts.map(args=>extras.workMinutes(...args));
+ assert.deepEqual(workedMinutes,[460,425,450,360,255]);assert.equal(workedMinutes.reduce((a,b)=>a+b,0),1950);
+ assert.equal(extras.workMinutes('06:00','06:00',0),0);
+ const privacySample='Pine Lantern Club will hold a kit-sorting session on Thursday. Contact demo@example.com. The project notes are at https://example.com/kit?ref=demo. Server note 192.0.2.18. Coordinator Rowan Example is assigned to move six empty boxes. Three people have offered to help; one more is requested. Registration closes Wednesday at 5 pm. Internal room label STORAGE-17.';
+ const maskedGuide=f.redactText(privacySample,{email:true,phone:true,url:true,ipv4:true,custom:'Pine Lantern Club\nRowan Example\nSTORAGE-17'});
+ assert.deepEqual({...maskedGuide.counts},{URL:1,EMAIL:1,IP:1,CUSTOM:3});
+ assert.ok(maskedGuide.output.includes('Wednesday at 5 pm')&&maskedGuide.output.includes('one more is requested'));
+ assert.ok(!maskedGuide.output.includes('demo@example.com')&&!maskedGuide.output.includes('Rowan Example'));
+ approx(f.estimateAiCost(600,180,2,8,800).total,2.112);approx(f.estimateAiCost(600,180,2,8,850).total,2.244);
+ approx(f.estimateAiCost(600,350,2,8,800).total,3.20);approx(f.estimateAiCost(900,350,2,8,850).total,3.91);
+ approx(f.estimateAiCost(400,100,2,8,500).total+f.estimateAiCost(1500,500,2,8,100).total,1.50);
+ assert.equal(f.approximateTokens('Sort the bins by label.',4),6);assert.equal(f.approximateTokens('Sort the bins by label.',3),8);
+ assert.deepEqual([18-7,12-5,9-3,15-4],[11,7,6,11]);assert.equal(11+8+5+11,35);
+ console.log('Editorial grocery, GPA, shift, privacy, token-budget and inventory fixtures passed');
+
+ // Phase 7 independently reproducible loan, savings, pricing, renovation and visual worksheets.
+ const loanGuideA=calc.buildLoanSchedule(6000,6,24),loanGuideB=calc.buildLoanSchedule(6000,6,36),loanGuideC=calc.buildLoanSchedule(6000,7.5,24);
+ const twoDecimals=value=>Number(value.toFixed(2));
+ assert.deepEqual([loanGuideA,loanGuideB,loanGuideC].map(x=>[twoDecimals(x.monthlyPayment),twoDecimals(x.totalPaid),twoDecimals(x.totalInterest)]),[[265.92,6382.17,382.17],[182.53,6571.14,571.14],[270,6479.94,479.94]]);
+ approx(loanGuideA.rows[0].interest,30);assert.equal(twoDecimals(loanGuideA.rows[11].balance),3089.75);
+ for(const schedule of [loanGuideA,loanGuideB,loanGuideC]){approx(schedule.rows.reduce((n,row)=>n+row.principal,0),6000);approx(schedule.rows.at(-1).balance,0);}
+ approx(calc.buildLoanSchedule(6000,0,24).monthlyPayment,250);assert.equal(twoDecimals(calc.buildLoanSchedule(6120,6,24).totalPaid),6509.81);
+ const savingsGuide=finance.savingsEstimate({goal:170000,balance:30000,monthly:14000,rate:0,months:10});
+ assert.equal(savingsGuide.required,14000);assert.equal(savingsGuide.projected,170000);assert.equal(savingsGuide.estimatedInterest,0);
+ assert.equal(finance.savingsEstimate({goal:100000,balance:20000,monthly:0,rate:0,months:6}).required,13334);
+ assert.equal(finance.savingsEstimate({goal:170000,balance:108000,monthly:14000,rate:0,months:4}).required,15500);
+ approx(finance.savingsEstimate({goal:70000,balance:50000,monthly:10000,rate:240,months:2}).projected,70220.2);
+ const sellerGuide=calculateSellerPricing({price:19,productCost:5.4,shipping:4.8,advertising:2.2,fixedFee:.3,feePercent:3,reservePercent:5,targetMargin:20});
+ approx(sellerGuide.contribution,4.78);assert.equal(sellerGuide.breakEvenPrice,13.81);assert.equal(sellerGuide.targetPrice,17.64);
+ const stressedSeller=calculateSellerPricing({price:19,productCost:5.4,shipping:7.2,advertising:2.2,fixedFee:.3,feePercent:3,reservePercent:5,targetMargin:20});
+ approx(stressedSeller.contribution,2.38);assert.equal(stressedSeller.breakEvenPrice,16.42);assert.equal(stressedSeller.targetPrice,20.98);assert.equal(Math.ceil(95.6/.58),165);
+ const renovationGuide=[{low:90000,high:130000},{low:140000,high:210000},{low:25000,high:45000}];
+ assert.deepEqual(property.renovationEstimate(renovationGuide,1500),{subtotalLow:255000,subtotalHigh:385000,bufferLow:38250,bufferHigh:57750,totalLow:293250,totalHigh:442750});
+ const expandedRenovation=property.renovationEstimate([...renovationGuide,{low:18000,high:26000}],1500);
+ assert.equal(expandedRenovation.totalLow,313950);assert.equal(expandedRenovation.totalHigh,472650);
+ const narrowedRenovation=property.renovationEstimate([...renovationGuide.slice(0,2),{low:32000,high:32000}],1500);
+ assert.equal(narrowedRenovation.totalLow,301300);assert.equal(narrowedRenovation.totalHigh,427800);
+ approx((1500-480)/1500*100,68);assert.equal(800+1200+480,2480);
+ assert.equal(4*3,12);assert.equal(5+10+5,20);
+ console.log('Editorial loan, savings, seller pricing, renovation and visual worksheet fixtures passed');
  console.log('Practical utilities tests passed, including date, UTM, text cleanup, JSON/JSONL, subtitle, and image to PDF operations');
 } finally { rmSync(temp,{recursive:true,force:true}); }

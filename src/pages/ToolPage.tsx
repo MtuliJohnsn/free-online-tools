@@ -7,6 +7,7 @@ import { ToolCard } from '@/components/ToolCard';
 import { AdSlot } from '@/components/AdSlot';
 import { workflowFor, relatedUtilitySlugs, workflowGuidePicks } from '@/data/toolWorkflows';
 import { TOOL_GUIDE_DETAILS } from '@/data/toolGuideDetails';
+import { LEARNING_GUIDE_INDEX } from '@/data/learningGuideIndex';
 
 interface ToolPageProps {
   tool: ToolDefinition;
@@ -574,6 +575,7 @@ export function ToolPage({ tool }: ToolPageProps) {
   });
 
   const practice = PRACTICE[tool.slug];
+  const learningGuides = LEARNING_GUIDE_INDEX.filter(guide => guide.tools.some(([slug]) => slug === tool.slug));
   const Icon = tool.icon;
   const Tool = tool.component;
   const categoryLabel = CATEGORIES.find((category) => category.id === tool.category)?.name ?? '';
@@ -673,6 +675,7 @@ export function ToolPage({ tool }: ToolPageProps) {
             </div>
         </section>
 
+        {learningGuides.length > 0 && <section className="habari-paper mt-8 rounded-2xl p-5 sm:p-8" aria-labelledby="learning-guides-title"><h2 id="learning-guides-title" className="text-xl font-bold text-navy-900">Learn with a detailed guide</h2><ul className="mt-4 space-y-3">{learningGuides.map(guide => <li key={guide.slug}><Link className="font-semibold text-indigo-700 underline" to={'/guides/' + guide.slug}>{guide.title}</Link><p className="mt-1 text-sm leading-6 text-slate-600">{guide.description}</p></li>)}</ul></section>}
         {related.length > 0 ? (
           <div className="mt-16">
             <div className="flex flex-wrap items-end justify-between gap-4">

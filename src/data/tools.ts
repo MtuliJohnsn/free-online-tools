@@ -1070,7 +1070,7 @@ const TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'mistral-le-chat',
-    name: 'Mistral Le Chat',
+    name: 'Mistral Vibe (formerly Le Chat)',
     summary: 'An AI assistant for research, writing, coding and document-based tasks.',
     description: 'An AI assistant for research, writing, coding and document-based tasks. HABARI guide covers typical use cases, a suggested starting workflow, strengths and practical questions to check before use.',
     category: 'ai',
@@ -1341,8 +1341,8 @@ const TOOLS: ToolDefinition[] = [
   {
     slug: 'playht',
     name: 'PlayHT',
-    summary: 'A text-to-speech platform for generating natural-sounding voice content.',
-    description: 'A text-to-speech platform for generating natural-sounding voice content. HABARI guide covers typical use cases, a suggested starting workflow, strengths and practical questions to check before use.',
+    summary: 'Archived speech-generation guide: reported shutdown and migration planning.',
+    description: 'PlayHT archive. First-party availability could not be confirmed; review backups, permissions and a migration exercise instead of assuming the service works.',
     category: 'ai',
     icon: Mic,
     keywords: ['playht', 'voice', 'audio', 'text', 'speech', 'and', 'narration', 'platform', 'for', 'generating'],

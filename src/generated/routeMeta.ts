@@ -454,8 +454,8 @@ export const routeMeta: Record<string, RouteMetadata> = {
     "description": "Grok: independent AI service guide. A conversational AI assistant with search and information features."
   },
   "/tools/mistral-le-chat": {
-    "title": "Mistral Le Chat — AI Tool Guide | HABARI",
-    "description": "Mistral Le Chat: independent AI service guide. An AI assistant for research, writing, coding and document-based tasks."
+    "title": "Mistral Vibe (formerly Le Chat) — AI Tool Guide | HABARI",
+    "description": "Independent guide to Mistral Vibe, formerly Le Chat, with a source-checking exercise and current provider documentation."
   },
   "/tools/deepseek": {
     "title": "DeepSeek — AI Tool Guide | HABARI",
@@ -562,8 +562,8 @@ export const routeMeta: Record<string, RouteMetadata> = {
     "description": "Murf AI: independent AI service guide. A voice-generation platform for producing narration and voiceovers from text."
   },
   "/tools/playht": {
-    "title": "PlayHT — AI Tool Guide | HABARI",
-    "description": "PlayHT: independent AI service guide. A text-to-speech platform for generating natural-sounding voice content."
+    "title": "PlayHT Archive and Migration Guide | HABARI",
+    "description": "PlayHT archive: reported shutdown, current availability unverified, and a practical speech-project migration checklist."
   },
   "/tools/aiva": {
     "title": "AIVA — AI Tool Guide | HABARI",
@@ -768,5 +768,129 @@ export const routeMeta: Record<string, RouteMetadata> = {
   "/tools/photoroom": {
     "title": "Photoroom — AI Tool Guide | HABARI",
     "description": "Photoroom: independent AI service guide. Image editing platform with AI tools for product photos, backgrounds and marketing visuals."
+  },
+  "/guides": {
+    "title": "Practical Digital Skills Guides | HABARI",
+    "description": "Learn practical digital skills through original worked examples, source-linked explanations and exercises using HABARI’s free browser tools."
+  },
+  "/guides/qr-codes-that-scan": {
+    "title": "Make a QR code that still scans after printing | HABARI",
+    "description": "A practical QR code printing workflow with original sizing examples, a reproducible scan-test matrix and guidance for static links and centered names."
+  },
+  "/guides/json-validation-with-real-examples": {
+    "title": "Validate JSON without losing important data | HABARI",
+    "description": "Use original sample records to understand JSON syntax, types, duplicate keys, large identifiers, formatting and schema checks before importing data."
+  },
+  "/guides/build-a-vocabulary-flashcard-system": {
+    "title": "Build a vocabulary flashcard system that tests understanding | HABARI",
+    "description": "An original seven-day vocabulary practice routine with example cards, context challenges, review intervals and a reproducible self-check worksheet."
+  },
+  "/guides/convert-word-to-pdf-and-check-layout": {
+    "title": "Convert Word to PDF and verify page layout before sharing | HABARI",
+    "description": "Choose the right Word-to-PDF workflow, use an original three-page test document, and check layout, text, accessibility and the final export."
+  },
+  "/guides/merge-pdf-pages-without-mixing-documents": {
+    "title": "Merge PDF pages without mixing confidential documents | HABARI",
+    "description": "Build and verify a PDF packet using original sample files, a page manifest, extraction and rotation checks, and safe document-handling boundaries."
+  },
+  "/guides/compare-sale-prices-with-shipping-and-fees": {
+    "title": "Compare sale prices including shipping and fees | HABARI",
+    "description": "Use a worked three-store checkout comparison, sequential discounts, tax assumptions, shipping thresholds and an original price worksheet before buying."
+  },
+  "/guides/presentation-word-and-time-budget": {
+    "title": "Prepare a presentation with a word and time budget | HABARI",
+    "description": "Plan a timed talk using a worked script budget, your own speaking pace, a rehearsal log, and a practical method for cutting content without losing the main point."
+  },
+  "/guides/compress-image-without-losing-readability": {
+    "title": "Compress an image while preserving readability | HABARI",
+    "description": "Build a reproducible image-compression comparison using pixel dimensions, measured file sizes, format decisions and a practical visual quality checklist."
+  },
+  "/guides/convert-csv-to-json-without-changing-identifiers": {
+    "title": "Convert CSV to JSON without changing identifiers | HABARI",
+    "description": "Practice CSV-to-JSON conversion with a fictional inventory, quoted commas, escaped quotes, blank values and leading zeros, then reconcile every record."
+  },
+  "/guides/compare-two-drafts-without-missing-meaningful-changes": {
+    "title": "Compare two drafts without missing meaningful changes | HABARI",
+    "description": "Review revisions with an original workshop notice, line-level diff, a meaning-change register and a reproducible final approval checklist."
+  },
+  "/guides/plan-a-focused-workday-with-a-daily-task-planner": {
+    "title": "Plan a focused workday with a daily task planner | HABARI",
+    "description": "Work through three competing deadlines, calculate realistic available time, choose priorities, and build a small daily task worksheet that adapts to interruptions."
+  },
+  "/guides/build-a-reliable-digital-document-workflow": {
+    "title": "Build a reliable digital document workflow | HABARI",
+    "description": "Use a reproducible folder scheme, consistent filenames, a source-and-release register, and a recovery drill to keep document versions clear."
+  },
+  "/guides/create-a-readable-pdf-from-phone-photos": {
+    "title": "Create a readable PDF from phone photos | HABARI",
+    "description": "Photograph a three-page practice handout, verify page order and orientation, calculate fitting margins, and inspect the PDF before sharing."
+  },
+  "/guides/track-a-recurring-habit-without-misleading-yourself": {
+    "title": "Track a recurring habit without misleading yourself | HABARI",
+    "description": "Use a seven-day practice log, distinguish unfinished from unrecorded days, calculate fair completion rates and redesign the next week's plan."
+  },
+  "/guides/use-a-focus-timer-for-a-study-block": {
+    "title": "Use a focus timer for a study block | HABARI",
+    "description": "Work through a timed study session with a short retrieval exercise, an interruption plan, measured completion evidence and a later review."
+  },
+  "/guides/improve-precision-with-advanced-synonyms": {
+    "title": "Improve precision with advanced synonyms | HABARI",
+    "description": "Practice three groups of near-synonyms with original contrasting sentences, a context-selection test and a repeatable vocabulary error log."
+  },
+  "/guides/create-meaningful-practice-quizzes": {
+    "title": "Create meaningful practice quizzes | HABARI",
+    "description": "Design a five-question practice quiz with original distractors, a scoring rubric, worked corrections and a later transfer test."
+  },
+  "/guides/practice-arithmetic-and-diagnose-mistakes": {
+    "title": "Practice arithmetic and diagnose mistakes | HABARI",
+    "description": "Solve an original eight-problem whole-number arithmetic exercise, check solutions using a second method, and turn error categories into targeted practice."
+  },
+  "/guides/turn-messy-notes-into-an-ai-ready-prompt": {
+    "title": "Turn messy notes into an AI-ready prompt | HABARI",
+    "description": "Transform a fictional set of planning notes into a structured prompt, specify constraints and unknowns, and check a sample output against the source."
+  },
+  "/guides/evaluate-ai-answers-against-source-material": {
+    "title": "Evaluate AI answers against source material | HABARI",
+    "description": "Audit a fictional AI-generated summary claim by claim, use a reproducible evidence rubric, and correct assertions that are contradicted or unsupported."
+  },
+  "/guides/organize-groceries-and-compare-unit-costs": {
+    "title": "Organize a grocery list and compare unit costs | HABARI",
+    "description": "Build a reusable grocery checklist, calculate comparable package prices and reconcile a fictional shopping trip without confusing unit savings with checkout savings."
+  },
+  "/guides/evaluate-gpa-scenarios-with-credit-weights": {
+    "title": "Evaluate a GPA scenario with credit weights | HABARI",
+    "description": "Calculate a fictional semester GPA, understand credit weighting and test improvement scenarios without confusing an unofficial estimate with an academic record."
+  },
+  "/guides/calculate-net-shift-hours-across-midnight": {
+    "title": "Calculate net shift hours across midnight | HABARI",
+    "description": "Reconstruct fictional time cards using clock times, break minutes and a weekly cross-check; understand why payroll and daylight-saving rules require separate verification."
+  },
+  "/guides/remove-sensitive-details-before-ai-requests": {
+    "title": "Remove sensitive details before using an AI service | HABARI",
+    "description": "Use a synthetic prompt to practice data minimization, browser-based pattern masking and a manual review for identifiers that automated redaction cannot detect."
+  },
+  "/guides/estimate-ai-api-costs-with-your-own-rates": {
+    "title": "Estimate an AI API budget with your own token rates | HABARI",
+    "description": "Calculate a fictional API workload from input/output token counts, distinguish estimate from billed usage and model retries, longer prompts and parallel request variants."
+  },
+  "/guides/compare-fixed-rate-loan-terms": {
+    "title": "Compare fixed-rate loan terms with a payment worksheet | HABARI",
+    "description": "Reproduce a fictional loan amortization schedule, compare term lengths and separate monthly payments, interest, fees and total borrowing costs."
+  },
+  "/guides/plan-savings-goal-with-a-realistic-timeline": {
+    "title": "Plan a savings goal with a realistic timeline | HABARI",
+    "description": "Create a fictional savings worksheet with starting funds, monthly deposits and changing goals; compare a no-interest baseline with clearly labeled assumptions."
+  },
+  "/guides/estimate-break-even-pricing-for-an-online-store": {
+    "title": "Estimate break-even pricing for a small online store | HABARI",
+    "description": "Model an invented order's product cost, fulfillment, payment charges and loss allowance, then test price, shipping and sales-volume assumptions."
+  },
+  "/guides/estimate-property-renovation-cost-ranges": {
+    "title": "Estimate property renovation cost ranges without overpromising | HABARI",
+    "description": "Build a fictional itemized repair worksheet, compare low and high estimates and reconcile scope gaps before relying on a renovation budget."
+  },
+  "/guides/compare-creative-ai-workflows-on-limited-hardware": {
+    "title": "Compare creative AI workflows on limited hardware | HABARI",
+    "description": "Use a fixed fictional poster brief and a repeatable device worksheet to compare online design and AI-assisted visual workflows without invented speed or hardware benchmarks."
   }
 };

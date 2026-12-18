@@ -31,6 +31,7 @@ collectAssets(entry,entryAssets);
 function preloads(path){
  const assets=new Set(),slug=path.startsWith('/tools/')?path.slice(7):'';
  if(slug){const interactive=toolModules.get(slug);if(!interactive)throw Error('Missing route module '+slug);if(!interactive.endsWith('/AIToolGuide.tsx'))collectAssets('src/pages/ToolPage.tsx',assets);collectAssets(interactive,assets);}
+ else if(path==='/guides'||path.startsWith('/guides/'))collectAssets('src/pages/GuidesPage.tsx',assets);
  else collectAssets('src/pages/'+routeModules[path]+'.tsx',assets);
  return [...assets].filter(file=>!entryAssets.has(file)).map(file=>'<link rel="modulepreload" crossorigin href="/'+file+'" />').join('\n');
 }

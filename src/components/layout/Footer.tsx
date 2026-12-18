@@ -4,6 +4,7 @@ import { Logo } from '@/components/layout/Logo';
 
 const COMPANY_LINKS = [
   { to: '/tools', label: 'All Online Tools' },
+  { to: '/guides', label: 'Learning Guides' },
   { to: '/tools?workflow=games', label: 'Free Games' },
   { to: '/tool-finder', label: 'Tool Finder' },
   { to: '/ai-tools', label: 'AI Tools Library' },

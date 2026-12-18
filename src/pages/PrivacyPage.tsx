@@ -2,7 +2,7 @@ import { useDocumentMeta } from '@/lib/useDocumentMeta';
 import { Link } from '@/lib/router';
 import { PageHeader } from '@/components/PageHeader';
 
-const LAST_UPDATED = 'December 16, 2026';
+const LAST_UPDATED = 'December 17, 2026';
 
 export function PrivacyPage() {
   useDocumentMeta({
@@ -32,7 +32,7 @@ export function PrivacyPage() {
         <section className="space-y-4">
           <h2 className="text-2xl font-bold text-navy-900">Tool data stays with you</h2>
           <p>
-            Passwords, calculations, text and dates entered into HABARI’s own browser-based utilities are processed in your browser. HABARI does not receive or store that tool input. Closing or refreshing the page generally clears input. Flashcards, daily planner tasks, a weekly habit tracker, grocery lists and an online notepad can be saved explicitly in your browser’s local storage and restored there later. These tools provide controls to remove saved content, and clearing site data also removes it. Résumé drafts and arithmetic practice scores are not saved by HABARI; a résumé can be downloaded or printed using browser functions. QR code creation (including Wi-Fi credentials, contact details and optional logos), PDF and Word document conversion, photo collage and signature creation process inputs, files or drawing data on the visitor’s device without uploading them to HABARI. These tools do not save their drafts automatically. Saved items are not synced across devices; avoid storing sensitive information on shared devices. If you follow a link to an external AI provider, any information you submit there is handled by that provider.
+            Passwords, calculations, text and dates entered into HABARI’s own browser-based utilities are processed in your browser. HABARI does not receive or store that tool input. Closing or refreshing the page generally clears input. Flashcards, daily planner tasks, a weekly habit tracker, grocery lists and an online notepad can be saved explicitly in your browser’s local storage and restored there later. These tools provide controls to remove saved content, and clearing site data also removes it. Résumé drafts and arithmetic practice scores are not saved by HABARI; a résumé can be downloaded or printed using browser functions. QR code creation (including guest Wi-Fi credentials, public contact details and the optional centered company or personal name), PDF and Word document conversion, photo collage and signature creation process inputs, files or drawing data on the visitor’s device without uploading them to HABARI. These tools do not save their drafts automatically. Saved items are not synced across devices; avoid storing sensitive information on shared devices. If you follow a link to an external AI provider, any information you submit there is handled by that provider.
           </p>
         </section>
 

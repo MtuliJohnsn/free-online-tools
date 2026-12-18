@@ -45,22 +45,81 @@ for(const [path,data] of Object.entries(routes)){
 }
 const reviewedGuideSource=readFileSync('src/data/reviewedAIWorkflows.ts','utf8');
 const reviewedGuideSlugs=[...reviewedGuideSource.matchAll(/^  ['"]?([a-z0-9-]+)['"]?: \{$/gm)].map(match=>match[1]);
-assert.equal(reviewedGuideSlugs.length,32,'Expected thirty-two documentation-reviewed AI guides');
+assert.equal(reviewedGuideSlugs.length,100,'Expected one hundred source-reviewed AI guide workflows');
 const directoryHtml=readFileSync('dist/ai-tools.html','utf8');
-assert.match(directoryHtml,/Guides with reviewed documentation and exercises \(<!-- -->32<!-- -->\)/);
-assert.equal((directoryHtml.match(/Official sources and practice exercise/g)||[]).length,32,'Reviewed guide directory labels');
+assert.match(directoryHtml,/Guides with reviewed sources and exercises \(<!-- -->100<!-- -->\)/);
+assert.equal((directoryHtml.match(/Provider sources and practice exercise/g)||[]).length,99,'Provider source guide directory labels');
+assert.equal((directoryHtml.match(/Archived guide and migration exercise/g)||[]).length,1,'Archived migration guide directory label');
 for(const slug of reviewedGuideSlugs){
  const path='/tools/'+slug;
  assert.ok(routes[path],path);
  const html=readFileSync('dist'+path+'.html','utf8');
- assert.match(html,/Official documentation<\/h3>/,path);
- assert.match(html,/Documentation checked (?:<!-- -->)?December (?:16|17), 2026/,path);
+ assert.match(html,slug==='playht'?/Third-party availability report<\/h3>/:/Official documentation and provider sources<\/h3>/,path);
+ assert.match(html,/(?:Provider sources|Third-party source) checked (?:<!-- -->)?December (?:16|17), 2026/,path);
+ assert.match(html,/HABARI Editorial Team/,path);
+ if(slug==='playht'){
+  assert.match(html,/Current access is unverified/);
+  assert.doesNotMatch(html,/>Visit PlayHT /);
+ }
  assert.match(html,/Try a HABARI evaluation exercise/,path);
  assert.match(html,/0<!-- --> of <!-- -->[34]<!-- --> checks met/,path);
  assert.match(html,/Copy exercise/,path);
 }
 assert.match(readFileSync('dist/tools/qr-code-generator.html','utf8'),/company or personal name/i);
 assert.match(readFileSync('dist/robots.txt','utf8'),/Sitemap: https:\/\/habari\.uk\/sitemap\.xml/);
+// Learning guides have actual, independently written paragraphs, source links, valid tool
+// targets and a lightweight index matching the manuscript. Word count is an editorial
+// target for this collection, NOT an AdSense or Search requirement.
+const learningSource=readFileSync('src/data/learningGuides.ts','utf8');
+const learningGuides=JSON.parse(learningSource.slice(learningSource.indexOf('= [')+2).trim().replace(/;$/,''));
+const learningIndexSource=readFileSync('src/data/learningGuideIndex.ts','utf8');
+const learningGuideIndex=JSON.parse(learningIndexSource.slice(learningIndexSource.indexOf('= [')+2).trim().replace(/ as const;$/,''));
+assert.deepEqual(learningGuideIndex,learningGuides.map(({slug,category,title,description,tools})=>({slug,category,title,description,tools})));
+assert.ok(routes['/guides']);
+const guideHub=readFileSync('dist/guides.html','utf8');
+const editorialSlugs=new Set();
+for(const guide of learningGuides){
+ const path='/guides/'+guide.slug;
+ assert.ok(!editorialSlugs.has(guide.slug),'Duplicate learning guide slug '+guide.slug);
+ editorialSlugs.add(guide.slug);
+ assert.ok(guide.category.trim()&&guide.description.trim(),path+' missing category or description');
+ assert.ok(guide.sections.length>=5,path+' requires comprehensive sections');
+ const words=[guide.intro,...guide.sections.flatMap(section=>[section.heading,...section.paragraphs])].join(' ').trim().split(/\s+/).length;
+ assert.ok(words>=1200,path+' must reach the approved editorial target; do not add filler');
+ assert.ok(guide.sources.length>0&&guide.sources.every(([label,url])=>label.trim()&&url.startsWith('https://')),path+' needs sources');
+ assert.ok(guide.tools.length>0&&guide.tools.every(([slug])=>routes['/tools/'+slug]),path+' missing tool');
+ assert.ok(guideHub.includes('href="'+path+'"'),path+' missing hub link');
+ const html=readFileSync('dist'+path+'.html','utf8');
+ assert.ok(html.includes('Sources and further reading'),path+' missing rendered sources');
+ for(const [slug] of guide.tools)assert.ok(readFileSync('dist/tools/'+slug+'.html','utf8').includes('href="'+path+'"'),path+' missing crosslink from '+slug);
+}
+assert.equal(Object.keys(routes).filter(path=>path.startsWith('/guides/')).length,learningGuides.length,'Only complete guides may be public');
+for(const guide of learningGuides) assert.match(readFileSync('dist/guides/'+guide.slug+'.html','utf8'),/HABARI Editorial Team/,guide.slug);
+console.log('Editorial guide content checks passed for '+learningGuides.length+' articles');
+
+// Editorial triage is deliberately non-destructive. This is an approximate visible
+// main-content count, not a measure of original words and not a Google requirement.
+// Human review is still needed for every candidate, including guides over 600 words.
+function approximateWords(html){
+ const main=html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1]??'';
+ return main.replace(/<nav\b[^>]*>[\s\S]*?<\/nav>/gi,' ')
+  .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,' ')
+  .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,' ')
+  .replace(/<[^>]*>/g,' ').replace(/&(?:#\d+|#x[\da-f]+|\w+);/gi,' ')
+  .trim().split(/\s+/).filter(Boolean).length;
+}
+const utilityCatalog=new Set([...tools.matchAll(/\bslug:\s*['"]([a-z0-9-]+)['"],[\s\S]*?\bcategory:\s*['"]([a-z]+)['"]/g)].filter(match=>match[2]!=='ai').map(match=>'/tools/'+match[1]));
+const editorialTriage=Object.keys(routes).filter(path=>path.startsWith('/tools/')&&!utilityCatalog.has(path)).map(path=>({
+ path,
+ words:approximateWords(readFileSync('dist'+path+'.html','utf8')),
+ documented:reviewedGuideSlugs.includes(path.slice(7))
+}));
+console.log('Editorial triage (AI guides, approximate visible words; not an automatic deletion list):');
+for(const row of editorialTriage)if(row.words<600||!row.documented)console.log(row.path+' | '+row.words+' approximate words | '+(row.documented?'documentation reviewed':'needs documentation review'));
+console.log('AI guide candidates under 600 approximate words: '+editorialTriage.filter(row=>row.words<600).length+' of '+editorialTriage.length);
+assert.equal(editorialTriage.length,100,'Preserve all AI guide routes');
+assert.equal(editorialTriage.filter(row=>row.words<600).length,0,'Internal editorial triage target, not an AdSense word-count requirement');
+
 // Check literal internal navigation targets in source and generated fallback HTML.
 function walk(dir) {
  return readdirSync(dir,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?walk(dir+'/'+entry.name):[dir+'/'+entry.name]);

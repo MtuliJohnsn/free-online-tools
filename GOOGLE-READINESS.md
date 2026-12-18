@@ -110,3 +110,10 @@ Added 14 browser-based experiences: Chess, Crystal Chase, Tic-Tac-Toe, Four in a
 ## Reliability and dependency security follow-up
 
 Updated the locked Vite, cross-spawn, minimatch and semver versions to supported patched releases; npm audit reported zero known vulnerabilities after the update. Added a dependency security audit to CI. Expanded game regression cases for special chess positions, checkmate avoidance, visible collectibles, terminal states, small-phone layouts and timer precision. The compound projection tool now rejects balances above $1 trillion rather than displaying misleading currency amounts. Text helpers accept Windows, Unix and older Mac line endings. All processing remains client-side; no paid services or accounts were introduced.
+
+## December 17 editorial improvement proposal (draft branch)
+
+- Adds a separate practical digital-skills learning library with the first three original source-linked articles and links from their related tools. The 30-topic editorial schedule is in `EDITORIAL-PLAN.md`; unfinished topics are not public pages.
+- Keeps all 82 utility routes, 100 AI guides, and Free Movies unchanged in availability. No mass deletion based on word count. Future unpublishing requires a title-level substantive review; directories and utility pages are not articles.
+- Corrects QR privacy wording, adds movie-access comparison and explains how examples, cited sources and corrections are distinguished from first-hand testing. No personal credentials or endorsement claims fabricated. Human editorial approval and deployment approval are still required.
+- Publisher meta verification and ads.txt remain unchanged. Do not enable advertising or submit AdSense from this branch. Verify certified consent configuration and account status separately before ad activation.

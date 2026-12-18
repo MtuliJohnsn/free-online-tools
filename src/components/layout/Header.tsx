@@ -6,6 +6,7 @@ import { Logo } from '@/components/layout/Logo';
 const NAV_ITEMS = [
   { to: '/', label: 'Home' },
   { to: '/tools', label: 'All tools' },
+  { to: '/guides', label: 'Guides' },
   { to: '/tools?workflow=games', label: 'Free Games' },
   { to: '/ai-tools', label: 'AI directory' },
   { to: '/ai-creative-tools', label: 'Creative AI' },
@@ -53,7 +54,7 @@ export function Header() {
             {NAV_ITEMS.map((item) => (
               <li key={item.to}>
                 <Link to={item.to} aria-current={isActive(pathname, item.to,search) ? 'page' : undefined}
-                  className={`rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors ${isActive(pathname,item.to,search) ? 'bg-white/10 text-white ring-1 ring-white/10' : 'text-slate-300 hover:bg-white/10 hover:text-white'}`}>
+                  className={`rounded-lg px-2.5 py-2.5 text-sm font-semibold transition-colors ${isActive(pathname,item.to,search) ? 'bg-white/10 text-white ring-1 ring-white/10' : 'text-slate-300 hover:bg-white/10 hover:text-white'}`}>
                   {item.label}
                 </Link>
               </li>

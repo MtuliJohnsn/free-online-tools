@@ -239,10 +239,10 @@ export const AI_TOOL_DIRECTORY: AIToolDirectoryItem[] = [
     "featured": false
   },
   {
-    "name": "Mistral Le Chat",
+    "name": "Mistral Vibe (formerly Le Chat)",
     "slug": "mistral-le-chat",
     "category": "AI assistants",
-    "description": "Mistral Le Chat is an AI assistant for research, writing, coding and document-based tasks. This guide explains where it can fit into a practical workflow and what to review before depending on its output.",
+    "description": "Mistral Vibe, formerly Le Chat, offers a unified chat and productivity experience for migrated accounts. Learn to check a source-based answer and verify current features and migration details.",
     "bestFor": "General assistance and analysis.",
     "access": "Check provider for current free access and limits",
     "url": "https://chat.mistral.ai",
@@ -539,9 +539,9 @@ export const AI_TOOL_DIRECTORY: AIToolDirectoryItem[] = [
     "name": "PlayHT",
     "slug": "playht",
     "category": "Voice & music",
-    "description": "PlayHT is a text-to-speech platform for generating natural-sounding voice content. This guide explains where it can fit into a practical workflow and what to review before depending on its output.",
-    "bestFor": "Text-to-speech and audio narration.",
-    "access": "Check provider for current free access and limits",
+    "description": "Archived text-to-speech guide: a shutdown was reported and current first-party availability could not be confirmed. Includes a migration checklist.",
+    "bestFor": "Reviewing archived speech projects and planning a migration.",
+    "access": "Archive — service availability unverified",
     "url": "https://play.ht",
     "guideUrl": "/tools/playht",
     "featured": false
