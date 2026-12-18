@@ -64,6 +64,75 @@ try {
  console.log('Browser page render checks passed:',checked.length,'page/viewport combinations;',utilities.length,'utilities and',aiRoutes.length,'AI guides at mobile and desktop widths');
  // Reject mobile page-wide overflow and inspect the named routes.
  assert.deepEqual(overflow,[],'Mobile viewport overflow; inspect named routes');
+ // Validate the real homepage and shared color button in fresh browser contexts.
+ for (const width of [320,390,768,1280,1366]) {
+  const homeContext=await browser.newContext({viewport:{width,height:844},isMobile:width<=390,hasTouch:width<=390,reducedMotion:'reduce'});
+  const home=await homeContext.newPage();
+  const errors=[];home.on('pageerror',error=>errors.push(error.message));
+  await home.goto(BASE);
+  await home.getByRole('heading',{name:'Everything you need. In one place.',level:1}).waitFor();
+  const root=home.locator('[data-habari-color]');
+  const button=home.getByRole('button',{name:'Change website color',exact:true});
+  const checkLayout=async label=>{
+    const dimensions=await home.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,header:document.querySelector('header')?.scrollWidth}));
+    assert.ok(dimensions.scroll<=dimensions.width+4,label+' document overflow at '+width);
+    assert.ok(dimensions.header<=dimensions.width+4,label+' header overflow at '+width);
+  };
+  assert.equal(await button.count(),1);
+  assert.equal(await root.getAttribute('data-habari-color'),'default');
+  await checkLayout('Initial homepage');
+  const palettes=['default','blue','green','purple','orange','rose','default'];
+  const accentValues=['#4338ca','#1d4ed8','#047857','#7e22ce','#c2410c','#be123c','#4338ca'];
+  for(let i=1;i<palettes.length;i++){
+    await button.click();
+    assert.equal(await root.getAttribute('data-habari-color'),palettes[i]);
+    assert.equal(await root.evaluate(el=>getComputedStyle(el).getPropertyValue('--habari-accent').trim()),accentValues[i]);
+    assert.equal(await home.locator('#home-heading span').evaluate(el=>getComputedStyle(el).color),'rgb('+[1,3,5].map(pos=>parseInt(accentValues[i].slice(pos,pos+2),16)).join(', ')+')');
+    await checkLayout('Palette '+palettes[i]);
+  }
+  await button.click();
+  assert.equal(await root.getAttribute('data-habari-color'),'blue');
+  await home.reload();await button.waitFor();
+  assert.equal(await root.getAttribute('data-habari-color'),'blue');
+  const search=home.getByRole('searchbox',{name:'Search tools',exact:true});
+  await search.fill('QR Code Generator');
+  const results=home.getByTestId('home-search-results');
+  await results.getByRole('link',{name:/QR Code Generator/}).first().waitFor();
+  await checkLayout('Search results');
+  await search.fill('no-match-habari-xyz');
+  await results.getByRole('heading',{name:'No matching tools',exact:true}).waitFor();
+  await home.getByRole('button',{name:'Clear tool search',exact:true}).click();
+  assert.equal(await search.inputValue(),'');
+  const filters=home.getByRole('group',{name:'Filter tools by category'});
+  await filters.getByRole('button',{name:'Calculators',exact:true}).click();
+  await results.waitFor();
+  assert.equal(await filters.getByRole('button',{name:'Calculators',exact:true}).getAttribute('aria-pressed'),'true');
+  await checkLayout('Filtered homepage');
+  await home.getByRole('button',{name:'Clear tool search',exact:true}).click();
+  await home.getByLabel('Original price ($)',{exact:true}).fill('100');
+  await home.getByLabel('Discount (%)',{exact:true}).fill('20');
+  await home.getByLabel('Shipping ($)',{exact:true}).fill('5');
+  assert.equal(await home.getByTestId('home-budget-total').innerText(),'$85.00');
+  await search.fill('QR Code Generator');
+  await results.getByRole('link',{name:/QR Code Generator/}).first().click();
+  await home.waitForURL(BASE+'/tools/qr-code-generator');
+  await home.getByTestId('habari-interactive-tool').waitFor();
+  assert.equal(await root.getAttribute('data-habari-color'),'blue');
+  await home.locator('header').getByRole('link',{name:'HABARI home',exact:true}).click();
+  await home.waitForURL(BASE+'/');
+  const recent=home.getByRole('region',{name:'Recently used'});
+  await recent.getByRole('link',{name:'QR Code Generator',exact:true}).waitFor();
+  await home.getByRole('button',{name:'Clear recent tools',exact:true}).click();
+  await home.reload();await search.waitFor();
+  assert.equal(await home.getByRole('region',{name:'Recently used'}).count(),0);
+  assert.equal(await root.getAttribute('data-habari-color'),'blue');
+  await home.evaluate(()=>localStorage.setItem('habari.color.v1','invalid-palette'));
+  await home.reload();await button.waitFor();
+  assert.equal(await root.getAttribute('data-habari-color'),'default');
+  assert.deepEqual(errors,[],'Homepage browser errors at '+width);
+  await homeContext.close();
+ }
+ console.log('Homepage redesign: 320–1366px, one six-color cycle, actual accent styles, persistence, search, category filtering, recent tools, and worked price example passed');
  // Check the dedicated games navigation and reciprocal guide links at both viewport sizes.
  for(const context of [desktop,mobile]){
   const gamePage=await context.newPage();
