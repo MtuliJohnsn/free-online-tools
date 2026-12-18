@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import ts from 'typescript';
 import { checkAdaptiveMath } from './check-math-challenge.mjs';
+import { checkSitePreferences } from './check-site-preferences.mjs';
 import QRCode from 'qrcode';
 import { PDFDocument } from 'pdf-lib';
 // Transpile the same pure functions used by the client. Keep temporary
@@ -29,6 +30,8 @@ try {
  compile('src/lib/extraFreeTools.ts','extraFreeTools.mjs');
  compile('src/lib/timezone.ts','timezone.mjs');
  compile('src/lib/mathChallenge.ts','mathChallenge.mjs');
+ compile('src/lib/sitePreferences.ts','sitePreferences.mjs');
+ checkSitePreferences(await import(pathToFileURL(resolve(temp,'sitePreferences.mjs')).href));
  checkAdaptiveMath(await import(pathToFileURL(resolve(temp,'mathChallenge.mjs')).href));
  const clock=await import(pathToFileURL(resolve(temp,'timezone.mjs')).href);
  const moment=Date.UTC(2026,0,1,18,30,45);

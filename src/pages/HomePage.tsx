@@ -1,464 +1,215 @@
 import { useState } from 'react';
 import {
-  ArrowRight,
-  Clapperboard,
-  Gamepad2,
-  LockKeyhole,
-  Search,
-  ShieldCheck,
-  Sparkles,
-  Zap,
+  ArrowRight, BookOpen, Briefcase, Calculator, CalendarClock, Clapperboard,
+  Code2, FileText, Gamepad2, GraduationCap, History, House, LockKeyhole,
+  QrCode, Search, Sparkles, Type, X, Zap, type LucideIcon,
 } from 'lucide-react';
-import { CATEGORIES, findTool, searchTools, type CategoryId } from '@/data/tools';
+import { CATEGORIES, findTool, searchTools, type CategoryId, type ToolDefinition } from '@/data/tools';
 import { TOOL_WORKFLOWS } from '@/data/toolWorkflows';
 import { AI_TOOL_DIRECTORY } from '@/data/aiTools';
+import { LEARNING_GUIDE_INDEX } from '@/data/learningGuideIndex';
 import { Link } from '@/lib/router';
 import { useDocumentMeta } from '@/lib/useDocumentMeta';
+import { RECENT_TOOLS_KEY, parseRecentTools } from '@/lib/sitePreferences';
 
-const QUICK_TOOL_SLUGS = [
-  'english-vocabulary-quiz',
-  'flashcard-study',
-  'qr-code-generator',
-  'pdf-to-image-converter',
-  'word-to-pdf-converter',
-  'photo-collage-maker',
-  'gpa-calculator',
-  'sudoku',
-  'memory-game',
-  'online-notepad',
-  'calendar-generator',
-  'signature-maker',
-  'mortgage-calculator',
-  'savings-goal-calculator',
-  'debt-payoff-calculator',
-  'fuel-cost-calculator',
-  'car-payment-calculator',
-  'wholesale-deal-calculator',
-  'house-flip-profit-calculator',
-  'rental-cash-flow-calculator',
-  'renovation-budget-planner',
-  'resume-builder',
-  'habit-tracker',
-  'grocery-list',
-  'bill-splitter',
-  'math-practice',
-  'focus-timer',
-  'typing-speed-test',
-  'daily-task-planner',
-  'seller-profit-calculator',
-  'word-counter',
-  'password-generator',
-  'loan-calculator',
-  'live-digital-clock',
-  'age-calculator',
+const FREE_COUNT = searchTools('').filter(tool => tool.category !== 'ai').length;
+const FEATURED_SLUGS = ['qr-code-generator','english-vocabulary-quiz','word-to-pdf-converter','pdf-to-image-converter','discount-calculator','image-compressor','word-counter','focus-timer'];
+const HERO_SLUGS = ['math-practice','live-digital-clock','flashcard-study'];
+const QUICK_LINKS = [
+  { slug:'qr-code-generator', label:'QR code' }, { slug:'pdf-tools',label:'PDF tools' },
+  { slug:'math-practice',label:'Math quiz' }, { slug:'live-digital-clock',label:'World clock' },
 ];
-const QUICK_TOOLS = QUICK_TOOL_SLUGS.map(findTool).filter((tool) => tool !== undefined);
-const FEATURED_AI_TOOLS = AI_TOOL_DIRECTORY.filter((tool) => tool.featured).slice(0, 6);
+const GUIDE_SLUGS = ['qr-codes-that-scan','build-a-vocabulary-flashcard-system','compare-sale-prices-with-shipping-and-fees'];
+const FEATURED_AI_TOOLS = AI_TOOL_DIRECTORY.filter(tool => tool.featured).slice(0,6);
+const WORKFLOW_ICONS: Record<string, LucideIcon> = {
+  study: GraduationCap, documents: FileText, visual: QrCode, writing: Type, money: Calculator,
+  property: House, business: Briefcase, daily: CalendarClock, games: Gamepad2, code: Code2, 'ai-prep': Sparkles,
+};
+const CATEGORY_COLORS: Record<CategoryId, { accent:string; wash:string }> = {
+  calculators: {accent:'#047857',wash:'#ecfdf5'}, text:{accent:'#be185d',wash:'#fce7f3'},
+  datetime:{accent:'#0369a1',wash:'#e0f2fe'}, productivity:{accent:'#4338ca',wash:'#eef2ff'},
+  developer:{accent:'#6d28d9',wash:'#f3e8ff'}, ai:{accent:'#7e22ce',wash:'#faf5ff'},
+};
+const isUtility = (slug: string) => Boolean(findTool(slug) && findTool(slug)?.category !== 'ai');
+function initialRecent() {
+  try { return parseRecentTools(window.localStorage.getItem(RECENT_TOOLS_KEY), isUtility); }
+  catch { return []; }
+}
 
-const TRUST_POINTS = [
-  { icon: Zap, label: 'Free to use' },
-  { icon: LockKeyhole, label: 'No account needed' },
-  { icon: ShieldCheck, label: 'Browser-based utilities' },
-];
+const textLink = 'inline-flex min-h-11 shrink-0 items-center gap-1.5 text-sm font-bold text-[var(--habari-accent)] hover:underline';
+const primary = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[var(--habari-accent)] px-4 py-3 text-sm font-bold text-white hover:bg-[var(--habari-deep)] focus-visible:ring-[var(--habari-accent)]';
+const outline = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 hover:border-[var(--habari-accent)] hover:text-[var(--habari-accent)]';
+const wrap = 'mx-auto max-w-7xl px-4 sm:px-6';
+const surface = 'rounded-2xl border border-slate-200 bg-white';
+
+function ToolIcon({ tool }: { tool: ToolDefinition }) {
+  const colors = CATEGORY_COLORS[tool.category];
+  return <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl" style={{backgroundColor:colors.wash,color:colors.accent}}><tool.icon size={21} aria-hidden="true"/></span>;
+}
+
+function ToolTile({tool}: {tool:ToolDefinition}) {
+  return <Link to={'/tools/'+tool.slug} className="habari-home-tile group flex h-full min-w-0 flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+    <div className="flex min-w-0 items-start justify-between gap-2"><ToolIcon tool={tool}/><ArrowRight size={17} className="mt-2 shrink-0 text-slate-400 group-hover:text-[var(--habari-accent)]" aria-hidden="true"/></div>
+    <h3 className="min-w-0 break-words text-sm font-bold leading-5 text-slate-950 sm:text-base">{tool.name}</h3>
+    <p className="text-sm leading-6 text-slate-600">{tool.summary}</p>
+    {tool.category==='ai'&&<span className="mt-auto text-xs font-semibold text-[var(--habari-accent)]">Independent AI guide</span>}
+  </Link>;
+}
+
+function SectionHeading({id,title,description,to,label}:{id:string;title:string;description?:string;to?:string;label?:string}) {
+  return <div className="mb-5 flex flex-wrap items-end justify-between gap-x-5 gap-y-2">
+    <div className="min-w-0"><h2 id={id} className="text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">{title}</h2>{description&&<p className="mt-2 text-sm leading-6 text-slate-600">{description}</p>}</div>
+    {to&&label&&<Link to={to} className={textLink}>{label}<ArrowRight size={16} aria-hidden="true"/></Link>}
+  </div>;
+}
 
 export function HomePage() {
   useDocumentMeta({
     title: 'Free Online Tools, Calculators & AI Guides',
-    description:
-      'Use free browser-based calculators, text and developer tools, or compare 100 AI services through practical guides, workflows and official links.',
+    description: 'Use free browser-based calculators, text and developer tools, or compare AI services through practical guides, workflows and official links.',
   });
 
-  const [price, setPrice] = useState('80');
-  const [discount, setDiscount] = useState('25');
-  const [shipping, setShipping] = useState('5');
-  const validBudget = [price, discount, shipping].every(value => value.trim() !== '' && Number.isFinite(Number(value)) && Number(value) >= 0) && Number(discount) <= 100;
-  const total = Number(price) * (1 - Number(discount) / 100) + Number(shipping);
-  const money = (value: number) => value.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<'all' | CategoryId>('all');
-  const [showAll, setShowAll] = useState(false);
-  const visibleTools = searchTools(searchQuery, selectedCategory === 'all' ? undefined : selectedCategory).filter(tool => tool.category !== 'ai');
-  const displayedTools = showAll ? visibleTools : visibleTools.slice(0, 12);
+  const [searchQuery,setSearchQuery] = useState('');
+  const [selectedCategory,setSelectedCategory] = useState<'all'|CategoryId>('all');
+  const [showAll,setShowAll] = useState(false);
+  const [recent,setRecent] = useState(initialRecent);
+  const searching = Boolean(searchQuery.trim()) || selectedCategory !== 'all';
+  const term=searchQuery.trim().toLowerCase();
+  const relevance=(tool:ToolDefinition)=> (tool.name.toLowerCase()===term ? 10 : tool.name.toLowerCase().includes(term)&&term ? 5 : 0)+(tool.category!=='ai'?1:0);
+  const matching = searchTools(searchQuery,selectedCategory==='all'?undefined:selectedCategory).sort((a,b)=>relevance(b)-relevance(a));
+  const results=showAll?matching:matching.slice(0,12);
+  function clearSearch(){setSearchQuery('');setSelectedCategory('all');setShowAll(false);}
+  function clearRecent(){
+    try { window.localStorage.removeItem(RECENT_TOOLS_KEY); } catch { /* Clear the visible list even if storage is unavailable. */ }
+    setRecent([]);
+  }
 
-  return (
-    <div className="relative isolate min-h-screen overflow-hidden bg-[#11172b] text-slate-100">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[850px] bg-[radial-gradient(ellipse_at_50%_-18%,rgba(99,102,241,0.28),transparent_58%),radial-gradient(ellipse_at_88%_22%,rgba(34,211,238,0.12),transparent_34%),radial-gradient(ellipse_at_8%_46%,rgba(168,85,247,0.13),transparent_36%)]" />
-      <div aria-hidden="true" className="pointer-events-none absolute -left-56 top-[26rem] -z-10 h-[32rem] w-[32rem] rounded-full bg-cyan-500/[0.08] blur-[140px]" />
-      <div aria-hidden="true" className="pointer-events-none absolute -right-56 top-[56rem] -z-10 h-[34rem] w-[34rem] rounded-full bg-violet-500/[0.09] blur-[150px]" />
+  const [price,setPrice] = useState('80');
+  const [discount,setDiscount] = useState('25');
+  const [shipping,setShipping] = useState('5');
+  const validBudget=[price,discount,shipping].every(value=>value.trim()!==''&&Number.isFinite(Number(value))&&Number(value)>=0)&&Number(discount)<=100;
+  const total=Number(price)*(1-Number(discount)/100)+Number(shipping);
+  const money=(value:number)=>value.toLocaleString('en-US',{style:'currency',currency:'USD'});
 
-      <section className="habari-masthead relative px-4 pb-14 pt-10 sm:px-6 sm:pb-20 sm:pt-16 lg:pt-20">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
-          <div className="relative">
-            <div aria-hidden="true" className="pointer-events-none absolute -left-16 -top-20 h-56 w-56 rounded-full bg-indigo-500/15 blur-[90px]" />
-            <h1 className="max-w-3xl text-[3.05rem] font-extrabold leading-[1.02] tracking-[-0.065em] text-white sm:text-7xl lg:text-[5.5rem]">
-              Practical tools.
-              <span className="mt-3 block bg-gradient-to-r from-cyan-100 via-indigo-200 to-fuchsia-200 bg-clip-text pb-2 text-transparent">
-                Real answers.
-              </span>
-            </h1>
-            <p className="mt-7 max-w-xl text-base leading-8 text-slate-300/80 sm:text-lg sm:leading-8">
-              Study vocabulary, create flashcards and QR codes, calculate costs, edit text, work with files and play free games. HABARI’s own tools run in your browser. Explore practical learning guides and independent AI guides.
-            </p>
-
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <a
-                href="#tools"
-                className="group inline-flex min-h-13 items-center justify-center gap-2 rounded-xl border border-white/20 bg-gradient-to-br from-indigo-400 via-indigo-500 to-violet-600 px-6 py-3.5 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(99,102,241,0.3),inset_0_1px_0_rgba(255,255,255,0.3)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_42px_rgba(99,102,241,0.42),inset_0_1px_0_rgba(255,255,255,0.35)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-300"
-              >
-                Search all tools <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" aria-hidden="true" />
-              </a>
-              <Link
-                to="/ai-tools"
-                className="inline-flex min-h-13 items-center justify-center rounded-xl border border-white/[0.13] bg-white/[0.045] px-6 py-3.5 text-sm font-semibold text-slate-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl transition duration-300 hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.08]"
-              >
-                Explore AI directory
-              </Link>
+  return <div className="habari-home min-w-0 pb-16 text-slate-900">
+    <section className={wrap+' pt-5 sm:pt-8'} aria-labelledby="home-heading">
+      <div className={'habari-home-hero relative isolate rounded-[1.6rem] border border-[var(--habari-line)] p-5 sm:rounded-[2rem] sm:p-10 lg:p-12 '+(!searching?'grid gap-7 lg:grid-cols-[1.1fr_.9fr] lg:items-center':'')}>
+        <div className="min-w-0">
+          <h1 id="home-heading" className="max-w-3xl text-[2.4rem] font-extrabold leading-[1.07] tracking-[-.045em] text-slate-950 sm:text-5xl lg:text-[3.9rem]">Everything you need. <span className="block text-[var(--habari-accent)]">In one place.</span></h1>
+          <p className="mt-4 max-w-xl text-[15px] leading-7 text-slate-700 sm:text-lg">Explore {FREE_COUNT} free browser tools, games, {LEARNING_GUIDE_INDEX.length} practical guides and {AI_TOOL_DIRECTORY.length} independent AI guides.</p>
+          <div className="mt-6 max-w-2xl">
+            <label htmlFor="home-tool-search" className="sr-only">Search tools</label>
+            <div className="group flex min-w-0 items-center gap-3 rounded-2xl border border-slate-200 bg-white p-2 shadow-[0_10px_35px_rgba(30,41,59,.08)] focus-within:border-[var(--habari-accent)] focus-within:ring-2 focus-within:ring-[var(--habari-line)]">
+              <Search size={23} className="ml-2 shrink-0 text-[var(--habari-accent)]" aria-hidden="true"/>
+              <input id="home-tool-search" type="search" value={searchQuery} onChange={e=>{setSearchQuery(e.target.value);setShowAll(false);}} onKeyDown={e=>{if(e.key==='Escape')clearSearch();}} placeholder="Find a tool..." className="min-h-12 min-w-0 flex-1 border-0 bg-transparent px-0 text-base font-medium text-slate-950 outline-none ring-0 placeholder:text-slate-500 focus-visible:!ring-0"/>
+              {searching?<button type="button" aria-label="Clear tool search" onClick={clearSearch} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--habari-wash)] text-[var(--habari-accent)]"><X size={21} aria-hidden="true"/></button>:<Link to="/tools" className="hidden min-h-11 shrink-0 items-center justify-center rounded-xl bg-[var(--habari-accent)] px-4 text-sm font-bold text-white hover:bg-[var(--habari-deep)] sm:inline-flex">Browse all</Link>}
             </div>
-
-            <ul className="mt-9 flex flex-wrap gap-x-7 gap-y-3" aria-label="Benefits of HABARI browser utilities">
-              {TRUST_POINTS.map(({ icon: Icon, label }) => (
-                <li key={label} className="flex items-center gap-2.5 text-sm text-slate-400">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full border border-cyan-200/15 bg-cyan-200/[0.07]">
-                    <Icon className="h-3.5 w-3.5 text-cyan-200" aria-hidden="true" />
-                  </span>
-                  {label}
-                </li>
-              ))}
-            </ul>
+            <div className="mt-3 flex flex-wrap items-center gap-2" aria-label="Quick tool links">{QUICK_LINKS.map(link=><Link key={link.slug} to={'/tools/'+link.slug} className="inline-flex min-h-9 items-center rounded-lg border border-[var(--habari-line)] bg-white/80 px-3 text-xs font-semibold text-[var(--habari-deep)] hover:bg-white hover:underline">{link.label}</Link>)}</div>
           </div>
-
-          <div className="relative mx-auto w-full max-w-xl">
-            <div aria-hidden="true" className="absolute -inset-8 rounded-[3rem] bg-gradient-to-br from-indigo-500/25 via-violet-500/10 to-cyan-400/20 opacity-80 blur-3xl" />
-            <div aria-hidden="true" className="absolute -inset-px rounded-[2rem] bg-gradient-to-br from-white/20 via-indigo-300/10 to-cyan-200/20 blur-sm" />
-            <div className="relative overflow-hidden rounded-[1.65rem] border border-white/[0.16] bg-[#1c2540] p-5 shadow-[0_40px_120px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.13)] backdrop-blur-2xl sm:p-7">
-              <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-cyan-400/[0.12] blur-[80px]" />
-              <div className="relative flex items-center justify-between border-b border-white/[0.1] pb-5">
-                <div>
-                  <h2 className="text-xl font-bold tracking-tight text-white">Popular tools</h2>
-                  <p className="mt-1 text-sm text-slate-300">Quick access to everyday utilities</p>
-                </div>
-                <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-cyan-200/20 bg-gradient-to-br from-cyan-200/15 to-indigo-400/10 text-cyan-100 shadow-[0_0_26px_rgba(103,232,249,0.12)]">
-                  <Sparkles className="h-5 w-5" aria-hidden="true" />
-                </span>
-              </div>
-              <div className="relative mt-5 grid gap-3 sm:grid-cols-2">
-                {QUICK_TOOLS.slice(0, 4).map((tool, index) => {
-                  const Icon = tool.icon;
-                  const accents = [
-                    'from-cyan-300/20 to-blue-500/5 text-cyan-100 ring-cyan-200/10',
-                    'from-violet-300/20 to-fuchsia-500/5 text-violet-100 ring-violet-200/10',
-                    'from-amber-200/20 to-orange-500/5 text-amber-100 ring-amber-200/10',
-                    'from-emerald-200/20 to-teal-500/5 text-emerald-100 ring-emerald-200/10',
-                  ];
-                  return (
-                    <Link
-                      key={tool.slug}
-                      to={`/tools/${tool.slug}`}
-                      className="group rounded-2xl border border-white/[0.09] bg-white/[0.035] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.055)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-white/[0.18] hover:bg-white/[0.07] hover:shadow-[0_14px_38px_rgba(0,0,0,0.25)]"
-                    >
-                      <span className={`flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br ${accents[index % accents.length]} ring-1`}>
-                        <Icon className="h-5 w-5" aria-hidden="true" />
-                      </span>
-                      <span className="mt-4 flex items-center justify-between gap-2">
-                        <span className="text-sm font-semibold text-slate-100">{tool.name}</span>
-                        <ArrowRight className="h-4 w-4 text-slate-600 transition group-hover:translate-x-0.5 group-hover:text-cyan-200" aria-hidden="true" />
-                      </span>
-                      <span className="mt-1.5 block line-clamp-2 text-xs leading-5 text-slate-400">{tool.summary}</span>
-                    </Link>
-                  );
-                })}
-              </div>
-              <Link to="/tools" className="relative mt-4 flex items-center justify-between rounded-xl border border-white/15 bg-white/5 px-4 py-3.5 text-sm font-semibold text-slate-100 hover:bg-white/10">View the full collection <ArrowRight className="h-4 w-4 text-cyan-200" aria-hidden="true" /></Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6" aria-labelledby="quick-budget">
-        <div className="rounded-2xl border border-white/15 bg-white/[0.045] p-6 sm:p-8">
-          <h2 id="quick-budget" className="text-2xl font-semibold text-white">Is that sale really a better deal?</h2>
-          <p className="mt-3 text-sm leading-7 text-slate-300">Try a quick price check including shipping. Change the sample amounts to compare an offer with your budget. Results exclude taxes and other fees.</p>
-          <div className="mt-5 grid gap-4 sm:grid-cols-3">
-            {[{label:'Original price ($)', value:price, change:setPrice}, {label:'Discount (%)', value:discount, change:setDiscount}, {label:'Shipping ($)', value:shipping, change:setShipping}].map(field => (
-              <label key={field.label} className="block text-sm text-slate-200">{field.label}
-                <input type="number" min="0" max={field.label === 'Discount (%)' ? 100 : undefined} step="any" value={field.value} onChange={event => field.change(event.target.value)} className="mt-2 block w-full rounded-xl border border-white/20 bg-[#111522] p-3 text-white" />
-              </label>
-            ))}
-          </div>
-          <div className="mt-5 rounded-xl bg-black/25 p-4" role="status">
-            {validBudget && Number.isFinite(total) ? <><p className="text-sm text-slate-300">Estimated total before tax</p><p className="mt-1 text-3xl font-semibold text-white">{money(total)}</p><p className="mt-2 text-sm text-slate-300">Item discount: {money(Number(price) * Number(discount) / 100)}. Shipping is added after the discount.</p></> : <p className="text-sm text-slate-200">Enter nonnegative amounts and a discount from 0 to 100%.</p>}
-          </div>
-          <Link to="/tools/discount-calculator" className="mt-5 inline-block text-sm font-semibold text-cyan-200">Explore the full discount calculator</Link>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6" aria-labelledby="free-games-home"><div className="rounded-3xl border border-amber-200/20 bg-gradient-to-br from-[#31252a] to-[#192842] p-5 sm:p-8"><div className="flex flex-wrap items-center justify-between gap-4"><div><div className="flex items-center gap-2 text-amber-200"><Gamepad2 aria-hidden="true" size={22}/><h2 id="free-games-home" className="text-2xl font-black tracking-tight text-white">Free games</h2></div><p className="mt-2 text-sm text-slate-300">Take a break with chess, puzzles and original mini-games. No account needed.</p></div><Link to="/games" className="rounded-xl bg-amber-300 px-4 py-3 font-bold text-slate-900 hover:bg-amber-200">Browse games</Link></div><div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{['chess','chase-game','four-in-a-row','sudoku'].map(slug=>{const game=findTool(slug);return game?<Link key={slug} to={'/tools/'+slug} className="group flex min-w-0 items-start gap-3 rounded-2xl border border-white/10 bg-white/5 p-4 hover:border-amber-300/50 hover:bg-white/10"><span className="rounded-xl bg-amber-300/15 p-2 text-amber-200"><game.icon size={22} aria-hidden="true"/></span><span className="min-w-0"><strong className="block text-white">{game.name}</strong><span className="mt-1 block text-xs leading-5 text-slate-300">{game.summary}</span></span></Link>:null;})}</div></div></section>
-      <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6" aria-labelledby="task-collections-home"><div className="flex flex-wrap items-end justify-between gap-3"><div><h2 id="task-collections-home" className="text-2xl font-bold tracking-tight text-white sm:text-3xl">Find tools for what you do</h2><p className="mt-2 text-sm text-slate-300">Browse connected utilities by task, not just by category.</p></div><Link to="/tools" className="inline-flex items-center gap-2 text-sm font-semibold text-cyan-200 hover:underline">All tools <ArrowRight size={16} aria-hidden="true"/></Link></div><div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">{TOOL_WORKFLOWS.map(group=><Link key={group.id} to={'/tools?workflow='+group.id} className="group min-w-0 rounded-2xl border border-white/10 bg-white/[0.045] p-4 hover:border-cyan-300/30 hover:bg-white/[0.075]"><span className="flex items-center justify-between gap-2"><span className="h-2.5 w-2.5 rounded-full" style={{background:group.wash}} aria-hidden="true"/><span className="text-xs text-slate-400">{group.slugs.length} tools</span></span><h3 className="mt-2 text-sm font-bold text-white sm:text-base">{group.label}</h3><p className="mt-1 text-xs leading-5 text-slate-400 hidden sm:block">{group.description}</p></Link>)}</div></section>
-
-      <section id="tools" className="scroll-mt-24 px-4 pb-24 sm:px-6 sm:pb-28" aria-labelledby="tools-heading">
-        <div className="mx-auto max-w-7xl">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-cyan-200">Find your next shortcut</p>
-              <h2 id="tools-heading" className="mt-4 text-3xl font-semibold tracking-[-0.04em] text-white sm:text-[2.6rem]">Tools that make things easier.</h2>
-              <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-400 sm:text-base">Search the collection or browse by category. Open a tool and get straight to it.</p>
-            </div>
-            <Link to="/tools" className="inline-flex items-center gap-2 text-sm font-semibold text-indigo-200 transition hover:text-cyan-200">
-              View all tools <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="mt-9 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div className="relative w-full lg:max-w-sm">
-              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden="true" />
-              <input
-                type="search"
-                value={searchQuery}
-                onChange={(event) => {
-                  setSearchQuery(event.target.value);
-                  setShowAll(false);
-                  setSelectedCategory('all');
-                }}
-                placeholder="Search tools..."
-                aria-label="Search tools"
-                className="min-h-12 w-full rounded-xl border border-white/[0.1] bg-white/[0.035] py-3 pl-11 pr-4 text-sm text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] outline-none backdrop-blur-xl transition placeholder:text-slate-500 focus:border-indigo-300/40 focus:ring-2 focus:ring-indigo-300/15"
-              />
-            </div>
-            <div className="flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Filter tools by category">
-              <button
-                type="button"
-                onClick={() => { setSelectedCategory('all'); setShowAll(false); }}
-                aria-pressed={selectedCategory === 'all'}
-                className={`shrink-0 rounded-full border px-4 py-2.5 text-sm font-medium transition ${selectedCategory === 'all' ? 'border-indigo-200/25 bg-gradient-to-r from-indigo-400/20 to-violet-400/15 text-indigo-100 shadow-[0_0_22px_rgba(129,140,248,0.1)]' : 'border-white/[0.08] bg-white/[0.025] text-slate-400 hover:border-white/20 hover:text-white'}`}
-              >
-                All tools
-              </button>
-              {CATEGORIES.filter(category => category.id !== 'ai').map((category) => (
-                <button
-                  key={category.id}
-                  type="button"
-                  onClick={() => { setSelectedCategory(category.id); setShowAll(false); }}
-                  aria-pressed={selectedCategory === category.id}
-                  className={`shrink-0 rounded-full border px-4 py-2.5 text-sm font-medium transition ${selectedCategory === category.id ? 'border-indigo-200/25 bg-gradient-to-r from-indigo-400/20 to-violet-400/15 text-indigo-100 shadow-[0_0_22px_rgba(129,140,248,0.1)]' : 'border-white/[0.08] bg-white/[0.025] text-slate-400 hover:border-white/20 hover:text-white'}`}
-                >
-                  {category.name}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <p role="status" className="mt-5 text-sm text-slate-300">{visibleTools.length} matching browser tools</p>
-          <div className="mt-7">
-            {visibleTools.length > 0 ? (
-              <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {displayedTools.map((tool) => {
-                  const Icon = tool.icon;
-                  return (
-                    <li key={tool.slug}>
-                      <Link
-                        to={`/tools/${tool.slug}`}
-                        className="group relative flex h-full min-h-48 flex-col overflow-hidden rounded-2xl border border-white/[0.085] bg-gradient-to-br from-white/[0.055] via-[#111520]/90 to-[#0c1018]/95 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.055)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-indigo-200/25 hover:shadow-[0_20px_50px_rgba(0,0,0,0.34),0_0_28px_rgba(99,102,241,0.08)]"
-                      >
-                        <span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-16 h-36 w-36 rounded-full bg-indigo-400/0 blur-3xl transition duration-500 group-hover:bg-indigo-400/15" />
-                        <span className="relative flex items-center gap-3">
-                          <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-indigo-200/10 bg-gradient-to-br from-indigo-300/15 to-cyan-300/[0.06] text-indigo-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] transition group-hover:border-cyan-200/20 group-hover:text-cyan-100">
-                            <Icon className="h-5 w-5" aria-hidden="true" />
-                          </span>
-                          <span className="text-sm font-semibold text-slate-100">{tool.name}</span>
-                        </span>
-                        <span className="relative mt-4 flex-1 text-sm leading-6 text-slate-400">{tool.summary}</span>
-                        <span className="relative mt-4 inline-flex items-center gap-2 text-xs font-semibold text-indigo-200 transition group-hover:text-cyan-100">
-                          Open free tool <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" aria-hidden="true" />
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            ) : (
-              <div className="rounded-2xl border border-dashed border-white/15 bg-white/[0.02] px-5 py-14 text-center">
-                <p className="font-semibold text-white">No tools found</p>
-                <p className="mt-2 text-sm text-slate-400">Try another search or choose a different category. For third-party AI services, browse our AI directory.</p>
-              </div>
-            )}
-          </div>
-          {visibleTools.length > 12 && (
-            <div className="mt-8 flex justify-center">
-              <button type="button" onClick={() => setShowAll((value) => !value)} className="rounded-xl border border-indigo-300/30 bg-indigo-400/10 px-6 py-3 text-sm font-semibold text-indigo-100 hover:bg-indigo-400/20">
-                {showAll ? 'Show fewer tools' : `Show all ${visibleTools.length} results`}
-              </button>
-            </div>
-          )}
-        </div>
-      </section>
-
-      <section className="border-y border-white/[0.07] bg-[#101425] px-4 py-12 sm:px-6" aria-labelledby="ai-workbench-title">
-        <div className="mx-auto max-w-7xl">
-          <h2 id="ai-workbench-title" className="text-2xl font-semibold text-white sm:text-3xl">AI workflow tools</h2>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300">Prepare clearer prompts, estimate API costs, review text for common private details, and validate JSONL datasets. These utilities work locally without sending requests to an AI model.</p>
-          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {['ai-prompt-builder','ai-token-cost-estimator','ai-text-redactor','ai-jsonl-validator'].map(slug => {
-              const tool = findTool(slug);
-              if (!tool) return null;
-              const Icon = tool.icon;
-              return <Link key={slug} to={'/tools/'+slug} className="group rounded-xl border border-white/10 bg-white/[0.045] p-5 transition hover:border-indigo-300/50"><Icon className="mb-3 h-6 w-6 text-indigo-200" aria-hidden="true"/><h3 className="font-semibold text-white">{tool.name}</h3><p className="mt-2 text-sm leading-6 text-slate-300">{tool.summary}</p><span className="mt-4 inline-flex gap-2 text-sm font-semibold text-indigo-200">Open tool <ArrowRight className="h-4 w-4" aria-hidden="true"/></span></Link>;
-            })}
-          </div>
-        </div>
-      </section>
-
-      <section className="border-y border-white/[0.07] bg-[#0b1019] px-4 py-16 sm:px-6 sm:py-20" aria-labelledby="using-tools-heading">
-        <div className="mx-auto max-w-7xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-cyan-200">A practical starting point</p>
-          <h2 id="using-tools-heading" className="mt-3 max-w-3xl text-3xl font-semibold tracking-[-0.04em] text-white sm:text-4xl">
-            Choose a tool that fits the task.
-          </h2>
-          <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-400 sm:text-base">
-            Different tasks need different checks. Use these quick pointers to choose a useful starting point, understand the result and know when to verify it elsewhere.
-          </p>
-          <div className="mt-9 grid gap-4 md:grid-cols-2">
-            <article className="rounded-2xl border border-white/10 bg-white/[0.035] p-6">
-              <h3 className="text-base font-semibold text-white">Calculations and estimates</h3>
-              <p className="mt-3 text-sm leading-7 text-slate-400">
-                Use the percentage calculator for a share or change, the discount calculator to compare a sale price, and the loan calculator to explore fixed-rate repayment scenarios. Check the inputs, units and assumptions before using a figure in a financial decision.
-              </p>
-              <Link to="/tools?category=calculators" className="mt-4 inline-flex text-sm font-semibold text-cyan-200 hover:text-white">Browse calculators <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" /></Link>
-            </article>
-            <article className="rounded-2xl border border-white/10 bg-white/[0.035] p-6">
-              <h3 className="text-base font-semibold text-white">Writing and text preparation</h3>
-              <p className="mt-3 text-sm leading-7 text-slate-400">
-                Check word and character limits before submitting, then use case conversion to adjust headings or labels. A formatting tool changes presentation; it does not proofread facts, spelling or meaning.
-              </p>
-              <Link to="/tools?category=text" className="mt-4 inline-flex text-sm font-semibold text-cyan-200 hover:text-white">Browse text tools <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" /></Link>
-            </article>
-            <article className="rounded-2xl border border-white/10 bg-white/[0.035] p-6">
-              <h3 className="text-base font-semibold text-white">Developer and data utilities</h3>
-              <p className="mt-3 text-sm leading-7 text-slate-400">
-                Format JSON to inspect its structure, test a regular expression against sample text, or convert data between supported formats. Validate the output in the application that will use it, especially when data types or encoding matter.
-              </p>
-              <Link to="/tools?category=developer" className="mt-4 inline-flex text-sm font-semibold text-cyan-200 hover:text-white">Browse developer tools <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" /></Link>
-            </article>
-            <article className="rounded-2xl border border-white/10 bg-white/[0.035] p-6">
-              <h3 className="text-base font-semibold text-white">Dates, time and planning</h3>
-              <p className="mt-3 text-sm leading-7 text-slate-400">
-                Use the age calculator for calendar-date comparisons, the live digital and analog world clock to compare current times, and the world time converter for a particular date and time. Confirm time zones and daylight-saving changes before scheduling important events.
-              </p>
-              <Link to="/tools?category=datetime" className="mt-4 inline-flex text-sm font-semibold text-cyan-200 hover:text-white">Browse date and time tools <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" /></Link>
-            </article>
-          </div>
-          <p className="mt-7 max-w-4xl text-xs leading-6 text-slate-500">
-            HABARI tools are intended for general practical use. Results depend on the information entered and the tool's stated limitations. Verify important financial, legal, security or technical decisions with an appropriate authoritative source.
-          </p>
-        </div>
-      </section>
-
-      <section className="px-4 py-12 sm:px-6" aria-labelledby="workflows-heading">
-        <div className="mx-auto max-w-7xl">
-          <h2 id="workflows-heading" className="text-2xl font-semibold text-white">Learn by doing: practical tool workflows</h2>
-          <p className="mt-3 text-slate-300">Try these sample tasks and compare your results with the worked answers before using your own data.</p>
-          <div className="mt-6 grid gap-4 md:grid-cols-3">
-            <article className="rounded-2xl border border-white/10 p-5 text-slate-300">
-              <h3 className="font-semibold text-white">Compare two sale prices</h3>
-              <p className="mt-3 text-sm leading-7">A $80 item with 25% off costs $60. A $75 item with 15% off costs $63.75. Compare the final prices rather than the discount labels. The first saves another $3.75 before tax or shipping.</p>
-              <p className="mt-3 text-sm leading-7">If the first shop charges $5 shipping and the second offers free shipping, the totals become $65 and $63.75. The second is now cheaper.</p>
-              <Link to="/tools/discount-calculator" className="mt-4 inline-block text-sm font-semibold text-cyan-200">Try the discount calculator</Link>
-            </article>
-            <article className="rounded-2xl border border-white/10 p-5 text-slate-300">
-              <h3 className="font-semibold text-white">Prepare a short presentation</h3>
-              <p className="mt-3 text-sm leading-7">For a three-minute talk at 130 words per minute, start with a budget of 390 words. Reserve 30 seconds for pauses and transitions: that leaves about 325 spoken words.</p>
-              <p className="mt-3 text-sm leading-7">Paste your draft into the word counter, shorten repeated ideas, then rehearse aloud with a timer. Reading estimates cannot account for every pause or audience question.</p>
-              <Link to="/tools/word-counter" className="mt-4 inline-block text-sm font-semibold text-cyan-200">Check your draft length</Link>
-            </article>
-            <article className="rounded-2xl border border-white/10 p-5 text-slate-300">
-              <h3 className="font-semibold text-white">Inspect structured data</h3>
-              <p className="mt-3 text-sm leading-7">In JSON, a quantity of 2 is a number, while a quantity of "2" is a string. Formatting makes indentation clearer but should not change those types. A trailing comma after the final property is invalid in standard JSON.</p>
-              <p className="mt-3 text-sm leading-7">Try a small sample with a product name, numeric quantity and boolean availability. Check syntax, then confirm that the receiving application accepts those fields and types. Never paste credentials.</p>
-              <Link to="/tools/json-formatter" className="mt-4 inline-block text-sm font-semibold text-cyan-200">Try the JSON formatter</Link>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section className="relative border-y border-white/[0.07] bg-gradient-to-r from-indigo-400/[0.035] via-white/[0.018] to-cyan-300/[0.035] px-4 py-20 sm:px-6 sm:py-24" aria-labelledby="why-heading">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-1/4 top-0 h-px bg-gradient-to-r from-transparent via-indigo-200/25 to-transparent" />
-        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-16">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-violet-200">A better kind of utility</p>
-            <h2 id="why-heading" className="mt-4 text-3xl font-semibold leading-tight tracking-[-0.045em] text-white sm:text-4xl">Useful by design.<br />Simple by nature.</h2>
-            <p className="mt-5 max-w-lg text-sm leading-7 text-slate-400 sm:text-base">HABARI brings practical tools together, so you can spend less time looking and more time getting things done.</p>
-            <Link to="/about" className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-indigo-200 transition hover:text-cyan-200">
-              More about HABARI <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-3">
-            {[
-              { icon: Zap, title: 'Quick to use', text: 'Purpose-built tools get you to an answer without extra steps.' },
-              { icon: LockKeyhole, title: 'No account needed', text: 'Open a tool and use it right away, without signing up.' },
-              { icon: ShieldCheck, title: 'Made for everyday', text: 'A growing collection for the small tasks that matter.' },
-            ].map(({ icon: Icon, title, text }) => (
-              <article key={title} className="rounded-2xl border border-white/[0.1] bg-white/[0.035] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-200/10 bg-gradient-to-br from-indigo-300/15 to-cyan-300/[0.08] text-cyan-100">
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <h3 className="mt-5 text-sm font-semibold text-white">{title}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-400">{text}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="ai-tools" className="scroll-mt-24 border-y border-violet-200/10 bg-[#0b0d18] px-4 py-20 sm:px-6 sm:py-24" aria-labelledby="ai-edition-heading">
-        <div className="mx-auto max-w-7xl">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-fuchsia-200">THE HABARI AI EDITION</p>
-              <h2 id="ai-edition-heading" className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">Explore AI tools by what you need to do.</h2>
-              <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-300">Start with these selected services. Each HABARI guide explains what the tool does, when it is useful, a practical workflow, access considerations and questions to check before using it.</p>
-            </div>
-            <Link to="/ai-tools" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-violet-200/20 bg-violet-300/10 px-4 py-3 text-sm font-semibold text-violet-100 transition hover:bg-violet-300/15">
-              Browse all {AI_TOOL_DIRECTORY.length} AI guides <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <ul className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {FEATURED_AI_TOOLS.map((tool) => (
-              <li key={tool.slug}>
-                <article className="flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.035] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-fuchsia-200">{tool.category}</p>
-                  <h3 className="mt-3 text-lg font-semibold text-white">{tool.name}</h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-300">{tool.description}</p>
-                  <p className="mt-3 text-xs leading-5 text-slate-400"><span className="font-semibold text-slate-300">Useful for:</span> {tool.bestFor}</p>
-                  <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-5 text-sm font-semibold">
-                    <Link to={tool.guideUrl} className="inline-flex items-center gap-1.5 text-cyan-200 hover:text-white">Read HABARI guide <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-                    <a href={tool.url} target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-white">Official website</a>
-                  </div>
-                </article>
-              </li>
-            ))}
+          <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-700" aria-label="HABARI tool benefits">
+            <li className="flex items-center gap-2"><Zap size={15} className="text-[var(--habari-accent)]" aria-hidden="true"/> Free to use</li>
+            <li className="flex items-center gap-2"><LockKeyhole size={15} className="text-[var(--habari-accent)]" aria-hidden="true"/> No account needed</li>
           </ul>
-          <p className="mt-6 text-xs leading-6 text-slate-500">Tool features, pricing, availability and usage limits can change. Check each provider’s official website before relying on a feature or purchasing a plan.</p>
         </div>
-      </section>
+        {!searching&&<div className="min-w-0 rounded-2xl border border-white bg-white/85 p-4 shadow-[0_16px_42px_rgba(30,41,59,.10)] sm:p-5">
+          <h2 className="mb-3 text-base font-bold text-slate-950">Featured tools</h2>
+          <div className="space-y-2">{HERO_SLUGS.map(slug=>{const tool=findTool(slug);if(!tool)return null;return <Link key={slug} to={'/tools/'+slug} className="habari-home-tile group flex min-w-0 items-center gap-3 rounded-xl border border-slate-200 bg-white p-3">
+            <ToolIcon tool={tool}/><div className="min-w-0 flex-1"><h3 className="break-words text-sm font-bold text-slate-950">{tool.name}</h3><p className="mt-0.5 text-xs leading-5 text-slate-600">{slug==='math-practice'?'Seven adaptive difficulty levels':slug==='live-digital-clock'?'Digital and analog world time':'Build and study your own deck'}</p></div><ArrowRight size={17} className="shrink-0 text-slate-400 group-hover:text-[var(--habari-accent)]" aria-hidden="true"/>
+          </Link>;})}</div>
+          <Link to="/tool-finder" className="mt-3 flex min-h-11 items-center justify-between gap-2 rounded-xl bg-[var(--habari-ink)] px-4 py-3 text-sm font-bold text-white hover:bg-[var(--habari-deep)]">Find the right tool <ArrowRight size={16} aria-hidden="true"/></Link>
+        </div>}
+      </div>
+      <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Filter tools by category">
+        {[{id:'all' as const,name:'All tools'},...CATEGORIES].map(category=><button type="button" key={category.id} aria-pressed={selectedCategory===category.id} onClick={()=>{setSelectedCategory(category.id);setShowAll(false);}} className={'min-h-10 rounded-full border px-3.5 py-2 text-xs font-semibold sm:text-sm '+(selectedCategory===category.id?'border-[var(--habari-accent)] bg-[var(--habari-accent)] text-white':'border-slate-200 bg-white text-slate-700 hover:border-[var(--habari-accent)] hover:text-[var(--habari-accent)]')}>{category.name}</button>)}
+      </div>
+    </section>
 
-      <section className="px-4 py-20 sm:px-6 sm:py-24" aria-label="More from HABARI">
-        <div className="relative mx-auto flex max-w-7xl flex-col justify-between gap-7 overflow-hidden rounded-[1.75rem] border border-white/[0.12] bg-gradient-to-br from-white/[0.07] via-[#111522]/90 to-[#0c1018] p-7 shadow-[0_30px_90px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.09)] backdrop-blur-2xl sm:p-10 md:flex-row md:items-center">
-          <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-24 h-72 w-72 rounded-full bg-violet-500/[0.17] blur-[90px]" />
-          <div aria-hidden="true" className="pointer-events-none absolute -bottom-36 left-1/3 h-64 w-64 rounded-full bg-cyan-400/[0.08] blur-[90px]" />
-          <div className="relative flex items-start gap-4">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-violet-200/15 bg-gradient-to-br from-violet-300/15 to-indigo-400/[0.06] text-violet-100 shadow-[0_0_25px_rgba(167,139,250,0.1)]">
-              <Clapperboard className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <div>
-              <h2 className="text-lg font-semibold tracking-tight text-white">Looking for something to watch?</h2>
-              <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">Browse our curated list of legal free movie websites and streaming services.</p>
-            </div>
-          </div>
-          <Link to="/free-movies" className="relative inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-white/[0.12] bg-white/[0.05] px-4 py-2.5 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition hover:border-violet-200/25 hover:bg-white/[0.09]">
-            Explore free movies <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+    {searching&&<section className={wrap+' pt-7'} aria-labelledby="search-results-title" data-testid="home-search-results">
+      <SectionHeading id="search-results-title" title="Search results" to="/tools" label="Full directory"/>
+      <p role="status" className="mb-4 text-sm font-medium text-slate-700">{matching.length} matching tools and guides</p>
+      {matching.length>0?<ul className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 lg:grid-cols-4">{results.map(tool=><li key={tool.slug} className="min-w-0"><ToolTile tool={tool}/></li>)}</ul>:<div className={surface+' p-6 text-center'}><h3 className="font-bold text-slate-950">No matching tools</h3><p className="mt-2 text-sm text-slate-600">Try another word or clear the category filter.</p><button type="button" onClick={clearSearch} className={outline+' mt-4'}>Clear search</button></div>}
+      {matching.length>12&&<button type="button" onClick={()=>setShowAll(!showAll)} className={outline+' mt-4'}>{showAll?'Show fewer results':'Show all '+matching.length+' results'}</button>}
+    </section>}
+
+    {!searching&&recent.length>0&&<section className={wrap+' pt-8'} aria-labelledby="home-recent-heading">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2"><h2 id="home-recent-heading" className="flex items-center gap-2 text-lg font-bold text-slate-950"><History size={19} className="text-[var(--habari-accent)]" aria-hidden="true"/> Recently used</h2><button type="button" onClick={clearRecent} className="min-h-10 text-sm font-semibold text-slate-600 underline-offset-4 hover:underline">Clear recent tools</button></div>
+      <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">{recent.map(slug=>{const tool=findTool(slug);return tool?<li key={slug} className="min-w-0"><Link to={'/tools/'+slug} className="habari-home-tile flex min-h-16 h-full items-center gap-2 rounded-xl border border-slate-200 bg-white p-3"><tool.icon size={19} className="shrink-0 text-[var(--habari-accent)]" aria-hidden="true"/><span className="min-w-0 break-words text-xs font-bold text-slate-800 sm:text-sm">{tool.name}</span></Link></li>:null;})}</ul>
+    </section>}
+
+    <section className={wrap+' pt-9 sm:pt-12'} aria-labelledby="task-collections-home">
+      <SectionHeading id="task-collections-home" title="Explore HABARI" description="Find tools by what you want to do." to="/tools" label="All tools"/>
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">{TOOL_WORKFLOWS.map(group=>{
+        const Icon=WORKFLOW_ICONS[group.id]??Sparkles;
+        return <Link key={group.id} to={'/tools?workflow='+group.id} className="habari-home-tile group flex min-w-0 flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-3 sm:p-4">
+          <div className="flex items-center justify-between gap-1"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl" style={{background:group.wash,color:group.accent}}><Icon size={21} aria-hidden="true"/></span><span className="text-[11px] font-medium text-slate-500">{group.slugs.length} tools</span></div>
+          <h3 className="break-words text-sm font-bold leading-5 text-slate-950 sm:text-base">{group.label}</h3><p className="text-xs leading-5 text-slate-600">{group.description}</p>
+        </Link>;
+      })}
+        <Link to="/ai-tools" className="habari-home-tile flex min-w-0 flex-col gap-2 rounded-2xl border border-[var(--habari-line)] bg-[var(--habari-wash)] p-3 sm:p-4"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[var(--habari-accent)]"><Sparkles size={21} aria-hidden="true"/></span><h3 className="text-sm font-bold text-slate-950 sm:text-base">AI directory</h3><p className="text-xs leading-5 text-slate-700">{AI_TOOL_DIRECTORY.length} independent guides to AI services.</p></Link>
+      </div>
+    </section>
+
+    <section id="tools" className={wrap+' scroll-mt-24 pt-9 sm:pt-12'} aria-labelledby="tools-heading">
+      <SectionHeading id="tools-heading" title="Everyday essentials" to="/tools" label={'Browse '+FREE_COUNT+' free tools'}/>
+      <ul className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 lg:grid-cols-4">{FEATURED_SLUGS.map(slug=>{const tool=findTool(slug);return tool?<li className="min-w-0" key={slug}><ToolTile tool={tool}/></li>:null;})}</ul>
+    </section>
+
+    <section className={wrap+' pt-9 sm:pt-12'} aria-label="Games and movies">
+      <div className="grid gap-3 md:grid-cols-2">
+        <div className="habari-home-feature rounded-2xl border border-[var(--habari-line)] bg-[var(--habari-wash)] p-5 sm:p-6">
+          <div className="flex gap-3"><span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-[var(--habari-accent)]"><Gamepad2 size={26} aria-hidden="true"/></span><div className="min-w-0"><h2 id="free-games-home" className="text-xl font-bold text-slate-950 sm:text-2xl">Free Games</h2><p className="mt-1 text-sm leading-6 text-slate-700">Play chess, puzzles and original mini-games directly in your browser.</p></div></div>
+          <div className="mt-4 flex flex-wrap gap-2">{['chess','chase-game','four-in-a-row','sudoku'].map(slug=>{const game=findTool(slug);return game?<Link key={slug} to={'/tools/'+slug} className="inline-flex min-h-10 items-center rounded-lg border border-[var(--habari-line)] bg-white px-3 text-xs font-bold text-[var(--habari-deep)] hover:bg-[var(--habari-wash)]">{game.name}</Link>:null;})}</div>
+          <Link to="/games" className={primary+' mt-4'}>Browse games <ArrowRight size={16} aria-hidden="true"/></Link>
         </div>
-      </section>
-    </div>
-  );
+        <div className="flex flex-col justify-between rounded-2xl bg-[var(--habari-ink)] p-5 text-white sm:p-6"><div className="flex gap-3"><span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/20 bg-white/10"><Clapperboard size={24} aria-hidden="true"/></span><div><h2 className="text-xl font-bold sm:text-2xl">Free Movies</h2><p className="mt-1 text-sm leading-6 text-slate-200">Discover our curated guide to legal free movie websites and streaming services.</p><p className="mt-2 text-xs leading-5 text-slate-300">Availability varies by provider and region.</p></div></div><Link to="/free-movies" className="mt-5 inline-flex min-h-11 w-fit items-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-bold text-[var(--habari-deep)] hover:bg-[var(--habari-wash)]">Explore free movies <ArrowRight size={16} aria-hidden="true"/></Link></div>
+      </div>
+    </section>
+
+    <section className={wrap+' pt-9 sm:pt-12'} aria-labelledby="home-guides-heading">
+      <SectionHeading id="home-guides-heading" title="Learn by doing" description="Original examples and step-by-step practical guides from the HABARI Editorial Team." to="/guides" label={'View all '+LEARNING_GUIDE_INDEX.length+' guides'}/>
+      <div className="grid gap-3 sm:grid-cols-3">{GUIDE_SLUGS.map(slug=>{const guide=LEARNING_GUIDE_INDEX.find(item=>item.slug===slug);if(!guide)return null;return <article key={slug} className={surface+' flex min-w-0 flex-col p-5'}><div className="flex items-center gap-2 text-xs font-bold text-[var(--habari-accent)]"><BookOpen size={17} aria-hidden="true"/>{guide.category}</div><h3 className="mt-3 text-lg font-bold leading-snug text-slate-950">{guide.title}</h3><p className="mt-2 flex-1 text-sm leading-6 text-slate-600">{guide.description}</p><Link to={'/guides/'+guide.slug} className={textLink+' mt-3'}>Read guide <ArrowRight size={16} aria-hidden="true"/></Link></article>;})}</div>
+      <Link to="/guides#game-guides" className={textLink+' mt-3'}>Game strategies and guides <ArrowRight size={16} aria-hidden="true"/></Link>
+    </section>
+
+    <section className={wrap+' pt-9 sm:pt-12'} aria-labelledby="workflows-heading">
+      <SectionHeading id="workflows-heading" title="Try a practical example" description="Compare your results with these worked answers before using your own data."/>
+      <div className="grid gap-3 lg:grid-cols-[1.15fr_.85fr]">
+        <div className={surface+' p-5 sm:p-6'}>
+          <h3 id="quick-budget" className="text-xl font-bold text-slate-950">Is that sale really a better deal?</h3><p className="mt-2 text-sm leading-6 text-slate-600">A $80 item with 25% off costs $60. A $75 item with 15% off costs $63.75. Add $5 shipping to the first and it costs $65, making the second cheaper. Try changing the values below. Results exclude tax and other fees.</p>
+          <div className="mt-4 grid gap-3 sm:grid-cols-3">{[{label:'Original price ($)',value:price,change:setPrice},{label:'Discount (%)',value:discount,change:setDiscount},{label:'Shipping ($)',value:shipping,change:setShipping}].map(field=><label key={field.label} className="block text-xs font-semibold text-slate-700">{field.label}<input type="number" min="0" max={field.label==='Discount (%)'?100:undefined} step="any" value={field.value} onChange={e=>field.change(e.target.value)} className="mt-1.5 block min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-950 focus:border-[var(--habari-accent)] focus:ring-[var(--habari-accent)]"/></label>)}</div>
+          <div className="mt-4 rounded-xl bg-[var(--habari-wash)] p-4 text-[var(--habari-deep)]" role="status">{validBudget&&Number.isFinite(total)?<><p className="text-sm font-semibold">Estimated total before tax</p><p className="mt-1 break-words text-3xl font-extrabold tabular-nums" data-testid="home-budget-total">{money(total)}</p><p className="mt-1 text-xs leading-5">Item discount: {money(Number(price)*Number(discount)/100)}. Shipping is added after the discount.</p></>:<p className="text-sm">Enter nonnegative amounts and a discount from 0 to 100%.</p>}</div>
+          <Link to="/tools/discount-calculator" className={textLink+' mt-3'}>Full discount calculator <ArrowRight size={16} aria-hidden="true"/></Link>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+          <article className={surface+' p-5'}><h3 className="font-bold text-slate-950">Prepare a short presentation</h3><p className="mt-2 text-sm leading-6 text-slate-600">At 130 words per minute, three minutes gives 390 words. Reserve 30 seconds for pauses: about 325 spoken words remain. Check your draft length and rehearse aloud with a timer; estimates cannot account for every pause or audience question.</p><Link to="/tools/word-counter" className={textLink+' mt-2'}>Check your draft length <ArrowRight size={16} aria-hidden="true"/></Link></article>
+          <article className={surface+' p-5'}><h3 className="font-bold text-slate-950">Inspect structured data</h3><p className="mt-2 text-sm leading-6 text-slate-600">In JSON, 2 is a number and "2" is a string. Formatting should not change their types; a trailing comma after the final property is invalid. Try a sample product record and check that the receiving application accepts the types. Never paste credentials.</p><Link to="/tools/json-formatter" className={textLink+' mt-2'}>Try the JSON formatter <ArrowRight size={16} aria-hidden="true"/></Link></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="ai-tools" className={wrap+' scroll-mt-24 pt-9 sm:pt-12'} aria-labelledby="ai-edition-heading">
+      <SectionHeading id="ai-edition-heading" title="Explore AI tools" description="Independent guides explain practical uses, workflows and access considerations. Check provider terms and pricing before using a service." to="/ai-tools" label={'Browse '+AI_TOOL_DIRECTORY.length+' AI guides'}/>
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{FEATURED_AI_TOOLS.map(tool=><article className={surface+' flex min-w-0 flex-col p-5'} key={tool.slug}><p className="text-xs font-semibold text-[var(--habari-accent)]">{tool.category}</p><h3 className="mt-2 text-lg font-bold text-slate-950">{tool.name}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{tool.description}</p><p className="mt-2 flex-1 text-xs leading-5 text-slate-600"><strong>Useful for:</strong> {tool.bestFor}</p><div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1"><Link to={tool.guideUrl} className={textLink}>Read guide <ArrowRight size={16} aria-hidden="true"/></Link><a href={tool.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-sm font-semibold text-slate-600 underline-offset-4 hover:underline">Official website</a></div></article>)}</div>
+      <div className="mt-7"><SectionHeading id="ai-workbench-title" title="AI workflow utilities" description="Prepare prompts, estimate API costs, review text for common private details and validate JSONL datasets. These utilities run locally without sending requests to an AI model."/>
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{['ai-prompt-builder','ai-token-cost-estimator','ai-text-redactor','ai-jsonl-validator'].map(slug=>{const tool=findTool(slug);return tool?<li key={slug} className="min-w-0"><ToolTile tool={tool}/></li>:null;})}</ul>
+      </div>
+    </section>
+
+    <section className={wrap+' pt-9 sm:pt-12'} aria-labelledby="using-tools-heading">
+      <SectionHeading id="using-tools-heading" title="Choose a tool that fits the task"/>
+      <div className="grid gap-3 sm:grid-cols-2">
+        {[
+          {title:'Calculations and estimates',text:'Use the percentage calculator for a share or change, the discount calculator to compare a sale price and the loan calculator to explore fixed-rate repayment. Check your inputs, units and assumptions before using a figure in a financial decision.',to:'/tools?category=calculators',label:'Browse calculators'},
+          {title:'Writing and text preparation',text:'Check word and character limits before submitting, then use case conversion to adjust headings or labels. A formatting tool changes presentation; it does not proofread facts, spelling or meaning.',to:'/tools?category=text',label:'Browse text tools'},
+          {title:'Developer and data utilities',text:'Format JSON to inspect structure, test regular expressions against sample text and convert data between formats. Validate output in the receiving application, especially when data types or encoding matter.',to:'/tools?category=developer',label:'Browse developer tools'},
+          {title:'Dates, time and planning',text:'Use the age calculator for calendar comparisons, the live digital and analog world clock to compare current times, and the time converter for a specific date and time. Confirm time zones and daylight-saving changes before scheduling important events.',to:'/tools?category=datetime',label:'Browse date and time tools'},
+        ].map(item=><article key={item.title} className={surface+' p-5'}><h3 className="font-bold text-slate-950">{item.title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{item.text}</p><Link to={item.to} className={textLink+' mt-2'}>{item.label}<ArrowRight size={16} aria-hidden="true"/></Link></article>)}
+      </div>
+      <p className="mt-4 text-xs leading-6 text-slate-600">HABARI tools are for general practical use. Results depend on your inputs and each tool’s stated limitations. Verify important financial, legal, security or technical decisions with an appropriate authoritative source.</p>
+    </section>
+
+    <section className={wrap+' pt-9 sm:pt-12'} aria-labelledby="why-heading">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--habari-line)] bg-[var(--habari-wash)] p-5 sm:p-7"><div className="min-w-0 max-w-2xl"><h2 id="why-heading" className="text-xl font-bold text-slate-950">About HABARI</h2><p className="mt-2 text-sm leading-6 text-slate-700">HABARI brings free browser-based utilities and independent guides together. Our tools are built for everyday tasks, without requiring a HABARI account.</p></div><Link to="/about" className={outline}>About us <ArrowRight size={16} aria-hidden="true"/></Link></div>
+    </section>
+  </div>;
 }

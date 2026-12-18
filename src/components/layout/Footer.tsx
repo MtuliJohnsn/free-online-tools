@@ -19,21 +19,21 @@ const LEGAL_LINKS = [
   { to: '/terms', label: 'Terms and Conditions' },
 ];
 
-const linkClass = 'text-sm text-slate-400 transition-colors hover:text-cyan-200';
+const linkClass = 'text-sm text-slate-300 transition-colors hover:text-white';
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-white/[0.07] bg-[#11172b] text-white">
-      <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-32 h-80 w-80 rounded-full bg-indigo-500/[0.08] blur-3xl" />
+    <footer className="relative overflow-hidden border-t border-white/[0.07] bg-[var(--habari-ink)] text-white">
+      <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-32 h-80 w-80 rounded-full bg-white/[0.05] blur-3xl" />
       <div className="relative mx-auto max-w-7xl px-4 pt-10 sm:px-6">
-        <div className="flex flex-col gap-5 rounded-3xl border border-indigo-300/20 bg-gradient-to-br from-indigo-500/20 to-teal-500/10 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <div className="flex flex-col gap-5 rounded-3xl border border-white/15 bg-white/[0.075] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div><h2 className="text-xl font-semibold tracking-tight text-white">Find the right tool</h2><p className="mt-2 text-sm leading-6 text-slate-300">Browse calculators, study tools, developer utilities and independent AI guides.</p></div>
-          <Link to="/tool-finder" className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-indigo-500 px-5 py-3 text-sm font-semibold text-white hover:bg-indigo-400">Find a tool</Link>
+          <Link to="/tool-finder" className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-white px-5 py-3 text-sm font-bold text-[var(--habari-deep)] hover:bg-[var(--habari-wash)]">Find a tool</Link>
         </div>
       </div>
       <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <div className="[&_a]:text-white [&_svg]:text-cyan-200">
+          <div className="text-white">
             <Logo />
           </div>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">
@@ -42,7 +42,7 @@ export function Footer() {
         </div>
 
         <div>
-          <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-indigo-200">Tools</h2>
+          <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-slate-200">Tools</h2>
           <ul className="mt-5 space-y-3">
             {CATEGORIES.map((category) => (
               <li key={category.id}>
@@ -53,7 +53,7 @@ export function Footer() {
         </div>
 
         <div>
-          <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-indigo-200">Explore HABARI</h2>
+          <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-slate-200">Explore HABARI</h2>
           <ul className="mt-5 space-y-3">
             {COMPANY_LINKS.map((link) => (
               <li key={link.to}>
@@ -64,7 +64,7 @@ export function Footer() {
         </div>
 
         <div>
-          <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-indigo-200">Legal</h2>
+          <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-slate-200">Legal</h2>
           <ul className="mt-5 space-y-3">
             {LEGAL_LINKS.map((link) => (
               <li key={link.to}>

@@ -186,6 +186,16 @@ console.log('Games hub and practical game guides passed: ten games, ten strategy
 
 for(const group of workflows){assert.ok(utilitySlugs.includes(group.bridge),group.id+' bridge');assert.ok(group.slugs.length>=3,group.id);}
 const pages=new Map(Object.keys(routes).map(path=>[path,readFileSync(path==='/'?'dist/index.html':'dist'+path+'.html','utf8')]));
+const homeHtml=pages.get('/');
+assert.match(homeHtml,/id="home-tool-search"/);
+assert.match(homeHtml,/data-habari-color="default"/);
+assert.equal((homeHtml.match(/data-testid="color-cycle"/g)||[]).length,1,'Homepage has one color-cycle control');
+for(const href of ['/tools','/games','/guides','/guides/qr-codes-that-scan','/free-movies','/ai-tools','/tools/math-practice','/tools/live-digital-clock','/tools/flashcard-study','/privacy','/terms']){
+ assert.ok(homeHtml.includes('href="'+href+'"'),'Homepage prerender must link '+href);
+}
+assert.ok(!homeHtml.includes('id="home-recent-heading"'),'Recent browser history must not appear in public prerender');
+console.log('Homepage search, default palette, featured tools, original guide links, games/movies/legal navigation and private recent history verified');
+
 const edges=new Map(Object.keys(routes).map(path=>[path,new Set()]));
 let links=0;
 for(const [path,html] of pages){
