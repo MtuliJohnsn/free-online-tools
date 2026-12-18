@@ -8,6 +8,8 @@ import { AdSenseAutoAds } from '@/components/AdSenseAutoAds';
 
 const loadGuidesPage = () => import('@/pages/GuidesPage').then((m) => ({ default: m.GuidesPage }));
 const GuidesPage = lazy(loadGuidesPage);
+const loadGamesPage = () => import('@/pages/GamesPage').then(m => ({ default: m.GamesPage }));
+const GamesPage = lazy(loadGamesPage);
 const loadHomePage = () => import('@/pages/HomePage').then((m) => ({ default: m.HomePage }));
 const HomePage = lazy(loadHomePage);
 const loadAboutPage = () => import('@/pages/AboutPage').then((m) => ({ default: m.AboutPage }));
@@ -86,6 +88,8 @@ function renderRoute(pathname: string) {
   }
   if (segments.length === 1) {
     switch (segments[0]) {
+      case 'games':
+        return <GamesPage />;
       case 'about':
         return <AboutPage />;
       case 'ai-tools':
@@ -112,7 +116,7 @@ function prefetchPage(path: string) {
     '/': loadHomePage, '/tools': loadAllToolsPage, '/about': loadAboutPage, '/ai-tools': loadAIToolsPage,
     '/ai-creative-tools': loadAICreativeToolsPage, '/contact': loadContactPage,
     '/free-movies': loadFreeMoviesPage, '/privacy': loadPrivacyPage,
-    '/terms': loadTermsPage, '/tool-finder': loadToolFinderPage, '/guides': loadGuidesPage,
+    '/terms': loadTermsPage, '/tool-finder': loadToolFinderPage, '/guides': loadGuidesPage, '/games': loadGamesPage,
   };
   const slug = /^\/tools\/([^/]+)\/?$/.exec(path)?.[1];
   const kind = slug ? toolRouteKind(slug) : undefined;
