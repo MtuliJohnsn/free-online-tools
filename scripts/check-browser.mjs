@@ -3,6 +3,7 @@ import { spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { chromium } from 'playwright';
+import ts from 'typescript';
 import jsQR from 'jsqr';
 import QRCode from 'qrcode';
 import pngjs from 'pngjs';
@@ -318,7 +319,55 @@ try {
  await page.getByRole('button',{name:'See score',exact:true}).click();
  await page.getByText('100%',{exact:true}).waitFor();
  console.log('Expert vocabulary default/levels, 10/20 rounds, score and missed-question retry passed');
+ await tool('math-practice');
+ const mathSource=ts.transpileModule(readFileSync('src/lib/mathChallenge.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2020}}).outputText;
+ const math=await import('data:text/javascript;base64,'+Buffer.from(mathSource).toString('base64'));
+ const mathAnswers=new Map();
+ for(let level=0;level<7;level++)for(let kind=0;kind<5;kind++)for(let n=2;n<=17;n++)for(let m=2;m<=7;m++){
+   const q=math.makeChallengeQuestion(level,kind,n,m);mathAnswers.set(q.prompt,q.answer);
+ }
+ await page.getByTestId('math-level').waitFor();
+ assert.equal(await page.getByTestId('math-level').innerText(),'Level 1 — Beginner');
+ assert.ok(await page.getByRole('button',{name:'Level 2 — Easy (locked)',exact:true}).isDisabled());
+ await page.getByRole('button',{name:'Start challenge',exact:true}).click();
+ async function mathRound(score){
+   for(let i=0;i<10;i++){
+     await page.getByRole('heading',{name:'Question '+(i+1)+' of 10',exact:true}).waitFor();
+     const prompt=await page.getByTestId('math-question').innerText();
+     const expected=mathAnswers.get(prompt);assert.notEqual(expected,undefined,prompt);
+     if(await page.getByTestId('math-option').count()){
+       const options=await page.getByTestId('math-option').allTextContents();
+       const value=i<score?expected:options.map(Number).find(n=>n!==expected);
+       await page.getByRole('button',{name:String(value),exact:true}).click();
+     }else{
+       await page.getByLabel('Your answer',{exact:true}).fill(String(i<score?expected:expected+100));
+       await page.getByRole('button',{name:'Check answer',exact:true}).click();
+     }
+     await page.getByRole('button',{name:i===9?'See results':'Next question',exact:true}).click();
+   }
+   assert.equal(await page.getByTestId('math-score').innerText(),score+'/10');
+ }
+ await mathRound(4);
+ await page.getByRole('heading',{name:'Keep practising',exact:true}).waitFor();
+ assert.ok(await page.getByRole('button',{name:'Level 2 — Easy (locked)',exact:true}).isDisabled());
+ await page.getByRole('button',{name:'Try this level again',exact:true}).click();
+ await mathRound(5);
+ await page.getByRole('heading',{name:'Next level unlocked!',exact:true}).waitFor();
+ await page.getByRole('button',{name:'Next challenge',exact:true}).click();
+ assert.equal(await page.getByTestId('math-level').innerText(),'Level 2 — Easy');
+ await page.reload();await page.getByTestId('habari-interactive-tool').waitFor();
+ assert.equal(await page.getByTestId('math-level').innerText(),'Level 2 — Easy');
+ await page.getByRole('button',{name:'Arithmetic practice',exact:true}).click();
+ await page.getByRole('button',{name:'Start practice',exact:true}).click();
+ await page.getByLabel('Your answer',{exact:true}).waitFor();
+ console.log('Adaptive math browser flow: 4/10 retry, 5/10 advancement, local progress and legacy arithmetic passed');
  await tool('flashcard-study');
+ await page.getByText('0 cards ready',{exact:true}).waitFor();
+ await page.getByText('Your deck is empty',{exact:true}).waitFor();
+ assert.ok(await page.getByRole('button',{name:'Start studying',exact:true}).isDisabled());
+ await page.getByRole('button',{name:'Paste list',exact:true}).click();
+ assert.equal(await page.getByLabel('Your flashcard deck',{exact:true}).inputValue(),'');
+ await page.getByRole('button',{name:'Add cards',exact:true}).click();
  await page.getByRole('button',{name:'Load vocabulary deck (12)',exact:true}).click();
  await page.getByText('12 cards ready',{exact:true}).waitFor();
  await page.getByRole('button',{name:'Clear draft',exact:true}).click();
@@ -350,6 +399,8 @@ try {
  await page.getByLabel('Your flashcard deck',{exact:true}).fill('Paste question | Paste answer');
  await page.getByRole('button',{name:'Start studying',exact:true}).click();
  await page.getByText('Paste question',{exact:true}).waitFor();
+ await page.reload();await page.getByTestId('habari-interactive-tool').waitFor();
+ await page.getByText('0 cards ready',{exact:true}).waitFor();
  console.log('Flashcard visual builder, local save, reveal, retry, completion and paste list passed');
  await tool('online-notepad');
  await page.getByLabel('Your notes').fill('A temporary test note.');
@@ -548,8 +599,15 @@ try {
  const mobileHabitLayout=await navigation.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,tableWidth:document.querySelector('[aria-label="Weekly habit table"]')?.clientWidth}));
  assert.ok(mobileHabitLayout.scroll<=mobileHabitLayout.width+4 && mobileHabitLayout.tableWidth<=mobileHabitLayout.width,'Populated habit table must not extend beyond the mobile viewport');
  console.log('Mobile habit tracking and contained table passed');
+ await navigation.goto(BASE+'/tools/math-practice');
+ await navigation.getByTestId('habari-interactive-tool').waitFor();
+ await navigation.getByRole('button',{name:'Start challenge',exact:true}).click();
+ await navigation.getByTestId('math-question').waitFor();
+ const mobileMathLayout=await navigation.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
+ assert.ok(mobileMathLayout.scroll<=mobileMathLayout.width+4,'Adaptive math fits mobile');
  await navigation.goto(BASE+'/tools/flashcard-study');
  await navigation.getByTestId('habari-interactive-tool').waitFor();
+ await navigation.getByText('0 cards ready',{exact:true}).waitFor();
  await navigation.getByRole('button',{name:'Load vocabulary deck (12)',exact:true}).click();
  await navigation.getByRole('button',{name:'Start studying',exact:true}).click();
  await navigation.getByRole('button',{name:'Reveal answer',exact:true}).click();
