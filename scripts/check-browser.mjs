@@ -87,7 +87,11 @@ try {
     await button.click();
     assert.equal(await root.getAttribute('data-habari-color'),palettes[i]);
     assert.equal(await root.evaluate(el=>getComputedStyle(el).getPropertyValue('--habari-accent').trim()),accentValues[i]);
-    assert.equal(await home.locator('#home-heading span').evaluate(el=>getComputedStyle(el).color),'rgb('+[1,3,5].map(pos=>parseInt(accentValues[i].slice(pos,pos+2),16)).join(', ')+')');
+    const renderedColor='rgb('+[1,3,5].map(pos=>parseInt(accentValues[i].slice(pos,pos+2),16)).join(', ')+')';
+    // Even reduced-motion CSS uses a very short transition. Wait for the
+    // computed heading color to reach the target, not just the palette state.
+    await home.waitForFunction(expected=>getComputedStyle(document.querySelector('#home-heading span')).color===expected,renderedColor,{timeout:3000});
+    assert.equal(await home.locator('#home-heading span').evaluate(el=>getComputedStyle(el).color),renderedColor);
     await checkLayout('Palette '+palettes[i]);
   }
   await button.click();
