@@ -100,7 +100,7 @@ export function UnifiedToolsPage() {
               <h1 className="max-w-4xl text-4xl font-black leading-[1.04] tracking-[-0.055em] sm:text-6xl lg:text-7xl">
                 Discover tools.<br /><span className="bg-gradient-to-r from-cyan-200 via-violet-300 to-fuchsia-300 bg-clip-text text-transparent transition-[filter] duration-500 hover:brightness-125">Create what’s next.</span>
               </h1>
-              <p className="mt-6 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">Use HABARI’s browser-based calculators, text and developer utilities. The AI guides and creative directories describe separate third-party services.</p>
+              <p className="mt-6 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">Use HABARI’s browser-based calculators, text and developer utilities. Play our <Link to="/games" className="font-semibold text-cyan-200 underline">free browser games</Link> or explore <Link to="/guides" className="font-semibold text-cyan-200 underline">practical guides</Link>. The AI guides and creative directories describe separate third-party services.</p>
             </div>
 
             <div className="grid grid-cols-3 gap-3">
