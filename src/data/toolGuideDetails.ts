@@ -161,10 +161,15 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     faqs: [{"question":"Does the calculator require a tip?","answer":"No. Select 0% if no additional tip is needed."},{"question":"How are leftover cents handled?","answer":"If the total does not divide evenly, a specified number of people pay one cent extra."},{"question":"Does selecting a currency convert the bill?","answer":"No; currency selection only changes formatting."}],
   },
   'math-practice': {
-    overview: "Build confidence with short rounds of whole-number arithmetic. Select one operation for targeted practice or mix the operations together, then try a fresh round.",
-    example: "For a question such as 6 × 7, enter 42. Correct answers increase the score by one. Seven correct answers in a ten-question round produce a score of 7/10 or 70%.",
-    check: "Random whole-number questions have no time limit. Division always has a whole-number answer and subtraction is nonnegative. Scores reflect this informal practice round only and are not saved.",
-    faqs: [{"question":"Can I practice one operation?","answer":"Yes. Choose addition, subtraction, multiplication or division—or Mixed."},{"question":"What if I answer incorrectly?","answer":"You'll see the correct answer and can continue to the next question."},{"question":"Does this tool track scores over time?","answer":"No. Scores reset when a new round begins or when you leave."}],
+    overview: "Start with arithmetic and reasoning, then progress through fractions, algebra, geometry, probability, trigonometry and calculus. There are seven levels and ten questions per round. Correctly answer at least five to unlock the next challenge.",
+    example: "Solve x + y = 12 and 2x + 3y = 29. Subtract twice the first equation from the second: y = 5. Substitute to find x = 7. Use the explanation to diagnose your mistaken step rather than memorizing the number.",
+    check: "Five correct answers pass a round; four or fewer require another attempt. Each round generates different numeric variants. Enter numbers, decimals or simple fractions rather than symbolic expressions. Scores are informal practice; completing a level does not certify proficiency. Best completed scores and unlocked levels are stored in the current browser.",
+    faqs: [
+      { question: "How do I unlock the next difficulty?", answer: "Get at least 5 of the 10 questions correct in a completed round, then choose Next challenge. Otherwise retry the current level." },
+      { question: "Can I still practice one operation?", answer: "Yes. Select Arithmetic practice and choose addition, subtraction, multiplication, division or Mixed." },
+      { question: "Does the tool support advanced mathematics?", answer: "Yes. Later questions cover logarithms, trigonometry, counting, derivatives, integrals, limits, series and determinants, with numeric answers and worked reasoning." },
+      { question: "Does it track my progress?", answer: "Completed-round best scores and unlocked levels are saved locally when storage is available. Unfinished rounds are not saved; scores do not sync across devices." },
+    ],
   },
   'focus-timer': {
     overview: "Use a timed focus session to protect a block of work, then take a break before deciding whether to start again.",
@@ -177,7 +182,7 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     ],
   },
   'flashcard-study': {
-    overview: "Create a deck with individual question and answer fields or paste a list. Load an original twelve-card vocabulary sample, optionally shuffle, tap to reveal the answer, and revisit cards you miss.",
+    overview: "Start with an empty personal deck unless you explicitly saved one before. Add question and answer pairs or paste a list. Optionally load a sample, shuffle, reveal answers, and revisit missed cards.",
     example: "Enter “largest planet | Jupiter” and “7 × 8 | 56” on separate lines. Mark the first card known and the second Study again. The second card returns until you mark it known.",
     check: "Maximum 100 cards, 300 characters per side. Progress is self-rated and resets on leaving. Only an explicitly saved deck is stored locally; browser data clearing removes it. Avoid confidential content on shared devices.",
     faqs: [
