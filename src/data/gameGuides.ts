@@ -82,13 +82,13 @@ export const GAME_GUIDES = [
   },
   {
     "slug": "trail-garden",
-    "name": "Trail Garden",
+    "name": "HABARI Snake (Trail Garden)",
     "group": "Arcade & reaction",
     "mode": "Solo, real-time",
-    "summary": "Collect orbs and steer a growing trail away from the walls and itself.",
+    "summary": "Collect orbs and steer a growing trail away from walls and itself. Choose four difficulty levels and beat your own best score.",
     "strategy": "Plan turns before reaching the wall, particularly when the trail becomes long. Favor routes with open space after the next orb rather than tight corners. Use Pause if you need to read the controls or take a break.",
     "exercise": "Imagine the trail is moving east along a row with two empty cells before the right wall. Instead of continuing into the boundary, plan a turn north or south on an empty cell while checking that the next cell is not occupied by the trail.",
-    "check": "The move must be perpendicular, not a direct reversal. In the live game use the keyboard arrows or on-screen controls. The pace increases as you collect orbs, so plan early."
+    "check": "The move must be perpendicular, not a direct reversal. In the live game use keyboard arrows, WASD, swipes or on-screen controls. The pace increases as you collect orbs, so plan early. Compare scores within the same difficulty level; best scores are saved on your device."
   },
   {
     "slug": "reaction-test",

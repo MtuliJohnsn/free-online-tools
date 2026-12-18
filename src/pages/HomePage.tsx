@@ -40,7 +40,7 @@ const textLink = 'inline-flex min-h-11 shrink-0 items-center gap-1.5 text-sm fon
 const primary = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[var(--habari-accent)] px-4 py-3 text-sm font-bold text-white hover:bg-[var(--habari-deep)] focus-visible:ring-[var(--habari-accent)]';
 const outline = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 hover:border-[var(--habari-accent)] hover:text-[var(--habari-accent)]';
 const wrap = 'mx-auto max-w-7xl px-4 sm:px-6';
-const surface = 'rounded-2xl border border-slate-200 bg-white';
+const surface = 'habari-paper rounded-2xl border';
 
 function ToolIcon({ tool }: { tool: ToolDefinition }) {
   const colors = CATEGORY_COLORS[tool.category];
@@ -158,7 +158,7 @@ export function HomePage() {
       <div className="grid gap-3 md:grid-cols-2">
         <div className="habari-home-feature rounded-2xl border border-[var(--habari-line)] bg-[var(--habari-wash)] p-5 sm:p-6">
           <div className="flex gap-3"><span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-[var(--habari-accent)]"><Gamepad2 size={26} aria-hidden="true"/></span><div className="min-w-0"><h2 id="free-games-home" className="text-xl font-bold text-slate-950 sm:text-2xl">Free Games</h2><p className="mt-1 text-sm leading-6 text-slate-700">Play chess, puzzles and original mini-games directly in your browser.</p></div></div>
-          <div className="mt-4 flex flex-wrap gap-2">{['chess','chase-game','four-in-a-row','sudoku'].map(slug=>{const game=findTool(slug);return game?<Link key={slug} to={'/tools/'+slug} className="inline-flex min-h-10 items-center rounded-lg border border-[var(--habari-line)] bg-white px-3 text-xs font-bold text-[var(--habari-deep)] hover:bg-[var(--habari-wash)]">{game.name}</Link>:null;})}</div>
+          <div className="mt-4 flex flex-wrap gap-2">{['chess','chase-game','four-in-a-row','sudoku','trail-garden'].map(slug=>{const game=findTool(slug);return game?<Link key={slug} to={'/tools/'+slug} className="inline-flex min-h-10 items-center rounded-lg border border-[var(--habari-line)] bg-white px-3 text-xs font-bold text-[var(--habari-deep)] hover:bg-[var(--habari-wash)]">{game.name}</Link>:null;})}</div>
           <Link to="/games" className={primary+' mt-4'}>Browse games <ArrowRight size={16} aria-hidden="true"/></Link>
         </div>
         <div className="flex flex-col justify-between rounded-2xl bg-[var(--habari-ink)] p-5 text-white sm:p-6"><div className="flex gap-3"><span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/20 bg-white/10"><Clapperboard size={24} aria-hidden="true"/></span><div><h2 className="text-xl font-bold sm:text-2xl">Free Movies</h2><p className="mt-1 text-sm leading-6 text-slate-200">Discover our curated guide to legal free movie websites and streaming services.</p><p className="mt-2 text-xs leading-5 text-slate-300">Availability varies by provider and region.</p></div></div><Link to="/free-movies" className="mt-5 inline-flex min-h-11 w-fit items-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-bold text-[var(--habari-deep)] hover:bg-[var(--habari-wash)]">Explore free movies <ArrowRight size={16} aria-hidden="true"/></Link></div>

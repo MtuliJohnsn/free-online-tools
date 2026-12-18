@@ -144,7 +144,7 @@ export function AICreativeToolsPage() {
   const guidance = selected ? getCreativeGuidance(selected) : null;
 
   return (
-    <div className="min-h-screen bg-[linear-gradient(180deg,#f8faff_0%,#f3f5fb_48%,#ffffff_100%)] text-slate-900">
+    <div className="habari-content-page min-h-screen text-slate-900">
       <PageHeader
         eyebrow="HABARI CREATIVE AI DIRECTORY"
         title="Create something extraordinary with AI."

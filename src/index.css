@@ -160,7 +160,7 @@
 .habari-ai-guide-hero[data-ai-workflow="writing"],.habari-ai-guide-hero[data-ai-workflow="documents"]{background:radial-gradient(ellipse at 90% 0%,#4338ca99,transparent 55%),linear-gradient(120deg,#181e38,#263756)}
 .habari-ai-guide-hero[data-ai-workflow="code"],.habari-ai-guide-hero[data-ai-workflow="ai-prep"]{background:radial-gradient(ellipse at 95% 0%,#155e7599,transparent 65%),linear-gradient(120deg,#11172b,#242654)}
 .habari-ai-guide-hero[data-ai-workflow="daily"],.habari-ai-guide-hero[data-ai-workflow="business"],.habari-ai-guide-hero[data-ai-workflow="study"]{background:radial-gradient(ellipse at 95% 0%,#04785788,transparent 65%),linear-gradient(120deg,#122439,#172e3d)}
-@media(max-width:640px){.habari-site header.sticky{backdrop-filter:none;background:#fff}.habari-site .backdrop-blur-xl{backdrop-filter:none}}
+@media(max-width:640px){.habari-site header.sticky{backdrop-filter:none}.habari-site .backdrop-blur-xl{backdrop-filter:none}}
 
 /* The homepage uses the selected palette; tool-specific semantic colors stay intact. */
 .habari-home-hero {
@@ -180,4 +180,164 @@
 }
 .habari-site :is(a,button,input,select,textarea):focus-visible {
   --tw-ring-color: var(--habari-accent);
+}
+
+/* Shared page surfaces use the chosen site palette. Functional controls and
+   state colors inside a utility are intentionally not recolored. */
+.habari-accent-text { color: var(--habari-accent); }
+.habari-wash { background-color: var(--habari-wash); }
+.habari-border { border-color: var(--habari-line); }
+.habari-hover-wash:hover { background-color: var(--habari-wash); }
+.habari-primary-action { color: #fff; background-color: var(--habari-accent); }
+.habari-primary-action:hover { color: #fff; background-color: var(--habari-deep); }
+.habari-directory { background: transparent; min-width: 0; overflow-wrap: anywhere; }
+.habari-directory :is(section,article,aside,li,div) { min-width: 0; }
+.habari-content-page, .habari-guide-page { min-width: 0; overflow-wrap: anywhere; }
+.habari-content-page :is(section,article,aside,li) { min-width: 0; }
+.habari-surface, .habari-directory-card, .habari-card {
+  background-color: white;
+  border-color: #e1e7ee;
+  box-shadow: 0 3px 12px rgb(30 41 59 / .04);
+}
+.habari-directory-card, .habari-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  transition: border-color 180ms, box-shadow 180ms;
+}
+.habari-directory-card:hover, .habari-directory-card:focus-visible, .habari-card:hover {
+  border-color: var(--habari-accent);
+  box-shadow: 0 8px 26px rgb(30 41 59 / .08);
+}
+.habari-directory [aria-selected="true"],
+.habari-directory [aria-pressed="true"],
+.habari-directory [aria-current="true"] {
+  border-color: var(--habari-accent);
+  box-shadow: inset 0 0 0 1px var(--habari-accent);
+}
+.habari-directory [aria-selected="true"]:not(.habari-primary-action),
+.habari-directory [aria-pressed="true"]:not(.habari-primary-action),
+.habari-directory [aria-current="true"] {
+  background-color: var(--habari-wash);
+  color: var(--habari-deep);
+}
+.habari-directory :is([role="tab"],button[aria-pressed],a[aria-current]) { min-height: 44px; }
+.habari-directory input[type="search"] {
+  min-height: 48px;
+  border-color: #94a3b8;
+}
+.habari-directory input[type="search"]:focus {
+  border-color: var(--habari-accent);
+  box-shadow: 0 0 0 3px var(--habari-line);
+}
+.habari-directory-hero, .habari-page-header {
+  margin: 1rem auto 0;
+  max-width: min(80rem,calc(100% - 2rem));
+  border-radius: 1.75rem;
+  border: 1px solid var(--habari-line);
+}
+.habari-masthead, .habari-ai-guide-hero[data-ai-workflow] {
+  background-color: var(--habari-ink);
+  background-image: radial-gradient(ellipse at 92% 0%, color-mix(in srgb,var(--habari-accent) 58%,transparent),transparent 68%),
+    linear-gradient(125deg,#111827,var(--habari-ink));
+}
+.habari-tool-hero {
+  background: radial-gradient(ellipse at 92% -15%, var(--habari-wash), transparent 65%),
+    linear-gradient(115deg,#fff 0%,#f8fafc 62%,var(--tool-wash) 100%);
+  border-color: var(--habari-line);
+}
+.habari-workspace {
+  border-color: var(--habari-line);
+  box-shadow: 0 20px 55px rgb(30 41 59 / .075),0 2px 5px rgb(30 41 59 / .04);
+}
+.habari-paper { border-color: #e1e7ee; }
+.habari-guide-page > section:not([class*="bg-"]) {
+  border-color: #e1e7ee;
+}
+.habari-reading-paper {
+  overflow-wrap: anywhere;
+  line-height: 1.9;
+}
+.habari-reading-paper p { max-width: 74ch; }
+.habari-reading-paper h2 { letter-spacing: -.025em; }
+.habari-reading-paper nav { line-height: 1.6; }
+.habari-content-page .habari-reading-paper a,
+.habari-content-page .habari-card a:not(.habari-primary-action):not([class*="text-white"]),
+.habari-content-page a[class*="text-indigo-700"]:not(.habari-masthead *):not([class*="bg-indigo-"]),
+.habari-guide-page > nav a[class*="text-indigo-700"],
+.habari-related-link:hover {
+  color: var(--habari-accent);
+}
+.habari-content-page :is(a,button)[class*="bg-primary-700"],
+.habari-content-page :is(a,button)[class*="bg-indigo-700"] {
+  background-color: var(--habari-accent);
+  color: #fff;
+}
+.habari-content-page :is(a,button)[class*="bg-primary-700"]:hover,
+.habari-content-page :is(a,button)[class*="bg-indigo-700"]:hover {
+  background-color: var(--habari-deep);
+}
+.habari-related-link:hover { border-color: var(--habari-accent); background: var(--habari-wash); }
+.habari-content-page > article.habari-reading-paper { width: calc(100% - 2rem); }
+@media (min-width: 640px) {
+  .habari-directory-hero, .habari-page-header { margin-top: 1.5rem; max-width: min(80rem,calc(100% - 3rem)); }
+}
+@media (max-width: 359px) {
+  .habari-directory [aria-label="Browse directories"] [role="tab"] { padding-inline: .75rem; }
+  .habari-directory-card { padding: 1rem; }
+  .habari-directory [aria-label="Filter tools by category"] button { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+}
+@media print {
+  .habari-card, .habari-directory-card, .habari-reading-paper { box-shadow: none; }
+}
+
+/* Full-page palettes: strong, opaque canvas colors and themed chrome. White or
+   semantic-colored interactive controls remain distinguishable from the canvas. */
+.habari-site, .habari-site .habari-page-canvas {
+  background: var(--habari-canvas);
+  color: #0f172a;
+}
+.habari-site .habari-global-header {
+  background: var(--habari-deep);
+  color: white;
+  border-color: var(--habari-accent);
+}
+.habari-site .habari-global-header :is(a,button):focus-visible {
+  --tw-ring-color: #fff;
+  --tw-ring-offset-color: var(--habari-deep);
+}
+.habari-site .habari-global-footer {
+  background-color: var(--habari-ink);
+  background-image: linear-gradient(130deg,var(--habari-ink),var(--habari-deep));
+}
+.habari-home-hero {
+  background: radial-gradient(ellipse at 94% 0%,var(--habari-canvas),transparent 65%),
+    linear-gradient(125deg,var(--habari-surface),var(--habari-wash));
+}
+.habari-masthead, .habari-ai-guide-hero[data-ai-workflow] {
+  background-color: var(--habari-deep);
+  background-image: linear-gradient(125deg,var(--habari-ink),var(--habari-deep));
+}
+.habari-tool-hero {
+  background: radial-gradient(ellipse at 92% -15%,var(--habari-canvas),transparent 66%),
+    linear-gradient(115deg,var(--habari-surface),var(--habari-wash));
+}
+.habari-home-tile, .habari-paper, .habari-workspace,
+.habari-card, .habari-directory-card, .habari-surface,
+.habari-guide-page > section:not([class*="bg-"]) {
+  background-color: var(--habari-surface);
+  border-color: var(--habari-line);
+}
+/* Apply to decorative/content panels but never to game cells, quiz feedback,
+   uploaded previews, printable documents, or widget controls. */
+.habari-content-page :is(section,article,aside,li,div)[class~="bg-white"],
+.habari-directory :is(section,article,aside,li,div)[class~="bg-white"] {
+  background-color: var(--habari-surface);
+}
+.habari-directory, .habari-content-page, .habari-guide-page {
+  background-color: transparent;
+}
+@media print {
+  .habari-site, .habari-site .habari-page-canvas, .habari-workspace, .habari-paper {
+    background: #fff !important;
+  }
 }

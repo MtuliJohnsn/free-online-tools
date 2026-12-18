@@ -47,15 +47,15 @@ export function Header({ color, onCycleColor }: { color: SiteColor; onCycleColor
     return()=>window.removeEventListener('keydown',onKey);
   },[menuOpen]);
   return (
-    <header className={`sticky top-0 z-40 border-b border-slate-200 bg-white/95 text-slate-900 backdrop-blur-xl transition-shadow ${scrolled ? 'shadow-md shadow-slate-900/5' : ''}`}>
+    <header className={`habari-global-header sticky top-0 z-40 border-b border-white/20 bg-[var(--habari-deep)] text-white transition-shadow ${scrolled ? 'shadow-md shadow-slate-900/5' : ''}`}>
       <div className="mx-auto flex min-h-[72px] max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:gap-3 sm:px-6">
-        <div className="shrink-0 text-slate-950"><Logo /></div>
+        <div className="shrink-0 text-white"><Logo /></div>
         <nav aria-label="Main navigation" className="hidden min-w-0 xl:block">
           <ul className="flex items-center gap-0.5">
             {NAV_ITEMS.map((item) => (
               <li key={item.to}>
                 <Link to={item.to} aria-current={isActive(pathname, item.to,search) ? 'page' : undefined}
-                  className={`rounded-lg px-2 py-2.5 text-[13px] font-semibold whitespace-nowrap transition-colors ${isActive(pathname,item.to,search) ? 'bg-[var(--habari-wash)] text-[var(--habari-deep)]' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-950'}`}>
+                  className={`rounded-lg px-2 py-2.5 text-[13px] font-semibold whitespace-nowrap transition-colors ${isActive(pathname,item.to,search) ? 'bg-white text-[var(--habari-deep)]' : 'text-white hover:bg-white/10'}`}>
                   {item.label}
                 </Link>
               </li>
@@ -64,26 +64,26 @@ export function Header({ color, onCycleColor }: { color: SiteColor; onCycleColor
         </nav>
         <div className="flex shrink-0 items-center gap-2">
           <button type="button" data-testid="color-cycle" aria-label="Change website color" title={color.name + ' · next: ' + nextSiteColor(color.id).name} onClick={onCycleColor}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--habari-line)] bg-[var(--habari-wash)] text-[var(--habari-accent)] hover:border-[var(--habari-accent)] focus-visible:ring-[var(--habari-accent)]">
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/50 bg-white text-[var(--habari-deep)] hover:bg-[var(--habari-wash)]">
             <Palette className="h-5 w-5" aria-hidden="true"/>
           </button>
           <span role="status" className="sr-only" data-testid="current-site-color">Current color: {color.name}</span>
-          <Link to="/contact" className="hidden min-h-11 items-center gap-1 rounded-xl bg-[var(--habari-accent)] px-3 py-2.5 text-[13px] font-bold text-white hover:bg-[var(--habari-deep)] xl:inline-flex whitespace-nowrap">
+          <Link to="/contact" className="hidden min-h-11 items-center gap-1 rounded-xl bg-white px-3 py-2.5 text-[13px] font-bold text-[var(--habari-deep)] hover:bg-[var(--habari-wash)] xl:inline-flex whitespace-nowrap">
             Contact <ArrowRight className="h-4 w-4" aria-hidden="true"/>
           </Link>
-          <button ref={toggleRef} type="button" className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-800 hover:bg-slate-100 xl:hidden"
+          <button ref={toggleRef} type="button" className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/40 bg-white/10 text-white hover:bg-white/20 xl:hidden"
             aria-expanded={menuOpen} aria-controls="mobile-nav" aria-label={menuOpen ? 'Close menu' : 'Open menu'} onClick={() => setMenuOpen((open) => !open)}>
             {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
           </button>
         </div>
       </div>
       {menuOpen ? (
-        <nav id="mobile-nav" aria-label="Mobile navigation" className="max-h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain border-t border-slate-200 bg-white px-4 py-3 xl:hidden">
+        <nav id="mobile-nav" aria-label="Mobile navigation" className="max-h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain border-t border-white/20 bg-[var(--habari-deep)] px-4 py-3 xl:hidden">
           <ul className="mx-auto flex max-w-7xl flex-col gap-1">
             {[...NAV_ITEMS, { to: '/contact', label: 'Contact us' }].map((item) => (
               <li key={item.to}>
                 <Link to={item.to} aria-current={isActive(pathname,item.to,search) ? 'page' : undefined} onClick={() => setMenuOpen(false)}
-                  className={`block rounded-xl px-4 py-3 text-base font-medium ${isActive(pathname,item.to,search) ? 'bg-[var(--habari-wash)] text-[var(--habari-deep)]' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-950'}`}>
+                  className={`block rounded-xl px-4 py-3 text-base font-medium ${isActive(pathname,item.to,search) ? 'bg-white text-[var(--habari-deep)]' : 'text-white hover:bg-white/10'}`}>
                   {item.label}
                 </Link>
               </li>

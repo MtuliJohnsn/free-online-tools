@@ -100,9 +100,9 @@ const TOOLS: ToolDefinition[] = [
   },
   {
     slug: "trail-garden",
-    name: "Trail Garden",
-    summary: "Steer a growing garden trail to collect golden orbs while avoiding walls and yourself.",
-    description: "Steer a growing garden trail to collect golden orbs while avoiding walls and yourself.",
+    name: "HABARI Snake (Trail Garden)",
+    summary: "Steer a growing snake to collect golden orbs while avoiding walls and yourself. Four difficulty levels, swipe controls and local best scores.",
+    description: "Steer a growing snake to collect golden orbs while avoiding walls and yourself. Four difficulty levels, swipe controls and local best scores.",
     category: "productivity",
     icon: Leaf,
     keywords: ["snake","arcade","trail","garden","orbs"],

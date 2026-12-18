@@ -89,6 +89,37 @@ try {
  const mineSet=games.makeMines(0);assert.equal(mineSet.size,10);assert.ok(![0,...games.nearby(0,8)].some(x=>mineSet.has(x)));assert.ok(games.revealMines(mineSet,new Set(),new Set(),0).has(0));
  const chased=games.chaseMove(games.initialChase(),'right');assert.equal(chased.player,1);assert.equal(chased.steps,1);assert.equal(games.chaseMove(chased,'up'),chased);
  const trail=games.trailMove(games.initialTrail(),'left');assert.equal(trail.direction,'right');assert.equal(trail.body[0],103);
+ // HABARI Snake retains the legacy medium curve and independently validates
+ // four levels, scoring, local persistence data and gesture interpretation.
+ const levels=['easy','medium','hard','expert'];
+ assert.deepEqual(Object.keys(games.TRAIL_LEVELS),levels);
+ assert.deepEqual(levels.map(level=>games.trailDelay(level,0)),[320,245,180,125]);
+ assert.equal(games.trailDelay('medium',3),221);
+ for(const level of levels){
+  assert.ok(games.trailDelay(level,10)<games.trailDelay(level,0),level);
+  assert.equal(games.trailDelay(level,193),games.TRAIL_LEVELS[level].minimum);
+ }
+ assert.equal(games.trailSwipe(5,5),undefined);
+ assert.equal(games.trailSwipe(35,8),'right');
+ assert.equal(games.trailSwipe(-35,8),'left');
+ assert.equal(games.trailSwipe(5,-35),'up');
+ assert.equal(games.trailSwipe(5,35),'down');
+ assert.equal(games.trailSwipe(NaN,35),undefined);
+ const emptyBest=games.readTrailScores(null);
+ assert.deepEqual(emptyBest,{easy:0,medium:0,hard:0,expert:0});
+ assert.deepEqual(games.readTrailScores('invalid'),emptyBest);
+ assert.deepEqual(games.readTrailScores('{"easy":3,"medium":-1,"hard":194,"expert":"7","other":22}'),{easy:3,medium:0,hard:0,expert:0});
+ const bestEasy=games.recordTrailScore(emptyBest,'easy',4);
+ assert.deepEqual(bestEasy,{easy:4,medium:0,hard:0,expert:0});
+ assert.equal(games.recordTrailScore(bestEasy,'easy',2),bestEasy);
+ assert.equal(games.recordTrailScore(bestEasy,'hard',194),bestEasy);
+ assert.deepEqual(games.readTrailScores(JSON.stringify(games.recordTrailScore(bestEasy,'expert',7))),{easy:4,medium:0,hard:0,expert:7});
+ let round=games.initialTrail();for(let i=0;i<7;i++)round=games.trailMove(round,'right');
+ assert.equal(round.score,1);assert.equal(round.body.length,4);assert.equal(round.body[0],109);assert.ok(!round.body.includes(round.fruit));
+ const collision=games.trailMove({body:[13,12,11],direction:'right',fruit:30,score:0,over:false,won:false},'right');
+ assert.equal(collision.over,true);
+ console.log('HABARI Snake: four speed curves, swipe directions, safe best-score parsing, growth, reversal and wall collision passed');
+
  assert.deepEqual(extras.choiceList(' Apple \\nApple\\nPear'.replaceAll('\\n','\n')),['Apple','Pear']);
  assert.equal(extras.workMinutes('22:00','06:00',30),450);assert.equal(extras.workMinutes('09:00','17:00',30),450);assert.equal(extras.workMinutes('09:00','09:00',1),null);
  assert.equal(extras.sortLines('Banana\nApple\nCherry\nApple','asc',true,true),'Apple\nBanana\nCherry');

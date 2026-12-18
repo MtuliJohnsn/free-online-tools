@@ -16,8 +16,8 @@ function GuideLibrary() {
     description: 'Learn practical digital skills through original worked examples, source-linked explanations and exercises using HABARI’s free browser tools.',
   });
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
-      <header className="habari-masthead rounded-3xl p-6 text-white sm:p-10">
+    <div className="habari-content-page mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+      <header className="habari-masthead relative overflow-hidden rounded-3xl p-6 text-white sm:p-10">
         <div className="flex items-center gap-2 text-sm font-semibold text-cyan-200"><BookOpen aria-hidden="true" className="h-5 w-5" /> HABARI learning guides</div>
         <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-5xl">Learn by doing.</h1>
         <p className="mt-4 max-w-2xl text-base leading-7 text-slate-200">Practical digital skills you can try with our free tools. Follow an original worked example, check your results and learn what can go wrong before applying the workflow to your own data. Explore game strategies and puzzles in the same library.</p>
@@ -27,7 +27,7 @@ function GuideLibrary() {
         <h2 id="guide-library-title" className="scroll-mt-24 text-2xl font-bold text-navy-900">Step-by-step guides</h2>
         <ul className="mt-5 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {LEARNING_GUIDES.map(guide => (
-            <li key={guide.slug} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <li key={guide.slug} className="habari-card flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
               <p className="text-sm font-semibold text-indigo-700">{guide.category}</p>
               <h3 className="mt-3 text-xl font-bold text-navy-900"><Link to={'/guides/' + guide.slug} className="hover:underline">{guide.title}</Link></h3>
               <p className="mt-3 flex-1 leading-7 text-slate-600">{guide.description}</p>
@@ -44,7 +44,7 @@ function GuideLibrary() {
         </div>
         <div className="mt-6 grid gap-5 lg:grid-cols-2">
           {GAME_GUIDES.map(game => (
-            <article key={game.slug} id={'game-guide-' + game.slug} className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+            <article key={game.slug} id={'game-guide-' + game.slug} className="habari-card scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
               <p className="text-sm font-semibold text-indigo-700">{game.group} · {game.mode}</p>
               <h3 className="mt-2 text-xl font-bold text-navy-900">{game.name}</h3>
               <p className="mt-3 leading-7 text-slate-700">{game.strategy}</p>
@@ -66,17 +66,17 @@ function GuideLibrary() {
 function GuideArticle({ guide }: { guide: LearningGuide }) {
   useDocumentMeta({ title: guide.title, description: guide.description });
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
-      <header className="habari-masthead rounded-3xl p-6 text-white sm:p-10">
+    <div className="habari-content-page mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+      <header className="habari-masthead relative overflow-hidden rounded-3xl p-6 text-white sm:p-10">
         <nav aria-label="Guide breadcrumb" className="text-sm text-indigo-100"><Link to="/guides" className="underline">Learning guides</Link><span aria-hidden="true"> / </span>{guide.category}</nav>
         <h1 className="mt-4 max-w-4xl text-3xl font-extrabold tracking-tight sm:text-5xl">{guide.title}</h1>
         <p className="mt-3 max-w-3xl leading-7 text-slate-200">{guide.description}</p>
         <p className="mt-5 text-sm text-indigo-100">By <Link to="/about" className="font-semibold underline">HABARI Editorial Team</Link> · About {Math.ceil(wordCount(guide) / 220)} min read · Documentation consulted December 17, 2026</p>
       </header>
       <div className="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_17rem]">
-        <article className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 leading-8 text-slate-700 sm:p-8">
+        <article className="habari-reading-paper habari-paper min-w-0 rounded-3xl p-5 leading-8 text-slate-700 sm:p-9">
           <p className="text-lg leading-8 text-slate-800">{guide.intro}</p>
-          <nav aria-label="Article contents" className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+          <nav aria-label="Article contents" className="habari-wash habari-border mt-6 rounded-xl border p-4 sm:p-5">
             <h2 className="text-lg font-bold text-navy-900">In this guide</h2>
             <ol className="mt-2 list-decimal space-y-1 pl-5">{guide.sections.map((section, index) => <li key={section.heading}><a className="text-indigo-700 underline underline-offset-2" href={'#' + anchor(index)}>{section.heading}</a></li>)}</ol>
           </nav>
@@ -92,7 +92,7 @@ function GuideArticle({ guide }: { guide: LearningGuide }) {
             <p className="mt-5 text-sm leading-6 text-slate-600">Prepared by the HABARI Editorial Team. Examples are for practice and have not been presented as personal experience or measured performance. To suggest a correction, <Link to="/contact" className="text-indigo-700 underline">contact HABARI</Link> with this guide’s title and the relevant detail.</p>
           </section>
         </article>
-        <aside className="space-y-5 lg:sticky lg:top-24">
+        <aside className="space-y-5">
           <section className="rounded-2xl border border-slate-200 bg-white p-5">
             <h2 className="text-lg font-bold text-navy-900">Try the free tools</h2>
             <ul className="mt-2 space-y-2">{guide.tools.map(([slug, label]) => <li key={slug}><Link to={'/tools/' + slug} className="block min-h-11 rounded-xl border border-slate-200 px-3 py-3 text-sm font-semibold text-indigo-700 hover:border-indigo-400 hover:bg-indigo-50">{label}</Link></li>)}</ul>

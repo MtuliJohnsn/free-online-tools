@@ -11,10 +11,10 @@ export function PrivacyPage() {
   });
 
   return (
-    <div>
+    <div className="habari-content-page">
       <PageHeader eyebrow="Legal" title="Privacy Policy" description={`Last updated: ${LAST_UPDATED}`} />
 
-      <article className="mx-auto max-w-3xl space-y-10 px-4 py-16 text-base leading-relaxed text-slate-700 sm:px-6">
+      <article className="habari-reading-paper habari-paper mx-auto my-8 max-w-3xl space-y-10 rounded-3xl p-5 text-base leading-8 text-slate-700 sm:my-12 sm:p-10">
         <section className="space-y-4">
           <h2 className="text-2xl font-bold text-navy-900">Summary</h2>
           <p>

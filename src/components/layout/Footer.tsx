@@ -23,7 +23,7 @@ const linkClass = 'text-sm text-slate-300 transition-colors hover:text-white';
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-white/[0.07] bg-[var(--habari-ink)] text-white">
+    <footer className="habari-global-footer relative overflow-hidden border-t border-white/[0.15] bg-[var(--habari-ink)] text-white">
       <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-32 h-80 w-80 rounded-full bg-white/[0.05] blur-3xl" />
       <div className="relative mx-auto max-w-7xl px-4 pt-10 sm:px-6">
         <div className="flex flex-col gap-5 rounded-3xl border border-white/15 bg-white/[0.075] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
@@ -36,7 +36,7 @@ export function Footer() {
           <div className="text-white">
             <Logo />
           </div>
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-200">
             Free browser tools, games and practical guides.
           </p>
         </div>
@@ -76,7 +76,7 @@ export function Footer() {
       </div>
 
       <div className="relative border-t border-white/[0.07]">
-        <p className="mx-auto max-w-7xl px-4 py-6 text-center text-xs tracking-wide text-slate-400 sm:px-6">
+        <p className="mx-auto max-w-7xl px-4 py-6 text-center text-xs tracking-wide text-slate-200 sm:px-6">
           © 2026 HABARI. All rights reserved.
         </p>
       </div>
