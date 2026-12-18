@@ -3,6 +3,7 @@ import { readFileSync,writeFileSync,mkdtempSync,rmSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import ts from 'typescript';
+import { checkAdaptiveMath } from './check-math-challenge.mjs';
 import QRCode from 'qrcode';
 import { PDFDocument } from 'pdf-lib';
 // Transpile the same pure functions used by the client. Keep temporary
@@ -27,6 +28,8 @@ try {
  compile('src/lib/boardGames.ts','boardGames.mjs');
  compile('src/lib/extraFreeTools.ts','extraFreeTools.mjs');
  compile('src/lib/timezone.ts','timezone.mjs');
+ compile('src/lib/mathChallenge.ts','mathChallenge.mjs');
+ checkAdaptiveMath(await import(pathToFileURL(resolve(temp,'mathChallenge.mjs')).href));
  const clock=await import(pathToFileURL(resolve(temp,'timezone.mjs')).href);
  const moment=Date.UTC(2026,0,1,18,30,45);
  const dar=clock.getClockSnapshot(moment,'Africa/Dar_es_Salaam','24');
@@ -282,6 +285,8 @@ try {
  assert.equal(z.timerLabel(1500),'25:00');
  assert.equal(z.timerLabel(9),'00:09');
  assert.deepEqual(z.parseDeck('A | B\nC | D').cards,[{front:'A',back:'B'},{front:'C',back:'D'}]);
+ assert.deepEqual(z.parseDeck('').cards,[]);
+ assert.match(z.parseDeck('').error,/at least one card/);
  assert.match(z.parseDeck('invalid').error,/Line 1/);
  assert.match(z.parseDeck('Q |').error,/answer/);
  assert.equal(z.parseDeck(z.SAMPLE_DECK).cards.length,4);

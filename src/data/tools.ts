@@ -411,11 +411,11 @@ const TOOLS: ToolDefinition[] = [
   {
     slug: 'math-practice',
     name: "Math Practice Quiz",
-    summary: "Practice addition, subtraction, multiplication and division in ten-question rounds with immediate feedback.",
-    description: "Practice addition, subtraction, multiplication and division in ten-question rounds with immediate feedback. Includes a worked example and instructions.",
+    summary: "Work through seven adaptive math levels, from arithmetic and fractions to algebra, geometry, probability and calculus. Pass five of ten questions to unlock the next challenge.",
+    description: "Work through seven adaptive math levels, from arithmetic and fractions to algebra, geometry, probability and calculus. Pass five of ten questions to unlock the next challenge. Includes a worked example and instructions.",
     category: 'productivity',
     icon: BrainCircuit,
-    keywords: ["math","arithmetic","quiz","multiplication","division","addition","subtraction","practice","school"],
+    keywords: ["math","arithmetic","quiz","multiplication","division","addition","subtraction","practice","school","algebra","geometry","trigonometry","calculus","probability","adaptive challenge"],
     component: registerTool('math-practice', () => import('@/pages/tools/EverydayTools').then(m => ({ default: m.MathPractice }))),
   },
   {
@@ -431,7 +431,7 @@ const TOOLS: ToolDefinition[] = [
   {
     slug: 'flashcard-study',
     name: "Flashcard Study Tool",
-    summary: "Build visual flashcard decks, use sample vocabulary cards, shuffle and revisit missed answers, and optionally save locally.",
+    summary: "Start with an empty deck, create your own flashcards, optionally load samples, shuffle and revisit missed answers, and save locally.",
     description: "Create your own study cards, reveal answers, revisit missed cards and optionally save your deck in this browser. Includes a worked example and instructions.",
     category: 'productivity',
     icon: BrainCircuit,

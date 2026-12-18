@@ -88,7 +88,7 @@ function initialDeck(): string {
     const saved = window.localStorage.getItem(DECK_KEY);
     if (saved && !parseDeck(saved).error) return saved;
   } catch { /* Local storage may be unavailable. */ }
-  return SAMPLE_DECK;
+  return '';
 }
 
 export function FlashcardStudy() {
@@ -138,7 +138,7 @@ export function FlashcardStudy() {
     {!reviewing?<div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,.95fr)]">
       <div className="min-w-0 space-y-4">
         <div className="habari-study-ink relative overflow-hidden rounded-[1.6rem] p-5 text-white sm:p-6">
-          <div className="relative flex items-center gap-4"><span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/20 bg-white/10 text-indigo-100"><Layers size={24} aria-hidden="true"/></span><div><h2 className="text-2xl font-bold tracking-tight">Build your study deck</h2><p className="mt-1 text-sm leading-6 text-indigo-100">Make your own question-and-answer cards or start with a ready-made deck.</p></div></div>
+          <div className="relative flex items-center gap-4"><span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/20 bg-white/10 text-indigo-100"><Layers size={24} aria-hidden="true"/></span><div><h2 className="text-2xl font-bold tracking-tight">Build your study deck</h2><p className="mt-1 text-sm leading-6 text-indigo-100">Your deck starts empty. Add your own cards or explicitly load a ready-made deck.</p></div></div>
           <div className="relative mt-5 flex flex-wrap gap-2"><button type="button" className="min-h-10 rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-sm font-semibold text-white hover:bg-white/20" onClick={()=>loadDeck(SAMPLE_DECK,'Sample deck loaded.')}>Load sample</button><button type="button" className="min-h-10 rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-sm font-semibold text-white hover:bg-white/20" onClick={()=>loadDeck(VOCABULARY_SAMPLE_DECK,'Vocabulary deck loaded.')}>Load vocabulary deck (12)</button></div>
         </div>
         <div className="rounded-[1.6rem] border border-slate-200 bg-white p-4 sm:p-6">
@@ -158,7 +158,7 @@ export function FlashcardStudy() {
           {parsed.cards.map((card,i)=><div key={i} className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-3">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-sm font-bold tabular-nums text-indigo-800">{i+1}</span><div className="min-w-0 flex-1"><p className="break-words text-sm font-bold text-slate-900">{card.front}</p><p className="mt-1 break-words text-sm leading-5 text-slate-600">{card.back}</p></div><button type="button" aria-label={'Remove card '+(i+1)} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-500 hover:bg-rose-50 hover:text-rose-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-700" onClick={()=>remove(i)}><Trash2 size={16} aria-hidden="true"/></button>
           </div>)}
-          {!parsed.cards.length&&<div className="rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center"><BookOpen size={26} className="mx-auto text-indigo-500" aria-hidden="true"/><p className="mt-3 font-semibold text-slate-800">No cards ready</p><p className="mt-1 text-sm leading-6 text-slate-600">Add a question and answer or load a sample deck.</p></div>}
+          {!parsed.cards.length&&<div className="rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center"><BookOpen size={26} className="mx-auto text-indigo-500" aria-hidden="true"/><p className="mt-3 font-semibold text-slate-800">Your deck is empty</p><p className="mt-1 text-sm leading-6 text-slate-600">Add your first question and answer to start studying.</p></div>}
         </div>
         <label className="mt-5 flex items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 text-sm font-semibold text-slate-800"><input type="checkbox" checked={shuffleCards} onChange={e=>setShuffleCards(e.target.checked)} className="h-4 w-4 accent-indigo-700"/><Shuffle size={16} className="text-indigo-700" aria-hidden="true"/>Shuffle cards before studying</label>
         <button type="button" className={primary+' mt-3 inline-flex w-full items-center justify-center gap-2'} disabled={!!parsed.error} onClick={start}>Start studying <ArrowRight size={18} aria-hidden="true"/></button>
