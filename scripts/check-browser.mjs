@@ -63,6 +63,37 @@ try {
  console.log('Browser page render checks passed:',checked.length,'page/viewport combinations;',utilities.length,'utilities and',aiRoutes.length,'AI guides at mobile and desktop widths');
  // Reject mobile page-wide overflow and inspect the named routes.
  assert.deepEqual(overflow,[],'Mobile viewport overflow; inspect named routes');
+ // Check the dedicated games navigation and reciprocal guide links at both viewport sizes.
+ for(const context of [desktop,mobile]){
+  const gamePage=await context.newPage();
+  await gamePage.goto(BASE);
+  if(context===mobile)await gamePage.getByRole('button',{name:'Open menu'}).click();
+  const nav=gamePage.getByRole('navigation',{name:context===mobile?'Mobile navigation':'Main navigation'});
+  await nav.getByRole('link',{name:'Free Games',exact:true}).click();
+  await gamePage.waitForURL(BASE+'/games');
+  await gamePage.getByRole('heading',{name:'Free Online Games',level:1}).waitFor();
+  assert.equal(await gamePage.locator('[data-game-card]').count(),10);
+  await gamePage.locator('[data-game-card="chess"]').getByRole('link',{name:'Play Chess',exact:true}).click();
+  await gamePage.waitForURL(BASE+'/tools/chess');
+  await gamePage.getByTestId('habari-interactive-tool').waitFor();
+  await gamePage.getByRole('navigation',{name:'Breadcrumb'}).getByRole('link',{name:'Free Games',exact:true}).click();
+  await gamePage.waitForURL(BASE+'/games');
+  await gamePage.getByRole('link',{name:'Game strategies and guides',exact:true}).click();
+  await gamePage.waitForURL(BASE+'/guides#game-guides');
+  await gamePage.locator('#game-guides').waitFor({state:'visible'});
+  assert.equal(await gamePage.locator('article[id^="game-guide-"]').count(),10);
+  const chess=gamePage.locator('#game-guide-chess');
+  await chess.getByText('Check your reasoning',{exact:true}).click();
+  assert.equal(await chess.locator('details').getAttribute('open'),'');
+  await chess.getByRole('link',{name:'Full instructions',exact:true}).click();
+  await gamePage.waitForURL(BASE+'/tools/chess#tool-guide-title');
+  await gamePage.locator('#tool-guide-title').waitFor();
+  await gamePage.goto(BASE+'/tools?workflow=games');
+  await gamePage.locator('main a[href="/tools/random-number-generator"]').first().waitFor();
+  await gamePage.locator('main a[href="/tools/choice-wheel"]').first().waitFor();
+  await gamePage.close();
+ }
+ console.log('Dedicated Games navigation, all ten strategy exercises, game instructions and legacy collection passed on desktop and mobile');
  const page=await desktop.newPage();
  const runtimeErrors=[];
  page.on('pageerror',e=>runtimeErrors.push(e.message));
