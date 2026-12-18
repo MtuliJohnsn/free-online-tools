@@ -46,3 +46,15 @@ jobs:
 
       - name: Desktop and mobile utility smoke tests
         run: node scripts/check-browser.mjs
+
+      - name: Check external reference availability (advisory)
+        timeout-minutes: 4
+        run: node scripts/check-reference-links.mjs --network
+
+      - name: Upload editorial QA screenshots and reference report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: habari-editorial-qa
+          path: artifacts/editorial/
+          if-no-files-found: warn
