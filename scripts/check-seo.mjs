@@ -66,6 +66,14 @@ for(const slug of reviewedGuideSlugs){
  assert.match(html,/Copy exercise/,path);
 }
 assert.match(readFileSync('dist/tools/qr-code-generator.html','utf8'),/company or personal name/i);
+const liveClockHtml=readFileSync('dist/tools/live-digital-clock.html','utf8');
+assert.match(liveClockHtml,/Live Digital &amp; Analog World Clock/);
+assert.match(liveClockHtml,/Dar es Salaam/);
+assert.match(liveClockHtml,/Kathmandu/);
+assert.match(liveClockHtml,/daylight/i);
+assert.ok(liveClockHtml.includes('href="/tools/world-time-converter"'),'Live clock should link to the date-specific converter');
+assert.equal(Object.keys(routes).filter(path=>path==='/tools/live-digital-clock').length,1,'Preserve the live clock canonical URL');
+
 assert.match(readFileSync('dist/robots.txt','utf8'),/Sitemap: https:\/\/habari\.uk\/sitemap\.xml/);
 // Learning guides have actual, independently written paragraphs, source links, valid tool
 // targets and a lightweight index matching the manuscript. Word count is an editorial
@@ -153,6 +161,29 @@ const utilitySlugs=workflows.flatMap(group=>group.slugs);
 const catalogUtilities=[...tools.matchAll(/\bslug:\s*['"]([a-z0-9-]+)['"],[\s\S]*?\bcategory:\s*['"]([a-z]+)['"]/g)].filter(match=>match[2]!=='ai').map(match=>match[1]);
 assert.deepEqual([...utilitySlugs].sort(),[...catalogUtilities].sort(),'Every free utility must appear in exactly one collection');
 assert.equal(new Set(utilitySlugs).size,82);
+const gameSource=readFileSync('src/data/gameGuides.ts','utf8');
+const gameGuides=JSON.parse(gameSource.slice(gameSource.indexOf('= [')+2,gameSource.indexOf(' as const;')));
+const existingGames=workflows.find(group=>group.id==='games').slugs.filter(slug=>!['random-number-generator','choice-wheel'].includes(slug));
+assert.equal(existingGames.length,10);
+assert.deepEqual(gameGuides.map(game=>game.slug).sort(),[...existingGames].sort(),'The hub must include each existing playable game and no random-pick utilities');
+const gamesHub=readFileSync('dist/games.html','utf8');
+assert.equal((gamesHub.match(/data-game-card="/g)||[]).length,10);
+assert.match(gamesHub,/<h1[^>]*>Free Online Games<\/h1>/);
+assert.match(guideHub,/id="game-guides"/);
+for(const game of gameGuides){
+ const path='/tools/'+game.slug, section='game-guide-'+game.slug;
+ assert.ok(game.strategy.trim()&&game.exercise.trim()&&game.check.trim(),game.slug+' needs real practice content');
+ assert.ok(gamesHub.includes('href="'+path+'"'),game.slug+' missing play link');
+ assert.ok(gamesHub.includes('href="/guides#'+section+'"'),game.slug+' missing strategy link');
+ assert.ok(guideHub.includes('id="'+section+'"'),game.slug+' missing worked exercise');
+ assert.ok(guideHub.includes('href="'+path+'#tool-guide-title"'),game.slug+' missing detailed instructions link');
+ const html=readFileSync('dist'+path+'.html','utf8');
+ assert.ok(html.includes('href="/guides#'+section+'"'),game.slug+' missing guide backlink');
+ assert.ok(html.includes('href="/games"'),game.slug+' missing Games backlink');
+}
+assert.ok(gamesHub.includes('href="/tools?workflow=games"'),'Keep the original collection available');
+console.log('Games hub and practical game guides passed: ten games, ten strategy exercises and reciprocal links');
+
 for(const group of workflows){assert.ok(utilitySlugs.includes(group.bridge),group.id+' bridge');assert.ok(group.slugs.length>=3,group.id);}
 const pages=new Map(Object.keys(routes).map(path=>[path,readFileSync(path==='/'?'dist/index.html':'dist'+path+'.html','utf8')]));
 const edges=new Map(Object.keys(routes).map(path=>[path,new Set()]));

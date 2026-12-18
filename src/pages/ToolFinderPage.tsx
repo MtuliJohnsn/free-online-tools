@@ -13,7 +13,7 @@ const EXTRA_SEARCH_TERMS: Record<string, string> = {
   'age-calculator': 'birthday date of birth how old years months days anniversary',
   'percentage-calculator': 'percent discount increase decrease ratio portion share',
   'random-number-generator': 'pick choose raffle drawing random selection game number range',
-  'live-digital-clock': 'current local time today now seconds 12 hour 24 hour',
+  'live-digital-clock': 'current local world time analog digital clock city timezone time zone date UTC offset today now seconds 12 hour 24 hour comparison clocks',
   'world-time-converter': 'timezone international city meeting schedule compare clocks',
   'loan-calculator': 'borrow money monthly payment repayment interest finance loan estimate',
   'discount-calculator': 'sale price savings shopping percent off tax final cost',
@@ -77,7 +77,7 @@ function howToUse(tool: ToolDefinition) {
     case 'random-number-generator':
       return ['Set the minimum and maximum values.', 'Choose how many numbers to generate and whether repeats are allowed.', 'Generate and review the results. Random results are not predictions or guarantees.'];
     case 'live-digital-clock':
-      return ['Open the clock page.', 'Choose 12-hour or 24-hour display if available.', 'The clock follows your device time and time-zone settings.'];
+      return ['Open the clock to see synchronized digital and analog local time.', 'Search and select a city, then set the main clock or add a comparison clock.', 'Choose 12-hour or 24-hour display and check the date and UTC offset.'];
     case 'world-time-converter':
       return ['Select the starting city or time zone.', 'Choose the destination city or time zone.', 'Enter the date and time, then check the converted local times and day changes.'];
     case 'loan-calculator':

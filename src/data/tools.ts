@@ -710,12 +710,12 @@ const TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'live-digital-clock',
-    name: 'Live Digital Clock',
-    summary: 'A large digital clock that updates every second in your local time zone.',
-    description: 'Free live digital clock. See the current time and date in your time zone, updating every second, in 12 or 24-hour format.',
+    name: 'Live Digital & Analog World Clock',
+    summary: 'See synchronized digital and analog clocks in your local time zone or any supported city, with optional comparison clocks.',
+    description: 'Free digital and analog world clock with searchable time zones, live seconds, date, UTC offset, 12/24-hour formats and comparison clocks.',
     category: 'datetime',
     icon: Clock,
-    keywords: ['clock', 'time', 'digital', 'now', 'live'],
+    keywords: ['clock', 'time', 'digital', 'analog', 'now', 'live', 'world clock', 'time zone', 'timezone', 'city time', 'UTC', 'daylight saving'],
     component: registerTool('live-digital-clock', () => import('@/pages/tools/LiveClock').then((m) => ({ default: m.LiveClock }))),
   },
   {

@@ -310,8 +310,8 @@ export const routeMeta: Record<string, RouteMetadata> = {
     "description": "Free random number generator. Pick random whole numbers between any minimum and maximum, with optional unique results. Includes instructions and practical tips."
   },
   "/tools/live-digital-clock": {
-    "title": "Live Digital Clock — Free Online Tool | HABARI",
-    "description": "Free live digital clock. See the current time and date in your time zone, updating every second, in 12 or 24-hour format. Includes instructions and practical tips."
+    "title": "Live Digital & Analog World Clock — Free Online Tool | HABARI",
+    "description": "Free digital and analog world clock with searchable time zones, live seconds, date, UTC offset, 12/24-hour formats and comparison clocks. Includes instructions and worked examples."
   },
   "/tools/world-time-converter": {
     "title": "World Time Converter — Free Online Tool | HABARI",
@@ -771,7 +771,7 @@ export const routeMeta: Record<string, RouteMetadata> = {
   },
   "/guides": {
     "title": "Practical Digital Skills Guides | HABARI",
-    "description": "Learn practical digital skills through original worked examples, source-linked explanations and exercises using HABARI’s free browser tools."
+    "description": "Learn practical digital skills and game strategies through original worked examples, source-linked explanations and exercises using HABARI’s free browser tools."
   },
   "/guides/qr-codes-that-scan": {
     "title": "Make a QR code that still scans after printing | HABARI",
@@ -892,5 +892,9 @@ export const routeMeta: Record<string, RouteMetadata> = {
   "/guides/compare-creative-ai-workflows-on-limited-hardware": {
     "title": "Compare creative AI workflows on limited hardware | HABARI",
     "description": "Use a fixed fictional poster brief and a repeatable device worksheet to compare online design and AI-assisted visual workflows without invented speed or hardware benchmarks."
+  },
+  "/games": {
+    "title": "Free Online Games | HABARI",
+    "description": "Play ten free browser games, including chess, Sudoku, Crystal Chase, logic puzzles and reaction games. Explore rules, strategies and practice examples."
   }
 };

@@ -479,7 +479,7 @@ const LABELS:Record<string,string> = {
   "grocery-list": "Grocery List Maker",
   "calendar-generator": "Calendar Generator",
   "date-difference-calculator": "Date Difference & Weekday Calculator",
-  "live-digital-clock": "Live Digital Clock",
+  "live-digital-clock": "Live Digital & Analog World Clock",
   "world-time-converter": "World Time Converter",
   "age-calculator": "Age Calculator",
   "unit-converter": "Unit Converter",
