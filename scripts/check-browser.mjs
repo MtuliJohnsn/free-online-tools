@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { readFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { chromium } from 'playwright';
 import ts from 'typescript';
@@ -321,6 +321,84 @@ try {
    }
  }
  console.log('Guide search, combined filters, 40 actual practice results, QR decode, 20 worksheet downloads, related links and QA screenshots passed on desktop/mobile');
+ // Review the real link list without contacting or playing third-party titles.
+ const movieNames=['Internet Archive','Tubi','Pluto TV','YouTube Free Movies','Plex','The Roku Channel','Xumo Play','Sling Freestream','Kanopy','Hoopla'];
+ for(const context of [desktop,mobile]){
+  const page=await context.newPage();
+  await page.goto(BASE+'/free-movies');
+  const cards=page.locator('[data-movie-service]');
+  await cards.first().waitFor();
+  assert.equal(await cards.count(),10);
+  assert.deepEqual(await cards.evaluateAll(nodes=>nodes.map(n=>n.getAttribute('data-movie-service'))),movieNames);
+  for(const name of movieNames){
+   const card=page.locator('[data-movie-service="'+name+'"]');
+   const destination=card.locator('[data-movie-provider]');
+   const reference=card.locator('[data-movie-source]');
+   for(const anchor of [destination,reference]){
+    assert.ok((await anchor.getAttribute('href')).startsWith('https://'));
+    assert.equal(await anchor.getAttribute('target'),'_blank');
+    assert.match(await anchor.getAttribute('rel'),/noopener/);
+   }
+   await card.getByRole('heading',{name:'Before watching'}).waitFor();
+  }
+  assert.equal(await page.locator('[data-movie-provider="Internet Archive"]').getAttribute('href'),'https://archive.org/details/prelinger');
+  assert.equal(await page.locator('main iframe, main video, main ins.adsbygoogle').count(),0);
+  await page.getByRole('button',{name:'Library card',exact:true}).focus();
+  await page.keyboard.press('Enter');
+  assert.equal(await cards.count(),2);
+  const search=page.getByRole('searchbox',{name:'Search movie services'});
+  await search.fill('kanopy');
+  assert.equal(await cards.count(),1);
+  await page.getByRole('button',{name:'Ad-supported',exact:true}).click();
+  await page.getByRole('heading',{name:'No services found'}).waitFor();
+  await page.getByRole('button',{name:'Clear search and filters'}).click();
+  assert.equal(await cards.count(),10);
+  assert.equal(await search.inputValue(),'');
+  await page.screenshot({path:'artifacts/editorial/movie-guide-'+(context===mobile?'mobile':'desktop')+'.png'});
+  await page.close();
+ }
+ // Exercise priority AI worksheets, with independent source links and real tool crosslinks.
+ const finalWorksheetSlugs=['languagetool','descript','bolt-new','quillbot','cursor','replit','microsoft-copilot','adcreative-ai'];
+ for(const context of [desktop,mobile]){
+  const page=await context.newPage();
+  for(const slug of finalWorksheetSlugs){
+   await page.goto(BASE+'/tools/'+slug);
+   const section=page.locator('[data-editorial-worksheet="'+slug+'"]');
+   await section.waitFor();
+   assert.equal(await section.locator('strong').filter({hasText:'Expected:'}).count(),3);
+   assert.equal(await section.locator('strong').filter({hasText:'How to check:'}).count(),3);
+   const target=await section.getByRole('link').getAttribute('href');
+   assert.ok(utilities.includes(target),slug+' worksheet must lead to an existing HABARI utility');
+  }
+  await page.close();
+ }
+ // Fresh, isolated mobile-width laboratory observations. No external resources are
+ // blocked or rewritten; results are local preview timing, not field Core Web Vitals.
+ const observations=[];
+ for(const path of ['/','/guides','/guides/qr-codes-that-scan','/tools/languagetool','/free-movies']){
+  const context=await browser.newContext({viewport:{width:320,height:740},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
+  const page=await context.newPage();
+  await page.goto(BASE+path,{waitUntil:'load'});
+  await page.locator('main h1').waitFor();
+  await page.keyboard.press('Tab');
+  const skip=page.getByRole('link',{name:'Skip to content',exact:true});
+  assert.ok(await skip.evaluate(el=>el===document.activeElement),path+' skip link first keyboard stop');
+  await page.keyboard.press('Enter');
+  assert.equal(await page.evaluate(()=>document.activeElement?.id),'main',path+' keyboard skip target');
+  const measured=await page.evaluate(()=>{
+   const nav=performance.getEntriesByType('navigation')[0];
+   const resources=performance.getEntriesByType('resource');
+   const scripts=resources.filter(r=>r.initiatorType==='script'||r.name.endsWith('.js'));
+   return {domContentLoadedMs:Math.round(nav.domContentLoadedEventEnd),loadMs:Math.round(nav.loadEventEnd),scriptCount:scripts.length,scriptEncodedBytes:scripts.reduce((n,r)=>n+r.encodedBodySize,0),viewport:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth};
+  });
+  assert.ok(measured.scrollWidth<=measured.viewport+4,path+' narrow-mobile overflow');
+  assert.equal(await page.locator('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]').count(),0,'Ad requests must remain disabled');
+  observations.push({path,...measured});
+  await context.close();
+ }
+ writeFileSync('artifacts/editorial/mobile-preview-observations.json',JSON.stringify({scope:'320px cold-context local production preview; not live Lighthouse or field data',observations},null,2)+'\n');
+ console.log('Final editorial QA: ten providers, official gateways and source cards, desktop/mobile filters, 16 worksheet checks, keyboard skip navigation, 320px layout and disabled ad script passed');
+
 
  // Keep the legacy URL while exercising the Snake entry, four speed modes,
  // persisted level-specific scores, keyboard steering and real touch events.

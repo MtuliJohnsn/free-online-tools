@@ -1286,8 +1286,8 @@ export const REVIEWED_WORKFLOWS: Record<string, ReviewedWorkflow> = {
   },
   "adcreative-ai": {
     "title": "Compare two ad layouts against a factual product brief",
-    "checked": "December 17, 2026",
-    "context": "AdCreative.ai's documentation describes creating a brand, preparing a social creative project, setting its format, supplying text and imagery, and downloading selected results. A small fictional product is sufficient for reviewing the designs without connecting a real ad account or spending on a campaign. The purpose of the exercise is checking readability and factual accuracy before considering an ad, not measuring sales performance.",
+    "checked": "December 18, 2026",
+    "context": "AdCreative.ai’s official feature pages describe brand inputs, social ad creative generation and download credits. Use the provider’s current interface to check available format, account and export options; the exercise below is independent of particular menu labels. A small fictional product is sufficient for reviewing the designs without connecting a real ad account or spending on a campaign. The purpose of the exercise is checking readability and factual accuracy before considering an ad, not measuring sales performance.",
     "steps": [
       "Create a fictional brand brief for a reusable desk tray using only authorized assets. Specify one exact feature: it has three compartments. Set a square creative format if available. Provide the exact headline 'Three spaces. One tidy tray.' and a short neutral caption; leave pricing, discounts and customer claims out because none are verified.",
       "Generate or draft two variants, if permitted by your plan. Evaluate one with a close product view and one with a straightforward arrangement on a desk. In each preview, check that the product actually has three compartments, the headline is legible at a small size and the text makes no invented guarantee about durability or results.",
@@ -1296,16 +1296,12 @@ export const REVIEWED_WORKFLOWS: Record<string, ReviewedWorkflow> = {
     "caution": "This is a documentation-based review exercise, not a tested ad campaign or revenue projection. Generated product images can misrepresent a feature. Rights, plan limits and advertising requirements need separate verification for real use; a proposed ad must be truthful and checked against the actual product.",
     "sources": [
       {
-        "label": "AdCreative.ai: Add a brand",
-        "url": "https://help.adcreative.ai/en/articles/5713533-how-to-add-a-brand"
+        "label": "AdCreative.ai: Social media ads, brands and download credits FAQ",
+        "url": "https://www.adcreative.ai/social-media-ads"
       },
       {
-        "label": "AdCreative.ai: Create social creatives",
-        "url": "https://help.adcreative.ai/en/articles/6539834-how-to-create-social-creatives"
-      },
-      {
-        "label": "AdCreative.ai: Download generated posts",
-        "url": "https://help.adcreative.ai/en/articles/5716990-how-can-i-download-generated-posts"
+        "label": "AdCreative.ai: Ad creatives product information",
+        "url": "https://www.adcreative.ai/ad-creatives"
       }
     ],
     "exercise": {

@@ -3,7 +3,6 @@ import { ArrowUpRight, Clapperboard, Film, Search, ShieldCheck, Sparkles } from 
 import { MOVIE_SITES, type MovieSiteAccess } from '@/data/movieSites';
 import { useDocumentMeta } from '@/lib/useDocumentMeta';
 import { PageHeader } from '@/components/PageHeader';
-import { AdSlot } from '@/components/AdSlot';
 
 type Filter = 'All services' | MovieSiteAccess;
 
@@ -54,7 +53,7 @@ export function FreeMoviesPage() {
         <div className="mt-7 flex flex-wrap items-center gap-3 text-sm text-slate-600">
           <span className="inline-flex items-center gap-2 rounded-full border border-primary-200 bg-white px-3 py-1.5 font-medium">
             <ShieldCheck className="h-4 w-4 text-success-600" aria-hidden="true" />
-            Legal streaming options
+            Official providers and archive guidance
           </span>
           <span className="inline-flex items-center gap-2 rounded-full border border-primary-200 bg-white px-3 py-1.5 font-medium">
             <Sparkles className="h-4 w-4 text-primary-700" aria-hidden="true" />
@@ -71,7 +70,7 @@ export function FreeMoviesPage() {
               Great stories. More ways to watch. <span className="text-cyan-300">No subscription required.</span>
             </h2>
             <p className="mt-4 max-w-xl leading-relaxed text-slate-300">
-              Browse trusted platforms with free films and shows. Availability can vary by country and titles may rotate.
+              Explore free offerings from official providers and a historical archive. Availability and rights depend on the specific title and region.
             </p>
           </div>
           <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-indigo-900 via-slate-900 to-cyan-950 p-7 shadow-2xl">
@@ -87,7 +86,7 @@ export function FreeMoviesPage() {
             </div>
             <div className="relative mt-6 flex items-center gap-2 text-sm font-medium text-cyan-200">
               <span className="h-2 w-2 rounded-full bg-emerald-400" />
-              Curated links to official platforms
+              Provider links with access guidance
             </div>
           </div>
         </div>
@@ -101,7 +100,7 @@ export function FreeMoviesPage() {
           <li>Check whether the title is included free with ads, requires an account or participating library card, or requires a rental or subscription.</li>
           <li>For archive uploads, check the rights statement for the individual film. Age alone does not establish public-domain status.</li>
         </ol>
-        <p className="mt-4 text-slate-600">HABARI does not host movies or verify the current availability of individual titles. Avoid unofficial mirrors and unexpected download prompts.</p>
+        <p className="mt-4 text-slate-600">HABARI does not host movies or verify the current availability or licensing of individual titles. Avoid unofficial mirrors and unexpected download prompts.</p>
         <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-5 sm:p-7"><h3 className="text-xl font-bold text-navy-900">Compare access options before opening a service</h3><p className="mt-2 leading-7 text-slate-600">Match the type of access to your circumstances, then confirm the specific title, region and playback conditions on the provider’s official website. This is an editorial decision aid, not a live catalog or a guarantee that a particular film is free.</p><div className="mt-4 grid gap-4 sm:grid-cols-2"><article className="rounded-xl bg-slate-50 p-4"><h4 className="font-bold text-navy-900">Free with advertising</h4><p className="mt-2 text-sm leading-6 text-slate-700">Examples: Tubi, Pluto TV and the free section of YouTube Movies. Check that the title specifically says free, rather than showing a rental or paid subscription offer. Regional catalogs and sign-in requirements may differ.</p></article><article className="rounded-xl bg-slate-50 p-4"><h4 className="font-bold text-navy-900">Account and streaming library</h4><p className="mt-2 text-sm leading-6 text-slate-700">Example: Plex. Distinguish free streaming from any paid features or personal media library. Review current account settings and service availability instead of assuming every listed item is included.</p></article><article className="rounded-xl bg-slate-50 p-4"><h4 className="font-bold text-navy-900">Library participation</h4><p className="mt-2 text-sm leading-6 text-slate-700">Examples: Kanopy and Hoopla. Search your own library’s website for digital services, verify your membership and check title-specific borrowing rules. Do not enter your card on an unofficial mirror.</p></article><article className="rounded-xl bg-slate-50 p-4"><h4 className="font-bold text-navy-900">Archives and historical material</h4><p className="mt-2 text-sm leading-6 text-slate-700">Example: Internet Archive. Read the individual item's rights or license statement and check whether your intended use is permitted. An old release date alone does not prove public-domain status in your jurisdiction.</p></article></div><h4 className="mt-6 font-bold text-navy-900">A worked example</h4><p className="mt-2 leading-7 text-slate-700">Imagine you are looking for a documentary for a family movie night and have a public library card. First check the library’s own digital-resource listing. If its participating streaming service does not carry the film, check an official ad-supported service. Match the title and release year, check whether it is included at no cost, and look for captions or accessibility options that your household needs. Stop if the only authorized option is a rental or unavailable in your location. The goal is lawful access, not finding an unofficial copy.</p></div>
       </section>
 
@@ -132,7 +131,7 @@ export function FreeMoviesPage() {
           </div>
         </div>
 
-        <div className="mt-4 flex flex-wrap gap-2" aria-label="Filter movie services">
+        <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Filter movie services">
           {FILTERS.map((filter) => {
             const selected = activeFilter === filter;
             return (
@@ -156,7 +155,7 @@ export function FreeMoviesPage() {
             {filteredSites.map((site) => {
               const originalIndex = MOVIE_SITES.findIndex((item) => item.name === site.name);
               return (
-                <li key={site.name} className="habari-card group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+                <li key={site.name} data-movie-service={site.name} className="habari-card group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
                   <div className={`relative flex min-h-28 items-end overflow-hidden bg-gradient-to-br ${CARD_ACCENTS[originalIndex % CARD_ACCENTS.length]} p-6`}>
                     <div className="absolute -right-5 -top-8 h-36 w-36 rounded-full border-[18px] border-white/5" />
                     <div className="absolute right-6 top-5 text-white/10">
@@ -176,14 +175,24 @@ export function FreeMoviesPage() {
                         {site.access}
                       </span>
                     </div>
-                    <p className="mt-3 flex-1 leading-relaxed text-slate-600">{site.description}</p>
+                    <p className="mt-3 leading-relaxed text-slate-600">{site.description}</p>
+                    <div className="mt-4 flex-1 rounded-xl bg-slate-50 p-3 text-sm leading-6 text-slate-700">
+                      <h4 className="font-semibold text-navy-900">Before watching</h4>
+                      <p className="mt-1">{site.beforeWatching}</p>
+                    </div>
+                    <a href={site.sourceUrl} target="_blank" rel="noopener noreferrer" data-movie-source={site.name}
+                      className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-primary-700 underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+                      {site.sourceLabel}<span className="sr-only"> (opens in a new tab)</span>
+                    </a>
                     <a
                       href={site.url}
+                      data-movie-provider={site.name}
+                      aria-label={site.name === 'Internet Archive' ? 'Visit Internet Archive Prelinger collection (opens in a new tab)' : 'Visit ' + site.name + ' official website (opens in a new tab)'}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-primary-700 px-4 py-3 text-sm font-semibold text-white transition hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-200"
                     >
-                      Visit official website
+                      {site.name === 'Internet Archive' ? 'Explore the Prelinger collection' : 'Visit official website'}
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                       <span className="sr-only">(opens in a new tab)</span>
                     </a>
@@ -227,7 +236,9 @@ export function FreeMoviesPage() {
           </div>
         </div>
 
-        <AdSlot className="mt-12" />
+        <p className="mt-8 text-sm leading-6 text-slate-600">
+          Provider documentation and access notes reviewed December 18, 2026. This is a guide to finding lawful options, not a title-by-title rights audit or a playback test. If an archive item lacks clear permission, do not assume it is authorized. See the <a href="https://help.archive.org/help/rights/" target="_blank" rel="noopener noreferrer" className="font-semibold underline">Internet Archive rights guidance</a> for its own explanation.
+        </p>
       </section>
     </div>
   );

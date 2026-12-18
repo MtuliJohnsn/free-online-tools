@@ -30,19 +30,66 @@ for(const match of aiSource.matchAll(/^  (?:['"]([^'"]+)['"]|([\w-]+)): \{\s*([\
 const aiProfiles=new Set([...links.values()].flatMap(set=>[...set].filter(x=>x.startsWith('ai:'))));
 assert.equal(aiProfiles.size,100,'Every AI guide must have source references');
 assert.equal(articles.length,30,'Preserve all long-form articles');
-console.log('Reference syntax and provenance verified: '+links.size+' unique HTTPS sources across 30 articles and 100 AI profiles');
+const movieSource=readFileSync('src/data/movieSites.ts','utf8');
+const movieRecords=[...movieSource.matchAll(/name: '([^']+)',\s*url: '([^']+)',[\s\S]*?sourceUrl: '([^']+)',/g)];
+assert.equal(movieRecords.length,10,'Preserve 10 movie providers with source links');
+const movieHosts=new Set(['archive.org','help.archive.org','tubitv.com','pluto.tv','www.youtube.com','support.google.com','www.plex.tv','support.plex.tv','therokuchannel.roku.com','support.roku.com','play.xumo.com','www.sling.com','home.sling.com','www.kanopy.com','help.kanopy.com','www.hoopladigital.com']);
+for(const [,name,provider,source] of movieRecords){
+  for(const [url,kind] of [[provider,'provider'],[source,'documentation']]){
+    assert.ok(movieHosts.has(new URL(url).hostname),name+' unexpected provider host');
+    add(url,'movie:'+name+' '+kind);
+  }
+}
+add('https://help.archive.org/help/rights/','movie:Internet Archive rights');
+assert.equal(movieRecords.find(row=>row[1]==='Internet Archive')?.[2],'https://archive.org/details/prelinger');
+
+console.log('Reference syntax and source context verified: '+links.size+' unique HTTPS links across 30 articles, 100 AI profiles and 10 movie providers');
+// Never infer a broken link from HEAD alone. A normal GET can succeed on a
+// server that rejects HEAD. We report redirects without following them; review
+// the destination separately rather than treating a redirect as authorization.
+const retryStatuses=new Set([400,403,404,405,410,501]);
+async function observe(request,url){
+  const attempts=[];
+  let response;
+  try{
+    response=await request('HEAD');
+    attempts.push({method:'HEAD',status:response.status});
+    if(retryStatuses.has(response.status)){
+      await response.body?.cancel();
+      response=undefined;
+      response=await request('GET');
+      attempts.push({method:'GET',status:response.status});
+    }
+    const status=response.status;
+    let location;
+    if(status>=300&&status<400){
+      const header=response.headers?.get('location');
+      if(header){
+        try {const destination=new URL(header,url);location=destination.protocol==='https:'&&!destination.username&&!destination.password?destination.href:'non-HTTPS or credentialed destination';}
+        catch {location='invalid redirect location';}
+      }
+    }
+    await response.body?.cancel();
+    return {status,classification:status>=200&&status<300?'reachable':status>=300&&status<400?'redirect-review':[404,410].includes(status)&&attempts.at(-1).method==='GET'?'possible-missing-review':'unconfirmed-review',attempts,...(location?{location}:{})};
+  }catch(error){
+    return {status:null,classification:'unconfirmed-review',attempts,detail:error instanceof Error?error.name:'Network error'};
+  }
+}
+async function inspect(url){
+  return observe(method=>fetch(url,{method,redirect:'manual',signal:AbortSignal.timeout(4000),headers:{'User-Agent':'HABARI-Reference-Check/1.0'}}),url);
+}
+const mock=(statuses,location)=>async()=>({status:statuses.shift(),headers:{get:()=>location},body:null});
+assert.equal((await observe(mock([404,200]),'https://example.invalid')).classification,'reachable','HEAD false negative');
+const missing=await observe(mock([404,404]),'https://example.invalid');
+assert.equal(missing.classification,'possible-missing-review');
+assert.deepEqual(missing.attempts,[{method:'HEAD',status:404},{method:'GET',status:404}]);
+assert.equal((await observe(mock([403,403]),'https://example.invalid')).classification,'unconfirmed-review');
+assert.equal((await observe(mock([301],'/new'),'https://example.invalid')).location,'https://example.invalid/new');
+assert.equal((await observe(mock([301],'http://example.invalid'),'https://example.invalid')).location,'non-HTTPS or credentialed destination');
+assert.equal((await observe(async()=>{throw new Error('unavailable');},'https://example.invalid')).classification,'unconfirmed-review');
+console.log('Reference checker fixtures passed: HEAD false negatives, persistent missing response, denied access, redirects and network errors');
 if(!process.argv.includes('--network')) process.exit(0);
 const entries=[...links];const results=new Array(entries.length);let cursor=0;
-async function inspect(url){
-  const request=method=>fetch(url,{method,redirect:'manual',signal:AbortSignal.timeout(6000),headers:{'User-Agent':'HABARI-Reference-Check/1.0'}});
-  try{
-    let response=await request('HEAD');
-    if([403,405,501].includes(response.status)){await response.body?.cancel();response=await request('GET');}
-    const status=response.status;
-    await response.body?.cancel();
-    return {status,classification:status>=200&&status<300?'reachable':status>=300&&status<400?'redirect-review':[404,410].includes(status)?'possible-missing-review':'unconfirmed-review'};
-  }catch(error){return {status:null,classification:'unconfirmed-review',detail:error instanceof Error?error.name:'Network error'};}
-}
 await Promise.all(Array.from({length:12},async()=>{let i;while((i=cursor++)<entries.length){const [url,contexts]=entries[i];results[i]={url,contexts:[...contexts],...await inspect(url)};}}));
 const summary=Object.fromEntries(['reachable','redirect-review','possible-missing-review','unconfirmed-review'].map(key=>[key,results.filter(result=>result.classification===key).length]));
 mkdirSync('artifacts/editorial',{recursive:true});
