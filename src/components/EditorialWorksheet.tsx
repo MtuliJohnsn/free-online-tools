@@ -202,7 +202,7 @@ const WORKSHEETS: Record<string, Worksheet> = {
       ['Small phone preview', 'The time and room remain visible', 'Inspect the layout at phone scale rather than just the editor zoom level.'],
       ['Image treatment', 'The photo does not obscure small text', 'Check contrast and avoid adding an image solely to fill space.'],
     ],
-    explanation: 'A beautiful invitation that omits Room 2 fails the brief. Keep a simple review sheet with each fact's location, whether it is legible and any required edits. Before downloading a final asset, verify the displayed dimensions and file format. The worksheet compares layout decisions rather than claiming measured Canva performance or any particular account entitlement.',
+    explanation: 'A beautiful invitation that omits Room 2 fails the brief. Keep a simple review sheet with each fact’s location, whether it is legible and any required edits. Before downloading a final asset, verify the displayed dimensions and file format. The worksheet compares layout decisions rather than claiming measured Canva performance or any particular account entitlement.',
     question: 'If the exported design looks blurry after resizing, should I just increase compression quality?',
     answer: 'First check the actual output dimensions and source image resolution. Quality settings cannot recreate missing detail, and fine text should be inspected in the final file.',
     slug: 'image-compressor', link: 'Check output image dimensions',
