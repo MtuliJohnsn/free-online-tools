@@ -21,7 +21,13 @@ export function checkSitePreferences(prefs) {
     assert.ok(contrast(palette.accent,palette.wash)>=4.5,palette.id+' accent on light wash');
     assert.ok(contrast(palette.deep,palette.wash)>=4.5,palette.id+' deep text on wash');
     assert.ok(contrast('#ffffff',palette.ink)>=4.5,palette.id+' footer text');
+    assert.ok(contrast('#ffffff',palette.deep)>=4.5,palette.id+' header text');
+    assert.ok(contrast('#0f172a',palette.canvas)>=4.5,palette.id+' body text on page canvas');
+    assert.ok(contrast(palette.accent,palette.canvas)>=4.5,palette.id+' accent on page canvas');
+    assert.ok(contrast(palette.accent,palette.surface)>=4.5,palette.id+' accent on card surface');
   }
+  assert.equal(new Set(SITE_COLORS.map(p=>p.canvas)).size,6);
+  assert.equal(new Set(SITE_COLORS.map(p=>p.surface)).size,6);
   const isUtility=slug=>/^tool-[1-9]$/.test(slug);
   assert.deepEqual(parseRecentTools(null,isUtility),[]);
   assert.deepEqual(parseRecentTools('bad json',isUtility),[]);

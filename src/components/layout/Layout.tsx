@@ -36,6 +36,8 @@ export function Layout({ children }: { children: ReactNode }) {
     '--habari-wash': color.wash,
     '--habari-line': color.border,
     '--habari-ink': color.ink,
+    '--habari-canvas': color.canvas,
+    '--habari-surface': color.surface,
   } as CSSProperties;
 
   return (
@@ -44,7 +46,7 @@ export function Layout({ children }: { children: ReactNode }) {
         Skip to content
       </a>
       <Header color={color} onCycleColor={cycleColor}/>
-      <main id="main" tabIndex={-1} className="flex-1 min-w-0">
+      <main id="main" tabIndex={-1} className="habari-page-canvas flex-1 min-w-0">
         {children}
       </main>
       <Footer />

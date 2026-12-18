@@ -7,7 +7,7 @@ import { useDocumentMeta } from '@/lib/useDocumentMeta';
 export function GamesPage() {
   useDocumentMeta({
     title: 'Free Online Games',
-    description: 'Play ten free browser games, including chess, Sudoku, Crystal Chase, logic puzzles and reaction games. Explore rules, strategies and practice examples.',
+    description: 'Play ten free browser games, including chess, Sudoku, Crystal Chase, HABARI Snake, logic puzzles and reaction games. Explore rules, strategies and practice examples.',
   });
 
   return (
@@ -53,7 +53,7 @@ export function GamesPage() {
         <h2 id="game-tips-title" className="text-xl font-bold text-navy-900">How to choose and play</h2>
         <div className="mt-4 grid gap-5 sm:grid-cols-2">
           <div><h3 className="font-semibold text-navy-900">Playing together</h3><p className="mt-2 leading-7 text-slate-700">Chess, Tic-Tac-Toe and Four in a Row offer two-player modes on the same device. Choose that mode before starting, pass the device or take turns at the board, and agree whether to use Undo where available. These games do not connect you to online opponents.</p></div>
-          <div><h3 className="font-semibold text-navy-900">Playing on a phone</h3><p className="mt-2 leading-7 text-slate-700">Tap board cells, columns or the on-screen arrows as directed by the game. Crystal Chase is turn-based, so decide on your next move without a timer; Trail Garden runs in real time and has a pause control. Read the controls and start a new round when needed.</p></div>
+          <div><h3 className="font-semibold text-navy-900">Playing on a phone</h3><p className="mt-2 leading-7 text-slate-700">Tap board cells, columns or the on-screen arrows as directed by the game. Crystal Chase is turn-based, so decide on your next move without a timer; HABARI Snake (Trail Garden) runs in real time and has swipe, difficulty and pause controls. Read the controls and start a new round when needed.</p></div>
           <div><h3 className="font-semibold text-navy-900">Practicing at your own pace</h3><p className="mt-2 leading-7 text-slate-700">For Sudoku, Minefield and Sliding Tile, explain one deduction or legal move before making it. Measure your own progress by keeping a small note with the game, selected difficulty, completed rounds and any hints used. Randomly generated boards can vary in difficulty.</p></div>
           <div><h3 className="font-semibold text-navy-900">Comparing results fairly</h3><p className="mt-2 leading-7 text-slate-700">Compare similar rounds, not different games or device types. A reaction-game time measures an interaction on your device, not a professional assessment. There are no cash prizes or wagering. Game progress should not be assumed to persist after leaving a page.</p></div>
         </div>

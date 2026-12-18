@@ -75,3 +75,42 @@ export function trailMove(state:Trail,desired:Direction,size=14):Trail{
  const body=[head,...state.body];if(!eating)body.pop();const fruit=eating?randomFree(size,body):state.fruit;
  return {body,direction:dir,fruit,score:state.score+(eating?1:0),over:false,won:fruit===null};
 }
+
+// Difficulty changes the pace, not the board rules. Keep the original medium
+// speed curve and record separate local scores so different modes are comparable.
+export const TRAIL_LEVELS = {
+ easy:{label:'Easy',start:320,minimum:170,step:6},
+ medium:{label:'Medium',start:245,minimum:105,step:8},
+ hard:{label:'Hard',start:180,minimum:80,step:9},
+ expert:{label:'Expert',start:125,minimum:55,step:10},
+} as const;
+export type TrailLevel=keyof typeof TRAIL_LEVELS;
+export type TrailScores=Record<TrailLevel,number>;
+export const TRAIL_BEST_KEY='habari.snake.best.v1';
+export const TRAIL_MAX_SCORE=14*14-3;
+export const EMPTY_TRAIL_SCORES:TrailScores={easy:0,medium:0,hard:0,expert:0};
+export function trailDelay(level:TrailLevel,score:number):number{
+ const config=TRAIL_LEVELS[level];
+ return Math.max(config.minimum,config.start-Math.max(0,Math.floor(score))*config.step);
+}
+export function readTrailScores(raw:string|null):TrailScores{
+ const scores={...EMPTY_TRAIL_SCORES};
+ try{
+  const value:unknown=JSON.parse(raw??'null');
+  if(!value||typeof value!=='object'||Array.isArray(value))return scores;
+  const saved=value as Record<string,unknown>;
+  for(const key of Object.keys(scores) as TrailLevel[]){
+   const n=saved[key];
+   if(typeof n==='number'&&Number.isSafeInteger(n)&&n>=0&&n<=TRAIL_MAX_SCORE)scores[key]=n;
+  }
+ }catch{/* A malformed or unavailable preference starts with empty scores. */}
+ return scores;
+}
+export function recordTrailScore(scores:TrailScores,level:TrailLevel,score:number):TrailScores{
+ if(!Number.isSafeInteger(score)||score<0||score>TRAIL_MAX_SCORE||score<=scores[level])return scores;
+ return {...scores,[level]:score};
+}
+export function trailSwipe(dx:number,dy:number,threshold=18):Direction|undefined{
+ if(!Number.isFinite(dx)||!Number.isFinite(dy)||Math.max(Math.abs(dx),Math.abs(dy))<threshold)return undefined;
+ return Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up');
+}

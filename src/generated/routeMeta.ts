@@ -26,8 +26,8 @@ export const routeMeta: Record<string, RouteMetadata> = {
     "description": "Reveal safe cells, mark hidden hazards and solve an eight-by-eight logic puzzle. Free, no account needed."
   },
   "/tools/trail-garden": {
-    "title": "Trail Garden — Free Online Tool | HABARI",
-    "description": "Steer a growing garden trail to collect golden orbs while avoiding walls and yourself. Free, no account needed."
+    "title": "HABARI Snake (Trail Garden) — Free Online Game | HABARI",
+    "description": "Play HABARI Snake, formerly Trail Garden: choose four difficulty levels, collect golden orbs, use keyboard or swipe controls, and track your best score. Free, no account needed."
   },
   "/tools/reaction-test": {
     "title": "Reaction Time Game — Free Online Tool | HABARI",

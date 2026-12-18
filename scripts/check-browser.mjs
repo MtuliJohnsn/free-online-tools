@@ -83,6 +83,23 @@ try {
   await checkLayout('Initial homepage');
   const palettes=['default','blue','green','purple','orange','rose','default'];
   const accentValues=['#4338ca','#1d4ed8','#047857','#7e22ce','#c2410c','#be123c','#4338ca'];
+  const canvasValues=['#e0e7ff','#dbeafe','#d1fae5','#ede9fe','#ffedd5','#ffe4e6','#e0e7ff'];
+  const surfaceValues=['#f4f5ff','#f1f7ff','#f0fdf7','#faf5ff','#fff7ed','#fff1f2','#f4f5ff'];
+  const deepValues=['#312e81','#1e40af','#065f46','#6b21a8','#9a3412','#9f1239','#312e81'];
+  const inkValues=['#18203e','#132c4e','#123b32','#30204f','#482819','#462335','#18203e'];
+  const rgb=hex=>'rgb('+[1,3,5].map(pos=>parseInt(hex.slice(pos,pos+2),16)).join(', ')+')';
+  async function checkFullPalette(index){
+   const colors=await home.evaluate(()=>({
+    shell:getComputedStyle(document.querySelector('.habari-site')).backgroundColor,
+    canvas:getComputedStyle(document.querySelector('main')).backgroundColor,
+    header:getComputedStyle(document.querySelector('.habari-global-header')).backgroundColor,
+    footer:getComputedStyle(document.querySelector('.habari-global-footer')).backgroundColor,
+    card:getComputedStyle(document.querySelector('main .habari-home-tile')).backgroundColor
+   }));
+   assert.deepEqual(colors,{shell:rgb(canvasValues[index]),canvas:rgb(canvasValues[index]),header:rgb(deepValues[index]),footer:rgb(inkValues[index]),card:rgb(surfaceValues[index])},'Full page surfaces at '+width+' px, '+palettes[index]);
+  }
+  await checkFullPalette(0);
+
   for(let i=1;i<palettes.length;i++){
     await button.click();
     assert.equal(await root.getAttribute('data-habari-color'),palettes[i]);
@@ -92,6 +109,7 @@ try {
     // computed heading color to reach the target, not just the palette state.
     await home.waitForFunction(expected=>getComputedStyle(document.querySelector('#home-heading span')).color===expected,renderedColor,{timeout:3000});
     assert.equal(await home.locator('#home-heading span').evaluate(el=>getComputedStyle(el).color),renderedColor);
+    await checkFullPalette(i);
     await checkLayout('Palette '+palettes[i]);
   }
   await button.click();
@@ -158,6 +176,8 @@ try {
    const root=themed.locator('[data-habari-color]');
    const original=await root.getAttribute('data-habari-color');
    const before=await hero.evaluate(el=>getComputedStyle(el).backgroundImage);
+   const readChrome=()=>themed.evaluate(()=>['.habari-site','main','.habari-global-header','.habari-global-footer'].map(selector=>getComputedStyle(document.querySelector(selector)).backgroundColor));
+   const beforeChrome=await readChrome();
    await colorButton.focus();
    assert.ok(await colorButton.evaluate(el=>el===document.activeElement),path+' keyboard focus');
    await themed.keyboard.press('Enter');
@@ -166,6 +186,9 @@ try {
      const element=document.querySelector(selector);
      return element&&getComputedStyle(element).backgroundImage!==before;
    },{selector:heroSelector,before},{timeout:3000});
+   const afterChrome=await readChrome();
+   for(let i=0;i<beforeChrome.length;i++)assert.notEqual(afterChrome[i],beforeChrome[i],path+' page surface '+i+' did not change');
+   assert.equal(afterChrome[0],afterChrome[1],path+' main canvas fills the page');
    const layout=await themed.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
    if(layout.scroll>layout.width+4){
     const offenders=await themed.evaluate(()=>[...document.querySelectorAll('main *')].filter(el=>el.getBoundingClientRect().right>document.documentElement.clientWidth+4).slice(0,5).map(el=>({tag:el.tagName,classes:el.getAttribute('class')?.slice(0,140),text:el.textContent?.slice(0,50)})));
@@ -210,6 +233,63 @@ try {
   await gamePage.close();
  }
  console.log('Dedicated Games navigation, all ten strategy exercises, game instructions and legacy collection passed on desktop and mobile');
+ // Keep the legacy URL while exercising the Snake entry, four speed modes,
+ // persisted level-specific scores, keyboard steering and real touch events.
+ for(const context of [desktop,mobile]){
+  const snake=await context.newPage();
+  await snake.goto(BASE+'/games');
+  const snakeCard=snake.locator('[data-game-card="trail-garden"]');
+  await snakeCard.getByRole('link',{name:'Play HABARI Snake (Trail Garden)',exact:true}).click();
+  await snake.waitForURL(BASE+'/tools/trail-garden');
+  await snake.getByRole('heading',{name:'HABARI Snake (Trail Garden)',level:1}).waitFor();
+  const work=snake.getByTestId('habari-interactive-tool');
+  const board=work.getByTestId('snake-board');
+  await board.waitFor();
+  await snake.evaluate(()=>localStorage.removeItem('habari.snake.best.v1'));
+  await snake.reload();await board.waitFor();
+  const level=work.getByLabel('Difficulty',{exact:true});
+  const scores=work.getByTestId('snake-score');
+  const best=work.getByTestId('snake-best');
+  for(const [id,delay] of [['easy','320'],['medium','245'],['hard','180'],['expert','125']]){
+   await level.selectOption(id);
+   assert.equal(await board.getAttribute('data-delay'),delay);
+   assert.equal(await work.getByRole('button',{name:'Resume',exact:true}).isEnabled(),false);
+  }
+  await level.selectOption('easy');
+  await work.getByRole('button',{name:'Start new game',exact:true}).click();
+  await snake.waitForFunction(()=>Number(document.querySelector('[data-testid="snake-score"]')?.textContent)>=1,null,{timeout:7000});
+  await work.getByRole('button',{name:'Pause',exact:true}).click();
+  const earned=Number(await scores.innerText());assert.ok(earned>=1);
+  assert.equal(Number(await best.innerText()),earned);
+  await snake.waitForFunction(score=>JSON.parse(localStorage.getItem('habari.snake.best.v1')||'{}').easy===score,earned);
+  const pausedHead=await board.getAttribute('data-head');await sleep(400);assert.equal(await board.getAttribute('data-head'),pausedHead);
+  await snake.reload();await board.waitFor();
+  await level.selectOption('easy');
+  assert.equal(Number(await best.innerText()),earned);
+  await level.selectOption('hard');assert.equal(await best.innerText(),'0');
+  await level.selectOption('easy');
+  await work.getByRole('button',{name:'Start new game',exact:true}).click();
+  if(context===desktop){
+   await board.press('ArrowUp');
+  }else{
+   await board.scrollIntoViewIfNeeded();
+   const rect=await board.boundingBox();
+   assert.ok(rect);
+   const cdp=await context.newCDPSession(snake);
+   const x=rect.x+rect.width/2,y=rect.y+rect.height/2;
+   await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+   await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y:y-38}]});
+   await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+   await cdp.detach();
+  }
+  await snake.waitForFunction(()=>document.querySelector('[data-testid="snake-board"]')?.getAttribute('data-direction')==='up',null,{timeout:3000});
+  await work.getByRole('button',{name:'Pause',exact:true}).click();
+  const dims=await snake.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
+  assert.ok(dims.scroll<=dims.width+4,'Snake board must fit');
+  await snake.close();
+ }
+ console.log('HABARI Snake browser: legacy link, four levels, growth, pause, independent best scores, keyboard and touch swipe passed');
+
  // Exercise the world clock on desktop and mobile. Read all cards atomically
  // so the comparison uses one captured epoch instead of racing a second tick.
  for(const context of [desktop,mobile]){
