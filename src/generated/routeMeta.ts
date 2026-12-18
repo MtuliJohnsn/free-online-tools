@@ -151,7 +151,7 @@ export const routeMeta: Record<string, RouteMetadata> = {
   },
   "/tools/math-practice": {
     "title": "Math Practice Quiz — Free Online Tool | HABARI",
-    "description": "Practice addition, subtraction, multiplication and division in ten-question rounds with immediate feedback. Free, no account needed."
+    "description": "Seven adaptive math levels from arithmetic and algebra to calculus. Pass five of ten questions to unlock the next challenge. Free, no account needed."
   },
   "/tools/focus-timer": {
     "title": "Focus & Break Timer — Free Online Tool | HABARI",
@@ -159,7 +159,7 @@ export const routeMeta: Record<string, RouteMetadata> = {
   },
   "/tools/flashcard-study": {
     "title": "Flashcard Study Tool — Free Online Tool | HABARI",
-    "description": "Build and study flashcard decks with a visual card builder, sample vocabulary, shuffle, recall practice and optional local saving."
+    "description": "Start with an empty flashcard deck, add your own cards, practise recall, and optionally save on this device. Free, no account needed."
   },
   "/tools/typing-speed-test": {
     "title": "Typing Speed & Accuracy Test — Free Online Tool | HABARI",
