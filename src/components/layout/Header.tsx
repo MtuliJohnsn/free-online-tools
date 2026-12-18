@@ -7,7 +7,7 @@ const NAV_ITEMS = [
   { to: '/', label: 'Home' },
   { to: '/tools', label: 'All tools' },
   { to: '/guides', label: 'Guides' },
-  { to: '/tools?workflow=games', label: 'Free Games' },
+  { to: '/games', label: 'Free Games' },
   { to: '/ai-tools', label: 'AI directory' },
   { to: '/ai-creative-tools', label: 'Creative AI' },
   { to: '/tool-finder', label: 'Tool finder' },
@@ -16,7 +16,7 @@ const NAV_ITEMS = [
 ];
 
 function isActive(pathname: string, to: string, search: string): boolean {
-  if(to==='/tools?workflow=games')return pathname==='/tools'&&new URLSearchParams(search).get('workflow')==='games';
+  if(to==='/games')return pathname==='/games'||(pathname==='/tools'&&new URLSearchParams(search).get('workflow')==='games');
   if(to==='/tools'&&new URLSearchParams(search).get('workflow')==='games')return false;
   if (to === '/') return pathname === '/';
   return pathname === to || pathname.startsWith(`${to}/`);
