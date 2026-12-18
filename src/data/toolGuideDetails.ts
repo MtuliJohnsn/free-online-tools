@@ -465,14 +465,16 @@ export const TOOL_GUIDE_DETAILS: Record<string, ToolGuideDetail> = {
     ],
   },
   'live-digital-clock': {
-    overview: 'A live digital clock displays the current time using the device or browser time settings. It is useful as an at-a-glance clock while studying, working or keeping a schedule.',
-    example: 'If your device is set to a 24-hour clock, 3:45 PM appears as 15:45. Switching to a 12-hour display typically shows 3:45 PM instead.',
-    check: 'If the displayed time is wrong, check your device clock, automatic time setting and time zone. A webpage clock cannot correct an incorrectly configured device clock.',
+    overview: 'The world clock displays analog and digital time derived from one device timestamp, translated into the selected IANA time zone using the browser. A search lets you choose a city or zone and compare up to four additional clocks without signing in.',
+    example: 'At 18:30 UTC, Dar es Salaam at UTC+03:00 displays 21:30 and Kathmandu at UTC+05:45 displays 00:15 on the following day. On a 12-hour display these are 09:30 PM and 12:15 AM. Both clocks still represent the same instant. These offsets and times are a worked illustration rather than a current reading.',
+    check: 'Check the date as well as the clock time when a location is across midnight. The analog hands use the same zone-specific wall-clock hour, minute and second as the digital reading. Check the system clock and browser time-zone data if a reading is unexpected.',
     faqs: [
-      { question: 'Why is the clock showing the wrong time?', answer: 'The browser generally relies on your device time and time-zone configuration. Check the operating system’s date, time and automatic time-zone settings.' },
-      { question: 'What is the difference between 12-hour and 24-hour time?', answer: 'The 12-hour clock uses AM and PM, while the 24-hour clock runs from 00:00 to 23:59 and does not need an AM/PM label.' },
-      { question: "Can this clock show the time in another city?", answer: "This clock follows your device’s local time settings. To compare the current time in another city or time zone, use HABARI’s World Time Converter." },
-      { question: "Why might the clock change after I travel?", answer: "If your device updates its time zone automatically, the clock may show the new local time after you arrive. Check your device’s time-zone setting if it does not update." },
+      { question: 'Can the clock follow my current time zone automatically?', answer: 'Yes. The default mode follows the time zone provided by your browser or operating system. It does not request your physical location. Use my local time to return to automatic mode after choosing another city.' },
+      { question: 'Can I see several cities at the same time?', answer: 'Search for a city or IANA time-zone name, select it, and choose Add comparison clock. The page supports one main clock and up to four additional distinct zones. Remove a comparison or reset the clocks when you finish.' },
+      { question: 'Does the clock account for daylight saving and half-hour time zones?', answer: 'The UTC offset is calculated for the current instant using the browser’s time-zone rules, including half-hour or quarter-hour differences and daylight-saving changes when they apply. An outdated browser or system may have outdated rules.' },
+      { question: 'Why can two analog clocks look the same when the dates are different?', answer: 'An analog face repeats every 12 hours. Use the digital time, AM/PM when selected, local date and UTC offset to distinguish morning from evening and yesterday from tomorrow.' },
+      { question: 'Can I use the world clock for a meeting next month?', answer: 'This page displays the current moment. Use the World Time Converter for the date of the meeting, because the effective UTC offset may differ by season. Confirm important appointments with a calendar invitation that names the time zone.' },
+      { question: 'Why might the clock show an unexpected time?', answer: 'Check your device’s automatic date and time settings, chosen time zone and browser updates. The site does not verify the device time against an external reference clock. If a background tab was throttled, the display resynchronizes from the device clock when you return.' },
     ],
   },
   'world-time-converter': {
