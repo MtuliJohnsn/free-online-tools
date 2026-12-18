@@ -1,6 +1,7 @@
 import { ArrowRight, BookOpen } from 'lucide-react';
 import { Link } from '@/lib/router';
 import { useDocumentMeta } from '@/lib/useDocumentMeta';
+import { GAME_GUIDES } from '@/data/gameGuides';
 import { LEARNING_GUIDES, type LearningGuide } from '@/data/learningGuides';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 
@@ -19,10 +20,11 @@ function GuideLibrary() {
       <header className="habari-masthead rounded-3xl p-6 text-white sm:p-10">
         <div className="flex items-center gap-2 text-sm font-semibold text-cyan-200"><BookOpen aria-hidden="true" className="h-5 w-5" /> HABARI learning guides</div>
         <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-5xl">Learn by doing.</h1>
-        <p className="mt-4 max-w-2xl text-base leading-7 text-slate-200">Practical digital skills you can try with our free tools. Follow an original worked example, check your results and learn what can go wrong before applying the workflow to your own data.</p>
+        <p className="mt-4 max-w-2xl text-base leading-7 text-slate-200">Practical digital skills you can try with our free tools. Follow an original worked example, check your results and learn what can go wrong before applying the workflow to your own data. Explore game strategies and puzzles in the same library.</p>
+        <div className="mt-5 flex flex-wrap gap-3"><a href="#guide-library-title" className="inline-flex min-h-11 items-center rounded-xl bg-white px-4 py-3 font-semibold text-indigo-900 hover:bg-indigo-50">Practical tool guides</a><a href="#game-guides" className="inline-flex min-h-11 items-center rounded-xl border border-white/30 px-4 py-3 font-semibold text-white hover:bg-white/10">Game guides</a></div>
       </header>
       <section className="mt-9" aria-labelledby="guide-library-title">
-        <h2 id="guide-library-title" className="text-2xl font-bold text-navy-900">Step-by-step guides</h2>
+        <h2 id="guide-library-title" className="scroll-mt-24 text-2xl font-bold text-navy-900">Step-by-step guides</h2>
         <ul className="mt-5 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {LEARNING_GUIDES.map(guide => (
             <li key={guide.slug} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
@@ -34,6 +36,28 @@ function GuideLibrary() {
             </li>
           ))}
         </ul>
+      </section>
+      <section id="game-guides" className="mt-12 scroll-mt-24" aria-labelledby="game-guides-title">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div><h2 id="game-guides-title" className="text-2xl font-bold text-navy-900">Games: practical guides</h2><p className="mt-2 max-w-3xl leading-7 text-slate-600">Learn the rules, test one strategy, and compare the outcome with the worked example. These practice positions and scores are illustrative exercises, not preloaded game levels or claims about player performance.</p></div>
+          <Link to="/games" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-indigo-700 px-4 py-3 font-semibold text-white hover:bg-indigo-800">Explore free games <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+        </div>
+        <div className="mt-6 grid gap-5 lg:grid-cols-2">
+          {GAME_GUIDES.map(game => (
+            <article key={game.slug} id={'game-guide-' + game.slug} className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+              <p className="text-sm font-semibold text-indigo-700">{game.group} · {game.mode}</p>
+              <h3 className="mt-2 text-xl font-bold text-navy-900">{game.name}</h3>
+              <p className="mt-3 leading-7 text-slate-700">{game.strategy}</p>
+              <h4 className="mt-4 font-semibold text-navy-900">Worked example</h4><p className="mt-2 leading-7 text-slate-700">{game.exercise}</p>
+              <details className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4"><summary className="cursor-pointer font-semibold text-navy-900">Check your reasoning</summary><p className="mt-3 leading-7 text-slate-700">{game.check}</p></details>
+              <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+                <Link to={'/tools/' + game.slug} className="inline-flex min-h-11 items-center gap-2 font-semibold text-indigo-700 hover:underline">Play {game.name} <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+                <Link to={'/tools/' + game.slug + '#tool-guide-title'} className="inline-flex min-h-11 items-center font-semibold text-indigo-700 hover:underline">Full instructions</Link>
+              </div>
+            </article>
+          ))}
+        </div>
+        <p className="mt-5 text-sm leading-6 text-slate-600">By <Link to="/about" className="font-semibold text-indigo-700 underline">HABARI Editorial Team</Link>. Exercises are based on the rules and controls of HABARI’s games. They are intended for recreation and practice; no formal assessment or performance outcome is implied.</p>
       </section>
       <p className="mt-9 max-w-3xl leading-7 text-slate-600">Examples are fictional or clearly identified as calculated results. Provider documentation is not a claim of hands-on testing. Read our <Link to="/about" className="font-semibold text-indigo-700 underline">editorial and correction standards</Link> or <Link to="/contact" className="font-semibold text-indigo-700 underline">report a correction</Link>.</p>
     </div>
