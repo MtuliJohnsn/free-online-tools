@@ -46,6 +46,15 @@ for(const [path,data] of Object.entries(routes)){
 const reviewedGuideSource=readFileSync('src/data/reviewedAIWorkflows.ts','utf8');
 const reviewedGuideSlugs=[...reviewedGuideSource.matchAll(/^  ['"]?([a-z0-9-]+)['"]?: \{$/gm)].map(match=>match[1]);
 assert.equal(reviewedGuideSlugs.length,100,'Expected one hundred source-reviewed AI guide workflows');
+const worksheetSlugs=['ollama','udio','elevenlabs','claude','deepl-write','perplexity','capcut','runway','grammarly','n8n','notebooklm','word-counter','loan-calculator','world-time-converter','live-digital-clock'];
+for (const slug of worksheetSlugs) {
+ const html=readFileSync('dist/tools/'+slug+'.html','utf8');
+ assert.match(html,new RegExp('data-editorial-worksheet="'+slug+'"'),slug+' original worksheet');
+ assert.match(html,/Worked practice example/,slug);
+ assert.ok((html.match(/<strong>Expected:<\/strong>/g)||[]).length>=3,slug+' needs reproducible expected results');
+ assert.ok((html.match(/<strong>How to check:<\/strong>/g)||[]).length>=3,slug+' needs troubleshooting checks');
+}
+let sharedWorkflowCount=0,sharedStrengthCount=0;
 const directoryHtml=readFileSync('dist/ai-tools.html','utf8');
 assert.match(directoryHtml,/Guides with reviewed sources and exercises \(<!-- -->100<!-- -->\)/);
 assert.equal((directoryHtml.match(/Provider sources and practice exercise/g)||[]).length,99,'Provider source guide directory labels');
@@ -54,6 +63,14 @@ for(const slug of reviewedGuideSlugs){
  const path='/tools/'+slug;
  assert.ok(routes[path],path);
  const html=readFileSync('dist'+path+'.html','utf8');
+ assert.ok(html.indexOf('data-editorial-reviewed="'+slug+'"')>0,slug+' provider-specific reviewed workflow');
+ assert.ok(html.indexOf('data-editorial-reviewed="'+slug+'"')<html.indexOf('aria-label="Related guides and free tools"'),slug+' editorial guidance before directory links');
+ for (const kind of ['workflow','strengths']) {
+  if(html.includes('data-shared-editorial-advice="'+kind+'"')) {
+   assert.ok(html.indexOf('data-shared-editorial-advice="'+kind+'"')>html.indexOf('data-editorial-reviewed="'+slug+'"'),slug+' shared advice is secondary');
+   if(kind==='workflow')sharedWorkflowCount++; else sharedStrengthCount++;
+  }
+ }
  assert.match(html,slug==='playht'?/Third-party availability report<\/h3>/:/Official documentation and provider sources<\/h3>/,path);
  assert.match(html,/(?:Provider sources|Third-party source) checked (?:<!-- -->)?December (?:16|17), 2026/,path);
  assert.match(html,/HABARI Editorial Team/,path);
@@ -65,6 +82,8 @@ for(const slug of reviewedGuideSlugs){
  assert.match(html,/0<!-- --> of <!-- -->[34]<!-- --> checks met/,path);
  assert.match(html,/Copy exercise/,path);
 }
+assert.ok(sharedWorkflowCount>0 && sharedStrengthCount>0,'Repeated generic advice should be identified rather than presented as unique evidence');
+console.log('Editorial-first review of 100 AI profiles: '+sharedWorkflowCount+' shared-workflow sections; '+sharedStrengthCount+' shared-capabilities sections; '+worksheetSlugs.length+' new worked worksheets');
 assert.match(readFileSync('dist/tools/qr-code-generator.html','utf8'),/company or personal name/i);
 const liveClockHtml=readFileSync('dist/tools/live-digital-clock.html','utf8');
 assert.match(liveClockHtml,/Live Digital &amp; Analog World Clock/);
@@ -187,6 +206,13 @@ console.log('Games hub and practical game guides passed: ten games, ten strategy
 for(const group of workflows){assert.ok(utilitySlugs.includes(group.bridge),group.id+' bridge');assert.ok(group.slugs.length>=3,group.id);}
 const pages=new Map(Object.keys(routes).map(path=>[path,readFileSync(path==='/'?'dist/index.html':'dist'+path+'.html','utf8')]));
 const homeHtml=pages.get('/');
+assert.ok(homeHtml.indexOf('id="featured-guide-heading"')<homeHtml.indexOf('id="featured-tools-heading"'),'Lead with a tutorial');
+assert.ok(homeHtml.indexOf('id="home-guides-heading"')<homeHtml.indexOf('id="tools-heading"'),'Long-form guides before utility directory');
+const homeHeader=homeHtml.match(/<header\b[^>]*class="habari-global-header[\s\S]*?<\/header>/)?.[0]??'';
+assert.ok(homeHeader.includes('href="/guides"') && homeHeader.indexOf('href="/guides"')<homeHeader.indexOf('href="/tools"'),'Guides precede Tools in main navigation');
+assert.ok(!homeHeader.includes('href="/free-movies"'),'Movie guide belongs in secondary navigation');
+assert.ok(homeHtml.match(/<footer\b[\s\S]*?href="\/free-movies"/),'Movie guide preserved in footer');
+assert.equal(Object.keys(routes).length,224,'Do not remove existing pages');
 assert.match(homeHtml,/id="home-tool-search"/);
 assert.match(homeHtml,/data-habari-color="default"/);
 assert.equal((homeHtml.match(/data-testid="color-cycle"/g)||[]).length,1,'Homepage has one color-cycle control');

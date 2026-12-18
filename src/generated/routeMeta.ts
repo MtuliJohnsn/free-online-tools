@@ -202,8 +202,8 @@ export const routeMeta: Record<string, RouteMetadata> = {
     "description": "Check JSON Lines object syntax and optional basic text-chat message structure before dataset preparation. Includes instructions and a practical example."
   },
   "/": {
-    "title": "Free Online Tools, Calculators & AI Guides | HABARI",
-    "description": "Use HABARI’s browser-based seller pricing, discount, percentage, text and developer tools with worked examples, plus separate guides to third-party AI services."
+    "title": "Practical Digital Skills, AI Guides & Free Tools | HABARI",
+    "description": "Learn practical digital skills with original step-by-step tutorials, worked examples and independent AI guides, then practice with free browser tools and games."
   },
   "/tools": {
     "title": "Free Online Tools and AI Service Guides | HABARI",

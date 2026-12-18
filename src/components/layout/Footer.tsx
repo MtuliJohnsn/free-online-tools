@@ -3,8 +3,8 @@ import { Link } from '@/lib/router';
 import { Logo } from '@/components/layout/Logo';
 
 const COMPANY_LINKS = [
-  { to: '/tools', label: 'All Online Tools' },
   { to: '/guides', label: 'Practical Guides' },
+  { to: '/tools', label: 'All Online Tools' },
   { to: '/games', label: 'Free Games' },
   { to: '/tool-finder', label: 'Tool Finder' },
   { to: '/ai-tools', label: 'AI Tools Library' },
@@ -37,7 +37,7 @@ export function Footer() {
             <Logo />
           </div>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-200">
-            Free browser tools, games and practical guides.
+            Practical digital skills, independent AI guides, free browser tools and games.
           </p>
         </div>
 
