@@ -221,14 +221,14 @@ export function ToolFinderPage() {
         </div>
 
         {results.length > 0 ? (
-          <div className="mt-8 grid gap-5 lg:grid-cols-2">
+          <div className="mt-8 grid min-w-0 grid-cols-1 gap-5 lg:grid-cols-2">
             {results.map((tool) => {
               const Icon = tool.icon;
               const steps = howToUse(tool);
               const guide = TOOL_GUIDE_DETAILS[tool.slug];
               const faqs = guide?.faqs.length ? guide.faqs : getFallbackFaqs(tool);
               return (
-                <article key={tool.slug} id={tool.slug} className="scroll-mt-24 rounded-3xl border habari-border habari-surface p-6 sm:p-7">
+                <article key={tool.slug} id={tool.slug} className="scroll-mt-24 min-w-0 rounded-3xl border habari-border habari-surface p-4 sm:p-7">
                   <div className="flex items-start gap-4">
                     <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl habari-wash habari-accent-text"><Icon className="h-6 w-6" aria-hidden="true" /></span>
                     <div className="min-w-0 flex-1">
@@ -283,7 +283,7 @@ export function ToolFinderPage() {
             })}
           </div>
         ) : (
-          <div className="mt-8 rounded-3xl border border-dashed habari-border px-6 py-14 text-center">
+          <div className="mt-8 rounded-3xl border border-dashed habari-border px-4 py-14 text-center">
             <HelpCircle className="mx-auto h-9 w-9 habari-accent-text" aria-hidden="true" />
             <h3 className="mt-4 text-lg font-bold">No matching tools found</h3>
             <p className="mt-2 text-sm text-slate-600">Try a shorter search or choose another category. You can also browse all tools.</p>
@@ -304,7 +304,7 @@ export function ToolFinderPage() {
               <Link to="/contact" className="inline-flex items-center gap-2 rounded-xl border habari-border px-4 py-2.5 text-sm font-semibold text-slate-900 habari-hover-wash">Contact us <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
             </div>
           </div>
-          <div className="rounded-3xl border habari-border habari-surface p-7">
+          <div className="min-w-0 rounded-3xl border habari-border habari-surface p-5 sm:p-7">
             <div className="flex items-center gap-3"><Sparkles className="h-6 w-6 habari-accent-text" aria-hidden="true" /><h3 className="text-xl font-bold">How HABARI works</h3></div>
             <ol className="mt-6 space-y-5">
               <li className="flex gap-3"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full habari-primary-action font-bold">1</span><div><h4 className="font-bold">Describe your task</h4><p className="mt-1 text-sm leading-6 text-slate-600">Search using everyday words, such as “work out a discount” or “compare two text files”.</p></div></li>

@@ -143,6 +143,7 @@ try {
    mainRoutes.find(path=>path.startsWith('/guides/')),'/games','/free-movies','/about','/contact',
    '/privacy','/terms','/ai-tools','/ai-creative-tools','/tools/discount-calculator',aiRoutes[0]];
  const heroSelector='main .habari-home-hero, main .habari-masthead, main .habari-tool-hero';
+ const sitewideOverflow=[];
  for(const width of [320,390,768,1280,1366]){
   const context=await browser.newContext({viewport:{width,height:844},isMobile:width<=390,hasTouch:width<=390,reducedMotion:'reduce'});
   const themed=await context.newPage();
@@ -166,13 +167,17 @@ try {
      return element&&getComputedStyle(element).backgroundImage!==before;
    },{selector:heroSelector,before},{timeout:3000});
    const layout=await themed.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
-   assert.ok(layout.scroll<=layout.width+4,path+' sitewide design overflow at '+width+': '+JSON.stringify(layout));
+   if(layout.scroll>layout.width+4){
+    const offenders=await themed.evaluate(()=>[...document.querySelectorAll('main *')].filter(el=>el.getBoundingClientRect().right>document.documentElement.clientWidth+4).slice(0,5).map(el=>({tag:el.tagName,classes:el.getAttribute('class')?.slice(0,140),text:el.textContent?.slice(0,50)})));
+    sitewideOverflow.push({path,viewport:width,...layout,offenders});
+   }
    if(path.startsWith('/tools?tab=')){
     assert.equal(await themed.getByRole('tab',{selected:true}).count(),1);
    }
   }
   await context.close();
  }
+ assert.deepEqual(sitewideOverflow,[],'Sitewide overflow at representative widths');
  console.log('Site-wide actual palette surfaces, keyboard color cycling, active tabs and layout checked across '+themedRoutes.length+' page families at five widths');
  // Check the dedicated games navigation and reciprocal guide links at both viewport sizes.
  for(const context of [desktop,mobile]){

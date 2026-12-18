@@ -170,7 +170,7 @@ export function FreeMoviesPage() {
                     </div>
                   </div>
                   <div className="flex flex-1 flex-col p-6">
-                    <div className="flex items-start justify-between gap-3">
+                    <div className="flex flex-wrap items-start justify-between gap-3">
                       <h3 className="text-xl font-bold text-navy-900">{site.name}</h3>
                       <span className={`shrink-0 rounded-full border px-2.5 py-1 text-[11px] font-semibold ${ACCESS_STYLES[site.access]}`}>
                         {site.access}

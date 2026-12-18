@@ -190,7 +190,10 @@
 .habari-hover-wash:hover { background-color: var(--habari-wash); }
 .habari-primary-action { color: #fff; background-color: var(--habari-accent); }
 .habari-primary-action:hover { color: #fff; background-color: var(--habari-deep); }
-.habari-directory { background: transparent; }
+.habari-directory { background: transparent; min-width: 0; overflow-wrap: anywhere; }
+.habari-directory :is(section,article,aside,li,div) { min-width: 0; }
+.habari-content-page, .habari-guide-page { min-width: 0; overflow-wrap: anywhere; }
+.habari-content-page :is(section,article,aside,li) { min-width: 0; }
 .habari-surface, .habari-directory-card, .habari-card {
   background-color: white;
   border-color: #e1e7ee;
@@ -281,6 +284,7 @@
 @media (max-width: 359px) {
   .habari-directory [aria-label="Browse directories"] [role="tab"] { padding-inline: .75rem; }
   .habari-directory-card { padding: 1rem; }
+  .habari-directory [aria-label="Filter tools by category"] button { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 }
 @media print {
   .habari-card, .habari-directory-card, .habari-reading-paper { box-shadow: none; }
