@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { readFileSync, mkdirSync } from 'node:fs';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { chromium } from 'playwright';
 import ts from 'typescript';
@@ -257,6 +257,71 @@ try {
   await gamePage.close();
  }
  console.log('Dedicated Games navigation, all ten strategy exercises, game instructions and legacy collection passed on desktop and mobile');
+ // Search/filter the actual guide library without dropping public links.
+ mkdirSync('artifacts/editorial',{recursive:true});
+ const practiceSlugs=['qr-codes-that-scan','json-validation-with-real-examples','convert-csv-to-json-without-changing-identifiers','presentation-word-and-time-budget','compare-sale-prices-with-shipping-and-fees','compare-fixed-rate-loan-terms','calculate-net-shift-hours-across-midnight','remove-sensitive-details-before-ai-requests','estimate-ai-api-costs-with-your-own-rates','compress-image-without-losing-readability'];
+ for (const context of [desktop,mobile]) {
+   const guidePage=await context.newPage();
+   await guidePage.goto(BASE+'/guides');
+   await guidePage.getByRole('searchbox',{name:'Search learning guides'}).waitFor();
+   assert.equal(await guidePage.locator('[data-guide-card]').count(),30);
+   assert.match(await guidePage.getByTestId('guide-result-count').innerText(),/30 of 30/);
+   await guidePage.screenshot({path:'artifacts/editorial/guide-library-'+(context===mobile?'mobile':'desktop')+'.png'});
+   const filter=guidePage.getByRole('group',{name:'Filter learning guides by category'});
+   await filter.getByRole('button',{name:'Study & learning',exact:true}).click();
+   assert.ok(await guidePage.locator('[data-guide-card]').count()>0);
+   assert.equal(await guidePage.locator('[data-guide-card]:not([data-guide-category="Study & learning"])').count(),0);
+   await guidePage.getByRole('searchbox',{name:'Search learning guides'}).fill('impossible-match-xyz');
+   await guidePage.getByRole('heading',{name:'No matching guides'}).waitFor();
+   await guidePage.getByRole('button',{name:'Reset filters',exact:true}).click();
+   assert.equal(await guidePage.locator('[data-guide-card]').count(),30);
+   await guidePage.getByRole('checkbox',{name:'Interactive practice only'}).check();
+   assert.equal(await guidePage.locator('[data-guide-card]').count(),practiceSlugs.length);
+   await guidePage.getByRole('button',{name:'Reset filters',exact:true}).click();
+   await guidePage.getByRole('searchbox',{name:'Search learning guides'}).fill('QR Code Generator');
+   assert.ok(await guidePage.locator('[data-guide-card="qr-codes-that-scan"]').count());
+   assert.ok(await guidePage.locator('[data-guide-card]').count()<30);
+   await guidePage.getByRole('button',{name:'Clear guide search',exact:true}).click();
+   assert.equal(await guidePage.locator('[data-guide-card]').count(),30);
+   assert.equal(await guidePage.locator('article[id^="game-guide-"]').count(),10);
+   await guidePage.close();
+   for (const slug of practiceSlugs) {
+     const labPage=await context.newPage();
+     await labPage.goto(BASE+'/guides/'+slug);
+     const lab=labPage.locator('[data-guide-practice="'+slug+'"]');
+     await lab.waitFor({state:'visible'});
+     await labPage.getByRole('link',{name:'Try the exercise',exact:true}).click();
+     assert.equal(await labPage.locator('aside section').last().locator('ul li').count(),4);
+     for (let i=0;i<2;i++) {
+       await lab.getByRole('group',{name:'Choose a practice example'}).getByRole('button').nth(i).click();
+       const expected=await lab.getByTestId('practice-expected').innerText();
+       await lab.getByRole('button',{name:'Run example',exact:true}).click();
+       await lab.getByTestId('practice-actual').waitFor({state:'visible'});
+       assert.equal(await lab.getByTestId('practice-actual').innerText(),expected,slug+' case '+i);
+       assert.equal(await lab.getByTestId('practice-match').innerText(),'Matches the expected result');
+       if(slug==='qr-codes-that-scan'){
+         const data=await lab.locator('img').getAttribute('src');
+         assert.ok(data?.startsWith('data:image/png;base64,'));
+         const png=PNG.sync.read(Buffer.from(data.split(',')[1],'base64'));
+         assert.equal(jsQR(new Uint8ClampedArray(png.data),png.width,png.height)?.data,expected,'Decode QR sample');
+       }
+     }
+     const downloadPromise=labPage.waitForEvent('download');
+     await lab.getByRole('button',{name:'Download worksheet'}).click();
+     const worksheet=await downloadPromise;
+     assert.equal(worksheet.suggestedFilename(),'habari-'+slug+'-worksheet.txt');
+     const worksheetText=readFileSync(await worksheet.path(),'utf8');
+     assert.ok(worksheetText.includes('Case 1:')&&worksheetText.includes('Case 2:')&&worksheetText.includes('Expected result:')&&worksheetText.includes('Your observed result:'),slug+' worksheet content');
+     if(['qr-codes-that-scan','compare-sale-prices-with-shipping-and-fees','remove-sensitive-details-before-ai-requests'].includes(slug)){
+       await lab.screenshot({path:'artifacts/editorial/'+slug+'-'+(context===mobile?'mobile':'desktop')+'.png'});
+     }
+     await lab.getByRole('button',{name:'Reset',exact:true}).click();
+     assert.equal(await lab.getByTestId('practice-actual').count(),0);
+     await labPage.close();
+   }
+ }
+ console.log('Guide search, combined filters, 40 actual practice results, QR decode, 20 worksheet downloads, related links and QA screenshots passed on desktop/mobile');
+
  // Keep the legacy URL while exercising the Snake entry, four speed modes,
  // persisted level-specific scores, keyboard steering and real touch events.
  for(const context of [desktop,mobile]){

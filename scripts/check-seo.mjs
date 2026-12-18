@@ -46,7 +46,7 @@ for(const [path,data] of Object.entries(routes)){
 const reviewedGuideSource=readFileSync('src/data/reviewedAIWorkflows.ts','utf8');
 const reviewedGuideSlugs=[...reviewedGuideSource.matchAll(/^  ['"]?([a-z0-9-]+)['"]?: \{$/gm)].map(match=>match[1]);
 assert.equal(reviewedGuideSlugs.length,100,'Expected one hundred source-reviewed AI guide workflows');
-const worksheetSlugs=['ollama','udio','elevenlabs','claude','deepl-write','perplexity','capcut','runway','grammarly','n8n','notebooklm','word-counter','loan-calculator','world-time-converter','live-digital-clock'];
+const worksheetSlugs=['ollama','udio','elevenlabs','claude','deepl-write','perplexity','capcut','runway','grammarly','n8n','notebooklm','chatgpt','google-gemini','github-copilot','canva','julius-ai','adobe-firefly','word-counter','loan-calculator','world-time-converter','live-digital-clock'];
 for (const slug of worksheetSlugs) {
  const html=readFileSync('dist/tools/'+slug+'.html','utf8');
  assert.match(html,new RegExp('data-editorial-worksheet="'+slug+'"'),slug+' original worksheet');
@@ -104,6 +104,20 @@ const learningGuideIndex=JSON.parse(learningIndexSource.slice(learningIndexSourc
 assert.deepEqual(learningGuideIndex,learningGuides.map(({slug,category,title,description,tools})=>({slug,category,title,description,tools})));
 assert.ok(routes['/guides']);
 const guideHub=readFileSync('dist/guides.html','utf8');
+assert.match(guideHub,/id="guide-search"/);
+assert.match(guideHub,/aria-label="Filter learning guides by category"/);
+assert.equal((guideHub.match(/data-guide-card="/g)||[]).length,30,'All 30 articles must remain visible in prerender without JS');
+assert.equal((guideHub.match(/data-testid="guide-results"/g)||[]).length,1,'Single searchable collection');
+const practiceSlugs=['qr-codes-that-scan','json-validation-with-real-examples','convert-csv-to-json-without-changing-identifiers','presentation-word-and-time-budget','compare-sale-prices-with-shipping-and-fees','compare-fixed-rate-loan-terms','calculate-net-shift-hours-across-midnight','remove-sensitive-details-before-ai-requests','estimate-ai-api-costs-with-your-own-rates','compress-image-without-losing-readability'];
+for(const slug of practiceSlugs){
+ const html=readFileSync('dist/guides/'+slug+'.html','utf8');
+ assert.match(html,new RegExp('data-guide-practice="'+slug+'"'));
+ assert.match(html,/Expected result/);
+ assert.match(html,/Download worksheet/);
+ assert.match(html,/Actual tool result/);
+}
+console.log('Searchable guide library: 30 prerendered articles, 10 practice labs with downloadable worksheets');
+
 const editorialSlugs=new Set();
 for(const guide of learningGuides){
  const path='/guides/'+guide.slug;

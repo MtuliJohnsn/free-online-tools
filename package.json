@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/copy-pdf-assets.mjs && vite",
-    "build": "node scripts/copy-pdf-assets.mjs && vite build && vite build --ssr src/prerender.tsx --outDir .prerender && node scripts/generate-share-images.mjs && node scripts/generate-seo-pages.mjs && node scripts/check-seo.mjs && node scripts/check-seller-pricing.mjs && npm run test:utilities && npm run test:deployment",
+    "build": "node scripts/copy-pdf-assets.mjs && vite build && vite build --ssr src/prerender.tsx --outDir .prerender && node scripts/generate-share-images.mjs && node scripts/generate-seo-pages.mjs && node scripts/check-seo.mjs && node scripts/check-reference-links.mjs && node scripts/check-seller-pricing.mjs && npm run test:utilities && npm run test:deployment",
     "lint": "eslint .",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
