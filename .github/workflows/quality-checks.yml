@@ -53,7 +53,7 @@ jobs:
 
       - name: Upload editorial QA screenshots and reference report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: habari-editorial-qa
           path: artifacts/editorial/
