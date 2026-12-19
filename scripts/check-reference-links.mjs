@@ -33,7 +33,7 @@ assert.equal(articles.length,30,'Preserve all long-form articles');
 const movieSource=readFileSync('src/data/movieSites.ts','utf8');
 const movieRecords=[...movieSource.matchAll(/name: '([^']+)',\s*url: '([^']+)',[\s\S]*?sourceUrl: '([^']+)',/g)];
 assert.equal(movieRecords.length,10,'Preserve 10 movie providers with source links');
-const movieHosts=new Set(['archive.org','help.archive.org','tubitv.com','pluto.tv','www.youtube.com','support.google.com','www.plex.tv','support.plex.tv','therokuchannel.roku.com','support.roku.com','play.xumo.com','www.sling.com','home.sling.com','www.kanopy.com','help.kanopy.com','www.hoopladigital.com']);
+const movieHosts=new Set(['archive.org','help.archive.org','tubitv.com','pluto.tv','www.youtube.com','support.google.com','watch.plex.tv','support.plex.tv','app.roku.com','support.roku.com','play.xumo.com','www.sling.com','home.sling.com','www.kanopy.com','help.kanopy.com','www.hoopladigital.com']);
 for(const [,name,provider,source] of movieRecords){
   for(const [url,kind] of [[provider,'provider'],[source,'documentation']]){
     assert.ok(movieHosts.has(new URL(url).hostname),name+' unexpected provider host');

@@ -932,7 +932,7 @@ export const LEARNING_GUIDES: LearningGuide[] = [
       {
         "heading": "Test recovery and maintain the project when it grows",
         "paragraphs": [
-          "The Library of Congress describes selecting, organizing and retaining digital materials with copies on multiple storage media. Apply that principle with the fictional exercise: create an authorized backup of the project in a separate storage location that is suitable for the data. A single synchronized folder may replicate accidental deletions; check whether the service has actual version history, restore options and retention that meet your needs. Do not assume these are enabled simply because files appear on two devices.",
+          "In its guidance on preserving digital photographs, the Library of Congress recommends selecting and organizing files and keeping copies on different storage media. Apply that principle with the fictional exercise: create an authorized backup of the project in a separate storage location that is suitable for the data. A single synchronized folder may replicate accidental deletions; check whether the service has actual version history, restore options and retention that meet your needs. Do not assume these are enabled simply because files appear on two devices.",
           "Run a harmless recovery drill using a dummy document, not a valuable original. Locate readingclub-notice-v03.pdf in your release register, then reproduce a copy from the backup into a new test folder. Open the restored file, verify page count and a distinctive sample heading, and check that the original project is unchanged. If you cannot identify the correct backup copy, improve the naming and inventory before relying on the system. Remove the dummy recovery copy according to your normal storage process when the exercise is complete.",
           "When you begin the next project, reuse the pattern rather than copying old final files blindly. Review which files you need, which versions are authoritative and which copies can be cleaned up under applicable retention rules. Keep the release log and any required source data in the approved location. The value of the workflow is the ability to answer three questions quickly: where is the original, which version was approved, and can the approved copy be retrieved when needed."
         ]
@@ -966,8 +966,8 @@ export const LEARNING_GUIDES: LearningGuide[] = [
         "https://www.archives.gov/records-mgmt/bulletins/2015/2015-04-appendix-b.html"
       ],
       [
-        "Library of Congress — digital preservation questions",
-        "https://www.loc.gov/preservation/about/faqs/reformatting.html"
+        "Library of Congress — four tips for preserving digital photographs",
+        "https://blogs.loc.gov/thesignal/2011/10/four-easy-tips-for-preserving-your-digital-photographs/"
       ]
     ]
   },

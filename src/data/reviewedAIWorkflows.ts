@@ -129,7 +129,7 @@ export const REVIEWED_WORKFLOWS: Record<string, ReviewedWorkflow> = {
     caution: 'Check usage terms for the selected model and examine the output for visual defects or unintended marks before publishing.',
     sources: [
       { label: 'Adobe: Generate images from text descriptions', url: 'https://helpx.adobe.com/firefly/web/work-with-images/generate-images/generate-images-from-text-descriptions.html' },
-      { label: 'Adobe: Use style references in generation', url: 'https://helpx.adobe.com/firefly/web/work-with-images/generate-images/set-styles-for-image-generation.html' },
+      { label: 'Adobe: Use style references in generation', url: 'https://www.adobe.com/learn/firefly/web/generate-image-using-reference-image' },
     ],
     exercise: {
       input: 'Wide editorial photograph-style image of a plain ceramic coffee mug on a wooden desk, soft morning daylight. Place the mug on the right; leave the left third uncluttered for a headline. No text, logos or people.',
@@ -213,7 +213,7 @@ export const REVIEWED_WORKFLOWS: Record<string, ReviewedWorkflow> = {
       'Inspect the generated code and check the arithmetic, mobile layout and empty input handling before exporting or deploying.',
     ],
     caution: 'Do not request unnecessary third-party integrations. Confirm usage limits or charges before increasing project scope.',
-    sources: [{ label: 'Bolt: Getting started and trying the preview', url: 'https://support.bolt.new/building/quickstart' }],
+    sources: [{ label: 'Bolt: Getting started and trying the preview', url: 'https://support.bolt.new/get-started/quickstart' }],
     exercise: {
       input: 'Create a simple split-bill calculator: bill amount, number of people, and tip percentage. Start with $48, 4 people and 20% tip. Show total and per-person cost; validate positive integer guest counts and add a reset button.',
       expected: 'Total $57.60; $14.40 each. With zero tip, the result is $12.00 each.',
@@ -1958,7 +1958,7 @@ export const REVIEWED_WORKFLOWS: Record<string, ReviewedWorkflow> = {
     "sources": [
       {
         "label": "ClickUp: manage tasks with Brain",
-        "url": "https://help.clickup.com/hc/en-us/articles/24998833529751-Manage-tasks-with-Brain"
+        "url": "https://help.clickup.com/hc/en-us/articles/24998833529751-Manage-tasks-with-ClickUp-Brain"
       }
     ],
     "exercise": {
@@ -2551,8 +2551,8 @@ export const REVIEWED_WORKFLOWS: Record<string, ReviewedWorkflow> = {
     "caution": "AI and Studio workflows differ; check actual features in your account. Do not use generated visual counts as evidence without manual review or assume all stock media is authorized for every use.",
     "sources": [
       {
-        "label": "invideo: AI and Studio",
-        "url": "https://help.invideo.io/en/articles/9380219-what-is-the-difference-between-invideo-ai-and-invideo-studio"
+        "label": "invideo Help: Create a video using your script",
+        "url": "https://help.invideo.io/invideo-ai/how-can-i-create-a-video-using-my-script"
       }
     ],
     "exercise": {
